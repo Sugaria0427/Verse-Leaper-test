@@ -3,13 +3,13 @@ class Box
 {
 public:
     // ctor:
-    Box(double x, double y, double width, double height) : x(x), y(y), width(width), height(height) {}
+    Box(int x, int y, int width, int height) : x(x), y(y), width(width), height(height) {}
     // ²¹³äx, y£¬Íê³ÉÉùÃ÷
-    double getWidth() {
+    int getWidth() {
         return width;
     }
 
-    double getHeight() {
+    int getHeight() {
         return height;
     }
     int getX() {
@@ -28,18 +28,18 @@ public:
         this->y = y;
     }
 
-    void setWidth(double width) {
+    void setWidth(int width) {
         this->width = width;
     }
 
-    void setHeight(double height) {
+    void setHeight(int height) {
         this->height = height;
     }
 
 private:
-    double x;
-    double y;
-    double width;
-    double height;
+    int x;
+    int y;
+    int width;
+    int height;
 };
 

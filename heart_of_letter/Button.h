@@ -5,7 +5,7 @@ class Button :
 {
 public:
     // ctor:
-    Button(int x, int y, double width, double height);
+    Button(int x, int y, int width, int height) : Box(x, y, width, height), is_hover(false) {}
     
     
 

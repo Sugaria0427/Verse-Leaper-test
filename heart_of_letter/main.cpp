@@ -1,9 +1,12 @@
-#define SDL_MAIN_HANDLED
 #include <SDL.h>
-#include<vector>
-#include"Box.h"
-#include"Button.h"
-#include"SceneManager.h"
+#include <iostream>
+#include <vector>
+#include "image.h"
+#include "Box.h"
+#include "Button.h"
+#include "SceneManager.h"
+
+#undef main
 
 #define WIDTH 1280
 #define HEIGHT 720
@@ -58,6 +61,8 @@ int main() {
 
     bool running = true;
     SDL_Event event;
+
+
     while (running) {
         // 获取事件
         while (SDL_PollEvent(&event)) {
@@ -94,6 +99,12 @@ int main() {
         MC = MenuChoice::Null;
 
         // 渲染
+
+        Image* backgroundImage = new Image("MenuBackground.bmp");
+        SDL_Surface* bmp_surf = backgroundImage->getSurf();
+        SDL_UpperBlit(bmp_surf, NULL, surf, NULL);
+        SDL_UpdateWindowSurface(win);
+
     }
 
     // 销毁窗口

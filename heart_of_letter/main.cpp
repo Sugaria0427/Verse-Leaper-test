@@ -42,8 +42,19 @@ static bool init() {
     return true;
 }
 
-// 创建三个按钮存入vec中
-std::vector<Button*> initButtonVec();
+// 创建四个按钮存入vec中
+std::vector<Button*> initButtonVec() {
+    std::vector<Button*> buttonVec;
+    Button* continueButton = new Button(554, 394, 173, 61);
+    buttonVec.push_back(continueButton);
+    Button* startButton = new Button(554, 459, 173, 61);
+    buttonVec.push_back(startButton);
+    Button* optionButton = new Button(554, 525, 173, 61);
+    buttonVec.push_back(optionButton);
+    Button* quitButton = new Button(554, 590, 173, 61);
+    buttonVec.push_back(quitButton);
+    return buttonVec;
+}
 
 int main() {
     // 初始化
@@ -52,7 +63,7 @@ int main() {
     }
     SceneManager* SM = new SceneManager();
 
-    //std::vector<Button*> buttonVec = initButtonVec();    // 初始化buttonVec
+    std::vector<Button*> buttonVec = initButtonVec();    // 初始化buttonVec
 
     MenuChoice MC = MenuChoice::Null;
 
@@ -94,6 +105,13 @@ int main() {
         MC = MenuChoice::Null;
 
         // 渲染
+        SDL_FillRect(surf, NULL, SDL_MapRGB(surf->format, 0, 0, 0));
+        for (Button* btn : buttonVec) {
+            btn->draw(surf);
+        }
+
+        // 更新窗口显示
+        SDL_UpdateWindowSurface(win);
     }
 
     // 销毁窗口

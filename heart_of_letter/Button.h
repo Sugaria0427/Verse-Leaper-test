@@ -5,7 +5,9 @@ class Button :
 {
 public:
     // ctor:
-    // getter & settter:
+    Button(int x, int y, double width, double height);
+    
+    
 
 private:
     bool is_hover;

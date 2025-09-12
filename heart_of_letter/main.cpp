@@ -16,7 +16,7 @@ enum class MenuChoice
 {
     StartGame, Option, Quit, Null
 };
-class Menuchoice isInButtonVec();
+MenuChoice isInButtonVec();
 
 static bool init() {
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0) {
@@ -52,7 +52,7 @@ int main() {
     }
     SceneManager* SM = new SceneManager();
 
-    std::vector<Button*> buttonVec = initButtonVec();    // 初始化buttonVec
+    //std::vector<Button*> buttonVec = initButtonVec();    // 初始化buttonVec
 
     MenuChoice MC = MenuChoice::Null;
 
@@ -72,12 +72,11 @@ int main() {
             case SDL_MOUSEBUTTONDOWN:
                 break;
             case SDL_MOUSEBUTTONUP:
-                MC = isInButtonVec();
+                //MC = isInButtonVec();
                 break;
-            }
 
             // 键盘
-
+            }
         }
 
         // 处理事件

@@ -12,7 +12,7 @@ public:
         option = SceneOption::Menu;
     }
     SceneOption getOption() { return option; }
-    SceneOption setOption(SceneOption _option) { option = _option; }
+    void setOption(SceneOption _option) { option = _option; }
     
 private:
     SceneOption option;

@@ -1,12 +1,22 @@
 #define SDL_MAIN_HANDLED
 #include <SDL.h>
+#include<vector>
 #include"Box.h"
+#include"Button.h"
+#include"SceneManager.h"
 
 #define WIDTH 1280
 #define HEIGHT 720
 
 SDL_Window* win;
 SDL_Surface* surf;
+
+// 开始菜单选项
+enum class MenuChoice
+{
+    StartGame, Option, Quit, Null
+};
+class Menuchoice isInButtonVec();
 
 static bool init() {
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0) {
@@ -28,25 +38,63 @@ static bool init() {
         return false;
     }
 
+
     return true;
 }
+
+// 创建三个按钮存入vec中
+std::vector<Button*> initButtonVec();
 
 int main() {
     // 初始化
     if (!init()) {
         return -1;
     }
+    SceneManager* SM = new SceneManager();
+
+    std::vector<Button*> buttonVec = initButtonVec();    // 初始化buttonVec
+
+    MenuChoice MC = MenuChoice::Null;
 
     bool running = true;
     SDL_Event event;
-
     while (running) {
-        // 处理事件
+        // 获取事件
         while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_QUIT) {
+            switch (event.type) {
+            case SDL_QUIT:
                 running = false;
+                break;
+            
+            // 鼠标
+            case SDL_MOUSEMOTION:
+                break;
+            case SDL_MOUSEBUTTONDOWN:
+                break;
+            case SDL_MOUSEBUTTONUP:
+                MC = isInButtonVec();
+                break;
             }
+
+            // 键盘
+
         }
+
+        // 处理事件
+        switch (MC) {
+        case MenuChoice::StartGame:
+            SM->setOption(SceneOption::Game);
+            break;
+        case MenuChoice::Option:
+            break;
+        case MenuChoice::Quit:
+            break;
+        case MenuChoice::Null:
+            break;
+        }
+        MC = MenuChoice::Null;
+
+        // 渲染
     }
 
     // 销毁窗口

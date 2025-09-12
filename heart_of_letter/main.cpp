@@ -48,13 +48,13 @@ static bool init() {
 // 创建四个按钮存入vec中
 std::vector<Button*> initButtonVec() {
     std::vector<Button*> buttonVec;
-    Button* continueButton = new Button(554, 394, 173, 61);
+    Button* continueButton = new Button(571, 357, 149, 46);
     buttonVec.push_back(continueButton);
-    Button* startButton = new Button(554, 459, 173, 61);
+    Button* startButton = new Button(571, 418, 149, 46);
     buttonVec.push_back(startButton);
-    Button* optionButton = new Button(554, 525, 173, 61);
+    Button* optionButton = new Button(571, 474, 149, 46);
     buttonVec.push_back(optionButton);
-    Button* quitButton = new Button(554, 590, 173, 61);
+    Button* quitButton = new Button(571, 534, 149, 46);
     buttonVec.push_back(quitButton);
     return buttonVec;
 }
@@ -115,7 +115,7 @@ int main() {
         SDL_Surface* bmp_surf = backgroundImage->getSurf();
         SDL_UpperBlit(bmp_surf, NULL, surf, NULL);
 
-        SDL_FillRect(surf, NULL, SDL_MapRGB(surf->format, 0, 0, 0));
+
         for (Button* btn : buttonVec) {
             btn->draw(surf);
         }

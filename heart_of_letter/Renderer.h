@@ -10,7 +10,7 @@ extern std::vector<Button*> buttonVec;
 class Renderer
 {
 public:
-    void draw();
+    void drawMenu();
     
 private:
     void drawImage();

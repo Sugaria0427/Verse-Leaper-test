@@ -1,6 +1,6 @@
 #include "Renderer.h"
 
-void Renderer::draw()
+void Renderer::drawMenu()
 {
     drawImage();
     drawButton();

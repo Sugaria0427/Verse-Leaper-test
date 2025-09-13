@@ -91,18 +91,19 @@ int main() {
             case SDL_MOUSEBUTTONDOWN:
                 break;
             case SDL_MOUSEBUTTONUP:
-                //switch (checkButtonVec(event, buttonVec)) {
-                //case Button::Name::StartGame:
-                //    sceneManager->setOption(SceneManager::SceneOption::Game);
-                //    break;
-                //case Button::Name::Option:
-                //    sceneManager->setOption(SceneManager::SceneOption::Option);
-                //    break;
-                //case Button::Name::Quit:
-                //    break;
-                //case Button::Name::Null:
-                //    break;
-                //}
+                // 处于menu
+                switch (checkButtonVec(event, buttonVec)) {
+                case Button::Name::StartGame:
+                    sceneManager->setOption(SceneManager::SceneOption::Game);
+                    break;
+                case Button::Name::Option:
+                    sceneManager->setOption(SceneManager::SceneOption::Option);
+                    break;
+                case Button::Name::Quit:
+                    break;
+                case Button::Name::Null:
+                    break;
+                }
                 break;
 
             // 键盘
@@ -113,13 +114,13 @@ int main() {
         
 
         // 渲染
-        renderer->draw();
+        renderer->drawMenu();
         //Image* backgroundImage = new Image("MenuBackground.bmp");
         //SDL_Surface* bmp_surf = backgroundImage->getSurf();
         //SDL_UpperBlit(bmp_surf, NULL, surf, NULL);
 
         //for (Button* btn : buttonVec) {
-        //    btn->draw(surf);
+        //    btn->drawMenu(surf);
         //}
 
         // 更新窗口显示

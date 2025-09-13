@@ -82,7 +82,7 @@ int main() {
     if (!init()) {
         return -1;
     }
-    menuScene = new MenuScene("MenuBackgournd.bmp");
+    menuScene = new MenuScene("W:\\AAuniversity\\MenuBackground.bmp");
     gameScene = new GameScene("GameBackgournd.bmp");
     sceneManager = new SceneManager();
 

@@ -8,25 +8,34 @@ void Button::draw(SDL_Surface* target) {
         getHeight()
     };
 
-    Uint32 color = SDL_MapRGB(target->format,150, 150, 150);
-    if (is_hover) {
+    Uint32 color;
+    if (isHover) {
         color = SDL_MapRGB(target->format, 200, 200, 200);
+    }
+    else {
+        color = SDL_MapRGB(target->format, 150, 150, 150);
     }
     SDL_FillRect(target, &rect, color);
 }
-Button::Name Button::check_button(int mouseX, int mouseY, std::vector<Button*>& buttons) const {
-    SDL_Point mousePoint = { mouseX, mouseY };
 
+bool Button::isMouseOn(SDL_Event event)
+{
+    SDL_Point mousePoint = { event.motion.x, event.motion.y };
+
+    SDL_Rect buttonRect = {
+        this->getX(),
+        this->getY(),
+        this->getWidth(),
+        this->getHeight()
+    };
+    isHover = SDL_PointInRect(&mousePoint, &buttonRect);
+    return isHover;
+}
+
+Button::Name Button::checkMouseOnButtonVec(SDL_Event event, std::vector<Button*>& buttons) {
     for (Button* button : buttons) {
-        SDL_Rect buttonRect = {
-            button->getX(),
-            button->getY(),
-            button->getWidth(),
-            button->getHeight()
-        };
-
-        if (SDL_PointInRect(&mousePoint, &buttonRect)) {
-            return button->get_button_name();
+        if (button->isMouseOn(event)) {
+            return button->name;
         }
     }
     return Name::Null;

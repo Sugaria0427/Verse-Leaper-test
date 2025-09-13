@@ -24,7 +24,6 @@ enum class MenuChoice
     StartGame, Option, Quit, Null
 };
 
-Button::Name checkButtonVec(SDL_Event &event, std::vector<Button*> buttonVec);
 
 static bool init() {
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0) {
@@ -81,7 +80,6 @@ int main() {
     bool running = true;
     SDL_Event event;
 
-
     while (running) {
         // 获取事件
         while (SDL_PollEvent(&event)) {
@@ -92,19 +90,20 @@ int main() {
             
             // 鼠标
             case SDL_MOUSEMOTION:
+                Button::checkMouseOnButtonVec(event, buttonVec);
                 break;
             case SDL_MOUSEBUTTONDOWN:
                 break;
             case SDL_MOUSEBUTTONUP:
                 // 处于menu
-                switch (checkButtonVec(event, buttonVec)) {
-                case Button::Name::StartGame:
+                switch (Button::checkMouseOnButtonVec(event, buttonVec)) {
+                case Button::Name::menu_Start:
                     sceneManager->setOption(SceneManager::SceneOption::Game);
                     break;
-                case Button::Name::Option:
+                case Button::Name::menu_Option:
                     sceneManager->setOption(SceneManager::SceneOption::Option);
                     break;
-                case Button::Name::Quit:
+                case Button::Name::menu_Quit:
                     break;
                 case Button::Name::Null:
                     break;
@@ -115,18 +114,8 @@ int main() {
             }
         }
 
-        // 处理事件
-        
-
         // 渲染
         renderer->drawMenu();
-        //Image* backgroundImage = new Image("MenuBackground.bmp");
-        //SDL_Surface* bmp_surf = backgroundImage->getSurf();
-        //SDL_UpperBlit(bmp_surf, NULL, surf, NULL);
-
-        //for (Button* btn : buttonVec) {
-        //    btn->drawMenu(surf);
-        //}
 
         // 更新窗口显示
         SDL_UpdateWindowSurface(win);

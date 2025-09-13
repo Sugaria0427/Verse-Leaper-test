@@ -1,10 +1,11 @@
-#include <SDL.h>
-#include <iostream>
-#include <vector>
-#include "image.h"
-#include "Box.h"
-#include "Button.h"
-#include "SceneManager.h"
+#include<SDL.h>
+#include<iostream>
+#include<vector>
+#include"image.h"
+#include"Renderer.h"
+#include"Box.h"
+#include"Button.h"
+#include"SceneManager.h"
 
 #undef main
 
@@ -13,13 +14,17 @@
 
 SDL_Window* win;
 SDL_Surface* surf;
+Renderer* renderer;
+SceneManager* sceneManager;
+std::vector<Button*> buttonVec;
 
 // 开始菜单选项
 enum class MenuChoice
 {
     StartGame, Option, Quit, Null
 };
-MenuChoice isInButtonVec();
+
+Button::Name checkButtonVec(SDL_Event &event, std::vector<Button*> buttonVec);
 
 static bool init() {
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0) {
@@ -69,11 +74,9 @@ int main() {
     if (!init()) {
         return -1;
     }
-    SceneManager* SM = new SceneManager();
+    sceneManager = new SceneManager();
 
-    std::vector<Button*> buttonVec = initButtonVec();    // 初始化buttonVec
-
-    MenuChoice MC = MenuChoice::Null;
+    buttonVec = initButtonVec();    // 初始化buttonVec
 
     bool running = true;
     SDL_Event event;
@@ -93,7 +96,19 @@ int main() {
             case SDL_MOUSEBUTTONDOWN:
                 break;
             case SDL_MOUSEBUTTONUP:
-                //MC = isInButtonVec();
+                // 处于menu
+                switch (checkButtonVec(event, buttonVec)) {
+                case Button::Name::StartGame:
+                    sceneManager->setOption(SceneManager::SceneOption::Game);
+                    break;
+                case Button::Name::Option:
+                    sceneManager->setOption(SceneManager::SceneOption::Option);
+                    break;
+                case Button::Name::Quit:
+                    break;
+                case Button::Name::Null:
+                    break;
+                }
                 break;
 
             // 键盘
@@ -101,32 +116,21 @@ int main() {
         }
 
         // 处理事件
-        switch (MC) {
-        case MenuChoice::StartGame:
-            SM->setOption(SceneOption::Game);
-            break;
-        case MenuChoice::Option:
-            break;
-        case MenuChoice::Quit:
-            break;
-        case MenuChoice::Null:
-            break;
-        }
-        MC = MenuChoice::Null;
+        
 
         // 渲染
+        renderer->drawMenu();
+        //Image* backgroundImage = new Image("MenuBackground.bmp");
+        //SDL_Surface* bmp_surf = backgroundImage->getSurf();
+        //SDL_UpperBlit(bmp_surf, NULL, surf, NULL);
 
-        Image* backgroundImage = new Image("MenuBackground.bmp");
-        SDL_Surface* bmp_surf = backgroundImage->getSurf();
-        SDL_UpperBlit(bmp_surf, NULL, surf, NULL);
-
-
-        for (Button* btn : buttonVec) {
-            btn->draw(surf);
-        }
+        //for (Button* btn : buttonVec) {
+        //    btn->drawMenu(surf);
+        //}
 
         // 更新窗口显示
         SDL_UpdateWindowSurface(win);
+        SDL_Delay(15);
     }
 
     // 销毁窗口

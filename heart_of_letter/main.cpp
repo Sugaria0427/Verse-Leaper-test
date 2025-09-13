@@ -1,11 +1,17 @@
 #include<SDL.h>
 #include<iostream>
 #include<vector>
+
 #include"image.h"
 #include"Renderer.h"
+#include"MenuScene.h"
+#include"GameScene.h"
+#include"SceneManager.h"
+
 #include"Box.h"
 #include"Button.h"
-#include"SceneManager.h"
+
+#include <fstream>
 
 #undef main
 
@@ -16,6 +22,8 @@ SDL_Window* win;
 SDL_Surface* surf;
 Renderer* renderer;
 SceneManager* sceneManager;
+MenuScene* menuScene;
+GameScene* gameScene;
 std::vector<Button*> buttonVec;
 
 // 开始菜单选项
@@ -69,10 +77,13 @@ std::vector<Button*> initButtonVec() {
 
 
 int main() {
+
     // 初始化
     if (!init()) {
         return -1;
     }
+    menuScene = new MenuScene("MenuBackgournd.bmp");
+    gameScene = new GameScene("GameBackgournd.bmp");
     sceneManager = new SceneManager();
 
     buttonVec = initButtonVec();    // 初始化buttonVec
@@ -98,10 +109,11 @@ int main() {
                 // 处于menu
                 switch (Button::checkMouseOnButtonVec(event, buttonVec)) {
                 case Button::Name::menu_Start:
-                    sceneManager->setOption(SceneManager::SceneOption::Game);
+                case Button::Name::menu_Continue:
+                    sceneManager->setCurrentScene(menuScene);
                     break;
                 case Button::Name::menu_Option:
-                    sceneManager->setOption(SceneManager::SceneOption::Option);
+                    sceneManager->setCurrentScene(gameScene);
                     break;
                 case Button::Name::menu_Quit:
                     break;
@@ -115,7 +127,7 @@ int main() {
         }
 
         // 渲染
-        renderer->drawMenu();
+        renderer->draw();
 
         // 更新窗口显示
         SDL_UpdateWindowSurface(win);

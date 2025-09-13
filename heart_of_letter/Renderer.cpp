@@ -1,16 +1,14 @@
 #include "Renderer.h"
 
-void Renderer::drawMenu()
+void Renderer::draw()
 {
-    drawImage();
+    sceneManager->getCurrentScene()->draw();
     drawButton();
 }
 
+
 void Renderer::drawImage()
 {
-    Image* backgroundImage = new Image("MenuBackground.bmp");
-    SDL_Surface* bmp_surf = backgroundImage->getSurf();
-    SDL_UpperBlit(bmp_surf, NULL, surf, NULL);
 }
 
 void Renderer::drawButton()

@@ -1,20 +1,29 @@
 #pragma once
+#include"Scene.h"
+#include"MenuScene.h"
+#include"GameScene.h"
+
+extern MenuScene* menuScene;
+extern GameScene* gameScene;
 
 class SceneManager
 {
 public:
-    enum class SceneOption
-    {
-        Menu, Game, Option
-    };
     // ctor & dtor
-    SceneManager() : option(SceneOption::Menu) {}
-    ~SceneManager() = default;
+    SceneManager() {
+        currentScene = menuScene;
+    }
+    ~SceneManager() {
+        if (currentScene != nullptr) {
+            delete currentScene;
+        }
+    }
 
-    SceneOption getOption() { return option; }
-    void setOption(SceneOption _option) { option = _option; }
+    // getters & setters
+    Scene* getCurrentScene() { return currentScene; }
+    void setCurrentScene(Scene* scene);
     
 private:
-    SceneOption option;
+    Scene* currentScene;
 };
 

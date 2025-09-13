@@ -6,6 +6,13 @@ class Button :
     public Box
 {
 public:
+    enum class Name
+    {
+        StartGame,
+        Option,
+        Quit,
+        Null
+    };
     // ctor:
     Button(int x, int y, int width, int height) : Box(x, y, width, height), is_hover(false) {}
     //»æ»­

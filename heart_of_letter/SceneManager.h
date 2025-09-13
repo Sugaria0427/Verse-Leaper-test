@@ -1,16 +1,16 @@
 #pragma once
 
-enum class SceneOption
-{
-    Menu, Game, Option
-};
-
 class SceneManager
 {
 public:
-    SceneManager() {
-        option = SceneOption::Menu;
-    }
+    enum class SceneOption
+    {
+        Menu, Game, Option
+    };
+    // ctor & dtor
+    SceneManager() : option(SceneOption::Menu) {}
+    ~SceneManager() = default;
+
     SceneOption getOption() { return option; }
     void setOption(SceneOption _option) { option = _option; }
     

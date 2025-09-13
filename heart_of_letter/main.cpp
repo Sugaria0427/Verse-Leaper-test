@@ -48,16 +48,21 @@ static bool init() {
 // 创建四个按钮存入vec中
 std::vector<Button*> initButtonVec() {
     std::vector<Button*> buttonVec;
-    Button* continueButton = new Button(571, 357, 149, 46);
+    Button* continueButton = new Button(571, 357, 149, 46, Button::Name::menu_Continue);
     buttonVec.push_back(continueButton);
-    Button* startButton = new Button(571, 418, 149, 46);
+
+    Button* startButton = new Button(571, 418, 149, 46, Button::Name::menu_Start);
     buttonVec.push_back(startButton);
-    Button* optionButton = new Button(571, 474, 149, 46);
+
+    Button* optionButton = new Button(571, 474, 149, 46, Button::Name::menu_Option);
     buttonVec.push_back(optionButton);
-    Button* quitButton = new Button(571, 534, 149, 46);
+
+    Button* quitButton = new Button(571, 534, 149, 46, Button::Name::menu_Quit);
     buttonVec.push_back(quitButton);
+
     return buttonVec;
 }
+
 
 int main() {
     // 初始化

@@ -1,23 +1,22 @@
 #pragma once
 #include<SDL.h>
 #include <vector>
-#include"Image.h"
-#include"Scene.h"
 #include"SceneManager.h"
-
-#include"Button.h"
-
-extern SDL_Surface* surf;
-extern SceneManager* sceneManager;
-extern std::vector<Button*> buttonVec;
+class Button;
 
 class Renderer
 {
 public:
+    Renderer();
+    ~Renderer() {
+        SDL_DestroyRenderer(SDL_renderer);
+    }
     void draw();
+    SDL_Renderer* getSDLrenderer() { return SDL_renderer; }
     
 private:
     void drawImage();
     void drawButton();
+    SDL_Renderer* SDL_renderer;
 };
 

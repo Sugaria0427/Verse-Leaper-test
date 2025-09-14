@@ -1,10 +1,13 @@
 #include "Image.h"
 
-SDL_Surface* Image::getSurf()
-{
-    SDL_Surface* bmp_surf = SDL_LoadBMP_RW(rw, 0);
-    if (!bmp_surf) {
-        SDL_Log("无法加载BMP: %s\n", SDL_GetError());
+extern Renderer* renderer;
+
+Image::Image(const char* filePath) : imgTexture(nullptr) {
+    SDL_Surface* imgSurf = SDL_LoadBMP(filePath);
+    if (NULL == imgSurf) {
+        SDL_Log("SDL_LoadBMP failed: %s", SDL_GetError());
     }
-    return bmp_surf;
+    imgTexture = SDL_CreateTextureFromSurface(renderer->getSDLrenderer(), imgSurf);
+    // 销毁
+    SDL_FreeSurface(imgSurf);
 }

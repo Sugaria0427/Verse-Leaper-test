@@ -21,11 +21,10 @@ public:
     //setters & getters
     void setName(Name name) { name = name; }
     Name get_button_name() const { return name; }
-    //绘画
-    void draw(SDL_Surface* target);
-    //判断按钮
-    bool isMouseOn(SDL_Event event);
-    static Name checkMouseOnButtonVec(SDL_Event event, std::vector<Button*>& buttons);
+
+    void draw(SDL_Surface* target);     // 绘制方块
+    bool isMouseOn(SDL_Event event);    //判断鼠标是否在按钮上
+    static Name checkMouseOnButtonVec(SDL_Event event, std::vector<Button*>& buttons);//判断鼠标是否在按钮vector中任意按钮上
 private:
     bool isHover;
     Name name;

@@ -1,5 +1,7 @@
 #include "Scene.h"
 
+extern Renderer* renderer;
+
 void Scene::onEnter()
 {
 }
@@ -13,6 +15,5 @@ void Scene::draw() {
 }
 
 void Scene::drawBackground() {
-    SDL_Surface* bmp_surf = backgroundImage->getSurf();
-    SDL_UpperBlit(bmp_surf, NULL, surf, NULL);
+    SDL_RenderCopy(renderer->getSDLrenderer(), this->getBackgroundImage()->getImgTextrue(), NULL, NULL);
 }

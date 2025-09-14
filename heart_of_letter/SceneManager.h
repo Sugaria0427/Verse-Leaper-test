@@ -3,26 +3,17 @@
 #include"MenuScene.h"
 #include"GameScene.h"
 
-extern MenuScene* menuScene;
-extern GameScene* gameScene;
-
 class SceneManager
 {
 public:
     // ctor & dtor
-    SceneManager() {
-        currentScene = menuScene;
-    }
+    SceneManager();
     ~SceneManager() {
-        if (currentScene != nullptr) {
-            delete currentScene;
-        }
+        currentScene = nullptr;
     }
-
     // getters & setters
     Scene* getCurrentScene() { return currentScene; }
     void setCurrentScene(Scene* scene);
-    
 private:
     Scene* currentScene;
 };

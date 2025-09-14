@@ -8,10 +8,7 @@
 #include"GameScene.h"
 #include"SceneManager.h"
 
-#include"Box.h"
 #include"Button.h"
-
-#include <fstream>
 
 #undef main
 
@@ -19,43 +16,13 @@
 #define HEIGHT 720
 
 SDL_Window* win;
-SDL_Surface* surf;
 Renderer* renderer;
 SceneManager* sceneManager;
 MenuScene* menuScene;
 GameScene* gameScene;
 std::vector<Button*> buttonVec;
 
-// 开始菜单选项
-enum class MenuChoice
-{
-    StartGame, Option, Quit, Null
-};
-
-
-static bool init() {
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0) {
-        SDL_Log("Init failed: %s", SDL_GetError());
-        return false;
-    }
-
-    // 创建窗口
-    win = SDL_CreateWindow("heart of letter", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, WIDTH, HEIGHT, 0);
-    if (NULL == win) {
-        SDL_Log("CreateWindow failed: %s", SDL_GetError());
-        return false;
-    }
-
-    // 获取窗口相关的surface
-    surf = SDL_GetWindowSurface(win);
-    if (NULL == surf) {
-        SDL_Log("GetWindowSurface failed: %s", SDL_GetError());
-        return false;
-    }
-
-
-    return true;
-}
+static bool init();
 
 // 创建四个按钮存入vec中
 std::vector<Button*> initButtonVec() {
@@ -75,16 +42,11 @@ std::vector<Button*> initButtonVec() {
     return buttonVec;
 }
 
-
 int main() {
-
     // 初始化
     if (!init()) {
         return -1;
     }
-    menuScene = new MenuScene("W:\\AAuniversity\\MenuBackground.bmp");
-    gameScene = new GameScene("GameBackgournd.bmp");
-    sceneManager = new SceneManager();
 
     buttonVec = initButtonVec();    // 初始化buttonVec
 
@@ -134,10 +96,35 @@ int main() {
         SDL_Delay(15);
     }
 
-    // 销毁窗口
-    SDL_FreeSurface(surf);
+    // 销毁
     SDL_DestroyWindow(win);
+    delete renderer;
+    delete sceneManager;
+    delete menuScene;
+    delete gameScene;
     // 退出
     SDL_Quit();
     return 0;
+}
+
+
+static bool init() {
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0) {
+        SDL_Log("Init failed: %s", SDL_GetError());
+        return false;
+    }
+
+    // 创建窗口
+    win = SDL_CreateWindow("heart of letter", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, WIDTH, HEIGHT, 0);
+    if (NULL == win) {
+        SDL_Log("CreateWindow failed: %s", SDL_GetError());
+        return false;
+    }
+
+    menuScene = new MenuScene("W:\\AAuniversity\\MenuBackground.bmp");
+    gameScene = new GameScene("GameBackgournd.bmp");
+    sceneManager = new SceneManager();
+    renderer = new Renderer();
+
+    return true;
 }

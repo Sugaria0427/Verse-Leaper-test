@@ -1,18 +1,19 @@
 #pragma once
 #include<SDL.h>
 
+class Renderer;
+
 class Image
 {
 public:
-    Image(const char* filePath) {
-        rw = SDL_RWFromFile(filePath, "rb");
-        if (!rw) {
-            SDL_Log("无法打开文件: %s\n", SDL_GetError());
-        }
-    } 
-    SDL_Surface* getSurf();
+    // ctor & dtor
+    Image(const char* filePath);
+    ~Image() {
+        SDL_DestroyTexture(imgTexture);
+    }
+    SDL_Texture* getImgTextrue() { return imgTexture; }
 private:
-    SDL_RWops* rw;
+    SDL_Texture* imgTexture;
 };
 
 

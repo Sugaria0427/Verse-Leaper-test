@@ -53,34 +53,41 @@ int main() {
     while (running) {
         // 获取事件
         while (SDL_PollEvent(&event)) {
-            switch (event.type) {
-            case SDL_QUIT:
-                running = false;
-                break;
-            
-            // 鼠标
-            case SDL_MOUSEMOTION:
-                Button::checkMouseOnButtonVec(event, buttonVec);
-                break;
-            case SDL_MOUSEBUTTONDOWN:
-                break;
-            case SDL_MOUSEBUTTONUP:
-                // 处于menu
-                switch (Button::checkMouseOnButtonVec(event, buttonVec)) {
-                case Button::Name::menu_Start:
-                case Button::Name::menu_Continue:
-                    sceneManager->setCurrentScene(gameScene);
+            // 处于menuScene
+            if (menuScene == sceneManager->getCurrentScene()) {
+                switch (event.type) {
+                case SDL_QUIT:
+                    running = false;
                     break;
-                case Button::Name::menu_Option:
+                // 鼠标
+                case SDL_MOUSEMOTION:
+                    Button::checkMouseOnButtonVec(event, buttonVec);
                     break;
-                case Button::Name::menu_Quit:
+                case SDL_MOUSEBUTTONDOWN:
                     break;
-                case Button::Name::Null:
+                case SDL_MOUSEBUTTONUP:
+                    switch (Button::checkMouseOnButtonVec(event, buttonVec)) {
+                    case Button::Name::menu_Start:
+                    case Button::Name::menu_Continue:
+                        sceneManager->setCurrentScene(gameScene);
+                        break;
+                    case Button::Name::menu_Option:
+                        break;
+                    case Button::Name::menu_Quit:
+                        break;
+                    case Button::Name::Null:
+                        break;
+                    }
+                break;
+                }
+            }
+            // 处于gameScene
+            else if (gameScene == sceneManager->getCurrentScene()) {
+                switch (event.type) {
+                case SDL_QUIT:
+                    running = false;
                     break;
                 }
-                break;
-
-            // 键盘
             }
         }
         // 渲染
@@ -93,6 +100,7 @@ int main() {
 
     // 销毁
     SDL_DestroyWindow(win);
+    SDL_DestroyRenderer(SDL_renderer);
     delete renderer;
     delete sceneManager;
     delete menuScene;

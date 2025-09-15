@@ -11,6 +11,7 @@ public:
     }
     ~Scene() {
         delete backgroundImage;
+        backgroundImage = nullptr;
     }
     // setters & getters
     Image* getBackgroundImage() { return backgroundImage; }

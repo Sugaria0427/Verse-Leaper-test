@@ -22,18 +22,18 @@ std::vector<Button*> buttonVec;
 static bool init();
 
 // 创建四个按钮存入vec中
-std::vector<Button*> initButtonVec() {
+std::vector<Button*> initButtonVec() {  // 返回类型同步修改
     std::vector<Button*> buttonVec;
-    Button* continueButton = new Button(571, 357, 149, 46, Button::Name::menu_Continue);
+    Button* continueButton = new Button(567, 357, 158, 53, Button::Name::menu_Continue, new Image(SDL_renderer, "menu_continue.bmp"));
     buttonVec.push_back(continueButton);
 
-    Button* startButton = new Button(571, 418, 149, 46, Button::Name::menu_Start);
+    Button* startButton = new Button(567, 418, 158, 53, Button::Name::menu_Start, new Image(SDL_renderer, "menu_start.bmp"));
     buttonVec.push_back(startButton);
 
-    Button* optionButton = new Button(571, 474, 149, 46, Button::Name::menu_Option);
+    Button* optionButton = new Button(567, 474, 158, 53, Button::Name::menu_Option, new Image(SDL_renderer, "menu_option.bmp"));
     buttonVec.push_back(optionButton);
 
-    Button* quitButton = new Button(571, 534, 149, 46, Button::Name::menu_Quit);
+    Button* quitButton = new Button(567, 534, 158, 53, Button::Name::menu_Quit, new Image(SDL_renderer, "menu_quit.bmp"));
     buttonVec.push_back(quitButton);
 
     return buttonVec;
@@ -92,7 +92,9 @@ int main() {
         }
         // 渲染
         renderer->draw(SDL_renderer, sceneManager->getCurrentScene());  // 渲染场景
-
+        for (Button* button : buttonVec) {  // 渲染按钮
+            button->draw(SDL_renderer);
+        }
         // 更新窗口显示
         SDL_RenderPresent(SDL_renderer);
         SDL_Delay(15);

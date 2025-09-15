@@ -169,8 +169,11 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="image\GameBackground.bmp" />
+    <Image Include="image\menu_continue.bmp" />
+    <Image Include="image\menu_option.bmp" />
+    <Image Include="image\menu_quit.bmp" />
+    <Image Include="image\menu_start.bmp" />
     <Image Include="MenuBackground.bmp" />
-    <Image Include="OptionButton.bmp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

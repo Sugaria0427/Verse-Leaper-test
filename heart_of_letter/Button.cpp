@@ -1,29 +1,20 @@
 #include "Button.h"
-void Button::draw(SDL_Surface* target) {
-    if (target == nullptr) return; 
-    SDL_Rect rect = {
-        getX(), 
-        getY(), 
-        getWidth(),
-        getHeight()
-    };
-
-    Uint32 color;
-    if (isHover) {
-        color = SDL_MapRGB(target->format, 200, 200, 200);
-    }
-    else {
-        color = SDL_MapRGB(target->format, 150, 150, 150);
-    }
-    SDL_FillRect(target, &rect, color);
-}
 
 void Button::draw(SDL_Renderer* SDL_renderer) {
     if (isHover) {
-
+        drawButton(SDL_renderer); //只在hover状态下绘制
     }
-    else {
+}
 
+void Button::drawButton(SDL_Renderer* SDL_renderer) {
+    SDL_Texture* buttonTexture = buttonImage->getImgTextrue();
+    
+    SDL_Rect destRect = { getX(), getY(), getWidth(), getHeight() };
+
+    int renderResult = SDL_RenderCopy(SDL_renderer, buttonTexture, NULL, &destRect);
+    // 创建失败
+    if (renderResult != 0) {
+        SDL_Log("SDL_RenderCopy failed: %s", SDL_GetError());
     }
 }
 

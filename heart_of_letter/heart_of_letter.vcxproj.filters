@@ -105,7 +105,16 @@
     <Image Include="MenuBackground.bmp">
       <Filter>资源文件\background</Filter>
     </Image>
-    <Image Include="OptionButton.bmp">
+    <Image Include="image\menu_continue.bmp">
+      <Filter>资源文件\button</Filter>
+    </Image>
+    <Image Include="image\menu_option.bmp">
+      <Filter>资源文件\button</Filter>
+    </Image>
+    <Image Include="image\menu_quit.bmp">
+      <Filter>资源文件\button</Filter>
+    </Image>
+    <Image Include="image\menu_start.bmp">
       <Filter>资源文件\button</Filter>
     </Image>
   </ItemGroup>

@@ -1,19 +1,17 @@
 #include "Renderer.h"
 
-extern SDL_Window* win;
-extern SceneManager* sceneManager;
-extern std::vector<Button*> buttonVec;
-
-Renderer::Renderer() : SDL_renderer(nullptr) {
-    SDL_renderer = SDL_CreateRenderer(win, -1, 0);
-}
-
-void Renderer::draw()
+void Renderer::draw(SDL_Renderer* SDL_renderer, Drawable* object)
 {
-    sceneManager->getCurrentScene()->draw();
+    object->draw(SDL_renderer); 
     drawButton();
 }
 
+void Renderer::draw(SDL_Renderer* SDL_renderer, std::vector<Drawable*> objVec)
+{
+    for (Drawable* obj : objVec) {
+        obj->draw(SDL_renderer);
+    }
+}
 
 void Renderer::drawImage()
 {

@@ -2,12 +2,8 @@
 #include<iostream>
 #include<vector>
 
-#include"image.h"
 #include"Renderer.h"
-#include"MenuScene.h"
-#include"GameScene.h"
 #include"SceneManager.h"
-
 #include"Button.h"
 
 #undef main
@@ -16,6 +12,7 @@
 #define HEIGHT 720
 
 SDL_Window* win;
+SDL_Renderer* SDL_renderer;
 Renderer* renderer;
 SceneManager* sceneManager;
 MenuScene* menuScene;
@@ -72,10 +69,9 @@ int main() {
                 switch (Button::checkMouseOnButtonVec(event, buttonVec)) {
                 case Button::Name::menu_Start:
                 case Button::Name::menu_Continue:
-                    sceneManager->setCurrentScene(menuScene);
+                    sceneManager->setCurrentScene(gameScene);
                     break;
                 case Button::Name::menu_Option:
-                    sceneManager->setCurrentScene(gameScene);
                     break;
                 case Button::Name::menu_Quit:
                     break;
@@ -87,12 +83,11 @@ int main() {
             // ¼üÅÌ
             }
         }
-
         // äÖÈ¾
-        renderer->draw();
+        renderer->draw(SDL_renderer, sceneManager->getCurrentScene());  // äÖÈ¾³¡¾°
 
         // ¸üÐÂ´°¿ÚÏÔÊ¾
-        SDL_UpdateWindowSurface(win);
+        SDL_RenderPresent(SDL_renderer);
         SDL_Delay(15);
     }
 
@@ -121,8 +116,14 @@ static bool init() {
         return false;
     }
 
-    menuScene = new MenuScene("W:\\AAuniversity\\MenuBackground.bmp");
-    gameScene = new GameScene("GameBackgournd.bmp");
+    SDL_renderer = SDL_CreateRenderer(win, -1, 0);
+    if (NULL == SDL_renderer) {
+        SDL_Log("SDL_CreateRenderer failed: %s", SDL_GetError());
+        return false;
+    }
+
+    menuScene = new MenuScene(new Image(SDL_renderer, "MenuBackground.bmp"));
+    gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"));
     sceneManager = new SceneManager();
     renderer = new Renderer();
 

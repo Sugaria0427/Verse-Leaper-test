@@ -16,20 +16,17 @@
     <Filter Include="头文件\Scene">
       <UniqueIdentifier>{0904ef1e-25e4-4b1f-b3ed-c688cf16764c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="头文件\Box">
-      <UniqueIdentifier>{1a5ecbe3-5d48-4542-a6b8-ece32354b457}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="源文件\Box">
-      <UniqueIdentifier>{11b224b9-8142-436a-a1cd-a735c9e0d063}</UniqueIdentifier>
-    </Filter>
     <Filter Include="源文件\Scene">
       <UniqueIdentifier>{29ecbf3f-e610-49e3-b8e6-cbb9d2bff075}</UniqueIdentifier>
     </Filter>
-    <Filter Include="源文件\Renderer">
-      <UniqueIdentifier>{a44d27ec-1bba-4e69-b5ff-5bc284752ee8}</UniqueIdentifier>
+    <Filter Include="头文件\base">
+      <UniqueIdentifier>{dde68976-7966-4d37-803a-65aa319ecc09}</UniqueIdentifier>
     </Filter>
-    <Filter Include="头文件\Renderer">
-      <UniqueIdentifier>{a847ac39-38f7-4188-b3e6-7d584d29d6da}</UniqueIdentifier>
+    <Filter Include="资源文件\background">
+      <UniqueIdentifier>{b8493523-32fd-4fe4-95a3-1ff8fd49c472}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="资源文件\button">
+      <UniqueIdentifier>{b394ebe4-6bf3-49c1-acf0-a46d3288df62}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -38,12 +35,6 @@
     </ClCompile>
     <ClCompile Include="SceneManager.cpp">
       <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="Box.cpp">
-      <Filter>源文件\Box</Filter>
-    </ClCompile>
-    <ClCompile Include="Button.cpp">
-      <Filter>源文件\Box</Filter>
     </ClCompile>
     <ClCompile Include="Scene.cpp">
       <Filter>源文件\Scene</Filter>
@@ -54,11 +45,20 @@
     <ClCompile Include="GameScene.cpp">
       <Filter>源文件\Scene</Filter>
     </ClCompile>
+    <ClCompile Include="Drawable.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Box.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
     <ClCompile Include="Image.cpp">
-      <Filter>源文件\Renderer</Filter>
+      <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="Renderer.cpp">
-      <Filter>源文件\Renderer</Filter>
+      <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -71,23 +71,26 @@
     <ClInclude Include="Scene.h">
       <Filter>头文件\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Box.h">
-      <Filter>头文件\Box</Filter>
-    </ClInclude>
-    <ClInclude Include="Button.h">
-      <Filter>头文件\Box</Filter>
-    </ClInclude>
-    <ClInclude Include="resource.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="SceneManager.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="Image.h">
-      <Filter>头文件\Renderer</Filter>
-    </ClInclude>
     <ClInclude Include="Renderer.h">
-      <Filter>头文件\Renderer</Filter>
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Image.h">
+      <Filter>头文件\base</Filter>
+    </ClInclude>
+    <ClInclude Include="Drawable.h">
+      <Filter>头文件\base</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>头文件\base</Filter>
+    </ClInclude>
+    <ClInclude Include="Box.h">
+      <Filter>头文件\base</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -96,11 +99,14 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
+    <Image Include="image\GameBackground.bmp">
+      <Filter>资源文件\background</Filter>
+    </Image>
     <Image Include="MenuBackground.bmp">
-      <Filter>资源文件</Filter>
+      <Filter>资源文件\background</Filter>
     </Image>
     <Image Include="OptionButton.bmp">
-      <Filter>资源文件</Filter>
+      <Filter>资源文件\button</Filter>
     </Image>
   </ItemGroup>
 </Project>

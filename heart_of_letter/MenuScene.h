@@ -6,7 +6,7 @@ class MenuScene :
     public Scene
 {
 public:
-    MenuScene(const char* path) : Scene(path) {}
+    MenuScene(Image* img) : Scene(img) {}
     void draw();
 };
 

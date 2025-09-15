@@ -18,6 +18,15 @@ void Button::draw(SDL_Surface* target) {
     SDL_FillRect(target, &rect, color);
 }
 
+void Button::draw(SDL_Renderer* SDL_renderer) {
+    if (isHover) {
+
+    }
+    else {
+
+    }
+}
+
 bool Button::isMouseOn(SDL_Event event)
 {
     SDL_Point mousePoint = { event.motion.x, event.motion.y };

@@ -1,11 +1,13 @@
 #pragma once
+#include<SDL.h>
+#include"Drawable.h"
 #include"Image.h"
 
-class Scene
+class Scene : public Drawable
 {
 public:
     // ctor & dtor
-    Scene(const char* path) : backgroundImage(new Image(path)){
+    Scene(Image* img) : backgroundImage(img){
     }
     ~Scene() {
         delete backgroundImage;
@@ -15,9 +17,9 @@ public:
 
     void onEnter();
     void onExit();
-    void draw();
+    void draw(SDL_Renderer* SDL_renderer) override;
 protected:
     Image* backgroundImage;
-    void drawBackground();
+    void drawBackground(SDL_Renderer* SDL_renderer);
 };
 

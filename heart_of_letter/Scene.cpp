@@ -1,7 +1,5 @@
 #include "Scene.h"
 
-extern Renderer* renderer;
-
 void Scene::onEnter()
 {
 }
@@ -10,10 +8,16 @@ void Scene::onExit()
 {
 }
 
-void Scene::draw() {
-    drawBackground();
+void Scene::draw(SDL_Renderer* SDL_renderer) {
+    drawBackground(SDL_renderer);
 }
 
-void Scene::drawBackground() {
-    SDL_RenderCopy(renderer->getSDLrenderer(), this->getBackgroundImage()->getImgTextrue(), NULL, NULL);
+void Scene::drawBackground(SDL_Renderer* SDL_renderer) {
+    if (0 == SDL_RenderCopy(SDL_renderer, this->getBackgroundImage()->getImgTextrue(), NULL, NULL)) {
+        // 创建成功
+    }
+    else {
+        // 创建失败
+        SDL_Log("SDL_RenderCopy failed: %s", SDL_GetError());
+    }
 }

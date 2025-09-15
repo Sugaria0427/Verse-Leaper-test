@@ -4,6 +4,6 @@ class GameScene :
     public Scene
 {
 public:
-    GameScene(const char* path) : Scene(path) {}
+    GameScene(Image* img) : Scene(img) {}
 };
 

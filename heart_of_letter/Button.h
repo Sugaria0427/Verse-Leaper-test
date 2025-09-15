@@ -31,5 +31,4 @@ private:
     bool isHover;
     Name name;
     Image* buttonImage;
-    void drawButton(SDL_Renderer* SDL_renderer);
 };

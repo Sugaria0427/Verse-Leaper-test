@@ -92,6 +92,9 @@
     <ClInclude Include="Button.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="MouseInput.h">
+      <Filter>头文件\base</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">

@@ -17,9 +17,9 @@ void Button::draw(SDL_Renderer* SDL_renderer) {
     }
 }
 
-bool Button::isMouseOn(SDL_Event event)
+bool Button::isMouseOn(MouseInput& msInput)
 {
-    SDL_Point mousePoint = { event.motion.x, event.motion.y };
+    SDL_Point mousePoint = { msInput.mouseX, msInput.mouseY };
 
     SDL_Rect buttonRect = {
         this->getX(),
@@ -31,10 +31,17 @@ bool Button::isMouseOn(SDL_Event event)
     return isHover;
 }
 
-Button::Name Button::checkMouseOnButtonVec(SDL_Event event, std::vector<Button*>& buttons) {
+void Button::updateButtonHover(MouseInput& msInput, std::vector<Button*>& buttons) {
     for (Button* button : buttons) {
-        if (button->isMouseOn(event)) {
-            return button->name;
+        button->isMouseOn(msInput);
+    }
+}
+
+Button::Name Button::findHoverInVec(std::vector<Button*>& buttons)
+{
+    for (Button* btn : buttons) {
+        if (btn->isHover) {
+            return btn->name;
         }
     }
     return Name::Null;

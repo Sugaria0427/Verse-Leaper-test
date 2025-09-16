@@ -4,6 +4,7 @@
 #include"Box.h"
 #include"Drawable.h"
 #include"Image.h"
+#include"MouseInput.h"
 
 class Button :
     public Box, public Drawable
@@ -25,8 +26,9 @@ public:
     Name get_button_name() const { return name; }
     Image* getButtonImage() { return buttonImage; }
     void draw(SDL_Renderer* SDL_renderer) override;    // 绘制方块(使用surface方法)
-    bool isMouseOn(SDL_Event event);    //判断鼠标是否在按钮上
-    static Name checkMouseOnButtonVec(SDL_Event event, std::vector<Button*>& buttons);//判断鼠标是否在按钮vector中任意按钮上
+    bool isMouseOn(MouseInput& msInput);    //判断鼠标是否在按钮上
+    static void updateButtonHover(MouseInput &msInput, std::vector<Button*>& buttons);//判断鼠标是否在按钮vector中任意按钮上
+    static Name findHoverInVec(std::vector<Button*>& buttons);
 private:
     bool isHover;
     Name name;

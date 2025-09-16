@@ -5,6 +5,7 @@
 #include"Renderer.h"
 #include"SceneManager.h"
 #include"Button.h"
+#include"MouseInput.h"
 
 #undef main
 
@@ -47,11 +48,19 @@ int main() {
 
     buttonVec = initButtonVec();    // 初始化buttonVec
 
+    MouseInput msInput = { NULL, NULL };    // 初始化鼠标坐标
+
     bool running = true;
     SDL_Event event;
 
     while (running) {
-        // 获取事件
+        // 获取状态
+        SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
+
+        // 处理状态
+        Button::updateButtonHover(msInput, buttonVec);
+
+        // 获取并处理事件
         while (SDL_PollEvent(&event)) {
             // 处于menuScene
             if (menuScene == sceneManager->getCurrentScene()) {
@@ -60,13 +69,10 @@ int main() {
                     running = false;
                     break;
                 // 鼠标
-                case SDL_MOUSEMOTION:
-                    Button::checkMouseOnButtonVec(event, buttonVec);
-                    break;
                 case SDL_MOUSEBUTTONDOWN:
                     break;
                 case SDL_MOUSEBUTTONUP:
-                    switch (Button::checkMouseOnButtonVec(event, buttonVec)) {
+                    switch (Button::findHoverInVec(buttonVec)) {
                     case Button::Name::menu_Start:
                     case Button::Name::menu_Continue:
                         sceneManager->setCurrentScene(gameScene);

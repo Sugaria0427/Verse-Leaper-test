@@ -1,11 +1,7 @@
 #include "MenuScene.h"
 
 extern SceneManager* sceneManager;
-
-void MenuScene::draw(SDL_Renderer* SDL_renderer)
-{
-
-}
+extern bool running;
 
 void MenuScene::handleEvent(SDL_Event& event)
 {
@@ -14,18 +10,21 @@ void MenuScene::handleEvent(SDL_Event& event)
     case SDL_MOUSEBUTTONDOWN:
         break;
     case SDL_MOUSEBUTTONUP:
-        switch (Button::findHoverInVec(this->buttonVec)) {
-        case Button::Name::menu_Start:
-        case Button::Name::menu_Continue:
-            sceneManager->switchTo(SceneManager::SceneType::Game);
-            break;
-        case Button::Name::menu_Option:
-            sceneManager->switchTo(SceneManager::SceneType::Option);
-            break;
-        case Button::Name::menu_Quit:
-            break;
-        case Button::Name::Null:
-            break;
+        if (event.button.button == SDL_BUTTON_LEFT) {
+            switch (Button::findHoverInVec(this->buttonVec)) {
+            case Button::Name::menu_Start:
+            case Button::Name::menu_Continue:
+                sceneManager->switchTo(SceneManager::SceneType::Game);
+                break;
+            case Button::Name::menu_Option:
+                sceneManager->switchTo(SceneManager::SceneType::Option);
+                break;
+            case Button::Name::menu_Quit:
+                running = false;
+                break;
+            case Button::Name::Null:
+                break;
+            }
         }
         break;
     }

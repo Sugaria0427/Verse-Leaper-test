@@ -2,6 +2,7 @@
 
 extern Scene* menuScene;
 extern Scene* gameScene;
+extern Scene* optionScene;
 
 void SceneManager::setCurrentScene(Scene* scene)
 {
@@ -18,6 +19,7 @@ void SceneManager::switchTo(SceneType sceneType)
         currentScene = gameScene;
         break;
     case SceneType::Option:
+        currentScene = optionScene;
         break;
     }
 }

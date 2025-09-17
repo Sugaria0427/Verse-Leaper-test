@@ -6,6 +6,7 @@
 
 void Scene::draw(SDL_Renderer* SDL_renderer) {
     drawBackground(SDL_renderer);
+    drawButtonVec(SDL_renderer);
 }
 
 void Scene::drawBackground(SDL_Renderer* SDL_renderer) {
@@ -15,5 +16,12 @@ void Scene::drawBackground(SDL_Renderer* SDL_renderer) {
     else {
         // ´´½¨Ê§°Ü
         SDL_Log("SDL_RenderCopy failed: %s", SDL_GetError());
+    }
+}
+
+void Scene::drawButtonVec(SDL_Renderer* SDL_renderer)
+{
+    for (Button* btn : this->buttonVec) {
+        btn->draw(SDL_renderer);
     }
 }

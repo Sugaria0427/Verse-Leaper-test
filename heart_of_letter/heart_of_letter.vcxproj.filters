@@ -60,6 +60,9 @@
     <ClCompile Include="Renderer.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="OptionScene.cpp">
+      <Filter>源文件\Scene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameScene.h">
@@ -93,7 +96,10 @@
       <Filter>头文件\base</Filter>
     </ClInclude>
     <ClInclude Include="Scene.h">
-      <Filter>头文件\base</Filter>
+      <Filter>头文件\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="OptionScene.h">
+      <Filter>头文件\Scene</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -119,6 +125,9 @@
     </Image>
     <Image Include="image\menu_start.bmp">
       <Filter>资源文件\button</Filter>
+    </Image>
+    <Image Include="image\OptionBackground.bmp">
+      <Filter>资源文件</Filter>
     </Image>
   </ItemGroup>
 </Project>

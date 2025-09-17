@@ -5,6 +5,7 @@
 #include"SceneManager.h"
 #include"MenuScene.h"
 #include"GameScene.h"
+#include"OptionScene.h"
 #include"Button.h"
 #include"MouseInput.h"
 
@@ -19,31 +20,29 @@ SDL_Window* win;
 SDL_Renderer* SDL_renderer;
 Renderer* renderer;
 SceneManager* sceneManager;
-MenuScene* menuScene;
-GameScene* gameScene;
-std::vector<Button*> buttonVec;
+Scene* menuScene;
+Scene* gameScene;
+Scene* optionScene;
+bool running = true;
 
 static bool init();
-
-// 创建四个按钮存入vec中
-
 
 int main() {
     // 初始化
     if (!init()) {
         return -1;
     }
-
     MouseInput msInput = { NULL, NULL };    // 初始化鼠标坐标
-
-    bool running = true;
+    
     SDL_Event event;
 
+    // 游戏主体
     while (running) {
         Uint64 start, end;
         int delay;
         start = SDL_GetTicks64();
 
+        // 获取并处理状态
         sceneManager->getCurrentScene()->handleState(msInput);
         // 获取并处理事件
         while (SDL_PollEvent(&event)) {
@@ -104,7 +103,9 @@ static bool init() {
     menuScene = new MenuScene(new Image(SDL_renderer, "MenuBackground.bmp"), menuButtonVec);
     std::vector<Button*> gameButtonVec = {};
     gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec);
-    sceneManager = new SceneManager();
+    std::vector<Button*> optionButtonVec = {};
+    optionScene = new OptionScene(new Image(SDL_renderer, "image\\OptionBackground.bmp"), optionButtonVec);
+    sceneManager = new SceneManager(menuScene);
     renderer = new Renderer();
 
     return true;

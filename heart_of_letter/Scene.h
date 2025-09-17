@@ -32,5 +32,6 @@ protected:
     Image* backgroundImage;
     std::vector<Button*> buttonVec;
     void drawBackground(SDL_Renderer* SDL_renderer);
+    void drawButtonVec(SDL_Renderer* SDL_renderer);
 };
 

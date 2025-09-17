@@ -3,7 +3,6 @@
 void Renderer::draw(SDL_Renderer* SDL_renderer, Drawable* object)
 {
     object->draw(SDL_renderer); 
-    drawButton();
 }
 
 void Renderer::draw(SDL_Renderer* SDL_renderer, std::vector<Drawable*> objVec)
@@ -15,9 +14,4 @@ void Renderer::draw(SDL_Renderer* SDL_renderer, std::vector<Drawable*> objVec)
 
 void Renderer::drawImage()
 {
-}
-
-void Renderer::drawButton()
-{
-    
 }

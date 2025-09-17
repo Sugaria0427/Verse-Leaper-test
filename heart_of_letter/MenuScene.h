@@ -7,6 +7,5 @@ class MenuScene :
 {
 public:
     MenuScene(Image* backgroundImage, std::vector<Button*>& btnVec) : Scene(backgroundImage, btnVec) {}
-    void draw(SDL_Renderer* renderer)override;
 };
 

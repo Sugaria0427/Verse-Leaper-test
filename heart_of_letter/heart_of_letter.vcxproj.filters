@@ -68,9 +68,6 @@
     <ClInclude Include="MenuScene.h">
       <Filter>头文件\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Scene.h">
-      <Filter>头文件\Scene</Filter>
-    </ClInclude>
     <ClInclude Include="SceneManager.h">
       <Filter>头文件</Filter>
     </ClInclude>
@@ -93,6 +90,9 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="MouseInput.h">
+      <Filter>头文件\base</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene.h">
       <Filter>头文件\base</Filter>
     </ClInclude>
   </ItemGroup>

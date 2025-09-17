@@ -3,6 +3,8 @@
 #include<vector>
 #include"Renderer.h"
 #include"SceneManager.h"
+#include"MenuScene.h"
+#include"GameScene.h"
 #include"Button.h"
 #include"MouseInput.h"
 
@@ -41,49 +43,14 @@ int main() {
         Uint64 start, end;
         int delay;
         start = SDL_GetTicks64();
-        // 获取状态
-        SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
 
-        // 处理状态
-        Button::updateButtonHover(msInput, buttonVec);
-
-        //sceneManager->getCurrentScene()->handleState();
+        sceneManager->getCurrentScene()->handleState(msInput);
         // 获取并处理事件
         while (SDL_PollEvent(&event)) {
-            //sceneManager->getCurrentScene()->handleEvent();
-            // 处于menuScene
-            if (menuScene == sceneManager->getCurrentScene()) {
-                switch (event.type) {
-                case SDL_QUIT:
-                    running = false;
-                    break;
-                // 鼠标
-                case SDL_MOUSEBUTTONDOWN:
-                    break;
-                case SDL_MOUSEBUTTONUP:
-                    switch (Button::findHoverInVec(buttonVec)) {
-                    case Button::Name::menu_Start:
-                    case Button::Name::menu_Continue:
-                        sceneManager->setCurrentScene(gameScene);
-                        break;
-                    case Button::Name::menu_Option:
-                        break;
-                    case Button::Name::menu_Quit:
-                        break;
-                    case Button::Name::Null:
-                        break;
-                    }
-                break;
-                }
+            if (SDL_QUIT == event.type) {
+                running = false;
             }
-            // 处于gameScene
-            else if (gameScene == sceneManager->getCurrentScene()) {
-                switch (event.type) {
-                case SDL_QUIT:
-                    running = false;
-                    break;
-                }
-            }
+            sceneManager->getCurrentScene()->handleEvent(event);
         }
         // 渲染
         renderer->draw(SDL_renderer, sceneManager->getCurrentScene());  // 渲染场景

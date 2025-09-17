@@ -60,8 +60,10 @@ int main() {
         // 处理状态
         Button::updateButtonHover(msInput, buttonVec);
 
+        sceneManager->getCurrentScene()->handleState();
         // 获取并处理事件
         while (SDL_PollEvent(&event)) {
+            //sceneManager->getCurrentScene()->handleEvent();
             // 处于menuScene
             if (menuScene == sceneManager->getCurrentScene()) {
                 switch (event.type) {

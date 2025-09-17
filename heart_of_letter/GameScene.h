@@ -4,6 +4,6 @@ class GameScene :
     public Scene
 {
 public:
-    GameScene(Image* img) : Scene(img) {}
+    GameScene(Image* backgroundImage, std::vector<Button*>& btnVec) : Scene(backgroundImage, btnVec) {}
 };
 

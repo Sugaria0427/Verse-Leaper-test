@@ -6,7 +6,7 @@ class MenuScene :
     public Scene
 {
 public:
-    MenuScene(Image* img) : Scene(img) {}
+    MenuScene(Image* backgroundImage, std::vector<Button*>& btnVec) : Scene(backgroundImage, btnVec) {}
     void draw();
 };
 

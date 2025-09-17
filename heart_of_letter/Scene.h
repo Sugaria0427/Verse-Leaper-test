@@ -2,16 +2,23 @@
 #include<SDL.h>
 #include"Drawable.h"
 #include"Image.h"
+#include"Button.h"
+#include<vector>
 
 class Scene : public Drawable
 {
 public:
     // ctor & dtor
-    Scene(Image* img) : backgroundImage(img){
+    Scene(Image* backgroundImage, std::vector<Button*> &btnVec) : backgroundImage(backgroundImage), buttonVec(btnVec) {
     }
     ~Scene() {
         delete backgroundImage;
         backgroundImage = nullptr;
+        for (Button* btn : buttonVec) {
+            delete btn;
+            btn = nullptr;
+        }
+        buttonVec.clear();
     }
     // setters & getters
     Image* getBackgroundImage() { return backgroundImage; }
@@ -19,8 +26,11 @@ public:
     void onEnter();
     void onExit();
     void draw(SDL_Renderer* SDL_renderer) override;
+    virtual void handleEvent() = 0;
+    virtual void handleState() = 0;
 protected:
     Image* backgroundImage;
+    std::vector<Button*> buttonVec;
     void drawBackground(SDL_Renderer* SDL_renderer);
 };
 

@@ -26,8 +26,8 @@ public:
     void onEnter();
     void onExit();
     void draw(SDL_Renderer* SDL_renderer) override;
-    virtual void handleEvent() = 0;
-    virtual void handleState() = 0;
+    virtual void handleEvent(SDL_Event &event) = 0;
+    virtual void handleState(MouseInput &msInput) = 0;
 protected:
     Image* backgroundImage;
     std::vector<Button*> buttonVec;

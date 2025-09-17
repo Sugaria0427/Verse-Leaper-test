@@ -1,16 +1,24 @@
 #include "SceneManager.h"
 
-extern MenuScene* menuScene;
-extern GameScene* gameScene;
-
-SceneManager::SceneManager() : currentScene(nullptr)
-{
-    currentScene = menuScene;
-}
+extern Scene* menuScene;
+extern Scene* gameScene;
 
 void SceneManager::setCurrentScene(Scene* scene)
 {
-    currentScene->onExit();
     currentScene = scene;
-    currentScene->onEnter();
 }
+
+void SceneManager::switchTo(SceneType sceneType)
+{
+    switch (sceneType) {
+    case SceneType::Menu:
+        currentScene = menuScene;
+        break;
+    case SceneType::Game:
+        currentScene = gameScene;
+        break;
+    case SceneType::Option:
+        break;
+    }
+}
+

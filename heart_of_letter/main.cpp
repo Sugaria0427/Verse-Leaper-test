@@ -1,7 +1,6 @@
 #include<SDL.h>
 #include<iostream>
 #include<vector>
-
 #include"Renderer.h"
 #include"SceneManager.h"
 #include"Button.h"
@@ -11,6 +10,8 @@
 
 #define WIDTH 1280
 #define HEIGHT 720
+#define FR 25
+#define FT 1000 / FR
 
 SDL_Window* win;
 SDL_Renderer* SDL_renderer;
@@ -23,22 +24,7 @@ std::vector<Button*> buttonVec;
 static bool init();
 
 // 创建四个按钮存入vec中
-std::vector<Button*> initButtonVec() {  // 返回类型同步修改
-    std::vector<Button*> buttonVec;
-    Button* continueButton = new Button(567, 357, 159, 53, Button::Name::menu_Continue, new Image(SDL_renderer, "menu_continue.bmp"));
-    buttonVec.push_back(continueButton);
 
-    Button* startButton = new Button(567, 415, 158, 55, Button::Name::menu_Start, new Image(SDL_renderer, "menu_start.bmp"));
-    buttonVec.push_back(startButton);
-
-    Button* optionButton = new Button(567, 474, 158, 53, Button::Name::menu_Option, new Image(SDL_renderer, "menu_option.bmp"));
-    buttonVec.push_back(optionButton);
-
-    Button* quitButton = new Button(567, 532, 158, 53, Button::Name::menu_Quit, new Image(SDL_renderer, "menu_quit.bmp"));
-    buttonVec.push_back(quitButton);
-
-    return buttonVec;
-}
 
 int main() {
     // 初始化
@@ -46,21 +32,22 @@ int main() {
         return -1;
     }
 
-    buttonVec = initButtonVec();    // 初始化buttonVec
-
     MouseInput msInput = { NULL, NULL };    // 初始化鼠标坐标
 
     bool running = true;
     SDL_Event event;
 
     while (running) {
+        Uint64 start, end;
+        int delay;
+        start = SDL_GetTicks64();
         // 获取状态
         SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
 
         // 处理状态
         Button::updateButtonHover(msInput, buttonVec);
 
-        sceneManager->getCurrentScene()->handleState();
+        //sceneManager->getCurrentScene()->handleState();
         // 获取并处理事件
         while (SDL_PollEvent(&event)) {
             //sceneManager->getCurrentScene()->handleEvent();
@@ -100,12 +87,13 @@ int main() {
         }
         // 渲染
         renderer->draw(SDL_renderer, sceneManager->getCurrentScene());  // 渲染场景
-        for (Button* button : buttonVec) {  // 渲染按钮
-            button->draw(SDL_renderer);
-        }
         // 更新窗口显示
         SDL_RenderPresent(SDL_renderer);
-        SDL_Delay(15);
+        end = SDL_GetTicks64();
+        delay = FT - (end - start);
+        if (delay > 0){
+            SDL_Delay(delay);
+        }
     }
 
     // 销毁
@@ -140,8 +128,15 @@ static bool init() {
         return false;
     }
 
-    menuScene = new MenuScene(new Image(SDL_renderer, "MenuBackground.bmp"));
-    gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"));
+    std::vector<Button*> menuButtonVec = {
+        new Button(567, 357, 159, 53, Button::Name::menu_Continue, new Image(SDL_renderer, "menu_continue.bmp")),
+        new Button(567, 415, 158, 55, Button::Name::menu_Start, new Image(SDL_renderer, "menu_start.bmp")),
+        new Button(567, 474, 158, 53, Button::Name::menu_Option, new Image(SDL_renderer, "menu_option.bmp")),
+        new Button(567, 532, 158, 53, Button::Name::menu_Quit, new Image(SDL_renderer, "menu_quit.bmp"))
+    };
+    menuScene = new MenuScene(new Image(SDL_renderer, "MenuBackground.bmp"), menuButtonVec);
+    std::vector<Button*> gameButtonVec = {};
+    gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec);
     sceneManager = new SceneManager();
     renderer = new Renderer();
 

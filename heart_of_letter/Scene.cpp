@@ -1,12 +1,8 @@
 #include "Scene.h"
 
-void Scene::onEnter()
-{
-}
+//void Scene::onEnter(){}
 
-void Scene::onExit()
-{
-}
+//void Scene::onExit() {}
 
 void Scene::draw(SDL_Renderer* SDL_renderer) {
     drawBackground(SDL_renderer);

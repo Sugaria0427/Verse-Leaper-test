@@ -1,6 +1,4 @@
 #include "MenuScene.h"
 
-void MenuScene::draw()
-{
-
+void MenuScene::draw(SDL_Renderer* renderer) {
 }

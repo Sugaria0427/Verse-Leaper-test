@@ -10,7 +10,5 @@ SceneManager::SceneManager() : currentScene(nullptr)
 
 void SceneManager::setCurrentScene(Scene* scene)
 {
-    currentScene->onExit();
     currentScene = scene;
-    currentScene->onEnter();
 }

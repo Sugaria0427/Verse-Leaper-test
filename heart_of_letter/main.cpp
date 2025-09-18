@@ -95,12 +95,12 @@ static bool init() {
     }
 
     std::vector<Button*> menuButtonVec = {
-        new Button(567, 357, 159, 53, Button::Name::menu_Continue, new Image(SDL_renderer, "menu_continue.bmp")),
-        new Button(567, 415, 158, 55, Button::Name::menu_Start, new Image(SDL_renderer, "menu_start.bmp")),
-        new Button(567, 474, 158, 53, Button::Name::menu_Option, new Image(SDL_renderer, "menu_option.bmp")),
-        new Button(567, 532, 158, 53, Button::Name::menu_Quit, new Image(SDL_renderer, "menu_quit.bmp"))
+        new Button(567, 357, 159, 53, Button::Name::menu_Continue, new Image(SDL_renderer, "image\\menu_continue.bmp")),
+        new Button(567, 415, 158, 55, Button::Name::menu_Start, new Image(SDL_renderer, "image\\menu_start.bmp")),
+        new Button(567, 474, 158, 53, Button::Name::menu_Option, new Image(SDL_renderer, "image\\menu_option.bmp")),
+        new Button(567, 532, 158, 53, Button::Name::menu_Quit, new Image(SDL_renderer, "image\\menu_quit.bmp"))
     };
-    menuScene = new MenuScene(new Image(SDL_renderer, "MenuBackground.bmp"), menuButtonVec);
+    menuScene = new MenuScene(new Image(SDL_renderer, "image\\MenuBackground.bmp"), menuButtonVec);
     std::vector<Button*> gameButtonVec = {};
     gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec);
     std::vector<Button*> optionButtonVec = {};

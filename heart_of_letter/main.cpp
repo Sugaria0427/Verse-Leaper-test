@@ -8,7 +8,7 @@
 #include"OptionScene.h"
 #include"Button.h"
 #include"MouseInput.h"
-
+#include"Atlas.h"
 #undef main
 
 #define WIDTH 1280
@@ -24,10 +24,12 @@ Scene* menuScene;
 Scene* gameScene;
 Scene* optionScene;
 bool running = true;
-
+Atlas* atlasChacter = nullptr;
 static bool init();
 
 int main() {
+    atlasChacter = new Atlas(SDL_renderer, "character_%d.bmp", 2);
+    
     // ≥ı ºªØ
     if (!init()) {
         return -1;

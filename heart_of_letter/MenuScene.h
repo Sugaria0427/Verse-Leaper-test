@@ -6,7 +6,8 @@ class MenuScene :
     public Scene
 {
 public:
-    MenuScene(Image* backgroundImage, std::vector<Button*>& btnVec) : Scene(backgroundImage, btnVec) {}
+    MenuScene(Image* backgroundImage, std::vector<Button*>& btnVec, std::vector<GameObject*>& gameObjVec) 
+        : Scene(backgroundImage, btnVec, gameObjVec) {}
     void handleEvent(SDL_Event &event) override;
     void handleState(MouseInput &msInput) override;
 };

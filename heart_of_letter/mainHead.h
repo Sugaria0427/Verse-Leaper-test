@@ -1,3 +1,4 @@
+#pragma once
 #include<SDL.h>
 #include<iostream>
 #include<vector>
@@ -25,7 +26,6 @@ Scene* menuScene;
 Scene* gameScene;
 Scene* optionScene;
 bool running = true;
-Atlas* atlasChacter = nullptr;
 int frameCounter = 0;
 
 static bool init();

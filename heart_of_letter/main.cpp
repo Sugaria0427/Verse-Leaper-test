@@ -5,9 +5,7 @@ int main() {
     if (!init()) {
         return -1;
     }
-    atlasChacter = new Atlas(SDL_renderer, "character_%d.bmp", 2);
-    Box* playerBox = new Box(500, 500, 22, 46);
-    Player* player = new Player(atlasChacter, playerBox);
+    
     MouseInput msInput = { NULL, NULL };    // 初始化鼠标坐标
     
     SDL_Event event;
@@ -34,7 +32,6 @@ int main() {
         }
         // 渲染
         renderer->draw(SDL_renderer, sceneManager->getCurrentScene());  // 渲染场景
-        renderer->draw(SDL_renderer, player);
         // 更新窗口显示
         SDL_RenderPresent(SDL_renderer);
         end = SDL_GetTicks64();
@@ -79,17 +76,31 @@ static bool init() {
     }
 
     std::vector<Button*> menuButtonVec = {
-        new Button(567, 357, 159, 53, Button::Name::menu_Continue, new Image(SDL_renderer, "menu_continue.bmp")),
-        new Button(567, 415, 158, 55, Button::Name::menu_Start, new Image(SDL_renderer, "menu_start.bmp")),
-        new Button(567, 474, 158, 53, Button::Name::menu_Option, new Image(SDL_renderer, "menu_option.bmp")),
-        new Button(567, 532, 158, 53, Button::Name::menu_Quit, new Image(SDL_renderer, "menu_quit.bmp"))
+        new Button(567, 357, 159, 53, Button::Name::menu_Continue, new Image(SDL_renderer, "image\\menu_continue.bmp")),
+        new Button(567, 415, 158, 55, Button::Name::menu_Start, new Image(SDL_renderer, "image\\menu_start.bmp")),
+        new Button(567, 474, 158, 53, Button::Name::menu_Option, new Image(SDL_renderer, "image\\menu_option.bmp")),
+        new Button(567, 532, 158, 53, Button::Name::menu_Quit, new Image(SDL_renderer, "image\\menu_quit.bmp"))
     };
-    menuScene = new MenuScene(new Image(SDL_renderer, "MenuBackground.bmp"), menuButtonVec);
+    std::vector<GameObject*> emnuObjVec = {};
+    menuScene = new MenuScene(new Image(SDL_renderer, "image\\MenuBackground.bmp"), menuButtonVec, emnuObjVec);
+
     std::vector<Button*> gameButtonVec = {};
-    gameScene = new GameScene(new Image(SDL_renderer, "GameBackground.bmp"), gameButtonVec);
+    Atlas* atlasChacter1 = new Atlas(SDL_renderer, "atlas\\character_%d.bmp", 2);
+    Box* playerBox1 = new Box(200, 0, 220, 460);
+    Atlas* atlasChacter2 = new Atlas(SDL_renderer, "atlas\\npc_%d.bmp", 2);
+    Box* playerBox2 = new Box(500, 0, 460, 460);
+    std::vector<GameObject*> gameObjVec = {
+        new Player(atlasChacter1, playerBox1),
+        new Player(atlasChacter2, playerBox2)
+    };
+    gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec, gameObjVec);
+
     std::vector<Button*> optionButtonVec = {};
-    optionScene = new OptionScene(new Image(SDL_renderer, "OptionBackground.bmp"), optionButtonVec);
+    std::vector<GameObject*> menuObjVec = {};
+    optionScene = new OptionScene(new Image(SDL_renderer, "image\\OptionBackground.bmp"), optionButtonVec, menuObjVec);
+
     sceneManager = new SceneManager(menuScene);
+    
     renderer = new Renderer();
 
     return true;

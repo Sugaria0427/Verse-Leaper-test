@@ -1,6 +1,7 @@
 #include "GameScene.h"
 
 extern SceneManager* sceneManager;
+extern SDL_Renderer* SDL_renderer;
 
 void GameScene::handleEvent(SDL_Event& event)
 {

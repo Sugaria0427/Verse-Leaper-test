@@ -1,45 +1,24 @@
-#include<SDL.h>
-#include<iostream>
-#include<vector>
-#include"Renderer.h"
-#include"SceneManager.h"
-#include"MenuScene.h"
-#include"GameScene.h"
-#include"OptionScene.h"
-#include"Button.h"
-#include"MouseInput.h"
-#include"Atlas.h"
-#undef main
-
-#define WIDTH 1280
-#define HEIGHT 720
-#define FR 25
-#define FT 1000 / FR
-
-SDL_Window* win;
-SDL_Renderer* SDL_renderer;
-Renderer* renderer;
-SceneManager* sceneManager;
-Scene* menuScene;
-Scene* gameScene;
-Scene* optionScene;
-bool running = true;
-Atlas* atlasChacter = nullptr;
-static bool init();
+#include"mainHead.h"
 
 int main() {
-    atlasChacter = new Atlas(SDL_renderer, "character_%d.bmp", 2);
-    
     // 初始化
     if (!init()) {
         return -1;
     }
+    atlasChacter = new Atlas(SDL_renderer, "character_%d.bmp", 2);
+    Box* playerBox = new Box(500, 500, 22, 46);
+    Player* player = new Player(atlasChacter, playerBox);
     MouseInput msInput = { NULL, NULL };    // 初始化鼠标坐标
     
     SDL_Event event;
 
     // 游戏主体
     while (running) {
+        // 处理帧计数器
+        if (frameCounter >= FR) {
+            frameCounter = 0;
+        }
+
         Uint64 start, end;
         int delay;
         start = SDL_GetTicks64();
@@ -55,6 +34,7 @@ int main() {
         }
         // 渲染
         renderer->draw(SDL_renderer, sceneManager->getCurrentScene());  // 渲染场景
+        renderer->draw(SDL_renderer, player);
         // 更新窗口显示
         SDL_RenderPresent(SDL_renderer);
         end = SDL_GetTicks64();
@@ -62,6 +42,8 @@ int main() {
         if (delay > 0){
             SDL_Delay(delay);
         }
+        // 帧计数器自增
+        frameCounter++;
     }
 
     // 销毁
@@ -104,9 +86,9 @@ static bool init() {
     };
     menuScene = new MenuScene(new Image(SDL_renderer, "MenuBackground.bmp"), menuButtonVec);
     std::vector<Button*> gameButtonVec = {};
-    gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec);
+    gameScene = new GameScene(new Image(SDL_renderer, "GameBackground.bmp"), gameButtonVec);
     std::vector<Button*> optionButtonVec = {};
-    optionScene = new OptionScene(new Image(SDL_renderer, "image\\OptionBackground.bmp"), optionButtonVec);
+    optionScene = new OptionScene(new Image(SDL_renderer, "OptionBackground.bmp"), optionButtonVec);
     sceneManager = new SceneManager(menuScene);
     renderer = new Renderer();
 

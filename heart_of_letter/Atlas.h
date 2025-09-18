@@ -4,12 +4,14 @@
 
 class Atlas {
 public:
-    Atlas(SDL_Renderer* renderer, const char* path, int num);
+    // ctor & dtor
+    Atlas(SDL_Renderer * SDL_renderer, const char* path, int size);
     ~Atlas();
-
-public:
-    std::vector<SDL_Texture*> frame_list;
-
+    // getters & setters
+    int getSize() const { return size; }
+    std::vector<SDL_Texture*> getFrameList() { return frameList; }
+    SDL_Texture* getFrame(int frameCounter);
 private:
-    SDL_Renderer* renderer;
+    std::vector<SDL_Texture*> frameList;
+    int size = 0;
 };

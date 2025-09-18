@@ -1,0 +1,31 @@
+#include<SDL.h>
+#include<iostream>
+#include<vector>
+#include"Renderer.h"
+#include"SceneManager.h"
+#include"MenuScene.h"
+#include"GameScene.h"
+#include"OptionScene.h"
+#include"Button.h"
+#include"MouseInput.h"
+#include"Atlas.h"
+#include"Player.h"
+#undef main
+
+#define WIDTH 1280
+#define HEIGHT 720
+#define FR 25
+#define FT 1000 / FR
+
+SDL_Window* win;
+SDL_Renderer* SDL_renderer;
+Renderer* renderer;
+SceneManager* sceneManager;
+Scene* menuScene;
+Scene* gameScene;
+Scene* optionScene;
+bool running = true;
+Atlas* atlasChacter = nullptr;
+int frameCounter = 0;
+
+static bool init();

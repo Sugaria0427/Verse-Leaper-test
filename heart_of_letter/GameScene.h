@@ -13,7 +13,7 @@ public:
     void handleEvent(SDL_Event& event) override;
     void handleState(MouseInput& msInput) override;
     void draw(SDL_Renderer* SDL_renderer) override;
-    void update() override;
+    void update(int delta) override;
 private:
     std::vector<GameObject*> gameObjVec;
     void drawGameObj(SDL_Renderer* SDL_renderer);

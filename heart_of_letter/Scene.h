@@ -27,7 +27,7 @@ public:
     void onEnter();
     void onExit();
     void draw(SDL_Renderer* SDL_renderer) override;
-    void update() override {}
+    void update(int delta) override {}
     virtual void handleEvent(SDL_Event &event) = 0;
     virtual void handleState(MouseInput &msInput) = 0;
 protected:

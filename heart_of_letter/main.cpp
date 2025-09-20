@@ -28,7 +28,7 @@ int main() {
         sceneManager->handleState(msInput);
 
         // 更新
-        sceneManager->update();
+        sceneManager->update(delta);
 
         // 渲染
         renderer->draw(SDL_renderer, sceneManager->getCurrentScene());  // 渲染场景
@@ -97,9 +97,8 @@ static bool init() {
             std::vector<Button*> gameButtonVec = {};    
             // 角色
             std::vector<GameObject*> gameObjVec = {
-                new Player(new Animation(atlasCharacter_right,100), new Box(200, 0, 220, 460)),
-                new Player(new Animation(atlasCharacter_left,100), new Box(100, 0, 220, 460)),
-                new Npc(new Animation(atlasNpc,100), new Box(500, 0, 460, 460))
+                new Player(new Animation(atlasCharacter_right, atlasCharacter_left,100), new Box(200, 0, 110, 230)),
+                new Npc(new Animation(atlasNpc,300), new Box(500, 0, 230, 230))
             };
             gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec, gameObjVec);
         }

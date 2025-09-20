@@ -10,7 +10,7 @@ class GameObject :
 public:
     GameObject(Animation* _animation, Box* _box) :animation(_animation), box(_box) {}
     void draw(SDL_Renderer* SDL_renderer) override;
-    void update() override;
+    void update(int delta) override;
     // getters&setters
     Vector2 getSpeed() const { return speed; }
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
@@ -22,6 +22,9 @@ public:
     int getBoxX() { return box->getX(); }
     int getBoxY() { return box->getY(); }
     void setBoxY(int y) { box->setY(y); }
+
+    void animationFlip();
+    bool isAnimationFlip() { return animation->isFlip(); }
 private:
     Animation* animation;
     Box* box;

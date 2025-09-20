@@ -27,21 +27,29 @@ void GameScene::handleState(MouseInput& msInput)
     // 获取状态
     SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
     const Uint8* kbState = SDL_GetKeyboardState(NULL);
-    if (this->gameObjVec[0]->getBoxY() >= HEIGHT - 230 && this->gameObjVec[0]->getSpeed().getY() >=0) {
-        this->gameObjVec[0]->setSpeedY(0);
-        this->gameObjVec[0]->setBoxY(HEIGHT - 230);
-    }
-    else {
-        this->gameObjVec[0]->setSpeedY(this->gameObjVec[0]->getSpeed().getY() + this->gameObjVec[0]->getGravity().getY());  // 累加速度
+    // 下坠
+    for (GameObject* obj : gameObjVec) {
+        if (obj->getBoxY() >= HEIGHT - 230 && obj->getSpeed().getY() >= 0) {
+            obj->setSpeedY(0);
+            obj->setBoxY(HEIGHT - 230);
+        }
+        else {
+            obj->setSpeedY(obj->getSpeed().getY() + obj->getGravity().getY());  // 累加速度
+        }
     }
     // 处理状态
     {
         this->gameObjVec[0]->setSpeedX(0);
         if (kbState[SDL_SCANCODE_A]) {
             this->gameObjVec[0]->addSpeed(-1, 0);   // 向左移动
+            this->gameObjVec[0]->animationFlip();
+            if (this->gameObjVec[0]->isAnimationFlip()) {}
+            else { this->gameObjVec[0]->animationFlip(); }
         }
         if (kbState[SDL_SCANCODE_D]) {
             this->gameObjVec[0]->addSpeed(1, 0);    // 向右移动
+            if (!(this->gameObjVec[0]->isAnimationFlip())) {}
+            else { this->gameObjVec[0]->animationFlip(); }
         }
     }
 }
@@ -52,9 +60,9 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
     drawGameObj(SDL_renderer);
 }
 
-void GameScene::update() {
+void GameScene::update(int delta) {
     for (GameObject* obj : gameObjVec) {
-        obj->update();
+        obj->update(delta);
     }
 }
 

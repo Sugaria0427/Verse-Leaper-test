@@ -34,7 +34,7 @@ void SceneManager::handleState(MouseInput& msInput)
     this->currentScene->handleState(msInput);
 }
 
-void SceneManager::update() {
-    this->currentScene->update();
+void SceneManager::update(int delta) {
+    this->currentScene->update(delta);
 }
 

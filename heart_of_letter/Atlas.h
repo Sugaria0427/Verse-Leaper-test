@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
 #include <SDL.h>
+#include"Image.h"
 
 class Atlas {
 public:
@@ -9,9 +10,9 @@ public:
     ~Atlas();
     // getters & setters
     int getSize() const { return size; }
-    std::vector<SDL_Texture*> getFrameList() { return frameList; }
+    std::vector<Image*> getFrameList() { return frameList; }
     SDL_Texture* getFrame(int frameCounter);
 private:
-    std::vector<SDL_Texture*> frameList;
+    std::vector<Image*> frameList;
     int size = 0;
 };

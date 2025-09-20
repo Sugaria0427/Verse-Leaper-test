@@ -3,6 +3,10 @@
 
 class Animation {
 public:
-   
+    Animation(Atlas* atlas) : atlas(atlas) {
+
+   }
+private:
+    Atlas* atlas;
 };
 

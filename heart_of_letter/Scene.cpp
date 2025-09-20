@@ -10,7 +10,7 @@ void Scene::draw(SDL_Renderer* SDL_renderer) {
 }
 
 void Scene::drawBackground(SDL_Renderer* SDL_renderer) {
-    if (0 == SDL_RenderCopy(SDL_renderer, this->getBackgroundImage()->getImgTextrue(), NULL, NULL)) {
+    if (0 == SDL_RenderCopy(SDL_renderer, this->getBackgroundImage()->getImgTexture(), NULL, NULL)) {
         // 创建成功
     }
     else {

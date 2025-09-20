@@ -24,9 +24,16 @@ int main() {
             }
             sceneManager->handleEvent(event);
         }
+        // 获取并处理状态
+        sceneManager->handleState(msInput);
+
+        // 更新
+        sceneManager->update();
+
         // 渲染
         renderer->draw(SDL_renderer, sceneManager->getCurrentScene());  // 渲染场景
         SDL_RenderPresent(SDL_renderer);    // 更新窗口显示
+        
         // 帧率控制
         end = SDL_GetTicks64();
         delay = FT - (end - start);

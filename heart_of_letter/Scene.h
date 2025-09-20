@@ -3,9 +3,10 @@
 #include"Drawable.h"
 #include"Image.h"
 #include"Button.h"
+#include"Updatable.h"
 
 
-class Scene : public Drawable
+class Scene : public Drawable, public Updatable
 {
 public:
     // ctor & dtor
@@ -26,6 +27,7 @@ public:
     void onEnter();
     void onExit();
     void draw(SDL_Renderer* SDL_renderer) override;
+    void update() override {}
     virtual void handleEvent(SDL_Event &event) = 0;
     virtual void handleState(MouseInput &msInput) = 0;
 protected:

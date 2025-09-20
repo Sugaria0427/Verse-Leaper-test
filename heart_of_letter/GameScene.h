@@ -5,7 +5,7 @@
 #include<vector>
 
 class GameScene :
-    public Scene, public Updatable
+    public Scene
 {
 public:
     GameScene(Image* backgroundImage, std::vector<Button*>& btnVec, std::vector<GameObject*>& gameObjVec) 

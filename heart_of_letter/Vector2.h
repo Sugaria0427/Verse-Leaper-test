@@ -1,4 +1,6 @@
 #pragma once
+#include<cmath>
+
 class Vector2
 {
 public:
@@ -16,6 +18,10 @@ public:
     // getters&setters
     double getX() const { return x; }
     double getY() const { return y; }
+    Vector2 getUnitVec2() const;
+    void setX(double _x) { x = _x; }
+    void setY(double _y) { y = _y; }
+    void setUnit();
 private:
     double x;
     double y;

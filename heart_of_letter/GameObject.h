@@ -11,10 +11,21 @@ public:
     GameObject(Animation* _animation, Box* _box) :animation(_animation), box(_box) {}
     void draw(SDL_Renderer* SDL_renderer) override;
     void update() override;
+    // getters&setters
+    Vector2 getSpeed() const { return speed; }
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
+    void setSpeedX(double x) { speed.setX(x); }
+    void setSpeedY(double y) { speed.setY(y); }
+    void setSpeedUnit();
+    Vector2 getGravity() const { return gravity; }
+    void addSpeed(double x, double y) { speed += Vector2(x, y); }
+    int getBoxX() { return box->getX(); }
+    int getBoxY() { return box->getY(); }
+    void setBoxY(int y) { box->setY(y); }
 private:
     Animation* animation;
     Box* box;
     Vector2 speed = Vector2(0, 0);
+    Vector2 gravity = Vector2(0, 1);
     void updatePosition();
 };

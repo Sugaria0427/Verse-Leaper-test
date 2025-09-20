@@ -3,15 +3,14 @@
 #include"Drawable.h"
 #include"Image.h"
 #include"Button.h"
-#include"GameObject.h"
-#include<vector>
+
 
 class Scene : public Drawable
 {
 public:
     // ctor & dtor
-    Scene(Image* backgroundImage, std::vector<Button*> &btnVec, std::vector<GameObject*> &gameObjVec) 
-        : backgroundImage(backgroundImage), buttonVec(btnVec), gameObjVec(gameObjVec){}
+    Scene(Image* backgroundImage, std::vector<Button*> &btnVec) 
+        : backgroundImage(backgroundImage), buttonVec(btnVec){}
     ~Scene() {
         delete backgroundImage;
         backgroundImage = nullptr;
@@ -32,9 +31,7 @@ public:
 protected:
     Image* backgroundImage;
     std::vector<Button*> buttonVec;
-    std::vector<GameObject*> gameObjVec;
-    void drawBackground(SDL_Renderer* SDL_renderer);
-    void drawButtonVec(SDL_Renderer* SDL_renderer);
-    void drawGameObjectVec(SDL_Renderer* SDL_renderer);
+    virtual void drawBackground(SDL_Renderer* SDL_renderer);
+    virtual void drawButtonVec(SDL_Renderer* SDL_renderer);
 };
 

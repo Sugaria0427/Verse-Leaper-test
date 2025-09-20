@@ -18,7 +18,10 @@ public:
     // getters & setters
     Scene* getCurrentScene() { return currentScene; }
     void setCurrentScene(Scene* scene);
+
     void switchTo(SceneType sceneType);
+    void handleEvent(SDL_Event &event);
+    void handleState(MouseInput &msInput);
 private:
     Scene* currentScene;
 };

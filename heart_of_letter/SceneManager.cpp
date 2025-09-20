@@ -24,3 +24,13 @@ void SceneManager::switchTo(SceneType sceneType)
     }
 }
 
+void SceneManager::handleEvent(SDL_Event& event)
+{
+    this->currentScene->handleEvent(event);
+}
+
+void SceneManager::handleState(MouseInput& msInput)
+{
+    this->currentScene->handleState(msInput);
+}
+

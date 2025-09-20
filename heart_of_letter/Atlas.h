@@ -6,12 +6,15 @@
 class Atlas {
 public:
     // ctor & dtor
-    Atlas(SDL_Renderer * SDL_renderer, const char* path, int size);
+    Atlas(SDL_Renderer * SDL_renderer, const char* path, int size, SDL_RendererFlip initFlip = SDL_FLIP_NONE);
     ~Atlas();
     // getters & setters
     int getSize() const { return size; }
     std::vector<Image*> getFrameList() { return frameList; }
+    void setFlip(SDL_RendererFlip flip) { flipMode = flip; }
+    SDL_RendererFlip getFlip() const { return flipMode; }
 private:
     std::vector<Image*> frameList;
     int size = 0;
+    SDL_RendererFlip flipMode;
 };

@@ -28,7 +28,8 @@ Scene* gameScene;
 Scene* optionScene;
 bool running = true;
 int frameCounter = 0;
-Atlas* atlasCharacter;
+Atlas* atlasCharacter_right;
+Atlas* atlasCharacter_left;
 Atlas* atlasNpc;
 
 static bool init();

@@ -4,7 +4,7 @@ class Box
 {
 public:
     // ctor:
-    Box(int x, int y, int width, int height) : x(x), y(y), width(width), height(height) {}
+    Box(int x, int y, int width, int height) : x(x), y(y), width(width), height(height) {  }
     // ²¹³äx, y£¬Íê³ÉÉùÃ÷
     int getWidth() {
         return width;
@@ -33,8 +33,7 @@ public:
     }
 
     SDL_Rect* getSDLrect() {
-        SDL_Rect rect = { x, y, width, height };
-        return &rect;
+        return new SDL_Rect{ x, y, width, height };
     }
 private:
     int x;

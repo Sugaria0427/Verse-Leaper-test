@@ -1,6 +1,6 @@
 #include "Atlas.h"
 
-Atlas::Atlas(SDL_Renderer* SDL_renderer, const char* path, int size) :size(size) {
+Atlas::Atlas(SDL_Renderer* SDL_renderer, const char* path, int size, SDL_RendererFlip initFlip ) :size(size),flipMode(initFlip) {
     char path_file[256];
     for (size_t i = 0; i < size; i++) {
         sprintf_s(path_file, path, i);

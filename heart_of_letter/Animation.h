@@ -7,6 +7,7 @@ public:
     // getters & setters
     int getSize() const { return atlas->getSize(); }
     SDL_Texture* getFrameTex(int frameCounter);
+    Atlas* getAtlas() const { return atlas; }
 private:
     Atlas* atlas;
 };

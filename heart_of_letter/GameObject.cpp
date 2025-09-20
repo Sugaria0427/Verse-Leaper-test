@@ -20,6 +20,5 @@ void GameObject::setSpeedUnit()
 void GameObject::updatePosition()
 {
     box->setX(box->getX() + this->speed.getX() * 8);
-    this->speed.setY(this->speed.getY() + this->gravity.getY());
-    box->setY(box->getY() + this->speed.getY() * 0.2);
+    box->setY(box->getY() + this->speed.getY());
 }

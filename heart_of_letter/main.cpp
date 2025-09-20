@@ -11,15 +11,10 @@ int main() {
     SDL_Event event;
     Uint64 start, end;
     int delay;
+    int delta = 0;
     // 游戏主体
     while (running) {
-        // 处理帧计数器
-        if (frameCounter >= FR) {
-            frameCounter = 0;
-        }
-        
-        start = SDL_GetTicks64();
-
+          start = SDL_GetTicks64();
         // 获取并处理状态
         sceneManager->handleState(msInput);
         // 获取并处理事件
@@ -38,8 +33,7 @@ int main() {
         if (delay > 0){
             SDL_Delay(delay);
         }
-        // 帧计数器自增
-        frameCounter++;
+        delta = (end - start) + (delay > 0 ? delay : 0);
     }
 
     // 销毁
@@ -87,8 +81,8 @@ static bool init() {
         // 游戏场景
         {
             // 赋值图集对象
-            atlasCharacter_right = new Atlas(SDL_renderer, "atlas\\character_%d.bmp", 2);
-            atlasCharacter_left = new Atlas(SDL_renderer, "atlas\\character_%d.bmp", 2, SDL_FLIP_HORIZONTAL);
+            atlasCharacter_right = new Atlas(SDL_renderer, "atlas\\character_%d.bmp", 5);
+            atlasCharacter_left = new Atlas(SDL_renderer, "atlas\\character_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
             atlasNpc = new Atlas(SDL_renderer, "atlas\\npc_%d.bmp", 2);
         }
         {
@@ -96,9 +90,9 @@ static bool init() {
             std::vector<Button*> gameButtonVec = {};    
             // 角色
             std::vector<GameObject*> gameObjVec = {
-                new Player(new Animation(atlasCharacter_right), new Box(200, 0, 220, 460)),
-                new Player(new Animation(atlasCharacter_left), new Box(100, 0, 220, 460)),
-                new Npc(new Animation(atlasNpc), new Box(500, 0, 460, 460))
+                new Player(new Animation(atlasCharacter_right,100), new Box(200, 0, 220, 460)),
+                new Player(new Animation(atlasCharacter_left,100), new Box(100, 0, 220, 460)),
+                new Npc(new Animation(atlasNpc,100), new Box(500, 0, 460, 460))
             };
             gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec, gameObjVec);
         }

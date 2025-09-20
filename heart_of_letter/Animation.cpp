@@ -1,10 +1,12 @@
 #include "Animation.h"
 
-SDL_Texture* Animation::getFrameTex(int frameCounter) {
-    if (frameCounter < 13) {
-        return this->atlas->getFrameList()[0]->getImgTexture();
-    }
-    else {
-        return this->atlas->getFrameList()[1]->getImgTexture();
+SDL_Texture* Animation::getFrameTex() {
+    return this->atlas->getFrameList()[idxFrame]->getImgTexture();
+}
+void Animation::updateIdxFrame(int delta){
+    timer += delta;
+    if (timer >= interval_ms) {
+        idxFrame = (idxFrame + 1) % atlas->getFrameList().size();
+        timer = 0;
     }
 }

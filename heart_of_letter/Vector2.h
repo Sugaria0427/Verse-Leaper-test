@@ -1,0 +1,23 @@
+#pragma once
+class Vector2
+{
+public:
+    Vector2(double _x, double _y) : x(_x), y(_y) {}
+
+    Vector2 operator+(const Vector2 &vec2) {
+        return Vector2(this->x + vec2.x, this->y + vec2.y);
+    }
+    void operator+=(const Vector2 &vec2) {
+        *this = (*this) + vec2;
+    }
+    Vector2 operator*(double num) {
+        return Vector2(this->x * num, this->y * num);
+    }
+    // getters&setters
+    double getX() const { return x; }
+    double getY() const { return y; }
+private:
+    double x;
+    double y;
+};
+

@@ -1,15 +1,20 @@
 #pragma once
 #include"Drawable.h"
+#include"Updatable.h"
+#include"Animation.h"
 #include"Box.h"
-#include"Atlas.h"
+#include"Vector2.h"
 class GameObject :
-    public Drawable
+    public Drawable, public Updatable
 {
 public:
-    GameObject(Atlas* _atlas, Box* _box) :atlas(_atlas), box(_box) {}
+    GameObject(Animation* _animation, Box* _box) :animation(_animation), box(_box) {}
     void draw(SDL_Renderer* SDL_renderer) override;
+    void update() override;
+    void setSpeed(double x, double y) { speed = Vector2(x, y); }
 private:
-    Atlas* atlas;
+    Animation* animation;
     Box* box;
+    Vector2 speed = Vector2(0, 0);
+    void updatePosition();
 };
-

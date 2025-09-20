@@ -11,4 +11,3 @@ public:
     void handleEvent(SDL_Event &event) override;
     void handleState(MouseInput &msInput) override;
 };
-

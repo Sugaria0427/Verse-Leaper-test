@@ -11,7 +11,6 @@ public:
     // getters & setters
     int getSize() const { return size; }
     std::vector<Image*> getFrameList() { return frameList; }
-    SDL_Texture* getFrame(int frameCounter);
 private:
     std::vector<Image*> frameList;
     int size = 0;

@@ -12,14 +12,5 @@ Atlas::~Atlas() {
     for (Image* img : frameList) {
         delete img;
     }
-}
-
-SDL_Texture* Atlas::getFrame(int frameCounter)
-{
-    if (frameCounter < 13) {
-        return this->frameList[0]->getImgTexture();
-    }
-    else {
-        return this->frameList[1]->getImgTexture();
-    }
+    frameList.clear();
 }

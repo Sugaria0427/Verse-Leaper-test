@@ -5,6 +5,6 @@ class Player : public GameObject
 {
 public:
     // ctor & dtor
-    Player(Atlas* _atlas, Box* _playerBox) : GameObject(_atlas, _playerBox) {}
+    Player(Animation* _animation, Box* _playerBox) : GameObject(_animation, _playerBox) {}
 };
 

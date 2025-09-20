@@ -3,9 +3,10 @@
 
 class Animation {
 public:
-    Animation(Atlas* atlas) : atlas(atlas) {
-
-   }
+    Animation(Atlas* atlas) : atlas(atlas) {}
+    // getters & setters
+    int getSize() const { return atlas->getSize(); }
+    SDL_Texture* getFrameTex(int frameCounter);
 private:
     Atlas* atlas;
 };

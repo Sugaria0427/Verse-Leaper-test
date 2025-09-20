@@ -11,6 +11,7 @@
 #include"MouseInput.h"
 #include"Atlas.h"
 #include"Player.h"
+#include"Npc.h"
 #undef main
 
 #define WIDTH 1280
@@ -27,5 +28,7 @@ Scene* gameScene;
 Scene* optionScene;
 bool running = true;
 int frameCounter = 0;
+Atlas* atlasCharacter;
+Atlas* atlasNpc;
 
 static bool init();

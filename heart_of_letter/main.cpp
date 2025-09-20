@@ -86,16 +86,17 @@ static bool init() {
         menuScene = new MenuScene(new Image(SDL_renderer, "image\\MenuBackground.bmp"), menuButtonVec);
         // 游戏场景
         {
+            // 赋值图集对象
+            atlasCharacter = new Atlas(SDL_renderer, "atlas\\character_%d.bmp", 2);
+            atlasNpc = new Atlas(SDL_renderer, "atlas\\npc_%d.bmp", 2);
+        }
+        {
             // 按钮
             std::vector<Button*> gameButtonVec = {};    
             // 角色
-            Atlas* atlasChacter1 = new Atlas(SDL_renderer, "atlas\\character_%d.bmp", 2);
-            Box* playerBox1 = new Box(200, 0, 220, 460);
-            Atlas* atlasChacter2 = new Atlas(SDL_renderer, "atlas\\npc_%d.bmp", 2);
-            Box* playerBox2 = new Box(500, 0, 460, 460);
             std::vector<GameObject*> gameObjVec = {
-                 new Player(atlasChacter1, playerBox1),
-                 new Player(atlasChacter2, playerBox2)
+                new Player(new Animation(atlasCharacter), new Box(200, 0, 220, 460)),
+                new Npc(new Animation(atlasNpc), new Box(500, 0, 460, 460))
             };
             gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec, gameObjVec);
         }

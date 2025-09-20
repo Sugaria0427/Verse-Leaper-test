@@ -22,6 +22,7 @@ public:
     void switchTo(SceneType sceneType);
     void handleEvent(SDL_Event &event);
     void handleState(MouseInput &msInput);
+    void update();
 private:
     Scene* currentScene;
 };

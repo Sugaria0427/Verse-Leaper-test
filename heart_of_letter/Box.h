@@ -33,8 +33,7 @@ public:
     }
 
     SDL_Rect* getSDLrect() {
-        SDL_Rect rect = { x, y, width, height };
-        return &rect;
+        return new SDL_Rect{ x, y, width, height };
     }
 private:
     int x;

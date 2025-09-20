@@ -12,6 +12,9 @@ public:
     void draw(SDL_Renderer* SDL_renderer) override;
     void update() override;
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
+    void setSpeedX(double x) { speed.setX(x); }
+    void setSpeedY(double y) { speed.setY(y); }
+    void addSpeed(double x, double y) { speed += Vector2(x, y); }
 private:
     Animation* animation;
     Box* box;

@@ -16,7 +16,7 @@
 
 #define WIDTH 1280
 #define HEIGHT 720
-#define FR 25
+#define FR 50
 #define FT 1000 / FR
 
 SDL_Window* win;

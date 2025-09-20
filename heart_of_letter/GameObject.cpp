@@ -14,6 +14,6 @@ void GameObject::update() {
 
 void GameObject::updatePosition()
 {
-    box->setX(box->getX() + this->speed.getX() * 10);
-    box->setY(box->getY() + this->speed.getY() * 10);
+    box->setX(box->getX() + this->speed.getX() * 8);
+    box->setY(box->getY() + this->speed.getY() * 8);
 }

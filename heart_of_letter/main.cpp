@@ -20,8 +20,6 @@ int main() {
         
         start = SDL_GetTicks64();
 
-        // 获取并处理状态
-        sceneManager->handleState(msInput);
         // 获取并处理事件
         while (SDL_PollEvent(&event)) {
             if (SDL_QUIT == event.type) {
@@ -29,9 +27,16 @@ int main() {
             }
             sceneManager->handleEvent(event);
         }
+        // 获取并处理状态
+        sceneManager->handleState(msInput);
+
+        // 更新
+        sceneManager->update();
+
         // 渲染
         renderer->draw(SDL_renderer, sceneManager->getCurrentScene());  // 渲染场景
         SDL_RenderPresent(SDL_renderer);    // 更新窗口显示
+        
         // 帧率控制
         end = SDL_GetTicks64();
         delay = FT - (end - start);
@@ -95,8 +100,8 @@ static bool init() {
             std::vector<Button*> gameButtonVec = {};    
             // 角色
             std::vector<GameObject*> gameObjVec = {
-                new Player(new Animation(atlasCharacter), new Box(200, 0, 220, 460)),
-                new Npc(new Animation(atlasNpc), new Box(500, 0, 460, 460))
+                new Player(new Animation(atlasCharacter), new Box(200, 0, 110, 230)),
+                new Npc(new Animation(atlasNpc), new Box(500, 0, 230, 230))
             };
             gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec, gameObjVec);
         }

@@ -6,7 +6,7 @@ extern SDL_Renderer* SDL_renderer;
 void GameScene::handleEvent(SDL_Event& event)
 {
     switch (event.type) {
-        // 鼠标
+    // 鼠标
     case SDL_MOUSEBUTTONDOWN:
         break;
     case SDL_MOUSEBUTTONUP:
@@ -23,26 +23,19 @@ void GameScene::handleState(MouseInput& msInput)
     SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
     const Uint8* kbState = SDL_GetKeyboardState(NULL);
     // 处理状态
-    if (kbState[SDL_SCANCODE_W] || kbState[SDL_SCANCODE_S] || kbState[SDL_SCANCODE_A] || kbState[SDL_SCANCODE_D]) {
-        if (kbState[SDL_SCANCODE_W]) {
-            this->gameObjVec[0]->setSpeed(0, 1); // 向上移动
-        }
-        if (kbState[SDL_SCANCODE_S]) {
-            this->gameObjVec[0]->setSpeed(0, -1); // 向下移动
-        }
-        if (kbState[SDL_SCANCODE_A]) {
-            this->gameObjVec[0]->setSpeed(-1, 0); // 向左移动
-        }
-        if (kbState[SDL_SCANCODE_D]) {
-            this->gameObjVec[0]->setSpeed(1, 0); // 向右移动
-        }
+    this->gameObjVec[0]->setSpeed(0, 0);
+    if (kbState[SDL_SCANCODE_W]) {
+        this->gameObjVec[0]->addSpeed(0, -1); // 向上移动
     }
-    else {
-        this->gameObjVec[0]->setSpeed(0, 0);
+    if (kbState[SDL_SCANCODE_S]) {
+        this->gameObjVec[0]->addSpeed(0, 1); // 向下移动
     }
-    
-    // 更新
-    update();
+    if (kbState[SDL_SCANCODE_A]) {
+        this->gameObjVec[0]->addSpeed(-1, 0); // 向左移动
+    }
+    if (kbState[SDL_SCANCODE_D]) {
+        this->gameObjVec[0]->addSpeed(1, 0); // 向右移动
+    }
 }
 
 void GameScene::draw(SDL_Renderer* SDL_renderer) {

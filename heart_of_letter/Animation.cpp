@@ -1,7 +1,7 @@
 #include "Animation.h"
 
 SDL_Texture* Animation::getFrameTex(int frameCounter) {
-    if (frameCounter < 13) {
+    if (frameCounter < 25) {
         return this->atlas->getFrameList()[0]->getImgTexture();
     }
     else {

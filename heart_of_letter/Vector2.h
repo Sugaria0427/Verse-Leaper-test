@@ -16,6 +16,8 @@ public:
     // getters&setters
     double getX() const { return x; }
     double getY() const { return y; }
+    void setX(double _x) { x = _x; }
+    void setY(double _y) { y = _y; }
 private:
     double x;
     double y;

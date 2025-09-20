@@ -23,13 +23,7 @@ void GameScene::handleState(MouseInput& msInput)
     SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
     const Uint8* kbState = SDL_GetKeyboardState(NULL);
     // 处理状态
-    this->gameObjVec[0]->setSpeed(0, 0);
-    if (kbState[SDL_SCANCODE_W]) {
-        this->gameObjVec[0]->addSpeed(0, -1); // 向上移动
-    }
-    if (kbState[SDL_SCANCODE_S]) {
-        this->gameObjVec[0]->addSpeed(0, 1); // 向下移动
-    }
+    this->gameObjVec[0]->setSpeedX(0);
     if (kbState[SDL_SCANCODE_A]) {
         this->gameObjVec[0]->addSpeed(-1, 0); // 向左移动
     }

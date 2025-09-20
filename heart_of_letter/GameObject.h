@@ -11,13 +11,16 @@ public:
     GameObject(Animation* _animation, Box* _box) :animation(_animation), box(_box) {}
     void draw(SDL_Renderer* SDL_renderer) override;
     void update() override;
+    Vector2 getSpeed() const { return speed; }
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
     void setSpeedX(double x) { speed.setX(x); }
     void setSpeedY(double y) { speed.setY(y); }
+    void setSpeedUnit();
     void addSpeed(double x, double y) { speed += Vector2(x, y); }
 private:
     Animation* animation;
     Box* box;
     Vector2 speed = Vector2(0, 0);
+    Vector2 gravity = Vector2(0, 1);
     void updatePosition();
 };

@@ -146,14 +146,19 @@
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="Drawable.cpp" />
+    <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="Image.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MenuScene.cpp" />
+    <ClCompile Include="Npc.cpp" />
     <ClCompile Include="OptionScene.cpp" />
+    <ClCompile Include="Player.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SceneManager.cpp" />
+    <ClCompile Include="Updatable.cpp" />
+    <ClCompile Include="Vector2.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Animation.h" />
@@ -161,27 +166,35 @@
     <ClInclude Include="Box.h" />
     <ClInclude Include="Button.h" />
     <ClInclude Include="Drawable.h" />
+    <ClInclude Include="GameObject.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="Image.h" />
+    <ClInclude Include="mainHead.h" />
     <ClInclude Include="MenuScene.h" />
     <ClInclude Include="MouseInput.h" />
+    <ClInclude Include="Npc.h" />
     <ClInclude Include="OptionScene.h" />
+    <ClInclude Include="Player.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneManager.h" />
+    <ClInclude Include="Updatable.h" />
+    <ClInclude Include="Vector2.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="atlas\character_0.bmp" />
+    <Image Include="atlas\character_1.bmp" />
     <Image Include="image\GameBackground.bmp" />
+    <Image Include="image\MenuBackground.bmp" />
     <Image Include="image\menu_continue.bmp" />
     <Image Include="image\menu_option.bmp" />
     <Image Include="image\menu_quit.bmp" />
     <Image Include="image\menu_start.bmp" />
     <Image Include="image\OptionBackground.bmp" />
-    <Image Include="MenuBackground.bmp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

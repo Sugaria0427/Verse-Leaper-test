@@ -8,10 +8,12 @@ public:
     Image(SDL_Renderer* SDL_renderer, const char* filePath);
     ~Image() {
         SDL_DestroyTexture(imgTexture);
+        SDL_FreeSurface(this->imgSurf);
     }
-    SDL_Texture* getImgTextrue() { return imgTexture; }
+    SDL_Texture* getImgTexture() { return imgTexture; }
 private:
     SDL_Texture* imgTexture;
+    SDL_Surface* imgSurf;
 };
 
 

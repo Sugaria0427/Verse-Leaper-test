@@ -8,13 +8,15 @@ int main() {
     
     MouseInput msInput = { NULL, NULL };    // 初始化鼠标坐标
     
+    camera = new Camera();  // 初始化摄像机
+
     SDL_Event event;
     Uint64 start, end;
     int delay;
     int delta = 0;
     // 游戏主体
     while (running) {
-          start = SDL_GetTicks64();
+        start = SDL_GetTicks64();
         // 获取并处理状态
         sceneManager->handleState(msInput);
         // 获取并处理事件
@@ -88,13 +90,14 @@ static bool init() {
         // 游戏场景
         {
             // 赋值图集对象
+            atlasCharacter_idle = new Atlas(SDL_renderer, "atlas\\character_idle_%d.bmp", 1);
             atlasCharacter_right = new Atlas(SDL_renderer, "atlas\\character_%d.bmp", 5);
             atlasCharacter_left = new Atlas(SDL_renderer, "atlas\\character_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
             atlasNpc = new Atlas(SDL_renderer, "atlas\\npc_%d.bmp", 2);
         }
         {
             // 按钮
-            std::vector<Button*> gameButtonVec = {};    
+            std::vector<Button*> gameButtonVec = {};
             // 角色
             std::vector<GameObject*> gameObjVec = {
                 new Player(new Animation(atlasCharacter_right, atlasCharacter_left,100), new Box(200, 0, 110, 230)),

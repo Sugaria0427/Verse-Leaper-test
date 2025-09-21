@@ -1,26 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="源文件">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
-    <Filter Include="头文件">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
     <Filter Include="资源文件">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
-    <Filter Include="头文件\Scene">
-      <UniqueIdentifier>{0904ef1e-25e4-4b1f-b3ed-c688cf16764c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="源文件\Scene">
-      <UniqueIdentifier>{29ecbf3f-e610-49e3-b8e6-cbb9d2bff075}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\base">
-      <UniqueIdentifier>{dde68976-7966-4d37-803a-65aa319ecc09}</UniqueIdentifier>
     </Filter>
     <Filter Include="资源文件\background">
       <UniqueIdentifier>{b8493523-32fd-4fe4-95a3-1ff8fd49c472}</UniqueIdentifier>
@@ -28,79 +11,150 @@
     <Filter Include="资源文件\button">
       <UniqueIdentifier>{b394ebe4-6bf3-49c1-acf0-a46d3288df62}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Scene">
+      <UniqueIdentifier>{f5661da8-0af0-4223-a73c-9beb57e4dc7d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="base">
+      <UniqueIdentifier>{47ffc0d3-96dd-45f1-9951-ba0df92afbd9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="gameObject">
+      <UniqueIdentifier>{b508f0fd-1720-405f-b1b2-c7170b4e0a1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="base\interface">
+      <UniqueIdentifier>{df5c38f4-745c-4c28-b944-3fcdc8571017}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="renderer">
+      <UniqueIdentifier>{92fbc7af-d0e4-4c1e-8e08-b363a7a13f3f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="base\image">
+      <UniqueIdentifier>{072831d5-9b53-49e7-8c13-0103a12393b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="base\box">
+      <UniqueIdentifier>{ff9ebc62-650c-4644-9e6c-e4f4df253c07}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main">
+      <UniqueIdentifier>{faaeaf21-ed3c-48e0-8f73-a5a7576610e6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="SceneManager.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="Scene.cpp">
-      <Filter>源文件\Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="MenuScene.cpp">
-      <Filter>源文件\Scene</Filter>
+    <ClCompile Include="Renderer.cpp">
+      <Filter>renderer</Filter>
     </ClCompile>
     <ClCompile Include="GameScene.cpp">
-      <Filter>源文件\Scene</Filter>
+      <Filter>Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Drawable.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="Box.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="Button.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="Image.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="Renderer.cpp">
-      <Filter>源文件</Filter>
+    <ClCompile Include="MenuScene.cpp">
+      <Filter>Scene</Filter>
     </ClCompile>
     <ClCompile Include="OptionScene.cpp">
-      <Filter>源文件\Scene</Filter>
+      <Filter>Scene</Filter>
     </ClCompile>
+    <ClCompile Include="Scene.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneManager.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Vector2.cpp">
+      <Filter>base</Filter>
+    </ClCompile>
+    <ClCompile Include="Npc.cpp">
+      <Filter>gameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>gameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject.cpp">
+      <Filter>gameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Drawable.cpp">
+      <Filter>base\interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Updatable.cpp">
+      <Filter>base\interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Animation.cpp">
+      <Filter>base\image</Filter>
+    </ClCompile>
+    <ClCompile Include="Atlas.cpp">
+      <Filter>base\image</Filter>
+    </ClCompile>
+    <ClCompile Include="Image.cpp">
+      <Filter>base\image</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>base\box</Filter>
+    </ClCompile>
+    <ClCompile Include="Box.cpp">
+      <Filter>base\box</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>main</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Renderer.h">
+      <Filter>renderer</Filter>
+    </ClInclude>
     <ClInclude Include="GameScene.h">
-      <Filter>头文件\Scene</Filter>
+      <Filter>Scene</Filter>
     </ClInclude>
     <ClInclude Include="MenuScene.h">
-      <Filter>头文件\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="SceneManager.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="Renderer.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="Image.h">
-      <Filter>头文件\base</Filter>
-    </ClInclude>
-    <ClInclude Include="Drawable.h">
-      <Filter>头文件\base</Filter>
-    </ClInclude>
-    <ClInclude Include="resource.h">
-      <Filter>头文件\base</Filter>
-    </ClInclude>
-    <ClInclude Include="Box.h">
-      <Filter>头文件\base</Filter>
-    </ClInclude>
-    <ClInclude Include="Button.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="MouseInput.h">
-      <Filter>头文件\base</Filter>
-    </ClInclude>
-    <ClInclude Include="Scene.h">
-      <Filter>头文件\Scene</Filter>
+      <Filter>Scene</Filter>
     </ClInclude>
     <ClInclude Include="OptionScene.h">
-      <Filter>头文件\Scene</Filter>
+      <Filter>Scene</Filter>
     </ClInclude>
+    <ClInclude Include="Scene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneManager.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="MouseInput.h">
+      <Filter>base</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>资源文件</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject.h">
+      <Filter>gameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Npc.h">
+      <Filter>gameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>gameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Vector2.h">
+      <Filter>base</Filter>
+    </ClInclude>
+    <ClInclude Include="Drawable.h">
+      <Filter>base\interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Updatable.h">
+      <Filter>base\interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Animation.h">
+      <Filter>base\image</Filter>
+    </ClInclude>
+    <ClInclude Include="Atlas.h">
+      <Filter>base\image</Filter>
+    </ClInclude>
+    <ClInclude Include="Image.h">
+      <Filter>base\image</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>base\box</Filter>
+    </ClInclude>
+    <ClInclude Include="Box.h">
+      <Filter>base\box</Filter>
+    </ClInclude>
+    <ClInclude Include="mainHead.h">
+      <Filter>main</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">
@@ -109,9 +163,6 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="image\GameBackground.bmp">
-      <Filter>资源文件\background</Filter>
-    </Image>
-    <Image Include="MenuBackground.bmp">
       <Filter>资源文件\background</Filter>
     </Image>
     <Image Include="image\menu_continue.bmp">
@@ -127,6 +178,15 @@
       <Filter>资源文件\button</Filter>
     </Image>
     <Image Include="image\OptionBackground.bmp">
+      <Filter>资源文件</Filter>
+    </Image>
+    <Image Include="atlas\character_0.bmp">
+      <Filter>资源文件</Filter>
+    </Image>
+    <Image Include="atlas\character_1.bmp">
+      <Filter>资源文件</Filter>
+    </Image>
+    <Image Include="image\MenuBackground.bmp">
       <Filter>资源文件</Filter>
     </Image>
   </ItemGroup>

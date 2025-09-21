@@ -1,8 +1,6 @@
 #include "Scene.h"
 
-//void Scene::onEnter(){}
-
-//void Scene::onExit() {}
+extern Camera* camera;
 
 void Scene::draw(SDL_Renderer* SDL_renderer) {
     drawBackground(SDL_renderer);
@@ -10,7 +8,7 @@ void Scene::draw(SDL_Renderer* SDL_renderer) {
 }
 
 void Scene::drawBackground(SDL_Renderer* SDL_renderer) {
-    if (0 == SDL_RenderCopy(SDL_renderer, this->getBackgroundImage()->getImgTexture(), NULL, NULL)) {
+    if (0 == SDL_RenderCopy(SDL_renderer, this->getBackgroundImage()->getImgTexture(), camera->getRect(), NULL)) {
         // 创建成功
     }
     else {

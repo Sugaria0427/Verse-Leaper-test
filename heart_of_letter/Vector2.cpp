@@ -1,18 +1,18 @@
 #include "Vector2.h"
 
-Vector2 Vector2::getUnitVec2() const
+Vector2 Vector2::getUnit() const
 {
-    if (0 == x && 0 == y) {
+    if (0 == x_ && 0 == y_) {
         return Vector2(0, 0);
     }
     else {
-        return Vector2(x / sqrt(x * x + y * y), y / sqrt(x * x + y * y));;
+        return Vector2(x_ / getLength(), y_ / getLength());;
     }
 }
 
 void Vector2::setUnit()
 {
-    Vector2 unit = getUnitVec2();
-    x = unit.x;
-    y = unit.y;
+    Vector2 unit = getUnit();
+    x_ = unit.x_;
+    y_ = unit.y_;
 }

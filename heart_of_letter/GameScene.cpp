@@ -29,7 +29,7 @@ void GameScene::handleState(MouseInput& msInput)
     const Uint8* kbState = SDL_GetKeyboardState(NULL);
     // ÏÂ×¹
     for (GameObject* obj : gameObjVec) {
-        if (obj->getBoxY() >= HEIGHT - 230 && obj->getSpeed().getY() >= 0) {
+        if ((obj->getBoxY() >= HEIGHT - 230) && (obj->getSpeed().getY() >= 0)) {
             obj->setSpeedY(0);
             obj->setBoxY(HEIGHT - 230);
         }

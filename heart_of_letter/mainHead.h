@@ -2,6 +2,7 @@
 #include<SDL.h>
 #include<iostream>
 #include<vector>
+
 #include"Renderer.h"
 #include"SceneManager.h"
 #include"MenuScene.h"
@@ -12,6 +13,7 @@
 #include"Atlas.h"
 #include"Player.h"
 #include"Npc.h"
+#include"Camera.h"
 #undef main
 
 #define WIDTH 1280
@@ -27,6 +29,9 @@ Scene* menuScene;
 Scene* gameScene;
 Scene* optionScene;
 bool running = true;
+Camera* camera;
+
+Atlas* atlasCharacter_idle;
 Atlas* atlasCharacter_right;
 Atlas* atlasCharacter_left;
 Atlas* atlasNpc;

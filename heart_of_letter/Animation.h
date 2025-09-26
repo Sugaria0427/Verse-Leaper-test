@@ -4,11 +4,11 @@
 class Animation {
 public:
     Animation(Atlas* atlas, int interval_ms) 
-        : atlas(atlas), atlasRight(atlas), atlasLeft(atlas), interval_ms(interval_ms), timer(0), idxFrame(0) {
+        : atlas(atlas), atlasRight(atlas), atlasLeft(atlas), atlasIdle(atlas), interval_ms(interval_ms), timer(0), idxFrame(0) {
     }
-    Animation(Atlas* atlasRight, Atlas* atlasLeft, int interval_ms) 
-        : atlasRight(atlasRight), atlasLeft(atlasLeft), interval_ms(interval_ms), timer(0), idxFrame(0) {
-        atlas = atlasRight;
+    Animation(Atlas* atlasRight, Atlas* atlasLeft, Atlas* atlasIdle, int interval_ms)
+        : atlasRight(atlasRight), atlasLeft(atlasLeft), atlasIdle(atlasIdle), interval_ms(interval_ms), timer(0), idxFrame(0) {
+        setIdle();
     }
     // getters & setters
     int getSize() const { return atlas->getSize(); }
@@ -20,15 +20,20 @@ public:
         if (atlas == atlasLeft) {
             atlas = atlasRight;
         }
-        else {
+        else if(atlas == atlasRight) {
             atlas = atlasLeft;
         }
     }
     void updateIdxFrame(int delta);
+    void setIdle() { atlas = atlasIdle; }
+    void setRight() { atlas = atlasRight; }
+    void setLeft() { atlas = atlasLeft; }
+
 private:
     Atlas* atlas;
     Atlas* atlasRight;
     Atlas* atlasLeft;
+    Atlas* atlasIdle;
     int timer = 0;
     int idxFrame = 0;
     int interval_ms = 0;

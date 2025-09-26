@@ -90,8 +90,9 @@ static bool init() {
         // 游戏场景
         {
             // 赋值图集对象
-            atlasCharacter_right = new Atlas(SDL_renderer, "atlas\\player_run_%d.bmp", 5);
-            atlasCharacter_left = new Atlas(SDL_renderer, "atlas\\player_run_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
+            atlasCharacter_right = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5);
+            atlasCharacter_left = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
+            atlasCharacter_idle= new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 2);
             atlasNpc = new Atlas(SDL_renderer, "atlas\\SuShi_%d.bmp", 2);
         }
         {
@@ -99,8 +100,8 @@ static bool init() {
             std::vector<Button*> gameButtonVec = {};
             // 角色
             std::vector<GameObject*> gameObjVec = {
-                new Player(new Animation(atlasCharacter_right, atlasCharacter_left,100), new Box(200, 0, 220, 460)),
-                new Npc(new Animation(atlasNpc,300), new Box(500, 0, 230, 230))
+                new Player(new Animation(atlasCharacter_right, atlasCharacter_left, atlasCharacter_idle,100), new Box(200, 0, 220, 460),5),
+                //new Npc(new Animation(atlasNpc,300), new Box(500, 0, 230, 230))
             };
             gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec, gameObjVec);
         }

@@ -46,15 +46,12 @@ void GameScene::handleState(MouseInput& msInput)
         this->gameObjVec[0]->setSpeedX(0);
         if (kbState[SDL_SCANCODE_A]) {
             this->gameObjVec[0]->addSpeed(-1, 0);   // 向左移动
-            this->gameObjVec[0]->animationFlip();
-            if (this->gameObjVec[0]->isAnimationFlip()) {}
-            else { this->gameObjVec[0]->animationFlip(); }
         }
         if (kbState[SDL_SCANCODE_D]) {
             this->gameObjVec[0]->addSpeed(1, 0);    // 向右移动
-            if (!(this->gameObjVec[0]->isAnimationFlip())) {}
-            else { this->gameObjVec[0]->animationFlip(); }
         }
+
+     
         // 摄像机移动
         camera->setSpeed(Vector2(0, 0));
         if (kbState[SDL_SCANCODE_RIGHT]) {
@@ -70,7 +67,8 @@ void GameScene::handleState(MouseInput& msInput)
             camera->addSpeed(Vector2(0, 1));
         }
         camera->setSpeed(camera->getSpeed().getUnit());
-
+        
+        
     }
 }
 
@@ -81,6 +79,15 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
 }
 
 void GameScene::update(int delta) {
+    if (gameObjVec[0]->getSpeed().getX() == 0) {
+        gameObjVec[0]->setAnimationIdle();
+    }
+    else if (gameObjVec[0]->getSpeed().getX() < 0) {
+        gameObjVec[0]->setAnimationLeft();
+    }
+    else if (gameObjVec[0]->getSpeed().getX() > 0) {
+        gameObjVec[0]->setAnimationRight();
+    }
     for (GameObject* obj : gameObjVec) {
         obj->update(delta);
     }

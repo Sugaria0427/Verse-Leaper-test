@@ -2,6 +2,7 @@
 
 extern SceneManager* sceneManager;
 extern SDL_Renderer* SDL_renderer;
+extern Camera* camera;
 #define HEIGHT 720
 
 void GameScene::handleEvent(SDL_Event& event)
@@ -17,7 +18,9 @@ void GameScene::handleEvent(SDL_Event& event)
         break;
     case SDL_KEYDOWN:
         if (event.key.keysym.scancode == SDL_SCANCODE_SPACE && this->gameObjVec[0]->getSpeed().getY() == 0) {
-            this->gameObjVec[0]->addSpeed(0, -20);
+            if (event.key.repeat == 0) {
+                this->gameObjVec[0]->addSpeed(0, -20);
+            }
         }
     }
 }
@@ -39,6 +42,7 @@ void GameScene::handleState(MouseInput& msInput)
     }
     // 处理状态
     {
+        // 主角移动
         this->gameObjVec[0]->setSpeedX(0);
         if (kbState[SDL_SCANCODE_A]) {
             this->gameObjVec[0]->addSpeed(-1, 0);   // 向左移动
@@ -51,6 +55,22 @@ void GameScene::handleState(MouseInput& msInput)
             if (!(this->gameObjVec[0]->isAnimationFlip())) {}
             else { this->gameObjVec[0]->animationFlip(); }
         }
+        // 摄像机移动
+        camera->setSpeed(Vector2(0, 0));
+        if (kbState[SDL_SCANCODE_RIGHT]) {
+            camera->addSpeed(Vector2(1, 0));
+        }
+        if (kbState[SDL_SCANCODE_LEFT]) {
+            camera->addSpeed(Vector2(-1, 0));
+        }
+        if (kbState[SDL_SCANCODE_UP]) {
+            camera->addSpeed(Vector2(0, -1));
+        }
+        if (kbState[SDL_SCANCODE_DOWN]) {
+            camera->addSpeed(Vector2(0, 1));
+        }
+        camera->setSpeed(camera->getSpeed().getUnit());
+
     }
 }
 
@@ -64,6 +84,8 @@ void GameScene::update(int delta) {
     for (GameObject* obj : gameObjVec) {
         obj->update(delta);
     }
+    camera->setX(gameObjVec[0]->getBoxX());
+    camera->setY(gameObjVec[0]->getBoxY());
 }
 
 void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)
@@ -71,4 +93,10 @@ void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)
     for (GameObject* GameObj : this->gameObjVec) {
         GameObj->draw(SDL_renderer);
     }
+}
+
+void GameScene::drawBackground(SDL_Renderer* SDL_renderer) {
+    SDL_Rect* rect = camera->getRect();
+    SDL_RenderCopy(SDL_renderer, this->backgroundImage->getImgTexture(), rect, NULL);
+    delete rect;
 }

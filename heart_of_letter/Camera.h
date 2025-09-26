@@ -16,6 +16,8 @@ public:
     void setX(double x) { x_ = x; }
     double getY() const { return y_; }
     void setY(double y) { y_ = y; }
+    double getWidth() { return width_; }
+    double getHeight() { return height_; }
 
     void addSpeed(Vector2 vec) { speed_ += vec; }
     

@@ -1,5 +1,7 @@
 #include "Button.h"
 
+extern Camera* camera;
+
 void Button::draw(SDL_Renderer* SDL_renderer) {
     if (isHover) {  //»æÖÆhover×´Ì¬ÏÂ°´Å¥
         SDL_Texture* buttonTexture = buttonImage->getImgTexture();
@@ -19,7 +21,7 @@ void Button::draw(SDL_Renderer* SDL_renderer) {
 
 bool Button::isMouseOn(MouseInput& msInput)
 {
-    SDL_Point mousePoint = { msInput.mouseX, msInput.mouseY };
+    SDL_Point mousePoint = { msInput.mouseX, msInput.mouseY};
 
     SDL_Rect buttonRect = *getSDLrect();
     isHover = SDL_PointInRect(&mousePoint, &buttonRect);

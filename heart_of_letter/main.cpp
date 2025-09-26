@@ -1,14 +1,14 @@
 #include"mainHead.h"
 
 int main() {
-    // 初始化
-    if (!init()) {
-        return -1;
-    }
     
     MouseInput msInput = { NULL, NULL };    // 初始化鼠标坐标
     
     camera = new Camera();  // 初始化摄像机
+    // 初始化
+    if (!init()) {
+        return -1;
+    }
 
     SDL_Event event;
     Uint64 start, end;
@@ -64,7 +64,7 @@ static bool init() {
         return false;
     }
     // 创建窗口
-    win = SDL_CreateWindow("heart of letter", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, WIDTH, HEIGHT, 0);
+    win = SDL_CreateWindow("heart of letter", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, camera->getWidth(), camera->getHeight(), 0);
     if (NULL == win) {
         SDL_Log("CreateWindow failed: %s", SDL_GetError());
         return false;
@@ -90,17 +90,16 @@ static bool init() {
         // 游戏场景
         {
             // 赋值图集对象
-            atlasCharacter_idle = new Atlas(SDL_renderer, "atlas\\character_idle_%d.bmp", 1);
-            atlasCharacter_right = new Atlas(SDL_renderer, "atlas\\character_%d.bmp", 5);
-            atlasCharacter_left = new Atlas(SDL_renderer, "atlas\\character_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
-            atlasNpc = new Atlas(SDL_renderer, "atlas\\npc_%d.bmp", 2);
+            atlasCharacter_right = new Atlas(SDL_renderer, "atlas\\player_run_%d.bmp", 5);
+            atlasCharacter_left = new Atlas(SDL_renderer, "atlas\\player_run_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
+            atlasNpc = new Atlas(SDL_renderer, "atlas\\SuShi_%d.bmp", 2);
         }
         {
             // 按钮
             std::vector<Button*> gameButtonVec = {};
             // 角色
             std::vector<GameObject*> gameObjVec = {
-                new Player(new Animation(atlasCharacter_right, atlasCharacter_left,100), new Box(200, 0, 110, 230)),
+                new Player(new Animation(atlasCharacter_right, atlasCharacter_left,100), new Box(200, 0, 220, 460)),
                 new Npc(new Animation(atlasNpc,300), new Box(500, 0, 230, 230))
             };
             gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec, gameObjVec);

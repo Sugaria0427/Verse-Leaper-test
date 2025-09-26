@@ -38,23 +38,7 @@ void MenuScene::handleState(MouseInput& msInput)
     const Uint8* kbState = SDL_GetKeyboardState(NULL);
     // ´¦Àí×´Ì¬
     Button::updateButtonHover(msInput, buttonVec);
-    camera->setSpeed(Vector2(0, 0));
-    if (kbState[SDL_SCANCODE_RIGHT]) {
-        camera->addSpeed(Vector2(1, 0));
-    }
-    if (kbState[SDL_SCANCODE_LEFT]) {
-        camera->addSpeed(Vector2(-1, 0));
-    }
-    if (kbState[SDL_SCANCODE_UP]) {
-        camera->addSpeed(Vector2(0, -1));
-    }
-    if (kbState[SDL_SCANCODE_DOWN]) {
-        camera->addSpeed(Vector2(0, 1));
-    }
-    camera->setSpeed(camera->getSpeed().getUnit());
 }
 
 void MenuScene::update(int delta) {
-    camera->setX(camera->getX() + camera->getSpeed().getX() * 5);
-    camera->setY(camera->getY() + camera->getSpeed().getY() * 5);
 }

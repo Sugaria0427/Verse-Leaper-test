@@ -8,13 +8,7 @@ void Scene::draw(SDL_Renderer* SDL_renderer) {
 }
 
 void Scene::drawBackground(SDL_Renderer* SDL_renderer) {
-    if (0 == SDL_RenderCopy(SDL_renderer, this->getBackgroundImage()->getImgTexture(), camera->getRect(), NULL)) {
-        // 创建成功
-    }
-    else {
-        // 创建失败
-        SDL_Log("SDL_RenderCopy failed: %s", SDL_GetError());
-    }
+    SDL_RenderCopy(SDL_renderer, this->getBackgroundImage()->getImgTexture(), NULL, NULL);
 }
 
 void Scene::drawButtonVec(SDL_Renderer* SDL_renderer)

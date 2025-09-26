@@ -5,6 +5,7 @@
 #include"Drawable.h"
 #include"Image.h"
 #include"MouseInput.h"
+#include"Camera.h"
 
 class Button :
     public Box, public Drawable

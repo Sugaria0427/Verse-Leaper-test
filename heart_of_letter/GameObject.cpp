@@ -1,8 +1,12 @@
 #include "GameObject.h"
 
+extern Camera* camera;
+
 void GameObject::draw(SDL_Renderer* SDL_renderer) {
     SDL_Texture* texture = animation->getFrameTex();
     SDL_Rect *rect = box->getSDLrect();
+    rect->x -= camera->getX();
+    rect->y -= camera->getY();
     SDL_RendererFlip flip = animation->getAtlas()->getFlip();
     SDL_RenderCopyEx(SDL_renderer,texture,NULL,rect,0,NULL,flip );
 }

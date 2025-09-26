@@ -17,5 +17,6 @@ public:
 private:
     std::vector<GameObject*> gameObjVec;
     void drawGameObj(SDL_Renderer* SDL_renderer);
+    void drawBackground(SDL_Renderer* SDL_renderer) override;
 };
 

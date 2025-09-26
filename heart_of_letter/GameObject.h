@@ -4,6 +4,7 @@
 #include"Animation.h"
 #include"Box.h"
 #include"Vector2.h"
+#include"Camera.h"
 class GameObject :
     public Drawable, public Updatable
 {

@@ -6,9 +6,10 @@ extern Camera* camera;
 #define HEIGHT 720
 
 extern class Atlas;
-extern Atlas* atlasPlayerIdle;
-extern Atlas* atlasPlayerRight;
-extern Atlas* atlasPlayerLeft;
+extern Atlas* atlasPlayerIdleRight;
+extern Atlas* atlasPlayerIdleLeft;
+extern Atlas* atlasPlayerRunRight;
+extern Atlas* atlasPlayerRunLeft;
 
 void GameScene::handleEvent(SDL_Event& event)
 {
@@ -35,16 +36,7 @@ void GameScene::handleState(MouseInput& msInput)
     // 获取状态
     SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
     const Uint8* kbState = SDL_GetKeyboardState(NULL);
-    // 下坠
-    for (GameObject* obj : gameObjVec) {
-        if ((obj->getBoxY() >= HEIGHT - 230) && (obj->getSpeed().getY() >= 0)) {
-            obj->setSpeedY(0);
-            obj->setBoxY(HEIGHT - 230);
-        }
-        else {
-            obj->setSpeedY(obj->getSpeed().getY() + obj->getGravity().getY());  // 累加速度
-        }
-    }
+    
     // 处理状态
     {
         // 主角移动
@@ -55,7 +47,6 @@ void GameScene::handleState(MouseInput& msInput)
         if (kbState[SDL_SCANCODE_D]) {
             this->gameObjVec[0]->addSpeed(1, 0);    // 向右移动
         }
-
      
         // 摄像机移动
         camera->setSpeed(Vector2(0, 0));
@@ -73,7 +64,6 @@ void GameScene::handleState(MouseInput& msInput)
         }
         camera->setSpeed(camera->getSpeed().getUnit());
         
-        
     }
 }
 
@@ -84,18 +74,38 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
 }
 
 void GameScene::update(int delta) {
+    // 根据不同移动方向切换不同图集
+    static bool isIdleRight = true;
     if (gameObjVec[0]->getSpeed().getX() == 0) {
-        gameObjVec[0]->setAnimationAtlas(atlasPlayerIdle);
+        if (isIdleRight) {
+            gameObjVec[0]->setAnimationAtlas(atlasPlayerIdleRight);
+        }
+        else {
+            gameObjVec[0]->setAnimationAtlas(atlasPlayerIdleLeft);
+        }
     }
     else if (gameObjVec[0]->getSpeed().getX() < 0) {
-        gameObjVec[0]->setAnimationAtlas(atlasPlayerLeft);
+        isIdleRight = false;
+        gameObjVec[0]->setAnimationAtlas(atlasPlayerRunLeft);
     }
     else if (gameObjVec[0]->getSpeed().getX() > 0) {
-        gameObjVec[0]->setAnimationAtlas(atlasPlayerRight);
+        isIdleRight = true;
+        gameObjVec[0]->setAnimationAtlas(atlasPlayerRunRight);
     }
+    // 更新游戏对象
     for (GameObject* obj : gameObjVec) {
+        // 下坠
+        if ((obj->getBoxY() >= HEIGHT - 230) && (obj->getSpeed().getY() >= 0)) {
+            obj->setSpeedY(0);
+            obj->setBoxY(HEIGHT - 230);
+        }
+        else {
+            obj->setSpeedY(obj->getSpeed().getY() + obj->getGravity().getY());  // 累加速度
+        }
+        // 更新位置坐标与动画
         obj->update(delta);
     }
+    // 更新摄像机位置坐标
     camera->setX(gameObjVec[0]->getBoxX());
     camera->setY(gameObjVec[0]->getBoxY());
 }

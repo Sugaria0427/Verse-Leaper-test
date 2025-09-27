@@ -15,6 +15,7 @@ public:
     // getters&setters
     Vector2 getSpeed() const { return speed; }
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
+    void setSpeed(Vector2 &vec2) { speed = vec2; }
     void setSpeedX(double x) { speed.setX(x); }
     void setSpeedY(double y) { speed.setY(y); }
     void setSpeedUnit();

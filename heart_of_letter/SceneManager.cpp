@@ -16,7 +16,9 @@ void SceneManager::switchTo(SceneType sceneType)
         currentScene = menuScene;
         break;
     case SceneType::Game:
+        currentScene->onExit();
         currentScene = gameScene;
+        currentScene->onEnter();
         break;
     case SceneType::Option:
         currentScene = optionScene;

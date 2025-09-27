@@ -25,8 +25,8 @@ public:
     // setters & getters
     Image* getBackgroundImage() { return backgroundImage; }
 
-    void onEnter();
-    void onExit();
+    virtual void onEnter() {}
+    virtual void onExit() {}
     void draw(SDL_Renderer* SDL_renderer) override;
     void update(int delta) override {}
     virtual void handleEvent(SDL_Event &event) = 0;

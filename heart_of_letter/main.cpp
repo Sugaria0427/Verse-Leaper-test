@@ -98,10 +98,7 @@ static bool init() {
             // 按钮
             std::vector<Button*> gameButtonVec = {};
             // 角色
-            std::vector<GameObject*> gameObjVec = {
-                //new Player(new Animation(atlasPlayerIdleRight,100), new Box(200, 0, 220, 460), 5),
-                //new Npc(new Animation(atlasNpc,300), new Box(500, 0, 230, 230))
-            };
+            std::vector<GameObject*> gameObjVec = {};               
             gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec, gameObjVec);
         }
         // 选项场景

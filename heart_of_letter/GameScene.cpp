@@ -110,6 +110,20 @@ void GameScene::update(int delta) {
     camera->setY(gameObjVec[0]->getBoxY());
 }
 
+void GameScene::onEnter(){
+     this->gameObjVec = {
+        new Player(new Animation(atlasPlayerIdle,100), new Box(200, 0, 220, 460), 5)
+        //new Npc(new Animation(atlasNpc,300), new Box(500, 0, 230, 230))
+     };
+}
+
+void GameScene::onExit() {
+    for (GameObject* GameObj : this->gameObjVec) {
+        delete GameObj;
+    }
+    this->gameObjVec.clear();
+}
+
 void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)
 {
     for (GameObject* GameObj : this->gameObjVec) {

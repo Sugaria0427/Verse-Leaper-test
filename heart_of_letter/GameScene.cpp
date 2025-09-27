@@ -5,6 +5,11 @@ extern SDL_Renderer* SDL_renderer;
 extern Camera* camera;
 #define HEIGHT 720
 
+extern class Atlas;
+extern Atlas* atlasPlayerIdle;
+extern Atlas* atlasPlayerRight;
+extern Atlas* atlasPlayerLeft;
+
 void GameScene::handleEvent(SDL_Event& event)
 {
     switch (event.type) {
@@ -80,13 +85,13 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
 
 void GameScene::update(int delta) {
     if (gameObjVec[0]->getSpeed().getX() == 0) {
-        gameObjVec[0]->setAnimationIdle();
+        gameObjVec[0]->setAnimationAtlas(atlasPlayerIdle);
     }
     else if (gameObjVec[0]->getSpeed().getX() < 0) {
-        gameObjVec[0]->setAnimationLeft();
+        gameObjVec[0]->setAnimationAtlas(atlasPlayerLeft);
     }
     else if (gameObjVec[0]->getSpeed().getX() > 0) {
-        gameObjVec[0]->setAnimationRight();
+        gameObjVec[0]->setAnimationAtlas(atlasPlayerRight);
     }
     for (GameObject* obj : gameObjVec) {
         obj->update(delta);

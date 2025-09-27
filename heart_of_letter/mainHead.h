@@ -31,9 +31,9 @@ Scene* optionScene;
 bool running = true;
 Camera* camera;
 
-Atlas* atlasCharacter_idle;
-Atlas* atlasCharacter_right;
-Atlas* atlasCharacter_left;
+Atlas* atlasPlayerIdle;
+Atlas* atlasPlayerRight;
+Atlas* atlasPlayerLeft;
 Atlas* atlasNpc;
 
 static bool init();

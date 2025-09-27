@@ -21,11 +21,6 @@ void GameObject::setSpeedUnit()
     this->speed.setUnit();
 }
 
-void GameObject::animationFlip()
-{
-    this->animation->flip();
-}
-
 void GameObject::updatePosition()
 {
     box->setX(box->getX() + this->speed.getX() * 8);

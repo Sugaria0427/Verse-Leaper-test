@@ -23,11 +23,7 @@ public:
     int getBoxX() { return box->getX(); }
     int getBoxY() { return box->getY(); }
     void setBoxY(int y) { box->setY(y); }
-    void animationFlip();
-    bool isAnimationFlip() { return animation->isFlip(); }
-    void setAnimationIdle() { animation->setIdle(); }
-    void setAnimationLeft() { animation->setLeft(); }
-    void setAnimationRight() { animation->setRight(); }
+    void setAnimationAtlas(Atlas* atlas) { this->animation->setAtlas(atlas); }
 
 private:
     Animation* animation;

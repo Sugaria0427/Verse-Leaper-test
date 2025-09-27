@@ -17,8 +17,6 @@ int main() {
     // 游戏主体
     while (running) {
         start = SDL_GetTicks64();
-        // 获取并处理状态
-        sceneManager->handleState(msInput);
         // 获取并处理事件
         while (SDL_PollEvent(&event)) {
             if (SDL_QUIT == event.type) {
@@ -92,7 +90,7 @@ static bool init() {
             // 赋值图集对象
             atlasCharacter_right = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5);
             atlasCharacter_left = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
-            atlasCharacter_idle= new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 2);
+            atlasCharacter_idle= new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 4);
             atlasNpc = new Atlas(SDL_renderer, "atlas\\SuShi_%d.bmp", 2);
         }
         {

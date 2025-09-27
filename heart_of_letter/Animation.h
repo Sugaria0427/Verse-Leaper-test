@@ -25,9 +25,27 @@ public:
         }
     }
     void updateIdxFrame(int delta);
-    void setIdle() { atlas = atlasIdle; }
-    void setRight() { atlas = atlasRight; }
-    void setLeft() { atlas = atlasLeft; }
+    void setIdle() {
+        if (atlas != atlasIdle) {
+            atlas = atlasIdle;
+            timer = 0;
+            idxFrame = 0;
+        }
+    }
+    void setRight() {
+        if (atlas != atlasRight) {
+            atlas = atlasRight;
+            timer = 0;
+            idxFrame = 0;
+        }
+    }
+    void setLeft() {
+        if (atlas != atlasLeft) {
+            atlas = atlasLeft;
+            timer = 0;
+            idxFrame = 0;
+        }
+    }
 
 private:
     Atlas* atlas;

@@ -6,8 +6,8 @@ class Player : public GameObject
 {
 public:
     // ctor & dtor
-    Player(Animation* _animation, Box* _playerBox, int initHP)
-        : GameObject(_animation, _playerBox), HP(initHP){
+    Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP)
+        : GameObject(_animation, _playerBox), HP(initHP), animationHitBox(animationHurtBox) {
         isExist = true;
         // 创建碰撞箱
         collisionBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
@@ -44,15 +44,38 @@ public:
                 }
             }
         );
+        //剑气碰撞箱
+        hitBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
+        this->hitBox->setLayerSrc(CollisionBox::Layer::HurtBox);
+        this->hitBox->setLayerDst(CollisionBox::Layer::Enemy);
+        hitBox->setOnCollide(
+            [this](CollisionBox* boxDst) {
+                std::cout << "剑气碰撞了Enemy" << std::endl;
+            }
+        );
+        this->hitBox->setCollidable(false);
+        // hit动画callback
+        animationHitBox->setCallback(
+            [this]() {
+                this->hitBox->setCollidable(false);
+            }
+        );
     }
     ~Player() {
         CollisionManager::instance()->deleteCollisionBox(collisionBox);
+        CollisionManager::instance()->deleteCollisionBox(hitBox);
     }
     void update(int delta) override;
     // 获取碰撞箱
     CollisionBox* getCollisionBox() {
         if (collisionBox) {
             return collisionBox;
+        }
+        return nullptr;
+    }
+    CollisionBox* getHitBox() {
+        if (hitBox) {
+            return hitBox;
         }
         return nullptr;
     }
@@ -63,9 +86,13 @@ public:
     //减生命值
     void decreaseHP(int _damage);
     void draw(SDL_Renderer* SDL_renderer) override;
+    Animation* getHitBoxAnimation() const {
+        return animationHitBox;
+    }
 private:
     int HP;
+    Animation* animationHitBox;
     CollisionBox* collisionBox = nullptr;
-    
+    CollisionBox* hitBox = nullptr;
 };
 

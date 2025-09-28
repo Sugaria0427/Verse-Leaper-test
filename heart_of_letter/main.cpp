@@ -107,6 +107,7 @@ static bool init() {
             atlasPlayerRunLeft = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
             atlasNpc = new Atlas(SDL_renderer, "atlas\\SuShi_%d.bmp", 2);
             atlasBlock = new Atlas(SDL_renderer, "atlas\\block_%d.bmp", 1);
+            atlasHurtBox = new Atlas(SDL_renderer, "atlas\\hurtBox_%d.bmp", 3);
         }
         {
             // °´Å¥

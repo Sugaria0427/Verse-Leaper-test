@@ -37,6 +37,7 @@ Atlas* atlasPlayerRunRight;
 Atlas* atlasPlayerRunLeft;
 Atlas* atlasNpc;
 Atlas* atlasBlock;
+Atlas* atlasHurtBox;
 
 Mix_Music* music_gameBgm = nullptr; 
 Mix_Music* music_menuBgm = nullptr;

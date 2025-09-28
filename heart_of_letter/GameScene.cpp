@@ -10,6 +10,7 @@ extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;
 extern Atlas* atlasPlayerRunLeft;
+extern Atlas* atlasNpc;
 
 void GameScene::handleEvent(SDL_Event& event)
 {
@@ -40,30 +41,32 @@ void GameScene::handleState(MouseInput& msInput)
     // 处理状态
     {
         // 主角移动
-        this->gameObjVec[0]->setSpeedX(0);
-        if (kbState[SDL_SCANCODE_A]) {
-            this->gameObjVec[0]->addSpeed(-1, 0);   // 向左移动
+        {
+            this->gameObjVec[0]->setSpeedX(0);
+            if (kbState[SDL_SCANCODE_A]) {
+                this->gameObjVec[0]->addSpeed(-1, 0);   // 向左移动
+            }
+            if (kbState[SDL_SCANCODE_D]) {
+                this->gameObjVec[0]->addSpeed(1, 0);    // 向右移动
+            }
         }
-        if (kbState[SDL_SCANCODE_D]) {
-            this->gameObjVec[0]->addSpeed(1, 0);    // 向右移动
-        }
-     
         // 摄像机移动
-        camera->setSpeed(Vector2(0, 0));
-        if (kbState[SDL_SCANCODE_RIGHT]) {
-            camera->addSpeed(Vector2(1, 0));
+        {
+            camera->setSpeed(Vector2(0, 0));
+            if (kbState[SDL_SCANCODE_RIGHT]) {
+                camera->addSpeed(Vector2(1, 0));
+            }
+            if (kbState[SDL_SCANCODE_LEFT]) {
+                camera->addSpeed(Vector2(-1, 0));
+            }
+            if (kbState[SDL_SCANCODE_UP]) {
+                camera->addSpeed(Vector2(0, -1));
+            }
+            if (kbState[SDL_SCANCODE_DOWN]) {
+                camera->addSpeed(Vector2(0, 1));
+            }
+            camera->setSpeed(camera->getSpeed().getUnit());
         }
-        if (kbState[SDL_SCANCODE_LEFT]) {
-            camera->addSpeed(Vector2(-1, 0));
-        }
-        if (kbState[SDL_SCANCODE_UP]) {
-            camera->addSpeed(Vector2(0, -1));
-        }
-        if (kbState[SDL_SCANCODE_DOWN]) {
-            camera->addSpeed(Vector2(0, 1));
-        }
-        camera->setSpeed(camera->getSpeed().getUnit());
-        
     }
 }
 
@@ -71,6 +74,8 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
     drawBackground(SDL_renderer);
     drawButtonVec(SDL_renderer);
     drawGameObj(SDL_renderer);
+
+    CollisionManager::instance()->onDebugDraw(SDL_renderer);
 }
 
 void GameScene::update(int delta) {
@@ -92,6 +97,7 @@ void GameScene::update(int delta) {
         isIdleRight = true;
         gameObjVec[0]->setAnimationAtlas(atlasPlayerRunRight);
     }
+
     // 更新游戏对象
     for (GameObject* obj : gameObjVec) {
         // 下坠
@@ -102,19 +108,29 @@ void GameScene::update(int delta) {
         else {
             obj->setSpeedY(obj->getSpeed().getY() + obj->getGravity().getY());  // 累加速度
         }
+
         // 更新位置坐标与动画
         obj->update(delta);
+
+        // 碰撞箱移动
+        obj->getCollisionBox()->setX(obj->getBoxX());
+        obj->getCollisionBox()->setY(obj->getBoxY());
+        obj->getCollisionBox()->setWidth(obj->getBoxWidth());
+        obj->getCollisionBox()->setHeight(obj->getBoxHeight());
     }
+
     // 更新摄像机位置坐标
     camera->setX(gameObjVec[0]->getBoxX());
     camera->setY(gameObjVec[0]->getBoxY());
+
+    CollisionManager::instance()->updateCollision();
 }
 
 void GameScene::onEnter(){
-     this->gameObjVec = {
-        new Player(new Animation(atlasPlayerIdle,100), new Box(200, 0, 220, 460), 5)
-        //new Npc(new Animation(atlasNpc,300), new Box(500, 0, 230, 230))
-     };
+    this->gameObjVec = {
+       new Player(new Animation(atlasPlayerIdleRight,100), new Box(200, 0, 220, 460), 5),
+       new Npc(new Animation(atlasNpc,300), new Box(500, 0, 230, 230))
+    };
 }
 
 void GameScene::onExit() {

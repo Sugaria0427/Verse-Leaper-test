@@ -6,16 +6,16 @@ public:
     // ctor:
     Box(int x, int y, int width, int height) : x(x), y(y), width(width), height(height) {  }
     // ²¹³äx, y£¬Íê³ÉÉùÃ÷
-    int getWidth() {
+    int getWidth() const {
         return width;
     }
-    int getHeight() {
+    int getHeight() const {
         return height;
     }
-    int getX() {
+    int getX() const {
         return x;
     }
-    int getY() {
+    int getY() const {
         return y;
     }
 
@@ -35,7 +35,7 @@ public:
     SDL_Rect* getSDLrect() {
         return new SDL_Rect{ x, y, width, height };
     }
-private:
+protected:
     int x;
     int y;
     int width;

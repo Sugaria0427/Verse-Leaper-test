@@ -14,6 +14,7 @@ int main() {
     Uint64 start, end;
     int delay;
     int delta = 0;
+
     // 游戏主体
     while (running) {
         start = SDL_GetTicks64();
@@ -98,7 +99,7 @@ static bool init() {
             // 按钮
             std::vector<Button*> gameButtonVec = {};
             // 角色
-            std::vector<GameObject*> gameObjVec = {};               
+            std::vector<GameObject*> gameObjVec = {};
             gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec, gameObjVec);
         }
         // 选项场景

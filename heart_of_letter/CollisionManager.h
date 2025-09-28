@@ -1,0 +1,22 @@
+#pragma once
+#include<vector>
+#include"CollisionBox.h"
+#include"Camera.h"
+
+class CollisionManager
+{
+public:
+    // 单例模式获取实例对象
+    static CollisionManager* instance();
+    // 创建与销毁CollisionBox由collisionManager负责
+    CollisionBox* creatCollisionBox(int x, int y, int width, int height);
+    void deleteCollisionBox(CollisionBox* box) { delete box; }
+
+    void onDebugDraw(SDL_Renderer* SDL_renderer);
+    void updateCollision();
+private:
+    CollisionManager() {}
+    static CollisionManager* collisionManager;
+    std::vector<CollisionBox*> collisionBoxVec;
+};
+

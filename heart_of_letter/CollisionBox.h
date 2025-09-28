@@ -1,0 +1,40 @@
+#pragma once
+#include "Box.h"
+#include<functional>
+
+class CollisionBox :
+    public Box
+{
+friend class CollisionManager;
+
+public:
+	enum class Layer
+	{
+		Arrow,
+		Player,
+		Npc,
+		Enemy,
+		Block,
+		Null
+	};
+	Layer layerSrc = Layer::Null;	// 本身所属层
+	Layer layerDst = Layer::Null;	// 可以碰撞层
+	// getters&setters
+	bool canCollide() const { return collidable; }
+	void setCollidable(bool collidable_) { collidable = collidable_; }
+	void setLayerSrc(Layer src) { layerSrc = src; }
+	void setLayerDst(Layer dst) { layerDst = dst; }
+	// 回调函数：碰撞后会怎样由其他函数方法注入
+	void setOnCollide(std::function<void()> function) {
+		this->onCollide = function;
+	}
+	std::function<void()> onCollide = NULL;
+	// 判断点是否在box内
+	bool isCollide(CollisionBox* box);
+
+private:
+	CollisionBox(int x, int y, int width, int height) : Box(x, y, width, height) {}
+	~CollisionBox() = default;
+	bool collidable = true;
+};
+

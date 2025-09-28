@@ -1,0 +1,51 @@
+#include "CollisionManager.h"
+
+CollisionManager* CollisionManager::collisionManager = nullptr;
+extern Camera* camera;
+
+CollisionManager* CollisionManager::instance()
+{
+    if (!collisionManager) {
+       collisionManager = new CollisionManager();
+    }
+    return collisionManager;
+}
+
+void CollisionManager::updateCollision() {
+    for (CollisionBox* boxSrc : collisionBoxVec) {
+        if (!(boxSrc->canCollide()) || boxSrc->layerDst == CollisionBox::Layer::Null) { 
+            continue;   // 拿出来src碰撞框无法碰撞其它的，则无需判断是否碰撞
+        }
+        for (CollisionBox* boxDst : collisionBoxVec) {
+            if (!(boxDst->canCollide()) || boxDst->layerSrc == CollisionBox::Layer::Null || boxSrc == boxDst) {
+                continue;   // 拿出来的dst碰撞框无法被其他的碰撞，或者src == dst（自己碰自己），也无需判断是否碰撞
+            }
+            if (boxSrc->layerDst == boxDst->layerSrc) {
+                // 判断是否碰撞
+                if (boxSrc->isCollide(boxDst) && boxSrc->onCollide != NULL) {
+                    boxSrc->onCollide();
+                }
+            }
+            
+        }
+    }
+}
+
+CollisionBox* CollisionManager::creatCollisionBox(int x, int y, int width, int height)
+{
+    CollisionBox* box = new CollisionBox(x, y, width, height);
+    collisionBoxVec.push_back(box);
+    return box;
+}
+
+void CollisionManager::onDebugDraw(SDL_Renderer* SDL_renderer)
+{
+    // 设置绘制颜色（红色）
+    SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);
+    
+    for (CollisionBox* box : collisionBoxVec) {
+        // 绘制矩形边框
+        SDL_Rect* rect = new SDL_Rect{ (int)(box->x - camera->getX()), (int)(box->y - camera->getY()), box->width, box->height };
+        SDL_RenderDrawRect(SDL_renderer, rect);
+    }
+}

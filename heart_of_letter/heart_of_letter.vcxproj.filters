@@ -29,11 +29,14 @@
     <Filter Include="base\image">
       <UniqueIdentifier>{072831d5-9b53-49e7-8c13-0103a12393b0}</UniqueIdentifier>
     </Filter>
-    <Filter Include="base\box">
-      <UniqueIdentifier>{ff9ebc62-650c-4644-9e6c-e4f4df253c07}</UniqueIdentifier>
-    </Filter>
     <Filter Include="main">
       <UniqueIdentifier>{faaeaf21-ed3c-48e0-8f73-a5a7576610e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="box">
+      <UniqueIdentifier>{ff9ebc62-650c-4644-9e6c-e4f4df253c07}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="box\collide">
+      <UniqueIdentifier>{d9b306bd-8740-4227-b125-fcd0bfa1a5ce}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -83,15 +86,22 @@
       <Filter>base\image</Filter>
     </ClCompile>
     <ClCompile Include="Button.cpp">
-      <Filter>base\box</Filter>
+      <Filter>box</Filter>
     </ClCompile>
     <ClCompile Include="Box.cpp">
-      <Filter>base\box</Filter>
+      <Filter>box</Filter>
     </ClCompile>
     <ClCompile Include="main.cpp">
       <Filter>main</Filter>
     </ClCompile>
     <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="CollisionBox.cpp">
+      <Filter>box\collide</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionManager.cpp">
+      <Filter>box\collide</Filter>
+    </ClCompile>
+    <ClCompile Include="Block.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h">
@@ -146,15 +156,22 @@
       <Filter>base\image</Filter>
     </ClInclude>
     <ClInclude Include="Button.h">
-      <Filter>base\box</Filter>
+      <Filter>box</Filter>
     </ClInclude>
     <ClInclude Include="Box.h">
-      <Filter>base\box</Filter>
+      <Filter>box</Filter>
     </ClInclude>
     <ClInclude Include="mainHead.h">
       <Filter>main</Filter>
     </ClInclude>
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="CollisionBox.h">
+      <Filter>box\collide</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionManager.h">
+      <Filter>box\collide</Filter>
+    </ClInclude>
+    <ClInclude Include="Block.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">

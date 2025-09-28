@@ -3,7 +3,10 @@
 #include"SceneManager.h"
 #include"GameObject.h"
 #include<vector>
-#include "Player.h"
+#include"Player.h"
+#include"Npc.h"
+
+#include"CollisionManager.h"
 
 class GameScene :
     public Scene

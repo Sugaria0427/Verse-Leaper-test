@@ -3,6 +3,7 @@
 extern SceneManager* sceneManager;
 extern Camera* camera;
 extern bool running;
+extern Mix_Music* music_menuBgm;
 
 void MenuScene::handleEvent(SDL_Event& event)
 {
@@ -41,4 +42,13 @@ void MenuScene::handleState(MouseInput& msInput)
 }
 
 void MenuScene::update(int delta) {
+}
+
+void MenuScene::onEnter(){
+    Mix_ResumeMusic();
+    Mix_PlayMusic(music_menuBgm, -1);
+}
+
+void MenuScene::onExit() {
+    Mix_HaltMusic();
 }

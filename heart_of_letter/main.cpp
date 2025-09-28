@@ -1,7 +1,6 @@
 #include"mainHead.h"
 
 int main() {
-    
     MouseInput msInput = { NULL, NULL };    // 初始化鼠标坐标
     
     camera = new Camera();  // 初始化摄像机
@@ -9,7 +8,6 @@ int main() {
     if (!init()) {
         return -1;
     }
-
     SDL_Event event;
     Uint64 start, end;
     int delay;
@@ -51,12 +49,19 @@ int main() {
     delete menuScene;
     delete gameScene;
     // 退出
+    Mix_Quit();
     SDL_Quit();
     return 0;
 }
 
 
 static bool init() {
+    //SDL音频库初始化
+    SDL_Init(SDL_INIT_EVERYTHING);
+    Mix_Init(MIX_INIT_MP3);
+    Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048);
+    Mix_AllocateChannels(32);
+
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0) {
         SDL_Log("Init failed: %s", SDL_GetError());
         return false;
@@ -77,6 +82,13 @@ static bool init() {
 
     /// 创建场景
     {
+        // 音频加载
+        music_gameBgm = Mix_LoadMUS("music\\music_gameBgm.mp3");
+        music_menuBgm = Mix_LoadMUS("music\\music_menuBgm.mp3");
+        sound_jump = Mix_LoadWAV("music\\sound_jump.wav");
+        sound_die = Mix_LoadWAV("music\\sound_die.wav");
+        sound_run= Mix_LoadWAV("music\\sound_run.wav");
+
         // 菜单场景
         std::vector<Button*> menuButtonVec = {
             new Button(567, 357, 159, 53, Button::Name::menu_Continue, new Image(SDL_renderer, "image\\menu_continue.bmp")),
@@ -106,6 +118,7 @@ static bool init() {
         optionScene = new OptionScene(new Image(SDL_renderer, "image\\OptionBackground.bmp"), optionButtonVec);
 
         sceneManager = new SceneManager(menuScene); // 创建sceneManager
+        sceneManager->getCurrentScene()->onEnter();
     }
     
     return true;

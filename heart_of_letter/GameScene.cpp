@@ -10,6 +10,9 @@ extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;
 extern Atlas* atlasPlayerRunLeft;
+extern Mix_Music* music_gameBgm;
+extern Mix_Chunk* sound_jump;
+extern Mix_Chunk* sound_run;
 
 void GameScene::handleEvent(SDL_Event& event)
 {
@@ -23,9 +26,10 @@ void GameScene::handleEvent(SDL_Event& event)
         }
         break;
     case SDL_KEYDOWN:
-        if (event.key.keysym.scancode == SDL_SCANCODE_SPACE && this->gameObjVec[0]->getSpeed().getY() == 0) {
+        if (event.key.keysym.scancode == SDL_SCANCODE_SPACE && this->gameObjVec[0]->getSpeed().getY() == 0) {            
             if (event.key.repeat == 0) {
                 this->gameObjVec[0]->addSpeed(0, -20);
+                Mix_PlayChannel(-1, sound_jump, 0);
             }
         }
     }
@@ -36,18 +40,28 @@ void GameScene::handleState(MouseInput& msInput)
     // 获取状态
     SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
     const Uint8* kbState = SDL_GetKeyboardState(NULL);
-    
     // 处理状态
     {
         // 主角移动
+        bool prevRunning = isRunning;
+        isRunning = false;
         this->gameObjVec[0]->setSpeedX(0);
         if (kbState[SDL_SCANCODE_A]) {
             this->gameObjVec[0]->addSpeed(-1, 0);   // 向左移动
-        }
+            isRunning = true;  
+        }  
         if (kbState[SDL_SCANCODE_D]) {
             this->gameObjVec[0]->addSpeed(1, 0);    // 向右移动
+            isRunning = true;
         }
-     
+        if (isRunning && !prevRunning) {
+            runSoundChannel = Mix_PlayChannel(-1, sound_run, -1);
+        } else if (!isRunning && prevRunning) {
+            if (runSoundChannel != -1) {
+                Mix_HaltChannel(runSoundChannel);
+                runSoundChannel = -1;
+            }
+        }
         // 摄像机移动
         camera->setSpeed(Vector2(0, 0));
         if (kbState[SDL_SCANCODE_RIGHT]) {
@@ -62,8 +76,7 @@ void GameScene::handleState(MouseInput& msInput)
         if (kbState[SDL_SCANCODE_DOWN]) {
             camera->addSpeed(Vector2(0, 1));
         }
-        camera->setSpeed(camera->getSpeed().getUnit());
-        
+        camera->setSpeed(camera->getSpeed().getUnit());        
     }
 }
 
@@ -111,13 +124,16 @@ void GameScene::update(int delta) {
 }
 
 void GameScene::onEnter(){
+    Mix_ResumeMusic();
+     Mix_PlayMusic(music_gameBgm, -1);
      this->gameObjVec = {
-        new Player(new Animation(atlasPlayerIdle,100), new Box(200, 0, 220, 460), 5)
+        new Player(new Animation(atlasPlayerIdleRight,100), new Box(200, 0, 220, 460), 5)
         //new Npc(new Animation(atlasNpc,300), new Box(500, 0, 230, 230))
      };
 }
 
 void GameScene::onExit() {
+    Mix_HaltMusic();
     for (GameObject* GameObj : this->gameObjVec) {
         delete GameObj;
     }

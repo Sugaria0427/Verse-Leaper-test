@@ -20,3 +20,9 @@ void OptionScene::handleState(MouseInput& msInput)
     SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
     // ´¦Àí×´Ì¬
 }
+
+void OptionScene::onEnter(){
+}
+
+void OptionScene::onExit(){
+}

@@ -25,7 +25,7 @@ void SceneManager::switchTo(SceneType sceneType)
     case SceneType::Option:
         currentScene->onExit();
         currentScene = optionScene;
-        currentScene->onEnter();
+
         break;
     }
 }

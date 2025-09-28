@@ -1,8 +1,8 @@
 #pragma once
 #include<SDL.h>
+#include<SDL_mixer.h>
 #include<iostream>
 #include<vector>
-
 #include"Renderer.h"
 #include"SceneManager.h"
 #include"MenuScene.h"
@@ -37,5 +37,11 @@ Atlas* atlasPlayerRunRight;
 Atlas* atlasPlayerRunLeft;
 Atlas* atlasNpc;
 Atlas* atlasBlock;
+
+Mix_Music* music_gameBgm = nullptr; 
+Mix_Music* music_menuBgm = nullptr;
+Mix_Chunk* sound_jump = nullptr;
+Mix_Chunk* sound_die = nullptr;
+Mix_Chunk* sound_run = nullptr;
 
 static bool init();

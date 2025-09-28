@@ -11,9 +11,6 @@
     <Filter Include="资源文件\button">
       <UniqueIdentifier>{b394ebe4-6bf3-49c1-acf0-a46d3288df62}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Scene">
-      <UniqueIdentifier>{f5661da8-0af0-4223-a73c-9beb57e4dc7d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="base">
       <UniqueIdentifier>{47ffc0d3-96dd-45f1-9951-ba0df92afbd9}</UniqueIdentifier>
     </Filter>
@@ -44,19 +41,19 @@
       <Filter>renderer</Filter>
     </ClCompile>
     <ClCompile Include="GameScene.cpp">
-      <Filter>Scene</Filter>
+      <Filter>资源文件\Scene</Filter>
     </ClCompile>
     <ClCompile Include="MenuScene.cpp">
-      <Filter>Scene</Filter>
+      <Filter>资源文件\Scene</Filter>
     </ClCompile>
     <ClCompile Include="OptionScene.cpp">
-      <Filter>Scene</Filter>
+      <Filter>资源文件\Scene</Filter>
     </ClCompile>
     <ClCompile Include="Scene.cpp">
-      <Filter>Scene</Filter>
+      <Filter>资源文件\Scene</Filter>
     </ClCompile>
     <ClCompile Include="SceneManager.cpp">
-      <Filter>Scene</Filter>
+      <Filter>资源文件\Scene</Filter>
     </ClCompile>
     <ClCompile Include="Vector2.cpp">
       <Filter>base</Filter>
@@ -108,19 +105,19 @@
       <Filter>renderer</Filter>
     </ClInclude>
     <ClInclude Include="GameScene.h">
-      <Filter>Scene</Filter>
+      <Filter>资源文件\Scene</Filter>
     </ClInclude>
     <ClInclude Include="MenuScene.h">
-      <Filter>Scene</Filter>
+      <Filter>资源文件\Scene</Filter>
     </ClInclude>
     <ClInclude Include="OptionScene.h">
-      <Filter>Scene</Filter>
+      <Filter>资源文件\Scene</Filter>
     </ClInclude>
     <ClInclude Include="Scene.h">
-      <Filter>Scene</Filter>
+      <Filter>资源文件\Scene</Filter>
     </ClInclude>
     <ClInclude Include="SceneManager.h">
-      <Filter>Scene</Filter>
+      <Filter>资源文件\Scene</Filter>
     </ClInclude>
     <ClInclude Include="MouseInput.h">
       <Filter>base</Filter>

@@ -1,10 +1,10 @@
 #pragma once
 #include<SDL.h>
+#include<SDL_mixer.h>
 #include"Drawable.h"
 #include"Image.h"
 #include"Button.h"
 #include"Updatable.h"
-
 #include"Camera.h"
 
 class Scene : public Drawable, public Updatable

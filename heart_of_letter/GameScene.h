@@ -22,8 +22,9 @@ public:
     void onEnter() override;
     void onExit() override;
 private:
+    bool isRunning = false;
+    int runSoundChannel = -1;
     std::vector<GameObject*> gameObjVec;
     void drawGameObj(SDL_Renderer* SDL_renderer);
     void drawBackground(SDL_Renderer* SDL_renderer) override;
 };
-

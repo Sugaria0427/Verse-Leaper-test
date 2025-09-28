@@ -9,5 +9,7 @@ public:
         : Scene(backgroundImage, btnVec) {}
     void handleEvent(SDL_Event& event) override;
     void handleState(MouseInput& msInput) override;
+    void onEnter() override;
+    void onExit() override;
 };
 

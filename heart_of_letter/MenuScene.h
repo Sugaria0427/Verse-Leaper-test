@@ -11,4 +11,6 @@ public:
     void handleEvent(SDL_Event &event) override;
     void handleState(MouseInput &msInput) override;
     void update(int delta) override;
+    void onEnter() override;
+    void onExit() override;
 };

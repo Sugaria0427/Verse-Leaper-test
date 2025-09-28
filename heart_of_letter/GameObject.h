@@ -40,7 +40,7 @@ public:
     void setBoxX(int x) { box->setX(x); }
     void setAnimationAtlas(Atlas* atlas) { this->animation->setAtlas(atlas); }
 protected:
-    bool isExist = false;
+    bool isExist = true;
     Animation* animation;
     Box* box;
     Vector2 speed = Vector2(0, 0);

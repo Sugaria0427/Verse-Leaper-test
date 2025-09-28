@@ -12,7 +12,32 @@ public:
         collisionBox->setOnCollide(
             [this](CollisionBox* boxDst) {
                 std::cout << "Npc碰撞了Block" << std::endl;
-                this->setBoxX(this->getBoxX() + 10);
+                // 获得两碰撞箱坐标轴投影重叠长度
+                int xLength, yLength;
+                this->getCollisionBox()->getOverlapLength(xLength, yLength, boxDst);
+                // 获得两box的中心点
+                int srcCenterX = (this->box->getX() + this->box->getWidth()) / 2;
+                int srcCenterY = (this->box->getY() + this->box->getHeight()) / 2;
+                int dstCenterX = (boxDst->getX() + boxDst->getWidth()) / 2;
+                int dstCenterY = (boxDst->getY() + boxDst->getHeight()) / 2;
+                if (yLength < xLength) {
+                    if (srcCenterY < dstCenterY) {
+                        this->setBoxY(boxDst->getY() - this->getBoxHeight());
+                    }
+                    else {
+                        this->setBoxY(boxDst->getY() + boxDst->getHeight());
+                    }
+                    this->setSpeedY(0);
+                }
+                else {
+                    if (srcCenterX > dstCenterX) {
+                        this->setBoxX(boxDst->getX() + boxDst->getWidth());
+                    }
+                    else {
+                        this->setBoxX(boxDst->getX() - this->getBoxWidth());
+                    }
+                    this->setSpeedX(0);
+                }
             }
         );
     }
@@ -20,6 +45,13 @@ public:
         CollisionManager::instance()->deleteCollisionBox(collisionBox);
     }
     void update(int delta) override;
+    // 获取碰撞箱
+    CollisionBox* getCollisionBox() {
+        if (collisionBox) {
+            return collisionBox;
+        }
+        return nullptr;
+    }
 private:
     CollisionBox* collisionBox = nullptr;
 };

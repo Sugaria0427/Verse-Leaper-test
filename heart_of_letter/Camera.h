@@ -9,6 +9,8 @@ public:
     Camera(double x, double y, double width, double height);
     ~Camera() {}
     // getters&setters
+    double getZoom() const { return zoom; }
+    void setZoom(double zoom_) { zoom = zoom_; }
     SDL_Rect* getRect() { return new SDL_Rect{(int)x_, (int)y_, (int)width_, (int)height_}; }
     void setSpeed(Vector2 vec) { speed_ = vec; }
     Vector2 getSpeed() const { return speed_; }
@@ -22,6 +24,7 @@ public:
     void addSpeed(Vector2 vec) { speed_ += vec; }
     
 private:
+    double zoom = 1;
     double x_;
     double y_;
     double width_;

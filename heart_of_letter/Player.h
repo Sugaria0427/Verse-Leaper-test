@@ -16,25 +16,32 @@ public:
         collisionBox->setOnCollide(
             [this](CollisionBox* boxDst) {
                 std::cout << "Player碰撞了Block" << std::endl;
-                //this->setBoxY(boxDst->getY() - this->getBoxHeight());
-                //this->setSpeedY(0);
-                double centerX = this->getBoxX() + this->getBoxWidth() / 2;
-                double feetY = this->getBoxY() + this->getBoxHeight();
-                double centerDstX = boxDst->getX() + boxDst->getWidth() / 2;
-                double headDstY = boxDst->getY();
-                if (feetY < headDstY + 30) {
-                    this->setBoxY(boxDst->getY() - this->getBoxHeight());
+                // 获得两碰撞箱坐标轴投影重叠长度
+                int xLength, yLength;
+                this->getCollisionBox()->getOverlapLength(xLength, yLength, boxDst);
+                // 获得两box的中心点
+                int srcCenterX = (this->box->getX() + this->box->getWidth()) / 2;
+                int srcCenterY = (this->box->getY() + this->box->getHeight()) / 2;
+                int dstCenterX = (boxDst->getX() + boxDst->getWidth()) / 2;
+                int dstCenterY = (boxDst->getY() + boxDst->getHeight()) / 2;
+                if (yLength < xLength) {
+                    if (srcCenterY < dstCenterY) {
+                        this->setBoxY(boxDst->getY() - this->getBoxHeight());
+                    }
+                    else {
+                        this->setBoxY(boxDst->getY() + boxDst->getHeight());
+                    }
                     this->setSpeedY(0);
                 }
                 else {
-                    if (centerX < centerDstX) {
-                        this->setBoxX(boxDst->getX() - this->getBoxWidth());
-                    }
-                    else {
+                    if (srcCenterX > dstCenterX) {
                         this->setBoxX(boxDst->getX() + boxDst->getWidth());
                     }
+                    else {
+                        this->setBoxX(boxDst->getX() - this->getBoxWidth());
+                    }
+                    this->setSpeedX(0);
                 }
-                this->setSpeedX(0);
             }
         );
     }
@@ -59,5 +66,6 @@ public:
 private:
     int HP;
     CollisionBox* collisionBox = nullptr;
+    
 };
 

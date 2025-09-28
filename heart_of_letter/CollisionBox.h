@@ -29,8 +29,9 @@ public:
 		this->onCollide = function;
 	}
 	std::function<void(CollisionBox*)> onCollide = NULL;
-	// 判断另一个box是否在this内
-	bool isAnotherCollide(CollisionBox* box);
+	
+	void getOverlapLength(int& xLength, int& yLength, CollisionBox* box);	// 获得自身与另一个box的投影重叠长度
+	bool isAnotherCollide(CollisionBox* box);	// 判断另一个box是否在this内
 
 private:
 	CollisionBox(int x, int y, int width, int height) : Box(x, y, width, height) {}

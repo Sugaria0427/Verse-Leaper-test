@@ -14,9 +14,11 @@ void Player::update(int delta) {
         }
         updatePosition();
         this->animation->updateIdxFrame(delta);
+        this->animationHitBox->updateIdxFrame(delta);
         // Åö×²ÏäÒÆ¶¯
         this->collisionBox->setCollidable(true);
         this->collisionBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
+        this->hitBox->setBox(this->getBoxX() + 200, this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
     }
     else {
         this->collisionBox->setCollidable(false);
@@ -38,4 +40,14 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
     SDL_RenderFillRect(SDL_renderer, &bgRect);
     SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255); // ÂÌÉ«ÑªÌõ
     SDL_RenderFillRect(SDL_renderer, &hpRect);
+    SDL_Texture* texture = animationHitBox->getFrameTex();
+    if(hitBox->canCollide()){
+        SDL_Rect rect = {
+            (int)(hitBox->getX() - camera->getX()),
+            (int)(hitBox->getY() - camera->getY()),
+            hitBox->getWidth(),
+            hitBox->getHeight()
+        };
+        SDL_RenderCopy(SDL_renderer, texture, nullptr, &rect);
+    }
 }

@@ -20,8 +20,8 @@ public:
 	Layer layerSrc = Layer::Null;	// 本身所属层
 	Layer layerDst = Layer::Null;	// 可以碰撞层
 	// getters&setters
-	bool canCollide() const { return collidable; }
-	void setCollidable(bool collidable_) { collidable = collidable_; }
+	bool canCollide() const { return isCollisionExsist; }
+	void setCollidable(bool collidable_) { isCollisionExsist = collidable_; }
 	void setLayerSrc(Layer src) { layerSrc = src; }
 	void setLayerDst(Layer dst) { layerDst = dst; }
 	// 回调函数：碰撞后会怎样由其他函数方法注入
@@ -29,12 +29,12 @@ public:
 		this->onCollide = function;
 	}
 	std::function<void(CollisionBox*)> onCollide = NULL;
-	// 判断点是否在box内
-	bool isCollide(CollisionBox* box);
+	// 判断另一个box是否在this内
+	bool isAnotherCollide(CollisionBox* box);
 
 private:
 	CollisionBox(int x, int y, int width, int height) : Box(x, y, width, height) {}
 	~CollisionBox() = default;
-	bool collidable = true;
+	bool isCollisionExsist = true;
 };
 

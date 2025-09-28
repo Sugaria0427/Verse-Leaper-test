@@ -1,6 +1,6 @@
 #include "CollisionBox.h"
 
-bool CollisionBox::isCollide(CollisionBox* box)
+bool CollisionBox::isAnotherCollide(CollisionBox* box)
 {
     bool overlapX = (box->x < this->x && this->x < box->x + box->width) 
         || (box->x < this->x + this->width && this->x + this->width < box->x + box->width)

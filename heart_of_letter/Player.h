@@ -8,6 +8,7 @@ public:
     // ctor & dtor
     Player(Animation* _animation, Box* _playerBox, int initHP)
         : GameObject(_animation, _playerBox), HP(initHP){
+        isExist = true;
         // ´´½¨Åö×²Ïä
         collisionBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
         this->collisionBox->setLayerSrc(CollisionBox::Layer::Player);

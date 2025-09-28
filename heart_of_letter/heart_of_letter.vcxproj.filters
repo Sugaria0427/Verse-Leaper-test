@@ -35,25 +35,13 @@
     <Filter Include="box\collide">
       <UniqueIdentifier>{d9b306bd-8740-4227-b125-fcd0bfa1a5ce}</UniqueIdentifier>
     </Filter>
+    <Filter Include="scene">
+      <UniqueIdentifier>{37d591a6-8c97-4246-ac49-8d83789a077e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Renderer.cpp">
       <Filter>renderer</Filter>
-    </ClCompile>
-    <ClCompile Include="GameScene.cpp">
-      <Filter>资源文件\Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="MenuScene.cpp">
-      <Filter>资源文件\Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="OptionScene.cpp">
-      <Filter>资源文件\Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="Scene.cpp">
-      <Filter>资源文件\Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="SceneManager.cpp">
-      <Filter>资源文件\Scene</Filter>
     </ClCompile>
     <ClCompile Include="Vector2.cpp">
       <Filter>base</Filter>
@@ -91,33 +79,37 @@
     <ClCompile Include="main.cpp">
       <Filter>main</Filter>
     </ClCompile>
-    <ClCompile Include="Camera.cpp" />
     <ClCompile Include="CollisionBox.cpp">
       <Filter>box\collide</Filter>
     </ClCompile>
     <ClCompile Include="CollisionManager.cpp">
       <Filter>box\collide</Filter>
     </ClCompile>
-    <ClCompile Include="Block.cpp" />
+    <ClCompile Include="Block.cpp">
+      <Filter>gameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="OptionScene.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuScene.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="GameScene.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneManager.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera.cpp">
+      <Filter>base</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h">
       <Filter>renderer</Filter>
-    </ClInclude>
-    <ClInclude Include="GameScene.h">
-      <Filter>资源文件\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="MenuScene.h">
-      <Filter>资源文件\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="OptionScene.h">
-      <Filter>资源文件\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="Scene.h">
-      <Filter>资源文件\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="SceneManager.h">
-      <Filter>资源文件\Scene</Filter>
     </ClInclude>
     <ClInclude Include="MouseInput.h">
       <Filter>base</Filter>
@@ -161,14 +153,33 @@
     <ClInclude Include="mainHead.h">
       <Filter>main</Filter>
     </ClInclude>
-    <ClInclude Include="Camera.h" />
     <ClInclude Include="CollisionBox.h">
       <Filter>box\collide</Filter>
     </ClInclude>
     <ClInclude Include="CollisionManager.h">
       <Filter>box\collide</Filter>
     </ClInclude>
-    <ClInclude Include="Block.h" />
+    <ClInclude Include="Block.h">
+      <Filter>gameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="OptionScene.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuScene.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="GameScene.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneManager.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera.h">
+      <Filter>base</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">

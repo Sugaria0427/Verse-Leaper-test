@@ -33,6 +33,16 @@ void GameScene::handleEvent(SDL_Event& event)
                 Mix_PlayChannel(-1, sound_jump, 0);
             }
         }
+        if (event.key.keysym.scancode == SDL_SCANCODE_J) {
+            if (event.key.repeat == 0) {
+                if (gameObjVec[2]->getIsExist()) {
+                    gameObjVec[2]->setIsExist(false);
+                }
+                else {
+                    gameObjVec[2]->setIsExist(true);
+                }
+            }
+        }
     }
 }
 

@@ -22,7 +22,7 @@ void CollisionManager::updateCollision() {
             }
             if (boxSrc->layerDst == boxDst->layerSrc) {
                 // ÅÐ¶ÏÊÇ·ñÅö×²
-                if (boxSrc->isCollide(boxDst) && boxSrc->onCollide != NULL) {
+                if (boxSrc->isAnotherCollide(boxDst) && boxSrc->onCollide != NULL) {
                     boxSrc->onCollide(boxDst);
                 }
             }
@@ -44,8 +44,10 @@ void CollisionManager::onDebugDraw(SDL_Renderer* SDL_renderer)
     SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);
     
     for (CollisionBox* box : collisionBoxVec) {
-        // »æÖÆ¾ØÐÎ±ß¿ò
-        SDL_Rect* rect = new SDL_Rect{ (int)(box->x - camera->getX()), (int)(box->y - camera->getY()), box->width, box->height };
-        SDL_RenderDrawRect(SDL_renderer, rect);
+        if (box->isCollisionExsist) {
+            // »æÖÆ¾ØÐÎ±ß¿ò
+            SDL_Rect* rect = new SDL_Rect{ (int)(box->x - camera->getX()), (int)(box->y - camera->getY()), box->width, box->height };
+            SDL_RenderDrawRect(SDL_renderer, rect);
+        }
     }
 }

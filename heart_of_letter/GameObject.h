@@ -22,6 +22,8 @@ public:
     void draw(SDL_Renderer* SDL_renderer) override;
     void update(int delta) override = 0;
     // getters&setters
+    bool getIsExist() { return this->isExist; }
+    void setIsExist(bool isExist_) { isExist = isExist_; }
     Vector2 getSpeed() const { return speed; }
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
     void setSpeed(Vector2 &vec2) { speed = vec2; }
@@ -38,6 +40,7 @@ public:
     void setBoxX(int x) { box->setX(x); }
     void setAnimationAtlas(Atlas* atlas) { this->animation->setAtlas(atlas); }
 protected:
+    bool isExist = false;
     Animation* animation;
     Box* box;
     Vector2 speed = Vector2(0, 0);

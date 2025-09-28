@@ -25,10 +25,10 @@ public:
 	void setLayerSrc(Layer src) { layerSrc = src; }
 	void setLayerDst(Layer dst) { layerDst = dst; }
 	// 回调函数：碰撞后会怎样由其他函数方法注入
-	void setOnCollide(std::function<void()> function) {
+	void setOnCollide(std::function<void(CollisionBox*)> function) {
 		this->onCollide = function;
 	}
-	std::function<void()> onCollide = NULL;
+	std::function<void(CollisionBox*)> onCollide = NULL;
 	// 判断点是否在box内
 	bool isCollide(CollisionBox* box);
 

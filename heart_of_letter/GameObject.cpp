@@ -11,10 +11,6 @@ void GameObject::draw(SDL_Renderer* SDL_renderer) {
     SDL_RenderCopyEx(SDL_renderer,texture,NULL,rect,0,NULL,flip );
 }
 
-void GameObject::update(int delta) {
-    updatePosition();
-    this->animation->updateIdxFrame(delta);
-}
 
 void GameObject::setSpeedUnit()
 {

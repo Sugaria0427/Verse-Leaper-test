@@ -36,5 +36,6 @@ Atlas* atlasPlayerIdleLeft;
 Atlas* atlasPlayerRunRight;
 Atlas* atlasPlayerRunLeft;
 Atlas* atlasNpc;
+Atlas* atlasBlock;
 
 static bool init();

@@ -23,7 +23,7 @@ void CollisionManager::updateCollision() {
             if (boxSrc->layerDst == boxDst->layerSrc) {
                 // ÅÐ¶ÏÊÇ·ñÅö×²
                 if (boxSrc->isCollide(boxDst) && boxSrc->onCollide != NULL) {
-                    boxSrc->onCollide();
+                    boxSrc->onCollide(boxDst);
                 }
             }
             

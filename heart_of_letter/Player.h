@@ -8,15 +8,28 @@ public:
     // ctor & dtor
     Player(Animation* _animation, Box* _playerBox, int initHP)
         : GameObject(_animation, _playerBox), HP(initHP){
+        // 创建碰撞箱
+        collisionBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
         this->collisionBox->setLayerSrc(CollisionBox::Layer::Player);
-        this->collisionBox->setLayerDst(CollisionBox::Layer::Npc);
+        this->collisionBox->setLayerDst(CollisionBox::Layer::Block);
         collisionBox->setOnCollide(
-            []() {
-                std::cout << "Player碰撞了Npc" << std::endl;
+            [this](CollisionBox* boxDst) {
+                std::cout << "Player碰撞了Block" << std::endl;
+                this->setBoxX(boxDst->getX() - this->getBoxWidth());
             }
         );
     }
-
+    ~Player() {
+        CollisionManager::instance()->deleteCollisionBox(collisionBox);
+    }
+    void update(int delta) override;
+    // 获取碰撞箱
+    CollisionBox* getCollisionBox() {
+        if (collisionBox) {
+            return collisionBox;
+        }
+        return nullptr;
+    }
     //获取生命值
     int getHP() const { return HP; }
     // 设置生命值
@@ -26,5 +39,6 @@ public:
     void draw(SDL_Renderer* SDL_renderer) override;
 private:
     int HP;
+    CollisionBox* collisionBox = nullptr;
 };
 

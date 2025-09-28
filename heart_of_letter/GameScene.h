@@ -5,6 +5,7 @@
 #include<vector>
 #include"Player.h"
 #include"Npc.h"
+#include"Block.h"
 
 #include"CollisionManager.h"
 

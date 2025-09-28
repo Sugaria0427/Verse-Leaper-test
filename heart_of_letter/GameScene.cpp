@@ -3,7 +3,6 @@
 extern SceneManager* sceneManager;
 extern SDL_Renderer* SDL_renderer;
 extern Camera* camera;
-#define HEIGHT 720
 
 extern class Atlas;
 extern Atlas* atlasPlayerIdleRight;
@@ -11,6 +10,7 @@ extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;
 extern Atlas* atlasPlayerRunLeft;
 extern Atlas* atlasNpc;
+extern Atlas* atlasBlock;
 
 void GameScene::handleEvent(SDL_Event& event)
 {
@@ -26,7 +26,7 @@ void GameScene::handleEvent(SDL_Event& event)
     case SDL_KEYDOWN:
         if (event.key.keysym.scancode == SDL_SCANCODE_SPACE && this->gameObjVec[0]->getSpeed().getY() == 0) {
             if (event.key.repeat == 0) {
-                this->gameObjVec[0]->addSpeed(0, -20);
+                this->gameObjVec[0]->addSpeed(0, -25);
             }
         }
     }
@@ -100,23 +100,8 @@ void GameScene::update(int delta) {
 
     // 更新游戏对象
     for (GameObject* obj : gameObjVec) {
-        // 下坠
-        if ((obj->getBoxY() >= HEIGHT - 230) && (obj->getSpeed().getY() >= 0)) {
-            obj->setSpeedY(0);
-            obj->setBoxY(HEIGHT - 230);
-        }
-        else {
-            obj->setSpeedY(obj->getSpeed().getY() + obj->getGravity().getY());  // 累加速度
-        }
-
         // 更新位置坐标与动画
         obj->update(delta);
-
-        // 碰撞箱移动
-        obj->getCollisionBox()->setX(obj->getBoxX());
-        obj->getCollisionBox()->setY(obj->getBoxY());
-        obj->getCollisionBox()->setWidth(obj->getBoxWidth());
-        obj->getCollisionBox()->setHeight(obj->getBoxHeight());
     }
 
     // 更新摄像机位置坐标
@@ -128,8 +113,9 @@ void GameScene::update(int delta) {
 
 void GameScene::onEnter(){
     this->gameObjVec = {
-       new Player(new Animation(atlasPlayerIdleRight,100), new Box(200, 0, 220, 460), 5),
-       new Npc(new Animation(atlasNpc,300), new Box(500, 0, 230, 230))
+       new Player(new Animation(atlasPlayerIdleRight, 100), new Box(200, 0, 220, 460), 5),
+       new Npc(new Animation(atlasNpc, 300), new Box(500, 0, 230, 230)),
+       new Block(new Animation(atlasBlock, 1000), new Box(800, 700, 230, 230))
     };
 }
 

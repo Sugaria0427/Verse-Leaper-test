@@ -15,7 +15,25 @@ public:
         collisionBox->setOnCollide(
             [this](CollisionBox* boxDst) {
                 std::cout << "PlayerÅö×²ÁËBlock" << std::endl;
-                this->setBoxX(boxDst->getX() - this->getBoxWidth());
+                //this->setBoxY(boxDst->getY() - this->getBoxHeight());
+                //this->setSpeedY(0);
+                double centerX = this->getBoxX() + this->getBoxWidth() / 2;
+                double feetY = this->getBoxY() + this->getBoxHeight();
+                double centerDstX = boxDst->getX() + boxDst->getWidth() / 2;
+                double headDstY = boxDst->getY();
+                if (feetY < headDstY + 30) {
+                    this->setBoxY(boxDst->getY() - this->getBoxHeight());
+                    this->setSpeedY(0);
+                }
+                else {
+                    if (centerX < centerDstX) {
+                        this->setBoxX(boxDst->getX() - this->getBoxWidth());
+                    }
+                    else {
+                        this->setBoxX(boxDst->getX() + boxDst->getWidth());
+                    }
+                }
+                this->setSpeedX(0);
             }
         );
     }

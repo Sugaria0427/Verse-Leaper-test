@@ -118,8 +118,8 @@ void GameScene::update(int delta) {
     }
 
     // 更新摄像机位置坐标
-    camera->setX(gameObjVec[0]->getBoxX());
-    camera->setY(gameObjVec[0]->getBoxY());
+    camera->setX(gameObjVec[0]->getBoxX() - 500);
+    camera->setY(gameObjVec[0]->getBoxY() - 150);
 
     CollisionManager::instance()->updateCollision();
 }
@@ -128,7 +128,9 @@ void GameScene::onEnter(){
     this->gameObjVec = {
        new Player(new Animation(atlasPlayerIdleRight, 100), new Box(200, 0, 220, 460), 5),
        new Npc(new Animation(atlasNpc, 300), new Box(500, 0, 230, 230)),
-       new Block(new Animation(atlasBlock, 1000), new Box(800, 700, 230, 230))
+       new Block(new Animation(atlasBlock, 1000), new Box(800, 700, 200, 200)),
+       new Block(new Animation(atlasBlock, 1000), new Box(1000, 700, 200, 200)),
+       new Block(new Animation(atlasBlock, 1000), new Box(1200, 700, 200, 200)),
     };
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);

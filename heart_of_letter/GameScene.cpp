@@ -26,6 +26,14 @@ void GameScene::handleEvent(SDL_Event& event)
             sceneManager->switchTo(SceneManager::SceneType::Menu);
         }
         break;
+    case SDL_MOUSEWHEEL:
+        if (event.wheel.y > 0) {
+            camera->setZoom(camera->getZoom() + 0.2);
+        }
+        else if (event.wheel.y < 0) {
+            camera->setZoom(camera->getZoom() - 0.2);
+        }
+    // ¼üÅÌ
     case SDL_KEYDOWN:
         if (event.key.keysym.scancode == SDL_SCANCODE_SPACE && this->gameObjVec[0]->getSpeed().getY() == 0) {            
             if (event.key.repeat == 0) {

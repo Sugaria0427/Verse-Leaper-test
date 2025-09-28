@@ -6,10 +6,9 @@ void GameObject::draw(SDL_Renderer* SDL_renderer) {
     if (this->isExist) {
         SDL_Texture* texture = animation->getFrameTex();
         SDL_Rect* rect = box->getSDLrect();
-        rect->x -= camera->getX();
-        rect->y -= camera->getY();
+        SDL_Rect dstRect = { (rect->x - camera->getX()) * camera->getZoom(), (rect->y - camera->getY()) * camera->getZoom(), rect->w * camera->getZoom(), rect->h * camera->getZoom()};
         SDL_RendererFlip flip = animation->getAtlas()->getFlip();
-        SDL_RenderCopyEx(SDL_renderer, texture, NULL, rect, 0, NULL, flip);
+        SDL_RenderCopyEx(SDL_renderer, texture, NULL, &dstRect, 0, NULL, flip);
     }
 }
 

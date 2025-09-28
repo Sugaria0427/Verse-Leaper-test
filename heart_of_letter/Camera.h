@@ -24,7 +24,7 @@ public:
     void addSpeed(Vector2 vec) { speed_ += vec; }
     
 private:
-    double zoom = 1;
+    double zoom = 2;
     double x_;
     double y_;
     double width_;

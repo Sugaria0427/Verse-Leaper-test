@@ -16,6 +16,7 @@ public:
 		Enemy,
 		Block,
 		HurtBox,
+		HitBox,
 		Null
 	};
 	Layer layerSrc = Layer::Null;	// ±¾ÉíËùÊô²ã

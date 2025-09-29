@@ -9,12 +9,13 @@ extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;
 extern Atlas* atlasPlayerRunLeft;
-extern Atlas* atlasHurtBox;
+extern Atlas* atlasHitBox;
 extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
 extern Mix_Chunk* sound_run;
 extern Atlas* atlasNpc;
 extern Atlas* atlasBlock;
+extern Atlas* atlasEnemy;
 
 void GameScene::handleEvent(SDL_Event& event)
 {
@@ -146,9 +147,10 @@ void GameScene::update(int delta) {
 
 void GameScene::onEnter(){
     this->gameObjVec = {
-       new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHurtBox, 100), new Box(200, 0, 220, 460), 5),
+       new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHitBox, 100), new Box(200, 0, 220, 460), 5),
        new Npc(new Animation(atlasNpc, 300), new Box(500, 0, 230, 230)),
        new Block(new Animation(atlasBlock, 1000), new Box(-200, 700, 2000, 200)),
+       new Enemy(new Animation(atlasEnemy, 100), new Box(1000, 0, 200, 100), 10)
     };
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);

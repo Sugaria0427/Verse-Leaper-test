@@ -6,6 +6,7 @@
 #include"Player.h"
 #include"Npc.h"
 #include"Block.h"
+#include"Enemy.h"
 
 #include"CollisionManager.h"
 

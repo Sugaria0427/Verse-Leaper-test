@@ -42,8 +42,8 @@ Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerB
     this->setIsExist(true);
     //½£ÆøÅö×²Ïä
     hitBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
-    this->hitBox->setLayerSrc(CollisionBox::Layer::HurtBox);
-    this->hitBox->setLayerDst(CollisionBox::Layer::Enemy);
+    this->hitBox->setLayerSrc(CollisionBox::Layer::HitBox);
+    this->hitBox->setLayerDst(CollisionBox::Layer::HurtBox);
     hitBox->setOnCollide(
         [this](CollisionBox* boxDst) {
             std::cout << "½£ÆøÅö×²ÁËEnemy" << std::endl;

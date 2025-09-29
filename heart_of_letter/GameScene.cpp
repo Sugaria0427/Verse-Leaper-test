@@ -37,8 +37,8 @@ void GameScene::handleEvent(SDL_Event& event)
         if (event.key.keysym.scancode == SDL_SCANCODE_J) {
             if (event.key.repeat == 0) {
                 Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
-                CollisionBox* hurtBox = player->getHitBox();
-                hurtBox->setCollidable(true);
+                player->getHitBoxAnimation()->reset();
+                player->getHitBox()->setCollidable(true);
             }
         }
     }

@@ -83,11 +83,9 @@ void Enemy::draw(SDL_Renderer* SDL_renderer) {
     if (HP > 0) {
         const int hpWidth = 100;
         const int hpHeight = 10;
-        int hpX = this->getBoxX() + (this->getBoxWidth() - hpWidth) / 2;
-        int hpY = this->getBoxY() - hpHeight - 5;
-        hpX -= camera->getX();
-        hpY -= camera->getY();
-        SDL_Rect bgRect = { hpX, hpY, hpWidth, hpHeight };
+        int hpX = (this->getBoxX() + (this->getBoxWidth() - hpWidth) / 2 - camera->getX()) * camera->getZoom();
+        int hpY = (this->getBoxY() - hpHeight - 5 - camera->getY()) * camera->getZoom();
+        SDL_Rect bgRect = { hpX, hpY, hpWidth * camera->getZoom(), hpHeight * camera->getZoom() };
         SDL_Rect hpRect = { bgRect.x, bgRect.y, (int)(bgRect.w * ((float)getHP() / 10)), bgRect.h };
         SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);
         SDL_RenderFillRect(SDL_renderer, &bgRect);

@@ -25,6 +25,7 @@ public:
     // getters&setters
     bool getIsExist() { return this->isExist; }
     virtual void setIsExist(bool isExist_) { isExist = isExist_; }
+    Animation* getAnimation() const { return animation; }
     Vector2 getSpeed() const { return speed; }
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
     void setSpeed(Vector2 &vec2) { speed = vec2; }
@@ -32,6 +33,7 @@ public:
     void setSpeedY(double y) { speed.setY(y); }
     void setSpeedUnit();
     Vector2 getGravity() const { return gravity; }
+    void setGravity(double x, double y) { gravity = Vector2(x, y); }
     void addSpeed(double x, double y) { speed += Vector2(x, y); }
     int getBoxX() { return box->getX(); }
     int getBoxCenterX() { return box->getX() + box->getWidth() / 2; }
@@ -42,6 +44,7 @@ public:
     void setBoxY(int y) { box->setY(y); }
     void setBoxX(int x) { box->setX(x); }
     void setAnimationAtlas(Atlas* atlas) { this->animation->setAtlas(atlas); }
+
 protected:
     bool isExist = true;
     Animation* animation;

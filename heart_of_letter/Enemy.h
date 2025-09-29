@@ -16,6 +16,7 @@ public:
     void die();
 private:
     int HP;
+    bool isDead = false;
     CollisionBox* hurtBox = nullptr;
     bool isInvulnerable = false;
     Uint32 invulnerableStartTime = 0;

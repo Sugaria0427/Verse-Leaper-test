@@ -6,7 +6,7 @@ class Player : public Entity
 {
 public:
     // ctor & dtor
-    Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP);
+    Player(Animation* _animation, Animation* animationHitBox, Box* _playerBox, int initHP);
     ~Player() {
         delete animationHitBox;
         CollisionManager::instance()->deleteCollisionBox(collisionBox);
@@ -17,6 +17,7 @@ public:
         this->isExist = isExist_;
         collisionBox->setCollidable(isExist_);
     }
+    void setFacingRight(bool _isFacingRight) { isFacingRight = _isFacingRight; }
 
     void update(int delta) override;
     // »ñÈ¡Åö×²Ïä
@@ -44,6 +45,7 @@ public:
     }
 private:
     int HP;
+    bool isFacingRight = true;
     Animation* animationHitBox;
     CollisionBox* collisionBox = nullptr;
     CollisionBox* hitBox = nullptr;

@@ -108,8 +108,10 @@ static bool init() {
             atlasPlayerRunLeft = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
             atlasNpc = new Atlas(SDL_renderer, "atlas\\SuShi_%d.bmp", 2);
             atlasBlock = new Atlas(SDL_renderer, "atlas\\block_%d.bmp", 1);
-            atlasHitBox = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3);
+            atlasHitBoxRight = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3);
+            atlasHitBoxLeft = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
             atlasEnemy= new Atlas(SDL_renderer, "atlas\\enemy_%d.bmp", 3);
+            atlasEnemyDead= new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);
             atlasDropItem= new Atlas(SDL_renderer, "atlas\\dropItem_%d.bmp", 2);
         }
         {

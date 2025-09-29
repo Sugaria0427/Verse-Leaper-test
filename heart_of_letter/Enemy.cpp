@@ -2,8 +2,10 @@
 
 extern Camera* camera;
 extern Mix_Chunk* sound_die;
+extern Atlas* atlasEnemyDead;
 
-Enemy::Enemy(Animation* _animation, Box* _EnemyBox, int initHP) : GameObject(_animation, _EnemyBox), HP(initHP) {
+Enemy::Enemy(Animation* _animation,  Box* _EnemyBox, int initHP)
+    : GameObject(_animation, _EnemyBox), HP(initHP) {
     // ´´½¨Åö×²Ïä
     collisionBox = CollisionManager::instance()->creatCollisionBox(this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
     this->collisionBox->setLayerSrc(CollisionBox::Layer::Enemy);
@@ -50,7 +52,17 @@ Enemy::Enemy(Animation* _animation, Box* _EnemyBox, int initHP) : GameObject(_an
         }
     );
     collisionBox->setCollidable(true);
+    animation->setCallback(
+        [this]() {
+            if (isDead) {
+                setBoxY(1000);
+                setGravity(0, 0);
+                setSpeed(0, 0);
+            }
+        }
+    );
 }
+
 void Enemy::update(int delta) {
     if (isExist) {
         // ÏÂ×¹
@@ -97,7 +109,7 @@ void Enemy::draw(SDL_Renderer* SDL_renderer) {
 void Enemy::die()
 {
     Mix_PlayChannel(-1, sound_die, 0);
-    setBoxY(1000);
-    setGravity(0, 0);
-    setSpeed(0, 0);
+    setAnimationAtlas(atlasEnemyDead);
+    isDead = true;
+
 }

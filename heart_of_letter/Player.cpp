@@ -2,8 +2,8 @@
 
 extern Camera* camera;
 
-Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP) 
-    : GameObject(_animation, _playerBox), HP(initHP), animationHitBox(animationHurtBox) {
+Player::Player(Animation* _animation, Animation* animationHitBox, Box* _playerBox, int initHP) 
+    : GameObject(_animation, _playerBox), HP(initHP), animationHitBox(animationHitBox) {
     // ´´½¨Åö×²Ïä
     collisionBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
     this->collisionBox->setLayerSrc(CollisionBox::Layer::Player);
@@ -71,14 +71,14 @@ void Player::update(int delta) {
         this->collisionBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
         if (isFacingRight) {
             this->hitBox->setBox(
-                this->getBoxX() - this->getBoxWidth() * 0.2, 
+                this->getBoxX() - this->getBoxWidth() * 0.5, 
                 this->getBoxY() + this->getBoxHeight() * 0.2, 
                 this->getBoxWidth() * 3, 
                 this->getBoxHeight() / 1.5);
         }
         else {
             this->hitBox->setBox(
-                this->getBoxX() - this->getBoxWidth() * 2.2, 
+                this->getBoxX() - this->getBoxWidth() * 2.0, 
                 this->getBoxY() + this->getBoxHeight() * 0.2, 
                 this->getBoxWidth() * 3, 
                 this->getBoxHeight() / 1.5);

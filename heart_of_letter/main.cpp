@@ -111,6 +111,7 @@ static bool init() {
             atlasHitBoxRight = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3);
             atlasHitBoxLeft = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
             atlasEnemy= new Atlas(SDL_renderer, "atlas\\enemy_%d.bmp", 3);
+            atlasEnemyDead= new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);
         }
         {
             // °´Å¥

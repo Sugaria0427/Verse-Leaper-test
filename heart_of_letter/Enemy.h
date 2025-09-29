@@ -30,6 +30,7 @@ public:
     void die();
 private:
     int HP;
+    bool isDead = false;
     CollisionBox* collisionBox = nullptr;
     CollisionBox* hurtBox = nullptr;
     bool isInvulnerable = false;

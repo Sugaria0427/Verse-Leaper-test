@@ -6,7 +6,7 @@ class Player : public GameObject
 {
 public:
     // ctor & dtor
-    Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP);
+    Player(Animation* _animation, Animation* animationHitBox, Box* _playerBox, int initHP);
     ~Player() {
         delete animationHitBox;
         CollisionManager::instance()->deleteCollisionBox(collisionBox);

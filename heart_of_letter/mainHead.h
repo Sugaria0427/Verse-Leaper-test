@@ -40,6 +40,7 @@ Atlas* atlasBlock;
 Atlas* atlasHitBoxRight;
 Atlas* atlasHitBoxLeft;
 Atlas* atlasEnemy;
+Atlas* atlasEnemyDead;
 
 Mix_Music* music_gameBgm = nullptr; 
 Mix_Music* music_menuBgm = nullptr;

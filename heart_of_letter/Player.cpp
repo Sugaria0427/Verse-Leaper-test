@@ -39,7 +39,7 @@ void Player::update(int delta) {
         // Åö×²Ïä¸üÐÂ
         if (isFacingRight) {
             this->hitBox->setBox(
-                this->getBoxX() - this->getBoxWidth() * 0.5,
+                this->getBoxX(),
                 this->getBoxY() + this->getBoxHeight() * 0.2,
                 this->getBoxWidth() * 3,
                 this->getBoxHeight() / 1.5);

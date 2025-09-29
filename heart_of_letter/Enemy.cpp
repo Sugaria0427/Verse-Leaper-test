@@ -5,7 +5,7 @@ extern Mix_Chunk* sound_die;
 extern Atlas* atlasEnemyDead;
 
 Enemy::Enemy(Animation* _animation,  Box* _EnemyBox, int initHP)
-    : Enemy(_animation, _EnemyBox), HP(initHP) {
+    : Entity(_animation, _EnemyBox), HP(initHP) {
     hurtBox = CollisionManager::instance()->creatCollisionBox(this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
     this->hurtBox->setLayerSrc(CollisionBox::Layer::HurtBox);
     this->hurtBox->setLayerDst(CollisionBox::Layer::HitBox);

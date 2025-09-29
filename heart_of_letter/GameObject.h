@@ -42,6 +42,7 @@ public:
     void setBoxY(int y) { box->setY(y); }
     void setBoxX(int x) { box->setX(x); }
     void setAnimationAtlas(Atlas* atlas) { this->animation->setAtlas(atlas); }
+
 protected:
     bool isExist = true;
     Animation* animation;

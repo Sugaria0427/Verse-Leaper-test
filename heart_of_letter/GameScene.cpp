@@ -9,7 +9,8 @@ extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;
 extern Atlas* atlasPlayerRunLeft;
-extern Atlas* atlasHitBox;
+extern Atlas* atlasHitBoxRight;
+extern Atlas* atlasHitBoxLeft;
 extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
 extern Mix_Chunk* sound_run;
@@ -115,22 +116,34 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
 
 void GameScene::update(int delta) {
     // 根据不同移动方向切换不同图集
-    static bool isIdleRight = true;
+    static bool isRight = true;
     if (gameObjVec[0]->getSpeed().getX() == 0) {
-        if (isIdleRight) {
+        if (isRight) {
             gameObjVec[0]->setAnimationAtlas(atlasPlayerIdleRight);
+            Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+            player->getHitBoxAnimation()->setAtlas(atlasHitBoxRight);
+            player->setFacingRight(true);
         }
         else {
             gameObjVec[0]->setAnimationAtlas(atlasPlayerIdleLeft);
+            Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+            player->getHitBoxAnimation()->setAtlas(atlasHitBoxLeft);
+            player->setFacingRight(false);
         }
     }
     else if (gameObjVec[0]->getSpeed().getX() < 0) {
-        isIdleRight = false;
+        isRight = false;
         gameObjVec[0]->setAnimationAtlas(atlasPlayerRunLeft);
+        Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+        player->getHitBoxAnimation()->setAtlas(atlasHitBoxLeft);
+        player->setFacingRight(false);
     }
     else if (gameObjVec[0]->getSpeed().getX() > 0) {
-        isIdleRight = true;
+        isRight = true;
         gameObjVec[0]->setAnimationAtlas(atlasPlayerRunRight);
+        Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+        player->getHitBoxAnimation()->setAtlas(atlasHitBoxRight);
+        player->setFacingRight(true);
     }
 
     // 更新游戏对象
@@ -156,7 +169,7 @@ void GameScene::update(int delta) {
 
 void GameScene::onEnter(){
     this->gameObjVec = {
-       new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHitBox, 100), new Box(3000, 1500, 110, 230), 5),
+       new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHitBoxRight, 100), new Box(3000, 1500, 110, 230), 5),
        new Npc(new Animation(atlasNpc, 300), new Box(3200, 1500, 230, 230)),
        new Block(new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)),
        new Enemy(new Animation(atlasEnemy, 100), new Box(3400, 1500, 200, 100), 10)

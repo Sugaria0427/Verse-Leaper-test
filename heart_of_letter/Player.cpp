@@ -69,11 +69,20 @@ void Player::update(int delta) {
         this->animationHitBox->updateIdxFrame(delta);
         // Åö×²ÏäÒÆ¶¯
         this->collisionBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
-        this->hitBox->setBox(
-            this->getBoxX() - this->getBoxWidth() * 0.2, 
-            this->getBoxY() + this->getBoxHeight() * 0.2, 
-            this->getBoxWidth() * 3, 
-            this->getBoxHeight() / 1.5);
+        if (isFacingRight) {
+            this->hitBox->setBox(
+                this->getBoxX() - this->getBoxWidth() * 0.2, 
+                this->getBoxY() + this->getBoxHeight() * 0.2, 
+                this->getBoxWidth() * 3, 
+                this->getBoxHeight() / 1.5);
+        }
+        else {
+            this->hitBox->setBox(
+                this->getBoxX() - this->getBoxWidth() * 2.2, 
+                this->getBoxY() + this->getBoxHeight() * 0.2, 
+                this->getBoxWidth() * 3, 
+                this->getBoxHeight() / 1.5);
+        }
     }
 }
 
@@ -97,7 +106,15 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
     SDL_Texture* texture = animationHitBox->getFrameTex();
     if(hitBox->canCollide()){
         SDL_Rect* rect = hitBox->getWindowRect(camera);
-        SDL_RenderCopy(SDL_renderer, texture, nullptr, rect);
+        SDL_RenderCopyEx(
+            SDL_renderer,
+            texture,
+            nullptr,
+            rect,
+            0,
+            nullptr,
+            animationHitBox->getAtlas()->getFlip()
+        );
         delete rect;
     }
 }

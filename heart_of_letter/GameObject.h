@@ -25,6 +25,7 @@ public:
     // getters&setters
     bool getIsExist() { return this->isExist; }
     virtual void setIsExist(bool isExist_) { isExist = isExist_; }
+    Animation* getAnimation() const { return animation; }
     Vector2 getSpeed() const { return speed; }
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
     void setSpeed(Vector2 &vec2) { speed = vec2; }

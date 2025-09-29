@@ -4,10 +4,10 @@
 
 class Animation {
 public:
-    Animation(Atlas* atlas, int interval_ms) 
+    Animation(Atlas* atlas, int interval_ms)
         : atlas(atlas), interval_ms(interval_ms), timer(0), idxFrame(0) {
     }
-    
+
     // getters & setters
     int getSize() const { return atlas->getSize(); }
     SDL_Texture* getFrameTex();
@@ -30,7 +30,9 @@ public:
         idxFrame = 0;
         timer = 0;
     }
+    void stop();
 private:
+    bool isStopped = false;
     Atlas* atlas;
     int timer = 0;
     int idxFrame = 0;

@@ -58,6 +58,7 @@ Enemy::Enemy(Animation* _animation,  Box* _EnemyBox, int initHP)
                 setBoxY(1000);
                 setGravity(0, 0);
                 setSpeed(0, 0);
+                this->getAnimation()->stop();
             }
         }
     );
@@ -111,5 +112,4 @@ void Enemy::die()
     Mix_PlayChannel(-1, sound_die, 0);
     setAnimationAtlas(atlasEnemyDead);
     isDead = true;
-
 }

@@ -1,0 +1,28 @@
+#include "DropItem.h"
+
+DropItem::DropItem(Animation* _animation, Box* _DropItemBox)
+    : Entity(_animation, _DropItemBox)
+{
+    //»¥¶¯Åö×²Ïä
+    interactBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
+    this->interactBox->setLayerSrc(CollisionBox::Layer::Interact);
+    this->interactBox->setLayerDst(CollisionBox::Layer::Player);
+    interactBox->setOnCollide(
+        [this](CollisionBox* boxDst) {
+            std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
+        }
+    );
+    this->interactBox->setCollidable(true);
+}
+
+void DropItem::update(int delta) {
+    if (isExist) {
+        Entity::update(delta);
+        this->interactBox->setBox(
+            this->getBoxX(),
+            this->getBoxY(),
+            this->getBoxWidth(),
+            this->getBoxHeight()
+        );
+    }
+}

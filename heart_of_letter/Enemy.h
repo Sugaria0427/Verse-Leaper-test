@@ -1,36 +1,21 @@
 #pragma once
-#include "GameObject.h"
-#include<windows.h>
+#include "Entity.h"
 class Enemy :
-    public GameObject
+    public Entity
 {
 public:
     Enemy(Animation* _animation, Box* _EnemyBoxBox, int initHP);
     ~Enemy() {
-        CollisionManager::instance()->deleteCollisionBox(collisionBox);
         CollisionManager::instance()->deleteCollisionBox(hurtBox);
-        }
-    // getters&setters
-    void setIsExist(bool isExist_) override {
-        this->isExist = isExist_;
-        collisionBox->setCollidable(isExist_);
     }
-    void update(int delta) override;
-    int getHP() const { return HP; }
-    // »ñÈ¡Åö×²Ïä
-    CollisionBox* getCollisionBox() {
-        if (collisionBox) {
-            return collisionBox;
-        }
-        return nullptr;
-    }
-    // ÉËº¦¼õÑª
-    void decreaseHP(int _damage);
     void draw(SDL_Renderer* SDL_renderer) override;
+    void update(int delta) override;
+// ÉËº¦¼õÑª
+    void decreaseHP(int _damage);
+    int getHP() const { return HP; }
     void die();
 private:
     int HP;
-    CollisionBox* collisionBox = nullptr;
     CollisionBox* hurtBox = nullptr;
     bool isInvulnerable = false;
     Uint32 invulnerableStartTime = 0;

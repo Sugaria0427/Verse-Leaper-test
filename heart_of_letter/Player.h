@@ -1,8 +1,8 @@
 #pragma once
-#include"GameObject.h"
+#include"Entity.h"
 #include"Camera.h"
 
-class Player : public GameObject
+class Player : public Entity
 {
 public:
     // ctor & dtor
@@ -47,5 +47,6 @@ private:
     Animation* animationHitBox;
     CollisionBox* collisionBox = nullptr;
     CollisionBox* hitBox = nullptr;
+    CollisionBox* interactBox = nullptr;
 };
 

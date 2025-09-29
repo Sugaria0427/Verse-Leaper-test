@@ -2,6 +2,7 @@
 #include<vector>
 #include"CollisionBox.h"
 #include"Camera.h"
+#include"GameObject.h"
 
 class CollisionManager
 {
@@ -20,10 +21,10 @@ public:
     void onDebugDraw(SDL_Renderer* SDL_renderer);
     void updateCollision();
 
-    void clear() { collisionBoxVec.clear(); }
+    void clear() { boxVec.clear(); }
 private:
     CollisionManager() {}
     static CollisionManager* collisionManager;
-    std::vector<CollisionBox*> collisionBoxVec;
+    std::vector<CollisionBox*> boxVec;
 };
 

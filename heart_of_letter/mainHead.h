@@ -39,6 +39,7 @@ Atlas* atlasNpc;
 Atlas* atlasBlock;
 Atlas* atlasHitBox;
 Atlas* atlasEnemy;
+Atlas* atlasDropItem;
 
 Mix_Music* music_gameBgm = nullptr; 
 Mix_Music* music_menuBgm = nullptr;

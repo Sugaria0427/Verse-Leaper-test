@@ -7,6 +7,7 @@
 #include"Npc.h"
 #include"Block.h"
 #include"Enemy.h"
+#include"DropItem.h"
 #include"CollisionManager.h"
 
 class GameScene :

@@ -1,0 +1,54 @@
+#include "Entity.h"
+
+Entity::Entity(Animation* _animation, Box* _NpcBox) : GameObject(_animation, _NpcBox)
+{
+    // 创建碰撞箱
+    entityBox = CollisionManager::instance()->creatCollisionBox(this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
+    this->entityBox->setLayerSrc(CollisionBox::Layer::Entity);
+    this->entityBox->setLayerDst(CollisionBox::Layer::Block);
+    entityBox->setOnCollide(
+        [this](CollisionBox* boxDst) {
+            std::cout << "Entity碰撞了Block" << std::endl;
+            // 获得两碰撞箱坐标轴投影重叠长度
+            int xLength, yLength;
+            this->getCollisionBox()->getOverlapLength(xLength, yLength, boxDst);
+            // 获得两box的中心点
+            int srcCenterX = (this->box->getX() + this->box->getWidth()) / 2;
+            int srcCenterY = (this->box->getY() + this->box->getHeight()) / 2;
+            int dstCenterX = (boxDst->getX() + boxDst->getWidth()) / 2;
+            int dstCenterY = (boxDst->getY() + boxDst->getHeight()) / 2;
+            if (yLength < xLength) {
+                if (srcCenterY < dstCenterY) {
+                    this->setBoxY(boxDst->getY() - this->getBoxHeight());
+                }
+                else {
+                    this->setBoxY(boxDst->getY() + boxDst->getHeight());
+                }
+                this->setSpeedY(0);
+            }
+            else {
+                if (srcCenterX > dstCenterX) {
+                    this->setBoxX(boxDst->getX() + boxDst->getWidth());
+                }
+                else {
+                    this->setBoxX(boxDst->getX() - this->getBoxWidth());
+                }
+                this->setSpeedX(0);
+            }
+        }
+    );
+    entityBox->setCollidable(true);
+}
+
+void Entity::update(int delta) {
+    if (isExist) {
+        // 下坠
+        this->setSpeedY(this->getSpeed().getY() + this->getGravity().getY());  // 累加速度
+        // 更新位置坐标
+        updatePosition();
+        // 更新动画图集
+        this->animation->updateIdxFrame(delta);
+        // 碰撞箱移动
+        this->entityBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
+    }
+}

@@ -110,6 +110,7 @@ static bool init() {
             atlasBlock = new Atlas(SDL_renderer, "atlas\\block_%d.bmp", 1);
             atlasHitBox = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3);
             atlasEnemy= new Atlas(SDL_renderer, "atlas\\enemy_%d.bmp", 3);
+            atlasDropItem= new Atlas(SDL_renderer, "atlas\\dropItem_%d.bmp", 2);
         }
         {
             // °´Å¥

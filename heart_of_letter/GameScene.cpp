@@ -10,6 +10,8 @@ extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;
 extern Atlas* atlasPlayerRunLeft;
 extern Atlas* atlasHitBox;
+extern Atlas* atlasDropItem;
+
 extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
 extern Mix_Chunk* sound_run;
@@ -159,7 +161,8 @@ void GameScene::onEnter(){
        new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHitBox, 100), new Box(3000, 1500, 110, 230), 5),
        new Npc(new Animation(atlasNpc, 300), new Box(3200, 1500, 230, 230)),
        new Block(new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)),
-       new Enemy(new Animation(atlasEnemy, 100), new Box(3400, 1500, 200, 100), 10)
+       new Enemy(new Animation(atlasEnemy, 300), new Box(3400, 1500, 200, 100), 10),
+       new DropItem(new Animation(atlasDropItem, 500), new Box(3600, 1500, 100, 100))
     };
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);

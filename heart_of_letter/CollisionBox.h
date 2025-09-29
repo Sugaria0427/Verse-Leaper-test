@@ -10,10 +10,12 @@ friend class CollisionManager;
 public:
 	enum class Layer
 	{
+		Entity,
 		Arrow,
 		Player,
 		Npc,
 		Enemy,
+		Interact,
 		Block,
 		HurtBox,
 		HitBox,

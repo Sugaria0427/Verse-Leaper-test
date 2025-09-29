@@ -12,11 +12,11 @@ CollisionManager* CollisionManager::instance()
 }
 
 void CollisionManager::updateCollision() {
-    for (CollisionBox* boxSrc : collisionBoxVec) {
+    for (CollisionBox* boxSrc : boxVec) {
         if (!(boxSrc->canCollide()) || boxSrc->layerDst == CollisionBox::Layer::Null) { 
             continue;   // 拿出来src碰撞框无法碰撞其它的，则无需判断是否碰撞
         }
-        for (CollisionBox* boxDst : collisionBoxVec) {
+        for (CollisionBox* boxDst : boxVec) {
             if (!(boxDst->canCollide()) || boxDst->layerSrc == CollisionBox::Layer::Null || boxSrc == boxDst) {
                 continue;   // 拿出来的dst碰撞框无法被其他的碰撞，或者src == dst（自己碰自己），也无需判断是否碰撞
             }
@@ -33,7 +33,7 @@ void CollisionManager::updateCollision() {
 CollisionBox* CollisionManager::creatCollisionBox(int x, int y, int width, int height)
 {
     CollisionBox* box = new CollisionBox(x, y, width, height);
-    collisionBoxVec.push_back(box);
+    boxVec.push_back(box);
     return box;
 }
 
@@ -42,7 +42,7 @@ void CollisionManager::onDebugDraw(SDL_Renderer* SDL_renderer)
     // 设置绘制颜色（红色）
     SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);
     
-    for (CollisionBox* box : collisionBoxVec) {
+    for (CollisionBox* box : boxVec) {
         if (box->isCollisionExsist) {
             // 绘制矩形边框
             SDL_Rect* rect = box->getWindowRect(camera);

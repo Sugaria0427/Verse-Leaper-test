@@ -46,7 +46,7 @@ Enemy::Enemy(Animation* _animation, Box* _EnemyBox, int initHP) : GameObject(_an
     hurtBox->setOnCollide(
         [this](CollisionBox* boxDst) {
             std::cout << "hurtBox Åö×²ÁË½£Æø" << std::endl;
-            this->decreaseHP(1);
+            this->decreaseHP(5);
         }
     );
     collisionBox->setCollidable(true);
@@ -97,5 +97,7 @@ void Enemy::draw(SDL_Renderer* SDL_renderer) {
 void Enemy::die()
 {
     Mix_PlayChannel(-1, sound_die, 0);
-    setIsExist(false);
+    setBoxY(1000);
+    setGravity(0, 0);
+    setSpeed(0, 0);
 }

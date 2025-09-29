@@ -1,6 +1,6 @@
 #pragma once
 #include "GameObject.h"
-#include<windows.h>
+
 class Enemy :
     public GameObject
 {

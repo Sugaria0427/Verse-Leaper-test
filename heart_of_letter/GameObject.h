@@ -32,6 +32,7 @@ public:
     void setSpeedY(double y) { speed.setY(y); }
     void setSpeedUnit();
     Vector2 getGravity() const { return gravity; }
+    void setGravity(double x, double y) { gravity = Vector2(x, y); }
     void addSpeed(double x, double y) { speed += Vector2(x, y); }
     int getBoxX() { return box->getX(); }
     int getBoxCenterX() { return box->getX() + box->getWidth() / 2; }

@@ -10,9 +10,15 @@ public:
         collisionBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
         this->collisionBox->setLayerSrc(CollisionBox::Layer::Block);
         this->collisionBox->setLayerDst(CollisionBox::Layer::Null); // 无碰撞对象，可不用写onCollide函数
+        this->setIsExist(true);
     }
     ~Block() {
         CollisionManager::instance()->deleteCollisionBox(collisionBox);
+    }
+    // getters&setters
+    void setIsExist(bool isExist_) override {
+        this->isExist = isExist_;
+        collisionBox->setCollidable(isExist_);
     }
     void update(int delta) override;
 private:

@@ -23,7 +23,7 @@ public:
     void update(int delta) override = 0;
     // getters&setters
     bool getIsExist() { return this->isExist; }
-    void setIsExist(bool isExist_) { isExist = isExist_; }
+    virtual void setIsExist(bool isExist_) { isExist = isExist_; }
     Vector2 getSpeed() const { return speed; }
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
     void setSpeed(Vector2 &vec2) { speed = vec2; }
@@ -40,7 +40,7 @@ public:
     void setBoxX(int x) { box->setX(x); }
     void setAnimationAtlas(Atlas* atlas) { this->animation->setAtlas(atlas); }
 protected:
-    bool isExist = false;
+    bool isExist = true;
     Animation* animation;
     Box* box;
     Vector2 speed = Vector2(0, 0);

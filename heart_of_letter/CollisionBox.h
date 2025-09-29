@@ -21,17 +21,18 @@ public:
 	Layer layerSrc = Layer::Null;	// 本身所属层
 	Layer layerDst = Layer::Null;	// 可以碰撞层
 	// getters&setters
-	bool canCollide() const { return isCollisionExsist; }
-	void setCollidable(bool collidable_) { isCollisionExsist = collidable_; }
-	void setLayerSrc(Layer src) { layerSrc = src; }
-	void setLayerDst(Layer dst) { layerDst = dst; }
+	bool canCollide() const { return this->isCollisionExsist; }
+	void setCollidable(bool collidable_) { this->isCollisionExsist = collidable_; }
+	void setLayerSrc(Layer src) { this->layerSrc = src; }
+	void setLayerDst(Layer dst) { this->layerDst = dst; }
 	// 回调函数：碰撞后会怎样由其他函数方法注入
 	void setOnCollide(std::function<void(CollisionBox*)> function) {
 		this->onCollide = function;
 	}
 	std::function<void(CollisionBox*)> onCollide = NULL;
-	// 判断另一个box是否在this内
-	bool isAnotherCollide(CollisionBox* box);
+	
+	void getOverlapLength(int& xLength, int& yLength, CollisionBox* box);	// 获得自身与另一个box的投影重叠长度
+	bool isAnotherCollide(CollisionBox* box);	// 判断另一个box是否在this内
 
 private:
 	CollisionBox(int x, int y, int width, int height) : Box(x, y, width, height) {}

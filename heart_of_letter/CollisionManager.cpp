@@ -26,7 +26,6 @@ void CollisionManager::updateCollision() {
                     boxSrc->onCollide(boxDst);
                 }
             }
-            
         }
     }
 }

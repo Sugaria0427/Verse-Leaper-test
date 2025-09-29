@@ -4,22 +4,23 @@ class Npc :
     public GameObject
 {
 public:
-    Npc(Animation* _animation, Box* _NpcBox) : GameObject(_animation, _NpcBox) {
-        // 创建碰撞箱
-        collisionBox = CollisionManager::instance()->creatCollisionBox(this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
-        this->collisionBox->setLayerSrc(CollisionBox::Layer::Npc);
-        this->collisionBox->setLayerDst(CollisionBox::Layer::Block);
-        collisionBox->setOnCollide(
-            [this](CollisionBox* boxDst) {
-                std::cout << "Npc碰撞了Block" << std::endl;
-                this->setBoxX(this->getBoxX() + 10);
-            }
-        );
-    }
+    Npc(Animation* _animation, Box* _NpcBox);
     ~Npc() {
         CollisionManager::instance()->deleteCollisionBox(collisionBox);
     }
+    // getters&setters
+    void setIsExist(bool isExist_) override {
+        this->isExist = isExist_;
+        collisionBox->setCollidable(isExist_);
+    }
     void update(int delta) override;
+    // 获取碰撞箱
+    CollisionBox* getCollisionBox() {
+        if (collisionBox) {
+            return collisionBox;
+        }
+        return nullptr;
+    }
 private:
     CollisionBox* collisionBox = nullptr;
 };

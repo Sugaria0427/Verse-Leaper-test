@@ -27,6 +27,14 @@ void GameScene::handleEvent(SDL_Event& event)
             sceneManager->switchTo(SceneManager::SceneType::Menu);
         }
         break;
+    case SDL_MOUSEWHEEL:
+        if (event.wheel.y > 0) {
+            camera->setZoom(camera->getZoom() + 0.2);
+        }
+        else if (event.wheel.y < 0) {
+            camera->setZoom(camera->getZoom() - 0.2);
+        }
+    // 键盘
     case SDL_KEYDOWN:
         if (event.key.keysym.scancode == SDL_SCANCODE_SPACE && this->gameObjVec[0]->getSpeed().getY() == 0) {            
             if (event.key.repeat == 0) {
@@ -36,9 +44,11 @@ void GameScene::handleEvent(SDL_Event& event)
         }
         if (event.key.keysym.scancode == SDL_SCANCODE_J) {
             if (event.key.repeat == 0) {
-                Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
-                player->getHitBoxAnimation()->reset();
-                player->getHitBox()->setCollidable(true);
+                if (this->gameObjVec[0]->getIsExist()) {
+                    Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+                    player->getHitBoxAnimation()->reset();
+                    player->getHitBox()->setCollidable(true);
+                }
             }
         }
     }
@@ -128,18 +138,17 @@ void GameScene::update(int delta) {
     // 更新摄像机位置坐标
     camera->setX(gameObjVec[0]->getBoxX() - 500);
     camera->setY(gameObjVec[0]->getBoxY() - 150);
+    
+    
 
     CollisionManager::instance()->updateCollision();
 }
 
 void GameScene::onEnter(){
-    Animation* hurtBoxAnim = new Animation(atlasHurtBox, 100);
     this->gameObjVec = {
-       new Player(new Animation(atlasPlayerIdleRight, 100), hurtBoxAnim, new Box(200, 0, 220, 460), 5),
+       new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHurtBox, 100), new Box(200, 0, 220, 460), 5),
        new Npc(new Animation(atlasNpc, 300), new Box(500, 0, 230, 230)),
-       new Block(new Animation(atlasBlock, 1000), new Box(800, 700, 200, 200)),
-       new Block(new Animation(atlasBlock, 1000), new Box(1000, 700, 200, 200)),
-       new Block(new Animation(atlasBlock, 1000), new Box(1200, 700, 200, 200)),
+       new Block(new Animation(atlasBlock, 1000), new Box(-200, 700, 2000, 200)),
     };
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);
@@ -151,6 +160,7 @@ void GameScene::onExit() {
         delete GameObj;
     }
     this->gameObjVec.clear();
+    CollisionManager::instance()->clear();
 }
 
 void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)

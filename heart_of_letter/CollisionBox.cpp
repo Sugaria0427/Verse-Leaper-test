@@ -1,16 +1,21 @@
 #include "CollisionBox.h"
 
+void CollisionBox::getOverlapLength(int& xLength, int& yLength, CollisionBox* box)
+{
+    int minX = this->x < box->x ? this->x : box->x;
+    int maxX = (this->x + this->width) > (box->x + box->width) ? (this->x + this->width) : (box->x + box->width);
+    xLength = (this->width + box->width) - (maxX - minX);
+    int minY = this->y < box->y ? this->y : box->y;
+    int maxY = (this->y + this->height) > (box->y + box->height) ? (this->y + this->height) : (box->y + box->height);
+    yLength = (this->height + box->height) - (maxY - minY);
+}
+
 bool CollisionBox::isAnotherCollide(CollisionBox* box)
 {
-    bool overlapX = (box->x < this->x && this->x < box->x + box->width) 
-        || (box->x < this->x + this->width && this->x + this->width < box->x + box->width)
-        || (this->x < box->x && box->x < this->x + this->width)
-        || (this->x < box->x + box->width && box->x + box->width < this->x + this->width);
-    bool overlapY = (box->y < this->y && this->y < box->y + box->height) 
-        || (box->y < this->y + this->height && this->y + this->height < box->y + box->height)
-        || (this->y < box->y && box->y < this->y + this->height)
-        || (this->y < box->y + box->height && box->y + box->height < this->y + this->height);
-    if (overlapX && overlapY)
+    int overlapX;
+    int overlapY;
+    this->getOverlapLength(overlapX, overlapY, box);
+    if (overlapX > 0 && overlapY > 0)
     {
         return true;
     }

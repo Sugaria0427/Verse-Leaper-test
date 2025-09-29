@@ -33,7 +33,9 @@ public:
     Vector2 getGravity() const { return gravity; }
     void addSpeed(double x, double y) { speed += Vector2(x, y); }
     int getBoxX() { return box->getX(); }
+    int getBoxCenterX() { return box->getX() + box->getWidth() / 2; }
     int getBoxY() { return box->getY(); }
+    int getBoxCenterY() { return box->getY() + box->getHeight() / 2; }
     int getBoxWidth() { return box->getWidth(); }
     int getBoxHeight() { return box->getHeight(); }
     void setBoxY(int y) { box->setY(y); }

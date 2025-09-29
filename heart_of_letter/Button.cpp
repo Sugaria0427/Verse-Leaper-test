@@ -6,7 +6,7 @@ void Button::draw(SDL_Renderer* SDL_renderer) {
     if (isHover) {  //绘制hover状态下按钮
         SDL_Texture* buttonTexture = buttonImage->getImgTexture();
 
-        SDL_Rect* destRect = getSDLrect();
+        SDL_Rect* destRect = getWorldRect();
 
         int renderResult = SDL_RenderCopy(SDL_renderer, buttonTexture, NULL, destRect);
         // 创建失败
@@ -23,7 +23,7 @@ bool Button::isMouseOn(MouseInput& msInput)
 {
     SDL_Point mousePoint = { msInput.mouseX, msInput.mouseY};
 
-    SDL_Rect buttonRect = *getSDLrect();
+    SDL_Rect buttonRect = *getWorldRect();
     isHover = SDL_PointInRect(&mousePoint, &buttonRect);
     return isHover;
 }

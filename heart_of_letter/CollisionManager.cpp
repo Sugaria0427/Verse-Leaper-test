@@ -45,7 +45,7 @@ void CollisionManager::onDebugDraw(SDL_Renderer* SDL_renderer)
     for (CollisionBox* box : collisionBoxVec) {
         if (box->isCollisionExsist) {
             // »æÖÆ¾ØÐÎ±ß¿ò
-            SDL_Rect* rect = new SDL_Rect{ (int)(box->x - camera->getX()), (int)(box->y - camera->getY()), box->width, box->height };
+            SDL_Rect* rect = box->getWindowRect(camera);
             SDL_RenderDrawRect(SDL_renderer, rect);
         }
     }

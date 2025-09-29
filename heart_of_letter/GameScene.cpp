@@ -29,10 +29,10 @@ void GameScene::handleEvent(SDL_Event& event)
         break;
     case SDL_MOUSEWHEEL:
         if (event.wheel.y > 0) {
-            camera->setZoom(camera->getZoom() + 0.2);
+            camera->setZoom(camera->getZoom() + 0.1);
         }
         else if (event.wheel.y < 0) {
-            camera->setZoom(camera->getZoom() - 0.2);
+            camera->setZoom(camera->getZoom() - 0.1);
         }
     // 键盘
     case SDL_KEYDOWN:
@@ -135,8 +135,14 @@ void GameScene::update(int delta) {
     }
 
     // 更新摄像机位置坐标
-    camera->setX(gameObjVec[0]->getBoxX() - 500);
-    camera->setY(gameObjVec[0]->getBoxY() - 150);
+    double cmrZoomedX = camera->getX() * camera->getZoom();
+    double cmrZoomedY = camera->getY() * camera->getZoom();
+    double cmrZoomedWidth = camera->getWidth() * camera->getZoom();
+    double cmrZooeightmedH = camera->getHeight() * camera->getZoom();
+    camera->setX(gameObjVec[0]->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom()));
+    camera->setY(gameObjVec[0]->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom()));
+    //camera->setX(gameObjVec[0]->getBoxX() * camera->getZoom());
+    //camera->setY(gameObjVec[0]->getBoxY() * camera->getZoom());
     
     
 
@@ -145,9 +151,9 @@ void GameScene::update(int delta) {
 
 void GameScene::onEnter(){
     this->gameObjVec = {
-       new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHurtBox, 100), new Box(200, 0, 220, 460), 5),
-       new Npc(new Animation(atlasNpc, 300), new Box(500, 0, 230, 230)),
-       new Block(new Animation(atlasBlock, 1000), new Box(-200, 700, 2000, 200)),
+       new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHurtBox, 100), new Box(3000, 3000, 220, 460), 5),
+       new Npc(new Animation(atlasNpc, 300), new Box(3200, 3000, 230, 230)),
+       new Block(new Animation(atlasBlock, 1000), new Box(0, 4000, 7000, 1000)),
     };
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);
@@ -170,7 +176,7 @@ void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)
 }
 
 void GameScene::drawBackground(SDL_Renderer* SDL_renderer) {
-    SDL_Rect* rect = camera->getRect();
-    SDL_RenderCopy(SDL_renderer, this->backgroundImage->getImgTexture(), rect, NULL);
-    delete rect;
+    SDL_Rect* winWect = camera->getWindowRect();
+    SDL_RenderCopy(SDL_renderer, this->backgroundImage->getImgTexture(), winWect, NULL);
+    delete winWect;
 }

@@ -1,5 +1,7 @@
 #pragma once
 #include<SDL.h>
+#include"Camera.h"
+
 class Box
 {
 public:
@@ -37,8 +39,16 @@ public:
         this->height = height;
     }
 
-    SDL_Rect* getSDLrect() {
+    SDL_Rect* getWorldRect() {
         return new SDL_Rect{ x, y, width, height };
+    }
+    SDL_Rect* getWindowRect(Camera* camera) {
+        return new SDL_Rect{ 
+            (int)((x - camera->getX()) * camera->getZoom()), 
+            (int)((y - camera->getY()) * camera->getZoom()), 
+            (int)(width * camera->getZoom()), 
+            (int)(height * camera->getZoom()) 
+        };
     }
 protected:
     int x;

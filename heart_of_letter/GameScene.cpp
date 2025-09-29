@@ -13,6 +13,8 @@ extern Atlas* atlasHitBox;
 extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
 extern Mix_Chunk* sound_run;
+extern Mix_Chunk* sound_hit;
+
 extern Atlas* atlasNpc;
 extern Atlas* atlasBlock;
 extern Atlas* atlasEnemy;
@@ -49,6 +51,7 @@ void GameScene::handleEvent(SDL_Event& event)
                     Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
                     player->getHitBoxAnimation()->reset();
                     player->getHitBox()->setCollidable(true);
+                    Mix_PlayChannel(-1, sound_hit, 0);
                 }
             }
         }

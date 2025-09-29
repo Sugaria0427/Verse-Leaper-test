@@ -1,6 +1,7 @@
 #include "Enemy.h"
 
 extern Camera* camera;
+extern Mix_Chunk* sound_die;
 
 Enemy::Enemy(Animation* _animation, Box* _EnemyBox, int initHP) : GameObject(_animation, _EnemyBox), HP(initHP) {
     // ´´½¨Åö×²Ïä
@@ -70,8 +71,8 @@ void Enemy::update(int delta) {
 void Enemy::decreaseHP(int _damage) {
     if (!isInvulnerable) {
         HP -= _damage;
-        if (HP < 0) {
-            HP = 0;
+        if (HP <= 0) {
+            die();
         }
         isInvulnerable = true;
         invulnerableStartTime = SDL_GetTicks();
@@ -79,17 +80,24 @@ void Enemy::decreaseHP(int _damage) {
 }
 void Enemy::draw(SDL_Renderer* SDL_renderer) {
     GameObject::draw(SDL_renderer);
-    const int hpWidth = 100;
-    const int hpHeight = 10;
-    int hpX = this->getBoxX() + (this->getBoxWidth() - hpWidth) / 2;
-    int hpY = this->getBoxY() - hpHeight - 5;
-    hpX -= camera->getX();
-    hpY -= camera->getY();
-    SDL_Rect bgRect = { hpX, hpY, hpWidth, hpHeight };
-    SDL_Rect hpRect = { bgRect.x, bgRect.y, (int)(bgRect.w * ((float)getHP() / 10)), bgRect.h };
-    SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);
-    SDL_RenderFillRect(SDL_renderer, &bgRect);
-    SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
-    SDL_RenderFillRect(SDL_renderer, &hpRect);
-    
+    if (HP > 0) {
+        const int hpWidth = 100;
+        const int hpHeight = 10;
+        int hpX = this->getBoxX() + (this->getBoxWidth() - hpWidth) / 2;
+        int hpY = this->getBoxY() - hpHeight - 5;
+        hpX -= camera->getX();
+        hpY -= camera->getY();
+        SDL_Rect bgRect = { hpX, hpY, hpWidth, hpHeight };
+        SDL_Rect hpRect = { bgRect.x, bgRect.y, (int)(bgRect.w * ((float)getHP() / 10)), bgRect.h };
+        SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);
+        SDL_RenderFillRect(SDL_renderer, &bgRect);
+        SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
+        SDL_RenderFillRect(SDL_renderer, &hpRect);
+    }
+}
+
+void Enemy::die()
+{
+    Mix_PlayChannel(-1, sound_die, 0);
+    setIsExist(false);
 }

@@ -45,5 +45,6 @@ Mix_Music* music_menuBgm = nullptr;
 Mix_Chunk* sound_jump = nullptr;
 Mix_Chunk* sound_die = nullptr;
 Mix_Chunk* sound_run = nullptr;
+Mix_Chunk* sound_hit = nullptr;
 
 static bool init();

@@ -1,4 +1,5 @@
 #pragma once
+#include <SDL_mixer.h>
 #include"Drawable.h"
 #include"Updatable.h"
 #include"Animation.h"

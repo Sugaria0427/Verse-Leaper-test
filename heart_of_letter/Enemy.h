@@ -8,8 +8,8 @@ public:
     Enemy(Animation* _animation, Box* _EnemyBoxBox, int initHP);
     ~Enemy() {
         CollisionManager::instance()->deleteCollisionBox(collisionBox);
-
-    }
+        CollisionManager::instance()->deleteCollisionBox(hurtBox);
+        }
     // getters&setters
     void setIsExist(bool isExist_) override {
         this->isExist = isExist_;
@@ -27,6 +27,7 @@ public:
     // ÉËº¦¼õÑª
     void decreaseHP(int _damage);
     void draw(SDL_Renderer* SDL_renderer) override;
+    void die();
 private:
     int HP;
     CollisionBox* collisionBox = nullptr;

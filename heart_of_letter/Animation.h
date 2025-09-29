@@ -15,8 +15,7 @@ public:
     void setAtlas(Atlas* atlas) {
         if (atlas != this->atlas) {
             this->atlas = atlas;
-            timer = 0;
-            idxFrame = 0;
+            this->reset();
         }
     }
     void setCallback(std::function<void()> callback_) {
@@ -24,10 +23,13 @@ public:
     }
 
     bool isLastFrame() const {
-        int totalFrames = atlas->getSize();
-        return idxFrame == (totalFrames - 1);
+        return idxFrame == (atlas->getSize() - 1);
     }
     void updateIdxFrame(int delta);
+    void reset() {
+        idxFrame = 0;
+        timer = 0;
+    }
 private:
     Atlas* atlas;
     int timer = 0;

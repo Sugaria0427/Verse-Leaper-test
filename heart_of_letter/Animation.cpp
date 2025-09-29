@@ -6,10 +6,10 @@ SDL_Texture* Animation::getFrameTex() {
 void Animation::updateIdxFrame(int delta) {
     timer += delta;
     if (timer >= interval_ms) {
-        idxFrame = (idxFrame + 1) % atlas->getFrameList().size();
-        if(isLastFrame() && callback){
+        if (isLastFrame() && callback) {
             callback();
         }
+        idxFrame = (idxFrame + 1) % atlas->getFrameList().size();
         timer = 0;
     }
 }

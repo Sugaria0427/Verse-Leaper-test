@@ -150,6 +150,7 @@
     <ClCompile Include="CollisionBox.cpp" />
     <ClCompile Include="CollisionManager.cpp" />
     <ClCompile Include="Drawable.cpp" />
+    <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="Image.cpp" />
@@ -174,6 +175,7 @@
     <ClInclude Include="CollisionBox.h" />
     <ClInclude Include="CollisionManager.h" />
     <ClInclude Include="Drawable.h" />
+    <ClInclude Include="Enemy.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="Image.h" />

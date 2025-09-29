@@ -1,12 +1,12 @@
 #pragma once
-#include "Scene.h"
+#include"Scene.h"
 #include"SceneManager.h"
 #include"GameObject.h"
 #include<vector>
 #include"Player.h"
 #include"Npc.h"
 #include"Block.h"
-
+#include"Enemy.h"
 #include"CollisionManager.h"
 
 class GameScene :

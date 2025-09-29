@@ -9,12 +9,15 @@ extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;
 extern Atlas* atlasPlayerRunLeft;
-extern Atlas* atlasHurtBox;
+extern Atlas* atlasHitBox;
 extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
 extern Mix_Chunk* sound_run;
+extern Mix_Chunk* sound_hit;
+
 extern Atlas* atlasNpc;
 extern Atlas* atlasBlock;
+extern Atlas* atlasEnemy;
 
 void GameScene::handleEvent(SDL_Event& event)
 {
@@ -46,7 +49,9 @@ void GameScene::handleEvent(SDL_Event& event)
             if (event.key.repeat == 0) {
                 if (this->gameObjVec[0]->getIsExist()) {
                     Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+                    player->getHitBoxAnimation()->reset();
                     player->getHitBox()->setCollidable(true);
+                    Mix_PlayChannel(-1, sound_hit, 0);
                 }
             }
         }
@@ -154,6 +159,7 @@ void GameScene::onEnter(){
        new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHurtBox, 100), new Box(3000, 3000, 220, 460), 5),
        new Npc(new Animation(atlasNpc, 300), new Box(3200, 3000, 230, 230)),
        new Block(new Animation(atlasBlock, 1000), new Box(0, 4000, 7000, 1000)),
+       new Enemy(new Animation(atlasEnemy, 100), new Box(3400, 3000, 200, 100), 10)
     };
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);

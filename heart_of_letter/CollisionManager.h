@@ -10,10 +10,17 @@ public:
     static CollisionManager* instance();
     // 创建与销毁CollisionBox由collisionManager负责
     CollisionBox* creatCollisionBox(int x, int y, int width, int height);
-    void deleteCollisionBox(CollisionBox* box) { delete box; }
+    void deleteCollisionBox(CollisionBox* box) { 
+        if (box) {
+            delete box;
+            box = nullptr;
+        }
+    }
 
     void onDebugDraw(SDL_Renderer* SDL_renderer);
     void updateCollision();
+
+    void clear() { collisionBoxVec.clear(); }
 private:
     CollisionManager() {}
     static CollisionManager* collisionManager;

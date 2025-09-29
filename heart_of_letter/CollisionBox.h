@@ -21,10 +21,10 @@ public:
 	Layer layerSrc = Layer::Null;	// 本身所属层
 	Layer layerDst = Layer::Null;	// 可以碰撞层
 	// getters&setters
-	bool canCollide() const { return isCollisionExsist; }
-	void setCollidable(bool collidable_) { isCollisionExsist = collidable_; }
-	void setLayerSrc(Layer src) { layerSrc = src; }
-	void setLayerDst(Layer dst) { layerDst = dst; }
+	bool canCollide() const { return this->isCollisionExsist; }
+	void setCollidable(bool collidable_) { this->isCollisionExsist = collidable_; }
+	void setLayerSrc(Layer src) { this->layerSrc = src; }
+	void setLayerDst(Layer dst) { this->layerDst = dst; }
 	// 回调函数：碰撞后会怎样由其他函数方法注入
 	void setOnCollide(std::function<void(CollisionBox*)> function) {
 		this->onCollide = function;

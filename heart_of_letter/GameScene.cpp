@@ -44,8 +44,10 @@ void GameScene::handleEvent(SDL_Event& event)
         }
         if (event.key.keysym.scancode == SDL_SCANCODE_J) {
             if (event.key.repeat == 0) {
-                Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
-                player->getHitBox()->setCollidable(true);
+                if (this->gameObjVec[0]->getIsExist()) {
+                    Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+                    player->getHitBox()->setCollidable(true);
+                }
             }
         }
     }
@@ -142,9 +144,8 @@ void GameScene::update(int delta) {
 }
 
 void GameScene::onEnter(){
-    Animation* hurtBoxAnim = new Animation(atlasHurtBox, 100);
     this->gameObjVec = {
-       new Player(new Animation(atlasPlayerIdleRight, 100), hurtBoxAnim, new Box(200, 0, 220, 460), 5),
+       new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHurtBox, 100), new Box(200, 0, 220, 460), 5),
        new Npc(new Animation(atlasNpc, 300), new Box(500, 0, 230, 230)),
        new Block(new Animation(atlasBlock, 1000), new Box(-200, 700, 2000, 200)),
     };
@@ -158,6 +159,7 @@ void GameScene::onExit() {
         delete GameObj;
     }
     this->gameObjVec.clear();
+    CollisionManager::instance()->clear();
 }
 
 void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)

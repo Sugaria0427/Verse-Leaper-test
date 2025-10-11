@@ -2,8 +2,16 @@
 
 extern Camera* camera;
 
-Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP) 
-    : Entity(_animation, _playerBox), HP(initHP), animationHitBox(animationHurtBox) {
+Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP, int initAD)
+    : Entity(_animation, _playerBox), HP(initHP), AD(initAD), animationHitBox(animationHurtBox){
+    alcoholTimer = new Timer();
+    this->alcoholTimer->setWaitTime(1000);
+    this->alcoholTimer->setOneShot(false);
+    this->alcoholTimer->setCallback([this]()
+        {
+            std::cout << "¹¥»÷Ç¿»¯55555555555555555555555555555555½áÊø";
+            isImproved = false;
+        });
     //½£ÆøÅö×²Ïä
     hitBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
     this->hitBox->setLayerSrc(CollisionBox::Layer::HitBox);

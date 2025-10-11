@@ -117,6 +117,8 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
 }
 
 void GameScene::update(int delta) {
+    Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+    player->getTimer()->onUpdate(delta);
     // 根据不同移动方向切换不同图集
     static bool isRight = true;
     if (GameObjManager::instance()->getPlayer()->getSpeed().getX() == 0) {
@@ -170,7 +172,9 @@ void GameScene::onEnter(){
     GameObjManager::instance()->initPlayer(new Player(
         new Animation(atlasPlayerIdleRight, 100), 
         new Animation(atlasHitBoxRight, 100), 
-        new Box(3000, 1500, 110, 230), 5)
+        new Box(3000, 1500, 110, 230),
+        5, 
+        1)
     );
     GameObjManager::instance()->addGameObj(new Npc(new Animation(atlasNpc, 300), new Box(3600, 1500, 230, 230)));
     GameObjManager::instance()->addGameObj(new Block(new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)));
@@ -179,6 +183,7 @@ void GameScene::onEnter(){
     // 音乐播放
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);
+
 }
 
 void GameScene::onExit() {

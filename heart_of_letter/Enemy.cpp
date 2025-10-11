@@ -43,7 +43,7 @@ void Enemy::update(int delta) {
 void Enemy::decreaseHP(int _damage) {
     if (!isInvulnerable) {
         HP -= _damage;
-        if (HP <= 0) {
+        if (HP <= 0 && !isDead) {
             die();
         }
         isInvulnerable = true;

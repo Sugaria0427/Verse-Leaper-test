@@ -115,6 +115,7 @@
     <ClCompile Include="Enemy.cpp">
       <Filter>gameObject</Filter>
     </ClCompile>
+    <ClCompile Include="GameObjectManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h">
@@ -198,6 +199,7 @@
     <ClInclude Include="Enemy.h">
       <Filter>gameObject</Filter>
     </ClInclude>
+    <ClInclude Include="GameObjectManager.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">

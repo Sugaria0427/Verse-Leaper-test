@@ -10,6 +10,7 @@ DropItem::DropItem(Animation* _animation, Box* _DropItemBox)
     interactBox->setOnCollide(
         [this](CollisionBox* boxDst) {
             std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
+            GameObjManager::instance()->getPlayer()->setBoxY(0);
         }
     );
     this->interactBox->setCollidable(true);

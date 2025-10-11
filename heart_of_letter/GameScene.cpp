@@ -117,6 +117,8 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
 }
 
 void GameScene::update(int delta) {
+    Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+    player->getTimer()->onUpdate(delta);
     // 根据不同移动方向切换不同图集
     static bool isRight = true;
     if (gameObjVec[0]->getSpeed().getX() == 0) {

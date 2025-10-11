@@ -12,7 +12,7 @@ Enemy::Enemy(Animation* _animation,  Box* _EnemyBox, int initHP)
     hurtBox->setOnCollide(
         [this](CollisionBox* boxDst) {
             std::cout << "hurtBox Åö×²ÁË½£Æø" << std::endl;
-            this->decreaseHP(Player.getAD());
+            this->decreaseHP(1);
         }
     );
     hurtBox->setCollidable(true);
@@ -43,7 +43,7 @@ void Enemy::update(int delta) {
 void Enemy::decreaseHP(int _damage) {
     if (!isInvulnerable) {
         HP -= _damage;
-        if (HP <= 0) {
+        if (HP <= 0 && !isDead) {
             die();
         }
         isInvulnerable = true;

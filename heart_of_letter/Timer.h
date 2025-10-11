@@ -12,17 +12,17 @@ public:
         shotted = false;
     }
 
-    void set_wait_time(int val)
+    void setWaitTime(int val)
     {
         waitTime = val;
     }
 
-    void set_one_shot(bool flag)
+    void setOneShot(bool flag)
     {
         oneShot = flag;
     }
 
-    void set_callback(std::function<void()> callback)
+    void setCallback(std::function<void()> callback)
     {
         this->callback = callback;
     }
@@ -37,7 +37,7 @@ public:
         paused = false;
     }
 
-    void on_update(int delta)
+    void onUpdate(int delta)
     {
         if (paused)
             return;

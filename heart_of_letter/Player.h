@@ -38,6 +38,8 @@ public:
     int getHP() const { return HP; }
     // 设置生命值
     void setHP(int _HP) { HP = _HP; }
+    // 获取计时器
+    Timer* getTimer() { return alcoholTimer; }
     // 获取攻击伤害
     int getAD() const { return AD; }
     // 设置攻击伤害
@@ -48,10 +50,12 @@ public:
     Animation* getHitBoxAnimation() const {
         return animationHitBox;
     }
+    void onEnter();
 private:
     int HP;
     int AD;
     bool isFacingRight = true;
+    bool isImproved = false;
     Animation* animationHitBox;
     CollisionBox* collisionBox = nullptr;
     CollisionBox* hitBox = nullptr;

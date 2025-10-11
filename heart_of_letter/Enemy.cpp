@@ -4,15 +4,24 @@ extern Camera* camera;
 extern Mix_Chunk* sound_die;
 extern Atlas* atlasEnemyDead;
 
-Enemy::Enemy(Animation* _animation,  Box* _EnemyBox, int initHP)
-    : Entity(_animation, _EnemyBox), HP(initHP) {
+Enemy::Enemy(Animation* _animation,  Box* _EnemyBox, int initHP, int initAD)
+    : Entity(_animation, _EnemyBox, initHP, initAD){
+    invulnerableTimer = new Timer();
+    this->invulnerableTimer->setWaitTime(300);
+    this->invulnerableTimer->setOneShot(false);
+    this->invulnerableTimer->setCallback(
+        [this]()
+        {
+            isInvulnerable = false;
+        }
+);
     hurtBox = CollisionManager::instance()->creatCollisionBox(this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
     this->hurtBox->setLayerSrc(CollisionBox::Layer::HurtBox);
     this->hurtBox->setLayerDst(CollisionBox::Layer::HitBox);
     hurtBox->setOnCollide(
         [this](CollisionBox* boxDst) {
-            std::cout << "hurtBox 碰撞了剑气" << std::endl;
-            this->decreaseHP(1);
+            std::cout << "hurtBox 碰撞了剑气" << std::endl;            
+            this->decreaseHP(GameObjManager::instance()->getPlayerAD());
         }
     );
     hurtBox->setCollidable(true);
@@ -33,10 +42,7 @@ void Enemy::update(int delta) {
         Entity::update(delta);
         this->hurtBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
         if (isInvulnerable) {
-            Uint32 currentTime = SDL_GetTicks();
-            if (currentTime - invulnerableStartTime >= invulnerableDuration) {
-                isInvulnerable = false;
-            }
+            this->invulnerableTimer->update(delta);
         }
     }
 }
@@ -47,7 +53,6 @@ void Enemy::decreaseHP(int _damage) {
             die();
         }
         isInvulnerable = true;
-        invulnerableStartTime = SDL_GetTicks();
     }
 }
 void Enemy::draw(SDL_Renderer* SDL_renderer) {

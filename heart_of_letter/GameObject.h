@@ -14,7 +14,7 @@ class GameObject :
     public Drawable, public Updatable
 {
 public:
-    GameObject(Animation* _animation, Box* _box) :animation(_animation), box(_box) {
+    GameObject(Animation* _animation, Box* _box, int _HP = 0, int _AD = 0, bool isImproved = false) :animation(_animation), box(_box), HP(_HP), AD(_AD), isImproved (false) {
     }
     virtual ~GameObject() {
         delete animation;
@@ -44,12 +44,19 @@ public:
     void setBoxY(int y) { box->setY(y); }
     void setBoxX(int x) { box->setX(x); }
     void setAnimationAtlas(Atlas* atlas) { this->animation->setAtlas(atlas); }
-
+    int getHP() const { return HP; }
+    void setHP(int _HP) { HP = _HP; }
+    int getAD() const { return AD; }
+    void setAD(int _AD) { AD = _AD; }
+    void setIsImproved(bool _isImproved) { isImproved = _isImproved; }
 protected:
+    bool isImproved = false;
     bool isExist = true;
     Animation* animation;
     Box* box;
     Vector2 speed = Vector2(0, 0);
     Vector2 gravity = Vector2(0, 1);
     void updatePosition();
+    int HP;
+    int AD;
 };

@@ -1,10 +1,13 @@
 #pragma once
 #include "Entity.h"
+#include"GameObjectManager.h"
+#include"Player.h"
+#include"Timer.h"
 class Enemy :
     public Entity
 {
 public:
-    Enemy(Animation* _animation, Box* _EnemyBoxBox, int initHP);
+    Enemy(Animation* _animation, Box* _EnemyBoxBox, int initHP, int initAD);
     ~Enemy() override {
         CollisionManager::instance()->deleteCollisionBox(hurtBox);
     }
@@ -12,13 +15,10 @@ public:
     void update(int delta) override;
 // ÉËº¦¼õÑª
     void decreaseHP(int _damage);
-    int getHP() const { return HP; }
     void die();
 private:
-    int HP;
     bool isDead = false;
     CollisionBox* hurtBox = nullptr;
+    Timer* invulnerableTimer;
     bool isInvulnerable = false;
-    Uint32 invulnerableStartTime = 0;
-    const int invulnerableDuration = 300;
 };

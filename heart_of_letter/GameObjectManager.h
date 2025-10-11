@@ -19,6 +19,9 @@ public:
         GameObject* player = nullptr;
         gameObjVec.push_back(player);
     }
+    int getPlayerAD();
+    void setPlayerAD(int _AD);
+    void setPlayIsImproved(bool _isImproved);
 private:
     GameObjManager() {
         GameObject* player = nullptr;

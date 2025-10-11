@@ -176,7 +176,7 @@ void GameScene::onEnter(){
     );
     GameObjManager::instance()->addGameObj(new Npc(new Animation(atlasNpc, 300), new Box(3600, 1500, 230, 230)));
     GameObjManager::instance()->addGameObj(new Block(new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)));
-    GameObjManager::instance()->addGameObj(new Enemy(new Animation(atlasEnemy, 300), new Box(3400, 1500, 200, 100), 10));
+    GameObjManager::instance()->addGameObj(new Enemy(new Animation(atlasEnemy, 300), new Box(3400, 1500, 200, 100), 10, 1));
     GameObjManager::instance()->addGameObj(new DropItem(new Animation(atlasDropItem, 500), new Box(3600, 1500, 100, 100)));
     // “Ù¿÷≤•∑≈
     Mix_ResumeMusic();

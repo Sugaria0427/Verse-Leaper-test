@@ -3,14 +3,14 @@
 extern Camera* camera;
 
 Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP, int initAD)
-    : Entity(_animation, _playerBox), HP(initHP), AD(initAD), animationHitBox(animationHurtBox){
+    : Entity(_animation, _playerBox, initHP, initAD), animationHitBox(animationHurtBox){
     alcoholTimer = new Timer();
-    this->alcoholTimer->setWaitTime(1000);
+    this->alcoholTimer->setWaitTime(5000);
     this->alcoholTimer->setOneShot(false);
     this->alcoholTimer->setCallback([this]()
         {
-            std::cout << "攻击强化55555555555555555555555555555555结束";
             isImproved = false;
+            this->setAD(1);
         });
     //剑气碰撞箱
     hitBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
@@ -67,7 +67,9 @@ void Player::update(int delta) {
             this->getBoxHeight()
         );
         // 计时器更新
-        this->alcoholTimer->update(delta);
+        if (isImproved) {
+            this->alcoholTimer->update(delta);
+        }
     }
 }
 
@@ -81,12 +83,19 @@ void Player::decreaseHP(int _damage){
 void Player::draw(SDL_Renderer* SDL_renderer) {
     GameObject::draw(SDL_renderer);
     // 主角血条
-    SDL_Rect bgRect = {0, 0, 100, 10 };
-    SDL_Rect hpRect = { bgRect.x, bgRect.y, (int)(bgRect.w * ((float)getHP() / 10)), bgRect.h };
-    SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255); // 红色背景
-    SDL_RenderFillRect(SDL_renderer, &bgRect);
-    SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255); // 绿色血条
-    SDL_RenderFillRect(SDL_renderer, &hpRect);
+    if (!isImproved) {
+        SDL_Rect bgRect = {0, 0, 100, 10 };
+        SDL_Rect hpRect = { bgRect.x, bgRect.y, (int)(bgRect.w * ((float)HP / 10)), bgRect.h };
+        SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255); // 红色背景
+        SDL_RenderFillRect(SDL_renderer, &bgRect);
+        SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255); // 绿色血条
+        SDL_RenderFillRect(SDL_renderer, &hpRect);
+    }
+    else {
+        SDL_Rect bgRect = { 0, 0, 100, 10 };
+        SDL_SetRenderDrawColor(SDL_renderer, 255, 255, 0, 255); // 黄色背景
+        SDL_RenderFillRect(SDL_renderer, &bgRect);
+    }
     // 剑气
     SDL_Texture* texture = animationHitBox->getFrameTex();
     if(hitBox->canCollide()){

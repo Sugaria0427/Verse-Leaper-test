@@ -42,16 +42,16 @@ void GameScene::handleEvent(SDL_Event& event)
         }
     // 键盘
     case SDL_KEYDOWN:
-        if (event.key.keysym.scancode == SDL_SCANCODE_SPACE && this->gameObjVec[0]->getSpeed().getY() == 0) {            
+        if (event.key.keysym.scancode == SDL_SCANCODE_SPACE && GameObjManager::instance()->getPlayer()->getSpeed().getY() == 0) {
             if (event.key.repeat == 0) {
-                this->gameObjVec[0]->addSpeed(0, -25);
+                GameObjManager::instance()->getPlayer()->addSpeed(0, -25);
                 Mix_PlayChannel(-1, sound_jump, 0);
             }
         }
         if (event.key.keysym.scancode == SDL_SCANCODE_J) {
             if (event.key.repeat == 0) {
-                if (this->gameObjVec[0]->getIsExist()) {
-                    Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+                if (GameObjManager::instance()->getPlayer()->getIsExist()) {
+                    Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
                     player->getHitBoxAnimation()->reset();
                     player->getHitBox()->setCollidable(true);
                     Mix_PlayChannel(-1, sound_hit, 0);
@@ -71,13 +71,13 @@ void GameScene::handleState(MouseInput& msInput)
         // 主角移动
         bool prevRunning = isRunning;
         isRunning = false;
-        this->gameObjVec[0]->setSpeedX(0);
+        GameObjManager::instance()->getPlayer()->setSpeedX(0);
         if (kbState[SDL_SCANCODE_A]) {
-            this->gameObjVec[0]->addSpeed(-1, 0);   // 向左移动
+            GameObjManager::instance()->getPlayer()->addSpeed(-1, 0);   // 向左移动
             isRunning = true;  
         }  
         if (kbState[SDL_SCANCODE_D]) {
-            this->gameObjVec[0]->addSpeed(1, 0);    // 向右移动
+            GameObjManager::instance()->getPlayer()->addSpeed(1, 0);    // 向右移动
             isRunning = true;
         }
         if (isRunning && !prevRunning) {
@@ -119,37 +119,37 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
 void GameScene::update(int delta) {
     // 根据不同移动方向切换不同图集
     static bool isRight = true;
-    if (gameObjVec[0]->getSpeed().getX() == 0) {
+    if (GameObjManager::instance()->getPlayer()->getSpeed().getX() == 0) {
         if (isRight) {
-            gameObjVec[0]->setAnimationAtlas(atlasPlayerIdleRight);
-            Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+            GameObjManager::instance()->getPlayer()->setAnimationAtlas(atlasPlayerIdleRight);
+            Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
             player->getHitBoxAnimation()->setAtlas(atlasHitBoxRight);
             player->setFacingRight(true);
         }
         else {
-            gameObjVec[0]->setAnimationAtlas(atlasPlayerIdleLeft);
-            Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+            GameObjManager::instance()->getPlayer()->setAnimationAtlas(atlasPlayerIdleLeft);
+            Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
             player->getHitBoxAnimation()->setAtlas(atlasHitBoxLeft);
             player->setFacingRight(false);
         }
     }
-    else if (gameObjVec[0]->getSpeed().getX() < 0) {
+    else if (GameObjManager::instance()->getPlayer()->getSpeed().getX() < 0) {
         isRight = false;
-        gameObjVec[0]->setAnimationAtlas(atlasPlayerRunLeft);
-        Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+        GameObjManager::instance()->getPlayer()->setAnimationAtlas(atlasPlayerRunLeft);
+        Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
         player->getHitBoxAnimation()->setAtlas(atlasHitBoxLeft);
         player->setFacingRight(false);
     }
-    else if (gameObjVec[0]->getSpeed().getX() > 0) {
+    else if (GameObjManager::instance()->getPlayer()->getSpeed().getX() > 0) {
         isRight = true;
-        gameObjVec[0]->setAnimationAtlas(atlasPlayerRunRight);
-        Player* player = dynamic_cast<Player*>(this->gameObjVec[0]);
+        GameObjManager::instance()->getPlayer()->setAnimationAtlas(atlasPlayerRunRight);
+        Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
         player->getHitBoxAnimation()->setAtlas(atlasHitBoxRight);
         player->setFacingRight(true);
     }
 
     // 更新游戏对象
-    for (GameObject* obj : gameObjVec) {
+    for (GameObject* obj : GameObjManager::instance()->getVec()) {
         // 更新位置坐标与动画
         obj->update(delta);
     }
@@ -159,40 +159,39 @@ void GameScene::update(int delta) {
     double cmrZoomedY = camera->getY() * camera->getZoom();
     double cmrZoomedWidth = camera->getWidth() * camera->getZoom();
     double cmrZooeightmedH = camera->getHeight() * camera->getZoom();
-    camera->setX(gameObjVec[0]->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom()));
-    camera->setY(gameObjVec[0]->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom()));
-    //camera->setX(gameObjVec[0]->getBoxX() * camera->getZoom());
-    //camera->setY(gameObjVec[0]->getBoxY() * camera->getZoom());
-    
-    
-
+    camera->setX(GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom()));
+    camera->setY(GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom()));
+    // 更新碰撞箱位置
     CollisionManager::instance()->updateCollision();
 }
 
 void GameScene::onEnter(){
-    this->gameObjVec = {
-       new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHitBoxRight, 100), new Box(3000, 1500, 110, 230), 5),
-       new Npc(new Animation(atlasNpc, 300), new Box(3600, 1500, 230, 230)),
-       new Block(new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)),
-       new Enemy(new Animation(atlasEnemy, 300), new Box(3400, 1500, 200, 100), 10),
-       new DropItem(new Animation(atlasDropItem, 500), new Box(3600, 1500, 100, 100))
-    };
+    // 游戏对象创建
+    GameObjManager::instance()->initPlayer(new Player(
+        new Animation(atlasPlayerIdleRight, 100), 
+        new Animation(atlasHitBoxRight, 100), 
+        new Box(3000, 1500, 110, 230), 5)
+    );
+    GameObjManager::instance()->addGameObj(new Npc(new Animation(atlasNpc, 300), new Box(3600, 1500, 230, 230)));
+    GameObjManager::instance()->addGameObj(new Block(new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)));
+    GameObjManager::instance()->addGameObj(new Enemy(new Animation(atlasEnemy, 300), new Box(3400, 1500, 200, 100), 10));
+    GameObjManager::instance()->addGameObj(new DropItem(new Animation(atlasDropItem, 500), new Box(3600, 1500, 100, 100)));
+    // 音乐播放
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);
 }
 
 void GameScene::onExit() {
-    Mix_HaltMusic();
-    for (GameObject* GameObj : this->gameObjVec) {
-        delete GameObj;
-    }
-    this->gameObjVec.clear();
+    // 游戏对象销毁
+    GameObjManager::instance()->clearVec();
     CollisionManager::instance()->clear();
+    // 音乐暂停
+    Mix_HaltMusic();
 }
 
 void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)
 {
-    for (GameObject* GameObj : this->gameObjVec) {
+    for (GameObject* GameObj : GameObjManager::instance()->getVec()) {
         GameObj->draw(SDL_renderer);
     }
 }

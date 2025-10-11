@@ -1,7 +1,7 @@
 #pragma once
 #include"Scene.h"
 #include"SceneManager.h"
-#include"GameObject.h"
+#include"GameObjectManager.h"
 #include<vector>
 #include"Player.h"
 #include"Npc.h"
@@ -15,7 +15,7 @@ class GameScene :
 {
 public:
     GameScene(Image* backgroundImage, std::vector<Button*>& btnVec, std::vector<GameObject*>& gameObjVec)
-        : Scene(backgroundImage, btnVec), gameObjVec(gameObjVec){}
+        : Scene(backgroundImage, btnVec) {}
     void handleEvent(SDL_Event& event) override;
     void handleState(MouseInput& msInput) override;
     void draw(SDL_Renderer* SDL_renderer) override;
@@ -25,7 +25,6 @@ public:
 private:
     bool isRunning = false;
     int runSoundChannel = -1;
-    std::vector<GameObject*> gameObjVec;
     void drawGameObj(SDL_Renderer* SDL_renderer);
     void drawBackground(SDL_Renderer* SDL_renderer) override;
 };

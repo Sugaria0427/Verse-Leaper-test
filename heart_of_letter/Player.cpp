@@ -66,6 +66,8 @@ void Player::update(int delta) {
             this->getBoxWidth(), 
             this->getBoxHeight()
         );
+        // 计时器更新
+        this->alcoholTimer->update(delta);
     }
 }
 

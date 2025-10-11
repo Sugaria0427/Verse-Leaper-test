@@ -1,6 +1,7 @@
 #include <functional>
+#include"Updatable.h"
 
-class Timer
+class Timer : public Updatable
 {
 public:
     Timer() = default;
@@ -37,7 +38,7 @@ public:
         paused = false;
     }
 
-    void onUpdate(int delta)
+    void update(int delta) override
     {
         if (paused)
             return;

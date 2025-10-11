@@ -5,7 +5,7 @@ class Entity :
 {
 public:
     Entity(Animation* _animation, Box* _NpcBox);
-    ~Entity() {
+    ~Entity() override {
         CollisionManager::instance()->deleteCollisionBox(entityBox);
     }
     // getters&setters

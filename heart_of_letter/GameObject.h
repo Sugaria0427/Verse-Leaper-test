@@ -16,7 +16,7 @@ class GameObject :
 public:
     GameObject(Animation* _animation, Box* _box) :animation(_animation), box(_box) {
     }
-    ~GameObject() {
+    virtual ~GameObject() {
         delete animation;
         delete box;
     }

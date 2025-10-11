@@ -5,7 +5,7 @@ class Enemy :
 {
 public:
     Enemy(Animation* _animation, Box* _EnemyBoxBox, int initHP);
-    ~Enemy() {
+    ~Enemy() override {
         CollisionManager::instance()->deleteCollisionBox(hurtBox);
     }
     void draw(SDL_Renderer* SDL_renderer) override;

@@ -49,7 +49,8 @@ void Player::update(int delta) {
                 this->getBoxX() - this->getBoxWidth() * 2.0,
                 this->getBoxY() + this->getBoxHeight() * 0.2,
                 this->getBoxWidth() * 3,
-                this->getBoxHeight() / 1.5);
+                this->getBoxHeight() / 1.5
+            );
         }
         this->interactBox->setBox(
             this->getBoxX(), 

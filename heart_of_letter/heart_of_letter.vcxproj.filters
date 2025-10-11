@@ -106,7 +106,15 @@
     <ClCompile Include="Camera.cpp">
       <Filter>base</Filter>
     </ClCompile>
-    <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="DropItem.cpp">
+      <Filter>gameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Entity.cpp">
+      <Filter>gameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>gameObject</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h">
@@ -181,7 +189,15 @@
     <ClInclude Include="Camera.h">
       <Filter>base</Filter>
     </ClInclude>
-    <ClInclude Include="Enemy.h" />
+    <ClInclude Include="DropItem.h">
+      <Filter>gameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Entity.h">
+      <Filter>gameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>gameObject</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">

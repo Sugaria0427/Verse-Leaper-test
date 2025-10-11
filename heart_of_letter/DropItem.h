@@ -5,7 +5,7 @@ class DropItem :
 {
 public:
     DropItem(Animation* _animation, Box* _DropItemBox);
-    ~DropItem() = default;
+    ~DropItem() override = default;
 
     void update(int delta) override;
 private:

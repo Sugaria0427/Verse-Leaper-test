@@ -12,7 +12,7 @@ public:
         this->collisionBox->setLayerDst(CollisionBox::Layer::Null); // 无碰撞对象，可不用写onCollide函数
         this->setIsExist(true);
     }
-    ~Block() {
+    ~Block() override {
         CollisionManager::instance()->deleteCollisionBox(collisionBox);
     }
     // getters&setters

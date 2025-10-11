@@ -5,7 +5,7 @@ class Npc :
 {
 public:
     Npc(Animation* _animation, Box* _NpcBox) : Entity(_animation, _NpcBox) {}
-    ~Npc() = default;
+    ~Npc() override = default;
 
 private:
 

@@ -7,7 +7,7 @@ class Player : public Entity
 public:
     // ctor & dtor
     Player(Animation* _animation, Animation* animationHitBox, Box* _playerBox, int initHP);
-    ~Player() {
+    ~Player() override {
         delete animationHitBox;
         CollisionManager::instance()->deleteCollisionBox(collisionBox);
         CollisionManager::instance()->deleteCollisionBox(hitBox);

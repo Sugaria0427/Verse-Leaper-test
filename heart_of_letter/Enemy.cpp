@@ -12,7 +12,7 @@ Enemy::Enemy(Animation* _animation,  Box* _EnemyBox, int initHP)
     hurtBox->setOnCollide(
         [this](CollisionBox* boxDst) {
             std::cout << "hurtBox Åö×²ÁË½£Æø" << std::endl;
-            this->decreaseHP(5);
+            this->decreaseHP(Player.getAD());
         }
     );
     hurtBox->setCollidable(true);

@@ -171,7 +171,7 @@ void GameScene::update(int delta) {
 
 void GameScene::onEnter(){
     this->gameObjVec = {
-       new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHitBoxRight, 100), new Box(3000, 1500, 110, 230), 5),
+       new Player(new Animation(atlasPlayerIdleRight, 100), new Animation(atlasHitBoxRight, 100), new Box(3000, 1500, 110, 230), 5, 1),
        new Npc(new Animation(atlasNpc, 300), new Box(3600, 1500, 230, 230)),
        new Block(new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)),
        new Enemy(new Animation(atlasEnemy, 300), new Box(3400, 1500, 200, 100), 10),
@@ -179,6 +179,7 @@ void GameScene::onEnter(){
     };
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);
+
 }
 
 void GameScene::onExit() {

@@ -2,8 +2,8 @@
 
 extern Camera* camera;
 
-Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP) 
-    : Entity(_animation, _playerBox), HP(initHP), animationHitBox(animationHurtBox) {
+Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP, int initAD) 
+    : Entity(_animation, _playerBox), HP(initHP), AD(initAD), animationHitBox(animationHurtBox) {
     //½£ÆøÅö×²Ïä
     hitBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
     this->hitBox->setLayerSrc(CollisionBox::Layer::HitBox);

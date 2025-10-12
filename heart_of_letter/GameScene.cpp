@@ -39,13 +39,17 @@ void GameScene::handleEvent(SDL_Event& event) {
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     // 点击npc02，触发对话框
                     dialogueBox->setAtlas(atlasDialogue01);
+                    dialogueBox->setExist(true);
+                    GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
                 else if (obj->getTag() == GameObject::Tag::Npc02
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     // 点击了Npc02
                     dialogueBox->setAtlas(atlasDialogue02);
+                    dialogueBox->setExist(true);
+                    GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
-                dialogueBox->setExist(true);
+                
             }
         }
         else if (event.button.button == SDL_BUTTON_LEFT && dialogueBox->isExist()) {

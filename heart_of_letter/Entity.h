@@ -4,7 +4,7 @@ class Entity :
     public GameObject
 {
 public:
-    Entity(Animation* _animation, Box* _NpcBox, int _HP = 0, int _AD = 0);
+    Entity(GameObject::Tag tag_, Animation* _animation, Box* _NpcBox, int _HP = 0, int _AD = 0);
     ~Entity() override {
         CollisionManager::instance()->deleteCollisionBox(entityBox);
     }

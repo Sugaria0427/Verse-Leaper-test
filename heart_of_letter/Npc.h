@@ -4,7 +4,7 @@ class Npc :
     public Entity
 {
 public:
-    Npc(Animation* _animation, Box* _NpcBox) : Entity(_animation, _NpcBox) {}
+    Npc(GameObject::Tag _tag, Animation* _animation, Box* _NpcBox) : Entity(_tag, _animation, _NpcBox) {}
     ~Npc() override = default;
 
 private:

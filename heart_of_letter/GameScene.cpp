@@ -175,16 +175,17 @@ void GameScene::update(int delta) {
 void GameScene::onEnter(){
     // 游戏对象创建
     GameObjManager::instance()->initPlayer(new Player(
+        GameObject::Tag::Player,
         new Animation(atlasPlayerIdleRight, 100), 
         new Animation(atlasHitBoxRight, 100), 
         new Box(3000, 1500, 110, 230),
         5, 
         1)
     );
-    GameObjManager::instance()->addGameObj(new Npc(new Animation(atlasNpc, 300), new Box(3600, 1500, 230, 230)));
-    GameObjManager::instance()->addGameObj(new Block(new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)));
-    GameObjManager::instance()->addGameObj(new Enemy(new Animation(atlasEnemy, 300), new Box(3400, 1500, 200, 100), 10, 1));
-    GameObjManager::instance()->addGameObj(new DropItem(new Animation(atlasDropItem, 500), new Box(3600, 1500, 100, 100)));
+    GameObjManager::instance()->addGameObj(new Npc(GameObject::Tag::Npc01, new Animation(atlasNpc, 300), new Box(3600, 1500, 230, 230)));
+    GameObjManager::instance()->addGameObj(new Block(GameObject::Tag::Block01, new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)));
+    GameObjManager::instance()->addGameObj(new Enemy(GameObject::Tag::Enemy01, new Animation(atlasEnemy, 300), new Box(3400, 1500, 200, 100), 10, 1));
+    GameObjManager::instance()->addGameObj(new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem, 500), new Box(3600, 1500, 100, 100)));
     // 音乐播放
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);

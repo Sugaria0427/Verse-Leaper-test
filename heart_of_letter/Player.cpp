@@ -8,8 +8,8 @@ extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;
 extern Atlas* atlasPlayerRunLeft;
 
-Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP, int initAD)
-    : Entity(_animation, _playerBox, initHP, initAD), animationHitBox(animationHurtBox){
+Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP, int initAD)
+    : Entity(_tag, _animation, _playerBox, initHP, initAD), animationHitBox(animationHurtBox){
     invulnerableTimer = new Timer();
     this->invulnerableTimer->setWaitTime(500);
     this->invulnerableTimer->setCallback(
@@ -36,37 +36,42 @@ Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerB
             this->attackCD->pause();    // ÔÝÍ£ÀäÈ´¼ÆÊ±Æ÷
         }
     );
-    //½£ÆøÅö×²Ïä
-    hitBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
-    this->hitBox->setLayerSrc(CollisionBox::Layer::HitBox);
-    this->hitBox->setLayerDst(CollisionBox::Layer::HurtBox);
-    hitBox->setOnCollide(
-        [this](CollisionBox* boxDst) {
-            std::cout << "½£ÆøÅö×²ÁËEnemy" << std::endl;
-        }
-    );
-    this->hitBox->setCollidable(false);
-    //»¥¶¯Åö×²Ïä
-    interactBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
-    this->interactBox->setLayerSrc(CollisionBox::Layer::Player);
-    this->interactBox->setLayerDst(CollisionBox::Layer::Interact);
-    interactBox->setOnCollide(
-        [this](CollisionBox* boxDst) {
-            std::cout << "PlayerÅö×²ÁËDropItem" << std::endl;
-        }
-    );
-    this->interactBox->setCollidable(true);
-    // ÊÜ»÷Åö×²Ïä
-    hurtBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
-    this->hurtBox->setLayerSrc(CollisionBox::Layer::Player);
-    this->hurtBox->setLayerDst(CollisionBox::Layer::Enemy);
-    hurtBox->setOnCollide(
-        [this](CollisionBox* boxDst) {
-            std::cout << "playerÊÕµ½enemyµÄÉËº¦" << std::endl;
-			this->decreaseHP(boxDst->getOwner()->getAD());
-        }
-    );
-    this->hurtBox->setCollidable(true);
+    /// Åö×²Ïä
+    {
+        //½£ÆøÅö×²Ïä
+        hitBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
+        this->hitBox->setLayerSrc(CollisionBox::Layer::HitBox);
+        this->hitBox->setLayerDst(CollisionBox::Layer::HurtBox);
+        hitBox->setOnCollide(
+            [this](CollisionBox* boxDst) {
+                std::cout << "½£ÆøÅö×²ÁËEnemy" << std::endl;
+            }
+        );
+        this->hitBox->setCollidable(false);
+        //»¥¶¯Åö×²Ïä
+        interactBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
+        this->interactBox->setLayerSrc(CollisionBox::Layer::Player);
+        this->interactBox->setLayerDst(CollisionBox::Layer::Interact);
+        interactBox->setOnCollide(
+            [this](CollisionBox* boxDst) {
+                std::cout << "PlayerÅö×²ÁËDropItem" << std::endl;
+            }
+        );
+        this->interactBox->setCollidable(true);
+        // ÊÜ»÷Åö×²Ïä
+        hurtBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
+        this->hurtBox->setLayerSrc(CollisionBox::Layer::Player);
+        this->hurtBox->setLayerDst(CollisionBox::Layer::Enemy);
+        hurtBox->setOnCollide(
+            [this](CollisionBox* boxDst) {
+                std::cout << "playerÊÕµ½enemyµÄÉËº¦" << std::endl;
+                this->decreaseHP(boxDst->getOwner()->getAD());
+            }
+        );
+        this->hurtBox->setCollidable(true);
+    }
+    
+    
     // hit¶¯»­callback
     animationHitBox->setCallback(
         [this]() {

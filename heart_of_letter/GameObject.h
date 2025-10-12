@@ -14,7 +14,21 @@ class GameObject :
     public Drawable, public Updatable
 {
 public:
-    GameObject(Animation* _animation, Box* _box, int _HP = 0, int _AD = 0, bool isImproved = false) :animation(_animation), box(_box), HP(_HP), AD(_AD), isImproved (false) {
+    enum class Tag
+    {
+        Player,
+        Block01,
+        Block02,
+        DropItem01,
+        DropItem02,
+        Enemy01,
+        Enemy02,
+        Npc01,
+        Npc02,
+        Null
+    };
+    GameObject(GameObject::Tag tag_, Animation* _animation, Box* _box, int _HP = 0, int _AD = 0, bool isImproved = false)
+        :tag(tag_), animation(_animation), box(_box), HP(_HP), AD(_AD), isImproved(false) {
     }
     virtual ~GameObject() {
         delete animation;
@@ -23,18 +37,24 @@ public:
     void draw(SDL_Renderer* SDL_renderer) override;
     void update(int delta) override = 0;
     // getters&setters
+    Tag getTag() const { return this->tag; }
+
     bool getIsExist() { return this->isExist; }
     virtual void setIsExist(bool isExist_) { isExist = isExist_; }
+
     Animation* getAnimation() const { return animation; }
+
     Vector2 getSpeed() const { return speed; }
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
     void setSpeed(Vector2 &vec2) { speed = vec2; }
     void setSpeedX(double x) { speed.setX(x); }
     void setSpeedY(double y) { speed.setY(y); }
     void setSpeedUnit();
+    void addSpeed(double x, double y) { speed += Vector2(x, y); }
+
     Vector2 getGravity() const { return gravity; }
     void setGravity(double x, double y) { gravity = Vector2(x, y); }
-    void addSpeed(double x, double y) { speed += Vector2(x, y); }
+
     int getBoxX() { return box->getX(); }
     int getBoxCenterX() { return box->getX() + box->getWidth() / 2; }
     int getBoxY() { return box->getY(); }
@@ -43,13 +63,17 @@ public:
     int getBoxHeight() { return box->getHeight(); }
     void setBoxY(int y) { box->setY(y); }
     void setBoxX(int x) { box->setX(x); }
+
     void setAnimationAtlas(Atlas* atlas) { this->animation->setAtlas(atlas); }
+
     int getHP() const { return HP; }
     void setHP(int _HP) { HP = _HP; }
     int getAD() const { return AD; }
     void setAD(int _AD) { AD = _AD; }
+
     void setIsImproved(bool _isImproved) { isImproved = _isImproved; }
 protected:
+    GameObject::Tag tag;
     bool isImproved = false;
     bool isExist = true;
     Animation* animation;

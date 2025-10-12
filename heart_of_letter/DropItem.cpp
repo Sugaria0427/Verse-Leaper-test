@@ -1,7 +1,7 @@
 #include "DropItem.h"
 
-DropItem::DropItem(Animation* _animation, Box* _DropItemBox)
-    : Entity(_animation, _DropItemBox)
+DropItem::DropItem(GameObject::Tag tag_, Animation* _animation, Box* _DropItemBox)
+    : Entity(tag_, _animation, _DropItemBox)
 {
     //»¥¶¯Åö×²Ïä
     interactBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());

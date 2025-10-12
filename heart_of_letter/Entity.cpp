@@ -1,6 +1,6 @@
 #include "Entity.h"
 
-Entity::Entity(Animation* _animation, Box* _NpcBox, int _HP, int _AD) : GameObject(_animation, _NpcBox, _HP, _AD){
+Entity::Entity(GameObject::Tag tag_, Animation* _animation, Box* _NpcBox, int _HP, int _AD) : GameObject(tag_, _animation, _NpcBox, _HP, _AD){
     // ´´½¨Åö×²Ïä
     entityBox = CollisionManager::instance()->creatCollisionBox(this, this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
     this->entityBox->setLayerSrc(CollisionBox::Layer::Entity);

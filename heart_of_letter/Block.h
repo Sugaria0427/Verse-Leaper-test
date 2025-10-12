@@ -5,7 +5,7 @@ class Block :
 {
 public:
     // ctor & dtor
-    Block(Animation* _animation, Box* _Box): GameObject(_animation, _Box) {
+    Block(GameObject::Tag _tag, Animation* _animation, Box* _Box): GameObject(_tag, _animation, _Box) {
         // ´´½¨Åö×²Ïä
         collisionBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
         this->collisionBox->setLayerSrc(CollisionBox::Layer::Block);

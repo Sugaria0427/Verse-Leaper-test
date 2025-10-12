@@ -6,12 +6,12 @@ class DropItem :
     public Entity
 {
 public:
-    DropItem(Animation* _animation, Box* _DropItemBox);
+    DropItem(GameObject::Tag tag, Animation* _animation, Box* _DropItemBox);
     ~DropItem() override = default;
 
     void update(int delta) override;
     void drop(int x, int y);
-private:
+protected:
     CollisionBox* interactBox;
 };
 

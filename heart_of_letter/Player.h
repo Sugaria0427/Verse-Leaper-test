@@ -7,7 +7,7 @@ class Player : public Entity
 {
 public:
     // ctor & dtor
-    Player(Animation* _animation, Animation* animationHitBox, Box* _playerBox, int initHP, int initAD);
+    Player(GameObject::Tag _tag, Animation* _animation, Animation* animationHitBox, Box* _playerBox, int initHP, int initAD);
     ~Player() override {
         delete animationHitBox;
         CollisionManager::instance()->deleteCollisionBox(collisionBox);

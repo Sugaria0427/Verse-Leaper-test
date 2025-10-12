@@ -9,7 +9,7 @@ class Enemy :
     public Entity
 {
 public:
-    Enemy(Animation* _animation, Box* _EnemyBoxBox, int initHP, int initAD);
+    Enemy(GameObject::Tag _tag, Animation* _animation, Box* _EnemyBoxBox, int initHP, int initAD);
     ~Enemy() override {
         CollisionManager::instance()->deleteCollisionBox(hurtBox);
     }

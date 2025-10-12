@@ -38,6 +38,9 @@
     <Filter Include="scene">
       <UniqueIdentifier>{37d591a6-8c97-4246-ac49-8d83789a077e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="gameObject\Entity">
+      <UniqueIdentifier>{4cc19ed3-55ba-4624-94e1-015641216dd5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Renderer.cpp">
@@ -45,15 +48,6 @@
     </ClCompile>
     <ClCompile Include="Vector2.cpp">
       <Filter>base</Filter>
-    </ClCompile>
-    <ClCompile Include="Npc.cpp">
-      <Filter>gameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="Player.cpp">
-      <Filter>gameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="GameObject.cpp">
-      <Filter>gameObject</Filter>
     </ClCompile>
     <ClCompile Include="Drawable.cpp">
       <Filter>base\interface</Filter>
@@ -106,16 +100,28 @@
     <ClCompile Include="Camera.cpp">
       <Filter>base</Filter>
     </ClCompile>
+    <ClCompile Include="Timer.cpp" />
     <ClCompile Include="DropItem.cpp">
-      <Filter>gameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="Entity.cpp">
-      <Filter>gameObject</Filter>
+      <Filter>gameObject\Entity</Filter>
     </ClCompile>
     <ClCompile Include="Enemy.cpp">
+      <Filter>gameObject\Entity</Filter>
+    </ClCompile>
+    <ClCompile Include="Entity.cpp">
+      <Filter>gameObject\Entity</Filter>
+    </ClCompile>
+    <ClCompile Include="Npc.cpp">
+      <Filter>gameObject\Entity</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>gameObject\Entity</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject.cpp">
       <Filter>gameObject</Filter>
     </ClCompile>
-    <ClCompile Include="GameObjectManager.cpp" />
+    <ClCompile Include="GameObjectManager.cpp">
+      <Filter>gameObject</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h">
@@ -126,15 +132,6 @@
     </ClInclude>
     <ClInclude Include="resource.h">
       <Filter>资源文件</Filter>
-    </ClInclude>
-    <ClInclude Include="GameObject.h">
-      <Filter>gameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="Npc.h">
-      <Filter>gameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="Player.h">
-      <Filter>gameObject</Filter>
     </ClInclude>
     <ClInclude Include="Vector2.h">
       <Filter>base</Filter>
@@ -190,16 +187,28 @@
     <ClInclude Include="Camera.h">
       <Filter>base</Filter>
     </ClInclude>
+    <ClInclude Include="Timer.h" />
     <ClInclude Include="DropItem.h">
-      <Filter>gameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="Entity.h">
-      <Filter>gameObject</Filter>
+      <Filter>gameObject\Entity</Filter>
     </ClInclude>
     <ClInclude Include="Enemy.h">
+      <Filter>gameObject\Entity</Filter>
+    </ClInclude>
+    <ClInclude Include="Entity.h">
+      <Filter>gameObject\Entity</Filter>
+    </ClInclude>
+    <ClInclude Include="Npc.h">
+      <Filter>gameObject\Entity</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>gameObject\Entity</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject.h">
       <Filter>gameObject</Filter>
     </ClInclude>
-    <ClInclude Include="GameObjectManager.h" />
+    <ClInclude Include="GameObjectManager.h">
+      <Filter>gameObject</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">

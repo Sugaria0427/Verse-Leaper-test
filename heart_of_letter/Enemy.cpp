@@ -5,13 +5,12 @@ extern Mix_Chunk* sound_die;
 extern Atlas* atlasEnemyDead;
 extern Atlas* atlasDropItem;
 
-Enemy::Enemy(Animation* _animation,  Box* _EnemyBox, int initHP, int initAD)
-    : Entity(_animation, _EnemyBox, initHP, initAD){
+Enemy::Enemy(GameObject::Tag _tag, Animation* _animation,  Box* _EnemyBox, int initHP, int initAD)
+    : Entity(_tag, _animation, _EnemyBox, initHP, initAD){
     invulnerableTimer = new Timer();
     this->invulnerableTimer->setWaitTime(300);
     this->invulnerableTimer->setCallback(
-        [this]()
-        {
+        [this]() {
             isInvulnerable = false;
         }
     );
@@ -30,7 +29,7 @@ Enemy::Enemy(Animation* _animation,  Box* _EnemyBox, int initHP, int initAD)
         [this]() {
             if (isDead) {
                 // 产生掉落物
-                DropItem* dropItem = new DropItem(new Animation(atlasDropItem, 500), new Box(3600, 1500, 100, 100));
+                DropItem* dropItem = new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem, 500), new Box(3600, 1500, 100, 100));
                 dropItem->drop(this->getBoxX(), this->getBoxY());
                 GameObjManager::instance()->addGameObj(dropItem);
                 // 移出世界外

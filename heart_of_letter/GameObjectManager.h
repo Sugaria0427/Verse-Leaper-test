@@ -11,6 +11,7 @@ public:
     GameObject* getPlayer() { return gameObjVec[0]; }
     void initPlayer(GameObject* player) { gameObjVec[0] = player; }
     void addGameObj(GameObject* obj) { gameObjVec.push_back(obj); }
+
     void clearVec() {
         for (GameObject* GameObj : gameObjVec) {
             delete GameObj;

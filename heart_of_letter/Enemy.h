@@ -1,5 +1,9 @@
 #pragma once
 #include "Entity.h"
+#include "GameObjectManager.h"
+
+#include "DropItem.h"
+
 class Enemy :
     public Entity
 {

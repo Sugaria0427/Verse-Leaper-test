@@ -2,6 +2,12 @@
 
 extern Camera* camera;
 
+extern class Atlas;
+extern Atlas* atlasPlayerIdleRight;
+extern Atlas* atlasPlayerIdleLeft;
+extern Atlas* atlasPlayerRunRight;
+extern Atlas* atlasPlayerRunLeft;
+
 Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP, int initAD)
     : Entity(_animation, _playerBox), HP(initHP), AD(initAD), animationHitBox(animationHurtBox){
     alcoholTimer = new Timer();
@@ -11,6 +17,13 @@ Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerB
         {
             std::cout << "攻击强化55555555555555555555555555555555结束";
             isImproved = false;
+        });
+    attackCD = new Timer();
+    this->attackCD->setWaitTime(500);
+    this->attackCD->setOneShot(false);
+    this->attackCD->setCallback([this]()
+        {
+            canAttack = true;
         });
     //剑气碰撞箱
     hitBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
@@ -43,23 +56,24 @@ Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerB
 void Player::update(int delta) {
     if (isExist) {
         Entity::update(delta);
-        this->animationHitBox->updateIdxFrame(delta);
-        // 碰撞箱更新
-        if (isFacingRight) {
-            this->hitBox->setBox(
-                this->getBoxX(),
-                this->getBoxY() + this->getBoxHeight() * 0.2,
-                this->getBoxWidth() * 3,
-                this->getBoxHeight() / 1.5);
+        // 动画图集更新
+        if (this->speed.getX() < 0) {
+            this->setAnimationAtlas(atlasPlayerRunLeft);
+        }
+        else if (this->speed.getX() == 0) {
+            if (isFacingRight) {
+                this->setAnimationAtlas(atlasPlayerIdleRight);
+            }
+            else {
+                this->setAnimationAtlas(atlasPlayerIdleLeft);
+            }
         }
         else {
-            this->hitBox->setBox(
-                this->getBoxX() - this->getBoxWidth() * 2.0,
-                this->getBoxY() + this->getBoxHeight() * 0.2,
-                this->getBoxWidth() * 3,
-                this->getBoxHeight() / 1.5
-            );
+            this->setAnimationAtlas(atlasPlayerRunRight);
         }
+        // 碰撞箱更新
+        this->animationHitBox->updateIdxFrame(delta);
+
         this->interactBox->setBox(
             this->getBoxX(), 
             this->getBoxY(), 

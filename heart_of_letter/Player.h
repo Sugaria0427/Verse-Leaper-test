@@ -19,6 +19,7 @@ public:
         collisionBox->setCollidable(isExist_);
     }
     void setFacingRight(bool _isFacingRight) { isFacingRight = _isFacingRight; }
+    bool getIsFacingRight() { return isFacingRight; }
 
     void update(int delta) override;
     // 获取碰撞箱
@@ -47,18 +48,18 @@ public:
     // 减生命值
     void decreaseHP(int _damage);
     void draw(SDL_Renderer* SDL_renderer) override;
-    Animation* getHitBoxAnimation() const {
-        return animationHitBox;
-    }
+    Animation* getHitBoxAnimation() const { return animationHitBox; }
 private:
     int HP;
     int AD;
     bool isFacingRight = true;
     bool isImproved = false;
+    bool canAttack = true;
     Animation* animationHitBox;
     CollisionBox* collisionBox = nullptr;
     CollisionBox* hitBox = nullptr;
     CollisionBox* interactBox = nullptr;
     Timer* alcoholTimer;
+    Timer* attackCD;
 };
 

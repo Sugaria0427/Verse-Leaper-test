@@ -10,7 +10,7 @@ DropItem::DropItem(Animation* _animation, Box* _DropItemBox)
     interactBox->setOnCollide(
         [this](CollisionBox* boxDst) {
             std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
-            GameObjManager::instance()->getPlayer()->setBoxY(0);
+            GameObjManager::instance()->getPlayer()->setSpeedY(-10);
         }
     );
     this->interactBox->setCollidable(true);
@@ -26,4 +26,12 @@ void DropItem::update(int delta) {
             this->getBoxHeight()
         );
     }
+}
+
+void DropItem::drop(int x, int y)
+{
+    this->setBoxX(x);
+    this->setBoxY(y);
+    Vector2 dropSpeed(0, -10);
+    this->setSpeed(dropSpeed);
 }

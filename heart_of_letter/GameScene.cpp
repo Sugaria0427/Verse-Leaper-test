@@ -6,9 +6,6 @@ extern Camera* camera;
 
 extern class Atlas;
 extern Atlas* atlasPlayerIdleRight;
-extern Atlas* atlasPlayerIdleLeft;
-extern Atlas* atlasPlayerRunRight;
-extern Atlas* atlasPlayerRunLeft;
 extern Atlas* atlasHitBoxRight;
 extern Atlas* atlasHitBoxLeft;
 extern Atlas* atlasDropItem;
@@ -51,9 +48,35 @@ void GameScene::handleEvent(SDL_Event& event)
         if (event.key.keysym.scancode == SDL_SCANCODE_J) {
             if (event.key.repeat == 0) {
                 if (GameObjManager::instance()->getPlayer()->getIsExist()) {
+                    // 获取Player
                     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+                    // 根据Player面朝方向选择图集
+                    if (player->getIsFacingRight()) {
+                        player->getHitBoxAnimation()->setAtlas(atlasHitBoxRight);
+                    }
+                    else {
+                        player->getHitBoxAnimation()->setAtlas(atlasHitBoxLeft);
+                    }
                     player->getHitBoxAnimation()->reset();
+                    // 使hitbox存在
                     player->getHitBox()->setCollidable(true);
+                    // 调整位置
+                    if (player->getIsFacingRight()) {
+                        player->getHitBox()->setBox(
+                            player->getBoxX(),
+                            player->getBoxY() + player->getBoxHeight() * 0.2,
+                            player->getBoxWidth() * 3,
+                            player->getBoxHeight() / 1.5);
+                    }
+                    else {
+                        player->getHitBox()->setBox(
+                            player->getBoxX() - player->getBoxWidth() * 2.0,
+                            player->getBoxY() + player->getBoxHeight() * 0.2,
+                            player->getBoxWidth() * 3,
+                            player->getBoxHeight() / 1.5
+                        );
+                    }
+                    // 播放攻击音效
                     Mix_PlayChannel(-1, sound_hit, 0);
                 }
             }
@@ -117,34 +140,13 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
 }
 
 void GameScene::update(int delta) {
-    // 根据不同移动方向切换不同图集
-    static bool isRight = true;
-    if (GameObjManager::instance()->getPlayer()->getSpeed().getX() == 0) {
-        if (isRight) {
-            GameObjManager::instance()->getPlayer()->setAnimationAtlas(atlasPlayerIdleRight);
-            Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-            player->getHitBoxAnimation()->setAtlas(atlasHitBoxRight);
-            player->setFacingRight(true);
-        }
-        else {
-            GameObjManager::instance()->getPlayer()->setAnimationAtlas(atlasPlayerIdleLeft);
-            Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-            player->getHitBoxAnimation()->setAtlas(atlasHitBoxLeft);
-            player->setFacingRight(false);
-        }
-    }
-    else if (GameObjManager::instance()->getPlayer()->getSpeed().getX() < 0) {
-        isRight = false;
-        GameObjManager::instance()->getPlayer()->setAnimationAtlas(atlasPlayerRunLeft);
+    // 根据不同移动方向切换面朝方向
+    if (GameObjManager::instance()->getPlayer()->getSpeed().getX() < 0) {
         Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-        player->getHitBoxAnimation()->setAtlas(atlasHitBoxLeft);
         player->setFacingRight(false);
     }
     else if (GameObjManager::instance()->getPlayer()->getSpeed().getX() > 0) {
-        isRight = true;
-        GameObjManager::instance()->getPlayer()->setAnimationAtlas(atlasPlayerRunRight);
         Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-        player->getHitBoxAnimation()->setAtlas(atlasHitBoxRight);
         player->setFacingRight(true);
     }
 

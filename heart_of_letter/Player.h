@@ -12,6 +12,7 @@ public:
         delete animationHitBox;
         CollisionManager::instance()->deleteCollisionBox(collisionBox);
         CollisionManager::instance()->deleteCollisionBox(hitBox);
+		CollisionManager::instance()->deleteCollisionBox(hurtBox);
     }
     // getters&setters
     void setIsExist(bool isExist_) override {
@@ -34,6 +35,12 @@ public:
         }
         return nullptr;
     }
+    CollisionBox* getHurtBox() {
+        if (hurtBox) {
+            return hurtBox;
+        }
+        return nullptr;
+	}
     // 获取计时器
     Timer* getTimer() { return alcoholTimer; }
     // 减生命值
@@ -42,12 +49,18 @@ public:
     Animation* getHitBoxAnimation() const {
         return animationHitBox;
     }
+    void die() {
+        isDead = true;
+	}
 private:
     bool isFacingRight = true;
     Animation* animationHitBox;
     CollisionBox* collisionBox = nullptr;
     CollisionBox* hitBox = nullptr;
     CollisionBox* interactBox = nullptr;
+    CollisionBox* hurtBox = nullptr;
     Timer* alcoholTimer;
+    Timer* invulnerableTimer;
+    bool isInvulnerable = false;
+    bool isDead = false;
 };
-

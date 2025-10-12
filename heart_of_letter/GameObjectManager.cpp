@@ -8,17 +8,3 @@ GameObjManager* GameObjManager::instance() {
     }
     return gameObjManager;
 }
-
-int GameObjManager::getPlayerAD(){
-    return gameObjVec[0]->getAD();
-}
-
-void GameObjManager::setPlayerAD(int _AD)
-{
-    gameObjVec[0]->setAD(_AD);
-}
-
-void GameObjManager::setPlayIsImproved(bool _isImproved)
-{
-    gameObjVec[0]->setIsImproved(_isImproved);
-}

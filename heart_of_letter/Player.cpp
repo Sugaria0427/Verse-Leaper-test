@@ -4,6 +4,15 @@ extern Camera* camera;
 
 Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP, int initAD)
     : Entity(_animation, _playerBox, initHP, initAD), animationHitBox(animationHurtBox){
+    invulnerableTimer = new Timer();
+    this->invulnerableTimer->setWaitTime(500);
+    this->invulnerableTimer->setOneShot(false);
+    this->invulnerableTimer->setCallback(
+        [this]()
+        {
+            isInvulnerable = false;
+        }
+    );
     alcoholTimer = new Timer();
     this->alcoholTimer->setWaitTime(5000);
     this->alcoholTimer->setOneShot(false);
@@ -13,7 +22,7 @@ Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerB
             this->setAD(1);
         });
     //剑气碰撞箱
-    hitBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
+    hitBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
     this->hitBox->setLayerSrc(CollisionBox::Layer::HitBox);
     this->hitBox->setLayerDst(CollisionBox::Layer::HurtBox);
     hitBox->setOnCollide(
@@ -23,7 +32,7 @@ Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerB
     );
     this->hitBox->setCollidable(false);
     //互动碰撞箱
-    interactBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
+    interactBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
     this->interactBox->setLayerSrc(CollisionBox::Layer::Player);
     this->interactBox->setLayerDst(CollisionBox::Layer::Interact);
     interactBox->setOnCollide(
@@ -32,10 +41,30 @@ Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerB
         }
     );
     this->interactBox->setCollidable(true);
+    // 受击碰撞箱
+    hurtBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
+    this->hurtBox->setLayerSrc(CollisionBox::Layer::Player);
+    this->hurtBox->setLayerDst(CollisionBox::Layer::Enemy);
+    hurtBox->setOnCollide(
+        [this](CollisionBox* boxDst) {
+            std::cout << "player收到enemy的伤害" << std::endl;
+			this->decreaseHP(boxDst->getOwner()->getAD());
+        }
+    );
+    this->hurtBox->setCollidable(true);
     // hit动画callback
     animationHitBox->setCallback(
         [this]() {
             this->hitBox->setCollidable(false);
+        }
+    );
+    animation->setCallback(
+        [this]() {
+            if (isDead) {
+                setBoxY(1000);
+                setSpeed(0, 0);
+                this->getAnimation()->stop();
+            }
         }
     );
 }
@@ -66,17 +95,29 @@ void Player::update(int delta) {
             this->getBoxWidth(), 
             this->getBoxHeight()
         );
+        this->hurtBox->setBox(
+            this->getBoxX(),
+            this->getBoxY(),
+            this->getBoxWidth(),
+            this->getBoxHeight()
+		);
         // 计时器更新
         if (isImproved) {
             this->alcoholTimer->update(delta);
+        }
+        if (isInvulnerable) {
+            this->invulnerableTimer->update(delta);
         }
     }
 }
 
 void Player::decreaseHP(int _damage){
-    HP-= _damage;
-    if (HP < 0) {
-        HP = 0;
+    if (!isInvulnerable) {
+        HP -= _damage;
+        if (HP <= 0 && !isDead) {
+            die();
+        }
+        isInvulnerable = true;
     }
 }
 

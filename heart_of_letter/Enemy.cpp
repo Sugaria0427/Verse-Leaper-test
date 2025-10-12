@@ -14,14 +14,14 @@ Enemy::Enemy(Animation* _animation,  Box* _EnemyBox, int initHP, int initAD)
         {
             isInvulnerable = false;
         }
-);
-    hurtBox = CollisionManager::instance()->creatCollisionBox(this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
-    this->hurtBox->setLayerSrc(CollisionBox::Layer::HurtBox);
+    );
+    hurtBox = CollisionManager::instance()->creatCollisionBox(this, this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
+    this->hurtBox->setLayerSrc(CollisionBox::Layer::Enemy);
     this->hurtBox->setLayerDst(CollisionBox::Layer::HitBox);
     hurtBox->setOnCollide(
         [this](CollisionBox* boxDst) {
             std::cout << "hurtBox Åö×²ÁË½£Æø" << std::endl;            
-            this->decreaseHP(GameObjManager::instance()->getPlayerAD());
+            this->decreaseHP(boxDst->getOwner()->getAD());
         }
     );
     hurtBox->setCollidable(true);
@@ -34,18 +34,20 @@ Enemy::Enemy(Animation* _animation,  Box* _EnemyBox, int initHP, int initAD)
                 this->getAnimation()->stop();
             }
         }
-    );
+    );  
 }
 
 void Enemy::update(int delta) {
     if (isExist) {
         Entity::update(delta);
         this->hurtBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
+
         if (isInvulnerable) {
             this->invulnerableTimer->update(delta);
         }
     }
 }
+
 void Enemy::decreaseHP(int _damage) {
     if (!isInvulnerable) {
         HP -= _damage;

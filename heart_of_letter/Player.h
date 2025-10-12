@@ -55,7 +55,6 @@ public:
 
     // ¼õÉúÃüÖµ
     void decreaseHP(int _damage);
-    void draw(SDL_Renderer* SDL_renderer) override;
 
     void die() {
         isDead = true;

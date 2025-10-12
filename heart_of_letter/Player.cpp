@@ -18,10 +18,9 @@ Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerB
             isInvulnerable = false;
         }
     );
-    alcoholTimer = new Timer();
-    this->alcoholTimer->setWaitTime(5000);
-    this->alcoholTimer->setOneShot(false);
-    this->alcoholTimer->setCallback([this]()
+    alcoholCD = new Timer();
+    this->alcoholCD->setWaitTime(5000);
+    this->alcoholCD->setCallback([this]()
         {
             isImproved = false;
             this->setAD(1);
@@ -118,7 +117,7 @@ void Player::update(int delta) {
 		);
         // 计时器更新
         if (isImproved) {
-            this->alcoholTimer->update(delta);
+            this->alcoholCD->update(delta);
         }
         if (isInvulnerable) {
             this->invulnerableTimer->update(delta);
@@ -142,14 +141,12 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
     /// 主角血条
     {
         // 绘制血条背景
-        SDL_Rect bgRect;
+        SDL_Rect bgRect = { 0, 0, 100, 10 };
         if (!isImproved) {
-            SDL_Rect bgRect = { 0, 0, 100, 10 };
             SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);   // 红色背景
 
         }
         else {
-            SDL_Rect bgRect = { 0, 0, 100, 10 };
             SDL_SetRenderDrawColor(SDL_renderer, 255, 255, 0, 255); // 黄色背景
         }
         SDL_RenderFillRect(SDL_renderer, &bgRect);

@@ -8,12 +8,13 @@ public:
     ~Entity() override {
         CollisionManager::instance()->deleteCollisionBox(entityBox);
     }
+    // 接口
+    void update(int delta) override;
     // getters&setters
     void setIsExist(bool isExist_) override {
         this->isExist = isExist_;
         entityBox->setCollidable(isExist_);
     }
-    void update(int delta) override;
     // 获取碰撞箱
     CollisionBox* getCollisionBox() {
         if (entityBox) {

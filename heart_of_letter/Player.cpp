@@ -136,6 +136,9 @@ void Player::update(int delta) {
         if (isAlcoholImproved) {
             this->alcoholCD->update(delta);
         }
+        if (isBowImproved) {
+            this->bowCD->update(delta);
+		}
         if (isInvulnerable) {
             this->invulnerableTimer->update(delta);
         }

@@ -15,7 +15,8 @@ extern Mix_Chunk* sound_jump;
 extern Mix_Chunk* sound_run;
 extern Mix_Chunk* sound_hit;
 
-extern Atlas* atlasNpc;
+extern Atlas* atlasNpc01;
+extern Atlas* atlasNpc02;
 extern Atlas* atlasBlock;
 extern Atlas* atlasEnemy01;
 extern Atlas* atlasEnemy02;
@@ -192,7 +193,8 @@ void GameScene::onEnter(){
         5, 
         1)
     );
-    GameObjManager::instance()->addGameObj(new Npc(GameObject::Tag::Npc01, new Animation(atlasNpc, 300), new Box(3600, 1500, 230, 230)));
+    GameObjManager::instance()->addGameObj(new Npc(GameObject::Tag::Npc01, new Animation(atlasNpc01, 300), new Box(3600, 1500, 230, 230)));
+	GameObjManager::instance()->addGameObj(new Npc(GameObject::Tag::Npc02, new Animation(atlasNpc02, 300), new Box(3000, 1500, 230, 230)));
     GameObjManager::instance()->addGameObj(new Block(GameObject::Tag::Block01, new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)));
     GameObjManager::instance()->addGameObj(new Enemy(GameObject::Tag::Enemy01, new Animation(atlasEnemy01, 300), new Box(3400, 1500, 200, 100), 10, 1));
 	GameObjManager::instance()->addGameObj(new Enemy(GameObject::Tag::Enemy02, new Animation(atlasEnemy02, 300), new Box(4000, 1500, 200, 100), 10, 1));

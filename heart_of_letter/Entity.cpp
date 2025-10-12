@@ -3,7 +3,7 @@
 Entity::Entity(Animation* _animation, Box* _NpcBox) : GameObject(_animation, _NpcBox)
 {
     // ´´½¨Åö×²Ïä
-    entityBox = CollisionManager::instance()->creatCollisionBox(this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
+    entityBox = CollisionManager::instance()->creatCollisionBox(this, this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
     this->entityBox->setLayerSrc(CollisionBox::Layer::Entity);
     this->entityBox->setLayerDst(CollisionBox::Layer::Block);
     entityBox->setOnCollide(

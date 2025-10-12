@@ -10,23 +10,26 @@ extern Atlas* atlasPlayerRunLeft;
 
 Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP, int initAD)
     : Entity(_animation, _playerBox), HP(initHP), AD(initAD), animationHitBox(animationHurtBox){
-    alcoholTimer = new Timer();
-    this->alcoholTimer->setWaitTime(1000);
-    this->alcoholTimer->setOneShot(false);
-    this->alcoholTimer->setCallback([this]()
-        {
+    alcoholCD = new Timer();
+    this->alcoholCD->setWaitTime(1000);
+    this->alcoholCD->setCallback(
+        [this]() {
             std::cout << "¹¥»÷Ç¿»¯55555555555555555555555555555555½áÊø";
             isImproved = false;
-        });
+        }
+    );
+    // ÉèÖÃ¹¥»÷ÀäÈ´
     attackCD = new Timer();
-    this->attackCD->setWaitTime(500);
-    this->attackCD->setOneShot(false);
-    this->attackCD->setCallback([this]()
-        {
-            canAttack = true;
-        });
+    this->attackCD->setWaitTime(400);   // cd
+    this->attackCD->pause();            // ÔÝÍ£
+    this->attackCD->setCallback(
+        [this]() {  // ¹¥»÷ÀäÈ´½áÊø
+            this->setAttack(true);      // ÉèÖÃ¿É¹¥»÷
+            this->attackCD->pause();    // ÔÝÍ£ÀäÈ´¼ÆÊ±Æ÷
+        }
+    );
     //½£ÆøÅö×²Ïä
-    hitBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
+    hitBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
     this->hitBox->setLayerSrc(CollisionBox::Layer::HitBox);
     this->hitBox->setLayerDst(CollisionBox::Layer::HurtBox);
     hitBox->setOnCollide(
@@ -36,7 +39,7 @@ Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerB
     );
     this->hitBox->setCollidable(false);
     //»¥¶¯Åö×²Ïä
-    interactBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
+    interactBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
     this->interactBox->setLayerSrc(CollisionBox::Layer::Player);
     this->interactBox->setLayerDst(CollisionBox::Layer::Interact);
     interactBox->setOnCollide(
@@ -81,7 +84,8 @@ void Player::update(int delta) {
             this->getBoxHeight()
         );
         // ¼ÆÊ±Æ÷¸üÐÂ
-        this->alcoholTimer->update(delta);
+        this->alcoholCD->update(delta);
+        this->attackCD->update(delta);
     }
 }
 

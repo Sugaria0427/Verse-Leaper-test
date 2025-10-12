@@ -2,6 +2,8 @@
 #include "Box.h"
 #include<functional>
 
+extern class GameObject;
+
 class CollisionBox :
     public Box
 {
@@ -28,6 +30,7 @@ public:
 	void setCollidable(bool collidable_) { this->isCollisionExsist = collidable_; }
 	void setLayerSrc(Layer src) { this->layerSrc = src; }
 	void setLayerDst(Layer dst) { this->layerDst = dst; }
+	GameObject* getOwner() { return owner; }
 	// 回调函数：碰撞后会怎样由其他函数方法注入
 	void setOnCollide(std::function<void(CollisionBox*)> function) {
 		this->onCollide = function;
@@ -41,5 +44,6 @@ private:
 	CollisionBox(int x, int y, int width, int height) : Box(x, y, width, height) {}
 	~CollisionBox() = default;
 	bool isCollisionExsist = true;
+	GameObject* owner = nullptr;
 };
 

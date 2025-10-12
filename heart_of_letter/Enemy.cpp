@@ -7,7 +7,7 @@ extern Atlas* atlasDropItem;
 
 Enemy::Enemy(Animation* _animation,  Box* _EnemyBox, int initHP)
     : Entity(_animation, _EnemyBox), HP(initHP) {
-    hurtBox = CollisionManager::instance()->creatCollisionBox(this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
+    hurtBox = CollisionManager::instance()->creatCollisionBox(this, this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
     this->hurtBox->setLayerSrc(CollisionBox::Layer::HurtBox);
     this->hurtBox->setLayerDst(CollisionBox::Layer::HitBox);
     hurtBox->setOnCollide(

@@ -10,7 +10,7 @@ public:
     // 单例模式获取实例对象
     static CollisionManager* instance();
     // 创建与销毁CollisionBox由collisionManager负责
-    CollisionBox* creatCollisionBox(int x, int y, int width, int height);
+    CollisionBox* creatCollisionBox(GameObject* owner, int x, int y, int width, int height);
     void deleteCollisionBox(CollisionBox* box) { 
         if (box) {
             delete box;

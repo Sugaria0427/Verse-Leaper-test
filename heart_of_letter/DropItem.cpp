@@ -4,7 +4,7 @@ DropItem::DropItem(Animation* _animation, Box* _DropItemBox)
     : Entity(_animation, _DropItemBox)
 {
     //»¥¶¯Åö×²Ïä
-    interactBox = CollisionManager::instance()->creatCollisionBox(box->getX(), box->getY(), box->getWidth(), box->getHeight());
+    interactBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
     this->interactBox->setLayerSrc(CollisionBox::Layer::Interact);
     this->interactBox->setLayerDst(CollisionBox::Layer::Player);
     interactBox->setOnCollide(

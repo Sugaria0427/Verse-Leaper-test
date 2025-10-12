@@ -30,10 +30,11 @@ void CollisionManager::updateCollision() {
     }
 }
 
-CollisionBox* CollisionManager::creatCollisionBox(int x, int y, int width, int height)
+CollisionBox* CollisionManager::creatCollisionBox(GameObject* owner, int x, int y, int width, int height)
 {
     CollisionBox* box = new CollisionBox(x, y, width, height);
     boxVec.push_back(box);
+    box->owner = owner;
     return box;
 }
 

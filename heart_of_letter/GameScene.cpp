@@ -39,46 +39,51 @@ void GameScene::handleEvent(SDL_Event& event)
         }
     // 键盘
     case SDL_KEYDOWN:
-        if (event.key.keysym.scancode == SDL_SCANCODE_SPACE && GameObjManager::instance()->getPlayer()->getSpeed().getY() == 0) {
+        if (event.key.keysym.scancode == SDL_SCANCODE_SPACE 
+            && GameObjManager::instance()->getPlayer()->getSpeed().getY() == 0) {
             if (event.key.repeat == 0) {
                 GameObjManager::instance()->getPlayer()->addSpeed(0, -25);
                 Mix_PlayChannel(-1, sound_jump, 0);
             }
         }
-        if (event.key.keysym.scancode == SDL_SCANCODE_J) {
-            if (event.key.repeat == 0) {
-                if (GameObjManager::instance()->getPlayer()->getIsExist()) {
-                    // 获取Player
-                    Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-                    // 根据Player面朝方向选择图集
-                    if (player->getIsFacingRight()) {
-                        player->getHitBoxAnimation()->setAtlas(atlasHitBoxRight);
-                    }
-                    else {
-                        player->getHitBoxAnimation()->setAtlas(atlasHitBoxLeft);
-                    }
-                    player->getHitBoxAnimation()->reset();
-                    // 使hitbox存在
-                    player->getHitBox()->setCollidable(true);
-                    // 调整位置
-                    if (player->getIsFacingRight()) {
-                        player->getHitBox()->setBox(
-                            player->getBoxX(),
-                            player->getBoxY() + player->getBoxHeight() * 0.2,
-                            player->getBoxWidth() * 3,
-                            player->getBoxHeight() / 1.5);
-                    }
-                    else {
-                        player->getHitBox()->setBox(
-                            player->getBoxX() - player->getBoxWidth() * 2.0,
-                            player->getBoxY() + player->getBoxHeight() * 0.2,
-                            player->getBoxWidth() * 3,
-                            player->getBoxHeight() / 1.5
-                        );
-                    }
-                    // 播放攻击音效
-                    Mix_PlayChannel(-1, sound_hit, 0);
+        if (event.key.keysym.scancode == SDL_SCANCODE_J                 // 按下j键
+            && event.key.repeat == 0                                    // 且不是重复按键
+            && GameObjManager::instance()->getPlayer()->getIsExist()    // 且player存在
+            ) {
+            // 获取Player
+            Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+            if (player->canAttack()) {  // 能攻击
+                // 攻击冷却
+                player->setAttack(false);
+                player->getAttackCD()->resume();    // 开始攻击冷却计时
+                // 根据Player面朝方向选择图集
+                if (player->getIsFacingRight()) {
+                    player->getHitBoxAnimation()->setAtlas(atlasHitBoxRight);
                 }
+                else {
+                    player->getHitBoxAnimation()->setAtlas(atlasHitBoxLeft);
+                }
+                player->getHitBoxAnimation()->reset();
+                // 使hitbox存在
+                player->getHitBox()->setCollidable(true);
+                // 调整位置
+                if (player->getIsFacingRight()) {
+                    player->getHitBox()->setBox(
+                        player->getBoxX(),
+                        player->getBoxY() + player->getBoxHeight() * 0.2,
+                        player->getBoxWidth() * 3,
+                        player->getBoxHeight() / 1.5);
+                }
+                else {
+                    player->getHitBox()->setBox(
+                        player->getBoxX() - player->getBoxWidth() * 2.0,
+                        player->getBoxY() + player->getBoxHeight() * 0.2,
+                        player->getBoxWidth() * 3,
+                        player->getBoxHeight() / 1.5
+                    );
+                }
+                // 播放攻击音效
+                Mix_PlayChannel(-1, sound_hit, 0);
             }
         }
     }

@@ -7,7 +7,7 @@ Entity::Entity(GameObject::Tag tag_, Animation* _animation, Box* _NpcBox, int _H
     this->entityBox->setLayerDst(CollisionBox::Layer::Block);
     entityBox->setOnCollide(
         [this](CollisionBox* boxDst) {
-            std::cout << "Entity碰撞了Block" << std::endl;
+            //std::cout << "Entity碰撞了Block" << std::endl;
             // 获得两碰撞箱坐标轴投影重叠长度
             int xLength, yLength;
             this->getCollisionBox()->getOverlapLength(xLength, yLength, boxDst);

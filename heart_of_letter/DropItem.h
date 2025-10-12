@@ -11,6 +11,7 @@ public:
 
     void update(int delta) override;
     void drop(int x, int y);
+    void setIsExist(bool isExist_) override;
 protected:
     CollisionBox* interactBox;
 };

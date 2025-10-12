@@ -3,7 +3,8 @@
 extern Camera* camera;
 extern Mix_Chunk* sound_die;
 extern Atlas* atlasEnemyDead;
-extern Atlas* atlasDropItem;
+extern Atlas* atlasDropItem01;
+extern Atlas* atlasDropItem02;
 
 Enemy::Enemy(GameObject::Tag _tag, Animation* _animation,  Box* _EnemyBox, int initHP, int initAD)
     : Entity(_tag, _animation, _EnemyBox, initHP, initAD){
@@ -25,11 +26,22 @@ Enemy::Enemy(GameObject::Tag _tag, Animation* _animation,  Box* _EnemyBox, int i
     );
     hurtBox->setCollidable(true);
     animation->setCallback(
-        // 死亡动画结束后调用回调函数
         [this]() {
             if (isDead) {
-                // 产生掉落物
-                DropItem* dropItem = new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem, 500), new Box(3600, 1500, 100, 100));
+                DropItem* dropItem;
+                switch (this->getTag()) {
+                case GameObject::Tag::Enemy01:
+                    // 产生掉落物
+                    dropItem = new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem01, 500), new Box(3600, 1500, 100, 100));
+                    break;
+                case GameObject::Tag::Enemy02: 
+                    // 产生掉落物
+                    dropItem = new DropItem(GameObject::Tag::DropItem02, new Animation(atlasDropItem02, 500), new Box(4200, 1500, 100, 100));
+                    break;
+                default:
+                    dropItem = new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem01, 500), new Box(3600, 1500, 100, 100));
+                    break;
+                }
                 dropItem->drop(this->getBoxX(), this->getBoxY());
                 GameObjManager::instance()->addGameObj(dropItem);
                 // 移出世界外

@@ -2,11 +2,16 @@
 
 extern Camera* camera;
 
+extern class Atlas;
+extern Atlas* atlasPlayerIdleRight;
+extern Atlas* atlasPlayerIdleLeft;
+extern Atlas* atlasPlayerRunRight;
+extern Atlas* atlasPlayerRunLeft;
+
 Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP, int initAD)
     : Entity(_animation, _playerBox, initHP, initAD), animationHitBox(animationHurtBox){
     invulnerableTimer = new Timer();
     this->invulnerableTimer->setWaitTime(500);
-    this->invulnerableTimer->setOneShot(false);
     this->invulnerableTimer->setCallback(
         [this]()
         {
@@ -20,7 +25,18 @@ Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerB
         {
             isImproved = false;
             this->setAD(1);
-        });
+        }
+    );
+    // ÉèÖÃ¹¥»÷ÀäÈ´
+    attackCD = new Timer();
+    this->attackCD->setWaitTime(400);   // cd
+    this->attackCD->pause();            // ÔÝÍ£
+    this->attackCD->setCallback(
+        [this]() {  // ¹¥»÷ÀäÈ´½áÊø
+            this->setAttack(true);      // ÉèÖÃ¿É¹¥»÷
+            this->attackCD->pause();    // ÔÝÍ£ÀäÈ´¼ÆÊ±Æ÷
+        }
+    );
     //½£ÆøÅö×²Ïä
     hitBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
     this->hitBox->setLayerSrc(CollisionBox::Layer::HitBox);
@@ -62,8 +78,6 @@ Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerB
         [this]() {
             if (isDead) {
                 setBoxY(1000);
-                setSpeed(0, 0);
-                this->getAnimation()->stop();
             }
         }
     );
@@ -72,23 +86,24 @@ Player::Player(Animation* _animation, Animation* animationHurtBox, Box* _playerB
 void Player::update(int delta) {
     if (isExist) {
         Entity::update(delta);
-        this->animationHitBox->updateIdxFrame(delta);
-        // Åö×²Ïä¸üÐÂ
-        if (isFacingRight) {
-            this->hitBox->setBox(
-                this->getBoxX(),
-                this->getBoxY() + this->getBoxHeight() * 0.2,
-                this->getBoxWidth() * 3,
-                this->getBoxHeight() / 1.5);
+        // ¶¯»­Í¼¼¯¸üÐÂ
+        if (this->speed.getX() < 0) {
+            this->setAnimationAtlas(atlasPlayerRunLeft);
+        }
+        else if (this->speed.getX() == 0) {
+            if (isFacingRight) {
+                this->setAnimationAtlas(atlasPlayerIdleRight);
+            }
+            else {
+                this->setAnimationAtlas(atlasPlayerIdleLeft);
+            }
         }
         else {
-            this->hitBox->setBox(
-                this->getBoxX() - this->getBoxWidth() * 2.0,
-                this->getBoxY() + this->getBoxHeight() * 0.2,
-                this->getBoxWidth() * 3,
-                this->getBoxHeight() / 1.5
-            );
+            this->setAnimationAtlas(atlasPlayerRunRight);
         }
+        // Åö×²Ïä¸üÐÂ
+        this->animationHitBox->updateIdxFrame(delta);
+
         this->interactBox->setBox(
             this->getBoxX(), 
             this->getBoxY(), 
@@ -108,6 +123,7 @@ void Player::update(int delta) {
         if (isInvulnerable) {
             this->invulnerableTimer->update(delta);
         }
+        this->attackCD->update(delta);
     }
 }
 
@@ -123,20 +139,26 @@ void Player::decreaseHP(int _damage){
 
 void Player::draw(SDL_Renderer* SDL_renderer) {
     GameObject::draw(SDL_renderer);
-    // Ö÷½ÇÑªÌõ
-    if (!isImproved) {
-        SDL_Rect bgRect = {0, 0, 100, 10 };
-        SDL_Rect hpRect = { bgRect.x, bgRect.y, (int)(bgRect.w * ((float)HP / 10)), bgRect.h };
-        SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255); // ºìÉ«±³¾°
+    /// Ö÷½ÇÑªÌõ
+    {
+        // »æÖÆÑªÌõ±³¾°
+        SDL_Rect bgRect;
+        if (!isImproved) {
+            SDL_Rect bgRect = { 0, 0, 100, 10 };
+            SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);   // ºìÉ«±³¾°
+
+        }
+        else {
+            SDL_Rect bgRect = { 0, 0, 100, 10 };
+            SDL_SetRenderDrawColor(SDL_renderer, 255, 255, 0, 255); // »ÆÉ«±³¾°
+        }
         SDL_RenderFillRect(SDL_renderer, &bgRect);
+        // »æÖÆÑªÌõ
+        SDL_Rect hpRect = { bgRect.x, bgRect.y, (int)(bgRect.w * ((float)HP / 10)), bgRect.h };
         SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255); // ÂÌÉ«ÑªÌõ
         SDL_RenderFillRect(SDL_renderer, &hpRect);
     }
-    else {
-        SDL_Rect bgRect = { 0, 0, 100, 10 };
-        SDL_SetRenderDrawColor(SDL_renderer, 255, 255, 0, 255); // »ÆÉ«±³¾°
-        SDL_RenderFillRect(SDL_renderer, &bgRect);
-    }
+
     // ½£Æø
     SDL_Texture* texture = animationHitBox->getFrameTex();
     if(hitBox->canCollide()){

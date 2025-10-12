@@ -28,3 +28,11 @@ void DropItem::update(int delta) {
         );
     }
 }
+
+void DropItem::drop(int x, int y)
+{
+    this->setBoxX(x);
+    this->setBoxY(y);
+    Vector2 dropSpeed(0, -10);
+    this->setSpeed(dropSpeed);
+}

@@ -10,6 +10,7 @@ public:
     ~DropItem() override = default;
 
     void update(int delta) override;
+    void drop(int x, int y);
 private:
     CollisionBox* interactBox;
 };

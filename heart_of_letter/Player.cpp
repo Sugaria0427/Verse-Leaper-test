@@ -169,7 +169,7 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
     }
 
     // ½£Æø
-    SDL_Texture* texture = animationHitBox->getFrameTex();
+    SDL_Texture* texture = animationHitBox->getFrameTexture();
     if(hitBox->canCollide()){
         SDL_Rect* rect = hitBox->getWindowRect(camera);
         SDL_RenderCopyEx(SDL_renderer, texture, nullptr, rect, 0, nullptr, animationHitBox->getAtlas()->getFlip());

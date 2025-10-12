@@ -101,25 +101,27 @@ static bool init() {
         menuScene = new MenuScene(new Image(SDL_renderer, "image\\MenuBackground.bmp"), menuButtonVec);
         // 游戏场景
         {
-            // 赋值图集对象
-            atlasPlayerIdleRight= new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 4);
-            atlasPlayerIdleLeft= new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
-            atlasPlayerRunRight = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5);
-            atlasPlayerRunLeft = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
-            atlasNpc = new Atlas(SDL_renderer, "atlas\\SuShi_%d.bmp", 2);
-            atlasBlock = new Atlas(SDL_renderer, "atlas\\block_%d.bmp", 1);
-            atlasHitBoxRight = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3);
-            atlasHitBoxLeft = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
-            atlasEnemy= new Atlas(SDL_renderer, "atlas\\enemy_%d.bmp", 3);
-            atlasEnemyDead= new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);
-            atlasDropItem= new Atlas(SDL_renderer, "atlas\\dropItem_%d.bmp", 2);
-        }
-        {
-            // 按钮
-            std::vector<Button*> gameButtonVec = {};
-            // 角色
-            std::vector<GameObject*> gameObjVec = {};
-            gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec, gameObjVec);
+            {
+                // 赋值图集对象
+                atlasPlayerIdleRight = new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 4);
+                atlasPlayerIdleLeft = new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
+                atlasPlayerRunRight = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5);
+                atlasPlayerRunLeft = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
+                atlasNpc = new Atlas(SDL_renderer, "atlas\\SuShi_%d.bmp", 2);
+                atlasBlock = new Atlas(SDL_renderer, "atlas\\block_%d.bmp", 1);
+                atlasHitBoxRight = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3);
+                atlasHitBoxLeft = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
+                atlasEnemy = new Atlas(SDL_renderer, "atlas\\enemy_%d.bmp", 3);
+                atlasEnemyDead = new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);
+                atlasDropItem = new Atlas(SDL_renderer, "atlas\\dropItem_%d.bmp", 2);
+                atlasDialogue01 = new Atlas(SDL_renderer, "atlas\\dialogue01_%d.bmp", 3);
+                atlasDialogue02 = new Atlas(SDL_renderer, "atlas\\dialogue02_%d.bmp", 3);
+            }
+            {
+                // 按钮
+                std::vector<Button*> gameButtonVec = {};
+                gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec);
+            }
         }
         // 选项场景
         std::vector<Button*> optionButtonVec = {};

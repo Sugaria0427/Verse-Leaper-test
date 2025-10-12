@@ -4,7 +4,7 @@ extern Camera* camera;
 
 void GameObject::draw(SDL_Renderer* SDL_renderer) {
     if (this->isExist) {
-        SDL_Texture* texture = animation->getFrameTex();
+        SDL_Texture* texture = animation->getFrameTexture();
         SDL_Rect* winRect = box->getWindowRect(camera);
         SDL_RendererFlip flip = animation->getAtlas()->getFlip();
         SDL_RenderCopyEx(SDL_renderer, texture, NULL, winRect, 0, NULL, flip);

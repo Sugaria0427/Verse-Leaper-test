@@ -149,6 +149,7 @@
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="CollisionBox.cpp" />
     <ClCompile Include="CollisionManager.cpp" />
+    <ClCompile Include="DialogueBox.cpp" />
     <ClCompile Include="Drawable.cpp" />
     <ClCompile Include="DropItem.cpp" />
     <ClCompile Include="Enemy.cpp" />
@@ -178,6 +179,7 @@
     <ClInclude Include="Camera.h" />
     <ClInclude Include="CollisionBox.h" />
     <ClInclude Include="CollisionManager.h" />
+    <ClInclude Include="DialogueBox.h" />
     <ClInclude Include="Drawable.h" />
     <ClInclude Include="DropItem.h" />
     <ClInclude Include="Enemy.h" />

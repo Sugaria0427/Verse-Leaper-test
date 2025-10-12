@@ -1,28 +1,34 @@
 #pragma once
-#include"Scene.h"
-#include"SceneManager.h"
-#include"GameObjectManager.h"
-#include<vector>
-#include"Player.h"
-#include"Npc.h"
-#include"Block.h"
-#include"Enemy.h"
-#include"DropItem.h"
-#include"CollisionManager.h"
+#include <vector>
+#include "Scene.h"
+#include "SceneManager.h"
+#include "GameObjectManager.h"
+#include "Player.h"
+#include "Npc.h"
+#include "Block.h"
+#include "Enemy.h"
+#include "DropItem.h"
+#include "CollisionManager.h"
+#include "DialogueBox.h"
 
 class GameScene :
     public Scene
 {
 public:
-    GameScene(Image* backgroundImage, std::vector<Button*>& btnVec, std::vector<GameObject*>& gameObjVec)
+    GameScene(Image* backgroundImage, std::vector<Button*>& btnVec)
         : Scene(backgroundImage, btnVec) {}
-    void handleEvent(SDL_Event& event) override;
-    void handleState(MouseInput& msInput) override;
+    ~GameScene() = default;
+    // 接口
     void draw(SDL_Renderer* SDL_renderer) override;
     void update(int delta) override;
+    // 处理状态与事件
+    void handleEvent(SDL_Event& event) override;
+    void handleState(MouseInput& msInput) override;
+    // 进入与退出
     void onEnter() override;
     void onExit() override;
 private:
+    DialogueBox* dialogueBox = nullptr;
     bool isRunning = false;
     int runSoundChannel = -1;
     void drawGameObj(SDL_Renderer* SDL_renderer);

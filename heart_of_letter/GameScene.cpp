@@ -9,6 +9,8 @@ extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasHitBoxRight;
 extern Atlas* atlasHitBoxLeft;
 extern Atlas* atlasDropItem;
+extern Atlas* atlasDialogue01;
+extern Atlas* atlasDialogue02;
 
 extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
@@ -28,19 +30,25 @@ void GameScene::handleEvent(SDL_Event& event) {
         if (event.button.button == SDL_BUTTON_RIGHT) {
             sceneManager->switchTo(SceneManager::SceneType::Menu);
         }
-        else if (event.button.button == SDL_BUTTON_LEFT) {
-            // 鼠标左键抬起，检查是否处于NPC框中
+        else if (event.button.button == SDL_BUTTON_LEFT && !(dialogueBox->isExist())) {
+            // 鼠标左键抬起且未弹出对话框，检查是否处于NPC框中（即是否点击npc）
             for (GameObject* obj : GameObjManager::instance()->getVec()) {
                 if (obj->getTag() == GameObject::Tag::Npc01 
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
-                    // 点击了Npc01
-                    std::cout << "----------点击了Npc01---------" << std::endl;
+                    // 点击npc02，触发对话框
+                    dialogueBox->setAtlas(atlasDialogue01);
                 }
                 else if (obj->getTag() == GameObject::Tag::Npc02
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     // 点击了Npc02
+                    dialogueBox->setAtlas(atlasDialogue02);
                 }
+                dialogueBox->setExist(true);
             }
+        }
+        else if (event.button.button == SDL_BUTTON_LEFT && dialogueBox->isExist()) {
+            // 鼠标左键抬起且弹出对话框
+            dialogueBox->next();
         }
         break;
     case SDL_MOUSEWHEEL:
@@ -53,51 +61,58 @@ void GameScene::handleEvent(SDL_Event& event) {
         break;
     // 键盘
     case SDL_KEYDOWN:
-        if (event.key.keysym.scancode == SDL_SCANCODE_SPACE 
-            && GameObjManager::instance()->getPlayer()->getSpeed().getY() == 0) {
-            if (event.key.repeat == 0) {
-                GameObjManager::instance()->getPlayer()->addSpeed(0, -25);
-                Mix_PlayChannel(-1, sound_jump, 0);
+        if (this->dialogueBox->isExist()) { // 弹出对话框，仅有空格可被操控
+            if (event.key.keysym.scancode == SDL_SCANCODE_SPACE) {
+                dialogueBox->next();
             }
         }
-        if (event.key.keysym.scancode == SDL_SCANCODE_J                 // 按下j键
-            && event.key.repeat == 0                                    // 且不是重复按键
-            && GameObjManager::instance()->getPlayer()->getIsExist()    // 且player存在
-            ) {
-            // 获取Player
-            Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-            if (player->canAttack()) {  // 能攻击
-                // 攻击冷却
-                player->setAttack(false);
-                player->getAttackCD()->resume();    // 开始攻击冷却计时
-                // 根据Player面朝方向选择图集
-                if (player->getIsFacingRight()) {
-                    player->getHitBoxAnimation()->setAtlas(atlasHitBoxRight);
+        else {  // 未弹出对话框，可以操作人物
+            if (event.key.keysym.scancode == SDL_SCANCODE_SPACE             // 按下空格（跳跃键）
+                && GameObjManager::instance()->getPlayer()->getSpeed().getY() == 0) {
+                if (event.key.repeat == 0) {
+                    GameObjManager::instance()->getPlayer()->addSpeed(0, -25);
+                    Mix_PlayChannel(-1, sound_jump, 0);
                 }
-                else {
-                    player->getHitBoxAnimation()->setAtlas(atlasHitBoxLeft);
+            }
+            if (event.key.keysym.scancode == SDL_SCANCODE_J                 // 按下j键（攻击键）
+                && event.key.repeat == 0                                    // 且不是重复按键
+                && GameObjManager::instance()->getPlayer()->getIsExist()    // 且player存在
+                ) {
+                // 获取Player
+                Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+                if (player->canAttack()) {  // 能攻击
+                    // 攻击冷却
+                    player->setAttack(false);
+                    player->getAttackCD()->resume();    // 开始攻击冷却计时
+                    // 根据Player面朝方向选择图集
+                    if (player->getIsFacingRight()) {
+                        player->getHitBoxAnimation()->setAtlas(atlasHitBoxRight);
+                    }
+                    else {
+                        player->getHitBoxAnimation()->setAtlas(atlasHitBoxLeft);
+                    }
+                    player->getHitBoxAnimation()->reset();
+                    // 使hitbox存在
+                    player->getHitBox()->setCollidable(true);
+                    // 调整位置
+                    if (player->getIsFacingRight()) {
+                        player->getHitBox()->setBox(
+                            player->getBoxX(),
+                            player->getBoxY() + player->getBoxHeight() * 0.2,
+                            player->getBoxWidth() * 3,
+                            player->getBoxHeight() / 1.5);
+                    }
+                    else {
+                        player->getHitBox()->setBox(
+                            player->getBoxX() - player->getBoxWidth() * 2.0,
+                            player->getBoxY() + player->getBoxHeight() * 0.2,
+                            player->getBoxWidth() * 3,
+                            player->getBoxHeight() / 1.5
+                        );
+                    }
+                    // 播放攻击音效
+                    Mix_PlayChannel(-1, sound_hit, 0);
                 }
-                player->getHitBoxAnimation()->reset();
-                // 使hitbox存在
-                player->getHitBox()->setCollidable(true);
-                // 调整位置
-                if (player->getIsFacingRight()) {
-                    player->getHitBox()->setBox(
-                        player->getBoxX(),
-                        player->getBoxY() + player->getBoxHeight() * 0.2,
-                        player->getBoxWidth() * 3,
-                        player->getBoxHeight() / 1.5);
-                }
-                else {
-                    player->getHitBox()->setBox(
-                        player->getBoxX() - player->getBoxWidth() * 2.0,
-                        player->getBoxY() + player->getBoxHeight() * 0.2,
-                        player->getBoxWidth() * 3,
-                        player->getBoxHeight() / 1.5
-                    );
-                }
-                // 播放攻击音效
-                Mix_PlayChannel(-1, sound_hit, 0);
             }
         }
     }
@@ -110,25 +125,27 @@ void GameScene::handleState(MouseInput& msInput)
     const Uint8* kbState = SDL_GetKeyboardState(NULL);
     // 处理状态
     {
-        // 主角移动
-        bool prevRunning = isRunning;   // 上一帧运动状态：用于控制走路音效的播放与暂停
-        isRunning = false;
-        GameObjManager::instance()->getPlayer()->setSpeedX(0);
-        if (kbState[SDL_SCANCODE_A]) {
-            GameObjManager::instance()->getPlayer()->addSpeed(-1, 0);   // 向左移动
-            isRunning = true;
-        }  
-        if (kbState[SDL_SCANCODE_D]) {
-            GameObjManager::instance()->getPlayer()->addSpeed(1, 0);    // 向右移动
-            isRunning = true;
-        }
-        if (isRunning && !prevRunning) {// 开始移动
-            runSoundChannel = Mix_PlayChannel(-1, sound_run, -1);
-        } 
-        else if (!isRunning && prevRunning) {// 停止移动
-            if (runSoundChannel != -1) {
-                Mix_HaltChannel(runSoundChannel);
-                runSoundChannel = -1;
+        if (!dialogueBox->isExist()) {
+            // 对话框未弹出，主角可移动
+            bool prevRunning = isRunning;   // 上一帧运动状态：用于控制走路音效的播放与暂停
+            isRunning = false;
+            GameObjManager::instance()->getPlayer()->setSpeedX(0);
+            if (kbState[SDL_SCANCODE_A]) {
+                GameObjManager::instance()->getPlayer()->addSpeed(-1, 0);   // 向左移动
+                isRunning = true;
+            }
+            if (kbState[SDL_SCANCODE_D]) {
+                GameObjManager::instance()->getPlayer()->addSpeed(1, 0);    // 向右移动
+                isRunning = true;
+            }
+            if (isRunning && !prevRunning) {// 开始移动
+                runSoundChannel = Mix_PlayChannel(-1, sound_run, -1);
+            }
+            else if (!isRunning && prevRunning) {// 停止移动
+                if (runSoundChannel != -1) {
+                    Mix_HaltChannel(runSoundChannel);
+                    runSoundChannel = -1;
+                }
             }
         }
         // 摄像机移动
@@ -152,11 +169,11 @@ void GameScene::handleState(MouseInput& msInput)
 }
 
 void GameScene::draw(SDL_Renderer* SDL_renderer) {
-    drawBackground(SDL_renderer);
-    drawButtonVec(SDL_renderer);
-    drawGameObj(SDL_renderer);
-
-    CollisionManager::instance()->onDebugDraw(SDL_renderer);
+    drawBackground(SDL_renderer);           // 绘制背景
+    drawButtonVec(SDL_renderer);            // 绘制按钮
+    drawGameObj(SDL_renderer);              // 绘制游戏对象
+    this->dialogueBox->draw(SDL_renderer);  // 绘制对话框
+    CollisionManager::instance()->onDebugDraw(SDL_renderer);    // debug模式绘制碰撞箱
 }
 
 void GameScene::update(int delta) {
@@ -173,6 +190,8 @@ void GameScene::update(int delta) {
 }
 
 void GameScene::onEnter(){
+    // 对话框创建
+    dialogueBox = new DialogueBox(90, 420, 1100, 250);
     // 游戏对象创建
     GameObjManager::instance()->initPlayer(new Player(
         GameObject::Tag::Player,
@@ -193,6 +212,8 @@ void GameScene::onEnter(){
 }
 
 void GameScene::onExit() {
+    // 对话框销毁
+    delete dialogueBox;
     // 游戏对象销毁
     GameObjManager::instance()->clearVec();
     CollisionManager::instance()->clear();

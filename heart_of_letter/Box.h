@@ -7,37 +7,21 @@ class Box
 public:
     // ctor:
     Box(int x, int y, int width, int height) : x(x), y(y), width(width), height(height) {  }
-    // ²¹³äx, y£¬Íê³ÉÉùÃ÷
-    int getWidth() const {
-        return width;
-    }
-    int getHeight() const {
-        return height;
-    }
-    int getX() const {
-        return x;
-    }
-    int getY() const {
-        return y;
-    }
+    // getters&setters
+    int getWidth() const { return width; }
+    int getHeight() const { return height; }
+    int getX() const { return x; }
+    int getY() const { return y; }
     void setBox(int x, int y, int width, int height) {
         this->x = x;
         this->y = y;
         this->width = width;
         this->height = height;
     }
-    void setX(int x) { 
-        this->x = x;
-    }
-    void setY(int y) {
-        this->y = y;
-    }
-    void setWidth(int width) {
-        this->width = width;
-    }
-    void setHeight(int height) {
-        this->height = height;
-    }
+    void setX(int x) { this->x = x; }
+    void setY(int y) { this->y = y; }
+    void setWidth(int width) { this->width = width; }
+    void setHeight(int height) { this->height = height; }
 
     SDL_Rect* getWorldRect() {
         return new SDL_Rect{ x, y, width, height };
@@ -50,10 +34,14 @@ public:
             (int)(height * camera->getZoom()) 
         };
     }
+
+    bool isPointOn(double x_, double y_) const {
+        if ((x < x_ && x_ < x + width) && (y < y_ && y_ < y + height)) return true;
+        else return false;
+    }
 protected:
     int x;
     int y;
     int width;
     int height;
 };
-

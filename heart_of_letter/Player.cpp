@@ -90,6 +90,13 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* animation
 void Player::update(int delta) {
     if (isExist) {
         Entity::update(delta);
+        // 根据不同移动方向切换面朝方向
+        if (this->speed.getX() < 0) {
+            this->setFacingRight(false);
+        }
+        else if (this->speed.getX() > 0) {
+            this->setFacingRight(true);
+        }
         // 动画图集更新
         if (this->speed.getX() < 0) {
             this->setAnimationAtlas(atlasPlayerRunLeft);

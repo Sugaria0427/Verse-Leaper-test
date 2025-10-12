@@ -55,6 +55,7 @@ public:
     Vector2 getGravity() const { return gravity; }
     void setGravity(double x, double y) { gravity = Vector2(x, y); }
 
+    Box* getBox() { return box; }
     int getBoxX() { return box->getX(); }
     int getBoxCenterX() { return box->getX() + box->getWidth() / 2; }
     int getBoxY() { return box->getY(); }

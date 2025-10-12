@@ -19,8 +19,7 @@ extern Atlas* atlasNpc;
 extern Atlas* atlasBlock;
 extern Atlas* atlasEnemy;
 
-void GameScene::handleEvent(SDL_Event& event)
-{
+void GameScene::handleEvent(SDL_Event& event) {
     switch (event.type) {
     // 鼠标
     case SDL_MOUSEBUTTONDOWN:
@@ -28,6 +27,20 @@ void GameScene::handleEvent(SDL_Event& event)
     case SDL_MOUSEBUTTONUP:
         if (event.button.button == SDL_BUTTON_RIGHT) {
             sceneManager->switchTo(SceneManager::SceneType::Menu);
+        }
+        else if (event.button.button == SDL_BUTTON_LEFT) {
+            // 鼠标左键抬起，检查是否处于NPC框中
+            for (GameObject* obj : GameObjManager::instance()->getVec()) {
+                if (obj->getTag() == GameObject::Tag::Npc01 
+                    && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
+                    // 点击了Npc01
+                    std::cout << "----------点击了Npc01---------" << std::endl;
+                }
+                else if (obj->getTag() == GameObject::Tag::Npc02
+                    && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
+                    // 点击了Npc02
+                }
+            }
         }
         break;
     case SDL_MOUSEWHEEL:
@@ -37,6 +50,7 @@ void GameScene::handleEvent(SDL_Event& event)
         else if (event.wheel.y < 0) {
             camera->setZoom(camera->getZoom() - 0.1);
         }
+        break;
     // 键盘
     case SDL_KEYDOWN:
         if (event.key.keysym.scancode == SDL_SCANCODE_SPACE 
@@ -97,20 +111,21 @@ void GameScene::handleState(MouseInput& msInput)
     // 处理状态
     {
         // 主角移动
-        bool prevRunning = isRunning;
+        bool prevRunning = isRunning;   // 上一帧运动状态：用于控制走路音效的播放与暂停
         isRunning = false;
         GameObjManager::instance()->getPlayer()->setSpeedX(0);
         if (kbState[SDL_SCANCODE_A]) {
             GameObjManager::instance()->getPlayer()->addSpeed(-1, 0);   // 向左移动
-            isRunning = true;  
+            isRunning = true;
         }  
         if (kbState[SDL_SCANCODE_D]) {
             GameObjManager::instance()->getPlayer()->addSpeed(1, 0);    // 向右移动
             isRunning = true;
         }
-        if (isRunning && !prevRunning) {
+        if (isRunning && !prevRunning) {// 开始移动
             runSoundChannel = Mix_PlayChannel(-1, sound_run, -1);
-        } else if (!isRunning && prevRunning) {
+        } 
+        else if (!isRunning && prevRunning) {// 停止移动
             if (runSoundChannel != -1) {
                 Mix_HaltChannel(runSoundChannel);
                 runSoundChannel = -1;
@@ -145,27 +160,12 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
 }
 
 void GameScene::update(int delta) {
-    // 根据不同移动方向切换面朝方向
-    if (GameObjManager::instance()->getPlayer()->getSpeed().getX() < 0) {
-        Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-        player->setFacingRight(false);
-    }
-    else if (GameObjManager::instance()->getPlayer()->getSpeed().getX() > 0) {
-        Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-        player->setFacingRight(true);
-    }
-
     // 更新游戏对象
     for (GameObject* obj : GameObjManager::instance()->getVec()) {
         // 更新位置坐标与动画
         obj->update(delta);
     }
-
     // 更新摄像机位置坐标
-    double cmrZoomedX = camera->getX() * camera->getZoom();
-    double cmrZoomedY = camera->getY() * camera->getZoom();
-    double cmrZoomedWidth = camera->getWidth() * camera->getZoom();
-    double cmrZooeightmedH = camera->getHeight() * camera->getZoom();
     camera->setX(GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom()));
     camera->setY(GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom()));
     // 更新碰撞箱位置

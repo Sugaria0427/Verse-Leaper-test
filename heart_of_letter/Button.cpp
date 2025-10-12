@@ -21,10 +21,7 @@ void Button::draw(SDL_Renderer* SDL_renderer) {
 
 bool Button::isMouseOn(MouseInput& msInput)
 {
-    SDL_Point mousePoint = { msInput.mouseX, msInput.mouseY};
-
-    SDL_Rect buttonRect = *getWorldRect();
-    isHover = SDL_PointInRect(&mousePoint, &buttonRect);
+    isHover = this->isPointOn(msInput.mouseX, msInput.mouseY);
     return isHover;
 }
 

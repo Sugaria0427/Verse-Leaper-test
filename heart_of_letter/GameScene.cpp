@@ -8,18 +8,20 @@ extern class Atlas;
 extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasHitBoxRight;
 extern Atlas* atlasHitBoxLeft;
-extern Atlas* atlasDropItem;
 extern Atlas* atlasDialogue01;
 extern Atlas* atlasDialogue02;
+extern Atlas* atlasDropItem01;
 
 extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
 extern Mix_Chunk* sound_run;
 extern Mix_Chunk* sound_hit;
 
-extern Atlas* atlasNpc;
+extern Atlas* atlasNpc01;
+extern Atlas* atlasNpc02;
 extern Atlas* atlasBlock;
-extern Atlas* atlasEnemy;
+extern Atlas* atlasEnemy01;
+extern Atlas* atlasEnemy02;
 
 void GameScene::handleEvent(SDL_Event& event) {
     switch (event.type) {
@@ -114,6 +116,15 @@ void GameScene::handleEvent(SDL_Event& event) {
                     Mix_PlayChannel(-1, sound_hit, 0);
                 }
             }
+            if (event.key.keysym.scancode == SDL_SCANCODE_K && event.key.repeat == 0 && GameObjManager::instance()->getPlayer()->getAlcohol()) {
+                Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+                player->alcoholImprove();
+
+            }
+            if (event.key.keysym.scancode == SDL_SCANCODE_L && event.key.repeat == 0 && GameObjManager::instance()->getPlayer()->getBow()) {
+                Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+                player->bowImprove();
+            }
         }
     }
 }
@@ -201,10 +212,12 @@ void GameScene::onEnter(){
         5, 
         1)
     );
-    GameObjManager::instance()->addGameObj(new Npc(GameObject::Tag::Npc01, new Animation(atlasNpc, 300), new Box(3600, 1500, 230, 230)));
+    GameObjManager::instance()->addGameObj(new Npc(GameObject::Tag::Npc01, new Animation(atlasNpc01, 300), new Box(3600, 1500, 230, 230)));
+	GameObjManager::instance()->addGameObj(new Npc(GameObject::Tag::Npc02, new Animation(atlasNpc02, 300), new Box(3000, 1500, 230, 230)));
     GameObjManager::instance()->addGameObj(new Block(GameObject::Tag::Block01, new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)));
-    GameObjManager::instance()->addGameObj(new Enemy(GameObject::Tag::Enemy01, new Animation(atlasEnemy, 300), new Box(3400, 1500, 200, 100), 10, 1));
-    GameObjManager::instance()->addGameObj(new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem, 500), new Box(3600, 1500, 100, 100)));
+    GameObjManager::instance()->addGameObj(new Enemy(GameObject::Tag::Enemy01, new Animation(atlasEnemy01, 300), new Box(3400, 1500, 200, 100), 10, 1));
+	GameObjManager::instance()->addGameObj(new Enemy(GameObject::Tag::Enemy02, new Animation(atlasEnemy02, 300), new Box(4000, 1500, 200, 100), 10, 1));
+    GameObjManager::instance()->addGameObj(new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem01, 500), new Box(3600, 1500, 100, 100)));
     // ÒôÀÖ²¥·Å
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);
@@ -226,6 +239,7 @@ void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)
     for (GameObject* GameObj : GameObjManager::instance()->getVec()) {
         GameObj->draw(SDL_renderer);
     }
+	GameObjManager::instance()->getPlayer()->draw(SDL_renderer);
 }
 
 void GameScene::drawBackground(SDL_Renderer* SDL_renderer) {

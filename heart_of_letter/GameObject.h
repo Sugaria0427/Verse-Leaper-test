@@ -27,8 +27,8 @@ public:
         Npc02,
         Null
     };
-    GameObject(GameObject::Tag tag_, Animation* _animation, Box* _box, int _HP = 0, int _AD = 0, bool isImproved = false)
-        :tag(tag_), animation(_animation), box(_box), HP(_HP), AD(_AD), isImproved(false) {
+    GameObject(GameObject::Tag tag_, Animation* _animation, Box* _box, int _HP = 0, int _AD = 0)
+        :tag(tag_), animation(_animation), box(_box), HP(_HP), AD(_AD) {
     }
     virtual ~GameObject() {
         delete animation;
@@ -41,6 +41,11 @@ public:
 
     bool getIsExist() { return this->isExist; }
     virtual void setIsExist(bool isExist_) { isExist = isExist_; }
+	bool getIsDead() const { return isDead; }
+	void setAlcohol(bool _Alcohol) { Alcohol = _Alcohol; } 
+	bool getAlcohol() const { return Alcohol; }
+	void setBow(bool _Bow) { Bow = _Bow; }
+	bool getBow() const { return Bow; }
 
     Animation* getAnimation() const { return animation; }
 
@@ -72,11 +77,12 @@ public:
     int getAD() const { return AD; }
     void setAD(int _AD) { AD = _AD; }
 
-    void setIsImproved(bool _isImproved) { isImproved = _isImproved; }
 protected:
     GameObject::Tag tag;
-    bool isImproved = false;
     bool isExist = true;
+	bool isDead = false;
+	bool Alcohol = false;
+	bool Bow = false;
     Animation* animation;
     Box* box;
     Vector2 speed = Vector2(0, 0);

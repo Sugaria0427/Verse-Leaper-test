@@ -9,9 +9,18 @@ DropItem::DropItem(GameObject::Tag tag_, Animation* _animation, Box* _DropItemBo
     this->interactBox->setLayerDst(CollisionBox::Layer::Player);
     interactBox->setOnCollide(
         [this](CollisionBox* boxDst) {
-            std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
-            boxDst->getOwner()->setAD(5);
-			boxDst->getOwner()->setIsImproved(true);
+            switch (this->getTag()) {
+            case GameObject::Tag::DropItem01: 
+                std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
+                boxDst->getOwner()->setAlcohol(true);
+
+                break;
+            case GameObject::Tag::DropItem02: 
+                std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
+                boxDst->getOwner()->setBow(true);
+                break;
+            }
+			this->setIsExist(false);
         }
     );
     this->interactBox->setCollidable(true);
@@ -35,4 +44,10 @@ void DropItem::drop(int x, int y)
     this->setBoxY(y);
     Vector2 dropSpeed(0, -10);
     this->setSpeed(dropSpeed);
+}
+
+void DropItem::setIsExist(bool isExist_)
+{
+	Entity::setIsExist(isExist_);
+    interactBox->setCollidable(isExist_);
 }

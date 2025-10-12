@@ -22,7 +22,15 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* animation
     this->alcoholCD->setWaitTime(5000);
     this->alcoholCD->setCallback([this]()
         {
-            isImproved = false;
+            isAlcoholImproved = false;
+            this->setAD(1);
+        }
+    );
+    bowCD = new Timer();
+    this->bowCD->setWaitTime(5000);
+    this->bowCD->setCallback([this]()
+        {
+            isBowImproved = false;
             this->setAD(1);
         }
     );
@@ -65,7 +73,9 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* animation
         hurtBox->setOnCollide(
             [this](CollisionBox* boxDst) {
                 std::cout << "player收到enemy的伤害" << std::endl;
-                this->decreaseHP(boxDst->getOwner()->getAD());
+                if (!boxDst->getOwner()->getIsDead()) {
+                    this->decreaseHP(boxDst->getOwner()->getAD());
+                }
             }
         );
         this->hurtBox->setCollidable(true);
@@ -82,6 +92,8 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* animation
         [this]() {
             if (isDead) {
                 setBoxY(1000);
+                HP = 8;
+				isDead = false;
             }
         }
     );
@@ -128,9 +140,12 @@ void Player::update(int delta) {
             this->getBoxHeight()
 		);
         // 计时器更新
-        if (isImproved) {
+        if (isAlcoholImproved) {
             this->alcoholCD->update(delta);
         }
+        if (isBowImproved) {
+            this->bowCD->update(delta);
+		}
         if (isInvulnerable) {
             this->invulnerableTimer->update(delta);
         }
@@ -142,7 +157,7 @@ void Player::decreaseHP(int _damage){
     if (!isInvulnerable) {
         HP -= _damage;
         if (HP <= 0 && !isDead) {
-            die();
+			isDead = true;
         }
         isInvulnerable = true;
     }
@@ -154,7 +169,7 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
     {
         // 绘制血条背景
         SDL_Rect bgRect = { 0, 0, 100, 10 };
-        if (!isImproved) {
+        if (!isBowImproved && !isAlcoholImproved) {
             SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);   // 红色背景
 
         }
@@ -174,5 +189,16 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
         SDL_Rect* rect = hitBox->getWindowRect(camera);
         SDL_RenderCopyEx(SDL_renderer, texture, nullptr, rect, 0, nullptr, animationHitBox->getAtlas()->getFlip());
         delete rect;
+    }
+    // 绘制技能
+    if (Alcohol) {
+        alcoholImage = new Image(SDL_renderer, "image\\Alcohol.bmp");
+        SDL_Rect rect = { 1230, 670, 50, 50 };
+        SDL_RenderCopy(SDL_renderer, this->alcoholImage->getImgTexture(), nullptr, &rect);
+    }
+    if (Bow) {
+        bowImage = new Image(SDL_renderer, "image\\Bow.bmp");
+        SDL_Rect rect = { 1180, 670, 50, 50 };
+        SDL_RenderCopy(SDL_renderer, this->bowImage->getImgTexture(), nullptr, &rect);
     }
 }

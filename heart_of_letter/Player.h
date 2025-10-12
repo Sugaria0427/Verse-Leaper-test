@@ -2,6 +2,7 @@
 #include"Entity.h"
 #include"Camera.h"
 #include"Timer.h"
+#include"Image.h"
 
 class Player : public Entity
 {
@@ -53,23 +54,31 @@ public:
     Timer* getAlcoholCD() { return alcoholCD; }
     Timer* getAttackCD() { return attackCD; }
 
-    // ¼õÉúÃüÖµ
     void decreaseHP(int _damage);
-
-    void die() {
-        isDead = true;
+    void alcoholImprove() {
+        isAlcoholImproved = true;
+        this->setAD(5);
 	}
+    void bowImprove() {
+		isBowImproved = true;
+        this->setAD(10);
+    }
+
 private:
     bool isFacingRight = true;
     bool attack = true;
     bool isInvulnerable = false;
-    bool isDead = false;
+	bool isAlcoholImproved = false;
+	bool isBowImproved = false;
     Animation* animationHitBox;
+    Image* alcoholImage = nullptr;
+	Image* bowImage = nullptr;
     CollisionBox* collisionBox = nullptr;
     CollisionBox* hitBox = nullptr;
     CollisionBox* interactBox = nullptr;
     CollisionBox* hurtBox = nullptr;
     Timer* alcoholCD;
+	Timer* bowCD;
     Timer* attackCD;
     Timer* invulnerableTimer;
 };

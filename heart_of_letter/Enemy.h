@@ -19,7 +19,6 @@ public:
     void decreaseHP(int _damage);
     void die();
 private:
-    bool isDead = false;
     CollisionBox* hurtBox = nullptr;
     Timer* invulnerableTimer;
     bool isInvulnerable = false;

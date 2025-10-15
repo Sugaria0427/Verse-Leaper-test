@@ -10,6 +10,7 @@
 #include "DropItem.h"
 #include "CollisionManager.h"
 #include "DialogueBox.h"
+#include "GameObjFactory.h"
 
 class GameScene :
     public Scene

@@ -338,10 +338,11 @@ void Player::useArrow() {
 
 void Player::drawSkillcd(int x, int y, int width, int height, Timer* timer, SDL_Renderer* renderer)
 {
+    SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
     float ratio = static_cast<float>(timer->getPassTime()) / timer->getWaitTime();
     int cdWidth = (int)(width * (1.0f - ratio));
     SDL_Rect cdRect = { x, y, cdWidth, height };
-    SDL_SetRenderDrawColor(renderer, 0, 255, 0, 128);
+    SDL_SetRenderDrawColor(renderer, 128, 128, 128, 128);
     SDL_RenderFillRect(renderer, &cdRect);
 }
 

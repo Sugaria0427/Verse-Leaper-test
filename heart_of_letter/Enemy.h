@@ -16,8 +16,8 @@ public:
     void draw(SDL_Renderer* SDL_renderer) override;
     void update(int delta) override;
 // ÉËº¦¼õÑª
-    void decreaseHP(int _damage);
-    void die();
+    void decreaseHP(int _damage) override;
+    void die() override;
 private:
     CollisionBox* hurtBox = nullptr;
     Timer* invulnerableTimer;

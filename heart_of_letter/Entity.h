@@ -11,8 +11,8 @@ public:
     // 接口
     void update(int delta) override;
     // getters&setters
-    void setIsExist(bool isExist_) override {
-        this->isExist = isExist_;
+    void setExist(bool isExist_) override {
+        this->isExist_ = isExist_;
         entityBox->setCollidable(isExist_);
     }
     // 获取碰撞箱

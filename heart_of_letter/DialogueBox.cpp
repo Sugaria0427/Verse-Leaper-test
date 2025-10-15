@@ -14,7 +14,7 @@ DialogueBox::~DialogueBox()
 }
 
 void DialogueBox::draw(SDL_Renderer* SDL_renderer) {
-    if (this->exist) {
+    if (this->isExist_) {
         SDL_Texture* texture = this->dialogue->getFrameTexture();
         SDL_Rect* rect = this->getWorldRect();
         int renderResult = SDL_RenderCopy(SDL_renderer, texture, NULL, rect);

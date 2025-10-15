@@ -13,8 +13,8 @@ public:
     // 接口
     void draw(SDL_Renderer* SDL_renderer) override;
     // getters&setters
-    bool isExist() const { return exist; }
-    void setExist(bool exist_) { exist = exist_; }
+    bool isExist() const { return isExist_; }
+    void setExist(bool isExist) { isExist_ = isExist; }
     void setAtlas(Atlas* atlas) { dialogue->setAtlas(atlas); }
 	void setDialogueVec(const std::vector<Mix_Chunk*>& dialogueVec_) { dialogueVec = dialogueVec_; }
 
@@ -22,7 +22,7 @@ public:
 	void playDialogue(int idx); // 播放第idx条对话
 
 private:
-    bool exist = false;
+    bool isExist_ = false;
     Animation* dialogue = nullptr;
     std::vector<Mix_Chunk*> dialogueVec;
 };

@@ -13,21 +13,24 @@ DropItem::DropItem(GameObject::Tag tag_, Animation* _animation, Box* _DropItemBo
             case GameObject::Tag::DropItem01: 
                 std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
                 boxDst->getOwner()->setAlcohol(true);
-
                 break;
             case GameObject::Tag::DropItem02: 
                 std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
-                boxDst->getOwner()->setBow(true);
+                boxDst->getOwner()->setArrow(true);
+                break;
+            case GameObject::Tag::DropItem03: 
+                std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
+                boxDst->getOwner()->setSword(true);
                 break;
             }
-			this->setIsExist(false);
+			this->setExist(false);
         }
     );
     this->interactBox->setCollidable(true);
 }
 
 void DropItem::update(int delta) {
-    if (isExist) {
+    if (isExist_) {
         Entity::update(delta);
         this->interactBox->setBox(
             this->getBoxX(),
@@ -46,8 +49,8 @@ void DropItem::drop(int x, int y)
     this->setSpeed(dropSpeed);
 }
 
-void DropItem::setIsExist(bool isExist_)
+void DropItem::setExist(bool isExist_)
 {
-	Entity::setIsExist(isExist_);
+	Entity::setExist(isExist_);
     interactBox->setCollidable(isExist_);
 }

@@ -19,8 +19,9 @@ public:
         Player,
         Block01,
         Block02,
-        DropItem01,
-        DropItem02,
+        DropItem01, // ¾Æ
+        DropItem02, // ¹­
+        DropItem03, // ½£
         Enemy01,
         Enemy02,
         Npc01,
@@ -39,13 +40,17 @@ public:
     // getters&setters
     Tag getTag() const { return this->tag; }
 
-    bool getIsExist() { return this->isExist; }
-    virtual void setIsExist(bool isExist_) { isExist = isExist_; }
-	bool getIsDead() const { return isDead; }
-	void setAlcohol(bool _Alcohol) { Alcohol = _Alcohol; } 
-	bool getAlcohol() const { return Alcohol; }
-	void setBow(bool _Bow) { Bow = _Bow; }
-	bool getBow() const { return Bow; }
+    bool isExist() { return this->isExist_; }
+    virtual void setExist(bool isExist) { this->isExist_ = isExist; }
+
+	bool getIsDead() const { return isDead_; }
+
+	void setArrow(bool hasArrow) { hasArrow_ = hasArrow; }
+	bool hasArrow() const { return hasArrow_; }
+	void setSword(bool hasSword) { hasSword_ = hasSword; }
+	bool hasSword() const { return hasSword_; }
+	void setAlcohol(bool hasAlcohol) { hasAlcohol_ = hasAlcohol; } 
+	bool hasAlcohol() const { return hasAlcohol_; }
 
     Animation* getAnimation() const { return animation; }
 
@@ -76,13 +81,16 @@ public:
     void setHP(int _HP) { HP = _HP; }
     int getAD() const { return AD; }
     void setAD(int _AD) { AD = _AD; }
+    virtual void decreaseHP(int _damage) {}
+    virtual void die() {}
 
 protected:
     GameObject::Tag tag;
-    bool isExist = true;
-	bool isDead = false;
-	bool Alcohol = false;
-	bool Bow = false;
+    bool isExist_ = true;
+	bool isDead_ = false;
+	bool hasArrow_ = false;
+	bool hasSword_ = false;
+	bool hasAlcohol_ = false;
     Animation* animation;
     Box* box;
     Vector2 speed = Vector2(0, 0);

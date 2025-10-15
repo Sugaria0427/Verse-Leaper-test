@@ -8,8 +8,8 @@ extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;
 extern Atlas* atlasPlayerRunLeft;
 
-Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* animationHurtBox, Box* _playerBox, int initHP, int initAD)
-    : Entity(_tag, _animation, _playerBox, initHP, initAD), animationHitBox(animationHurtBox){
+Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation* arrowAnimation_, Box* _playerBox, int initHP, int initAD)
+    : Entity(_tag, _animation, _playerBox, initHP, initAD), swordAnimation(swordAnimation_), arrowAnimation(arrowAnimation_) {
     invulnerableTimer = new Timer();
     this->invulnerableTimer->setWaitTime(500);
     this->invulnerableTimer->setCallback(
@@ -68,13 +68,38 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* animation
         //剑气碰撞箱
         hitBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
         this->hitBox->setLayerSrc(CollisionBox::Layer::HitBox);
-        this->hitBox->setLayerDst(CollisionBox::Layer::HurtBox);
+        this->hitBox->setLayerDst(CollisionBox::Layer::Enemy);
         hitBox->setOnCollide(
             [this](CollisionBox* boxDst) {
                 std::cout << "剑气碰撞了Enemy" << std::endl;
+                boxDst->getOwner()->decreaseHP(this->getAD());
             }
         );
         this->hitBox->setCollidable(false);
+        //弓箭碰撞箱
+        arrowBox_enemy = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY() + 20, 100, 30);
+        this->arrowBox_enemy->setLayerSrc(CollisionBox::Layer::Arrow);
+        this->arrowBox_enemy->setLayerDst(CollisionBox::Layer::Enemy);
+        arrowBox_enemy->setOnCollide(
+            [this](CollisionBox* boxDst) {
+                std::cout << "弓箭碰撞了Enemy" << std::endl;
+                boxDst->getOwner()->decreaseHP(this->getAD() * 2);
+                this->arrowBox_enemy->setCollidable(false);
+                this->arrowBox_block->setCollidable(false);
+            }
+        );
+        this->arrowBox_enemy->setCollidable(false);
+        arrowBox_block = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY() + 20, 100, 30);
+        this->arrowBox_block->setLayerSrc(CollisionBox::Layer::Arrow);
+        this->arrowBox_block->setLayerDst(CollisionBox::Layer::Block);
+        arrowBox_block->setOnCollide(
+            [this](CollisionBox* boxDst) {
+                std::cout << "弓箭碰撞了Block" << std::endl;
+                this->arrowBox_enemy->setCollidable(false);
+                this->arrowBox_block->setCollidable(false);
+            }
+        );
+        this->arrowBox_block->setCollidable(false);
         //互动碰撞箱
         interactBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
         this->interactBox->setLayerSrc(CollisionBox::Layer::Player);
@@ -102,24 +127,24 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* animation
     
     
     // hit动画callback
-    animationHitBox->setCallback(
+    swordAnimation->setCallback(
         [this]() {
             this->hitBox->setCollidable(false);
         }
     );
     animation->setCallback(
         [this]() {
-            if (isDead) {
+            if (isDead_) {
                 setBoxY(1000);
                 HP = 8;
-				isDead = false;
+				isDead_ = false;
             }
         }
     );
 }
 
 void Player::update(int delta) {
-    if (isExist) {
+    if (isExist_) {
         Entity::update(delta);
         // 根据不同移动方向切换面朝方向
         if (this->speed.getX() < 0) {
@@ -144,8 +169,17 @@ void Player::update(int delta) {
             this->setAnimationAtlas(atlasPlayerRunRight);
         }
         // 碰撞箱更新
-        this->animationHitBox->updateIdxFrame(delta);
-
+        if (hitBox->canCollide()) 
+            this->swordAnimation->updateIdxFrame(delta);
+        if (arrowBox_enemy->canCollide()) {
+            this->arrowAnimation->updateIdxFrame(delta);
+            this->arrowBox_enemy->setBox(
+                arrowBox_enemy->getX() + arrowBox_enemy->speed.getX() * delta,
+                arrowBox_enemy->getY() + arrowBox_enemy->speed.getY() * delta,
+                arrowBox_enemy->getWidth(),
+                arrowBox_enemy->getHeight()
+            );
+        }
         this->interactBox->setBox(
             this->getBoxX(), 
             this->getBoxY(), 
@@ -159,12 +193,11 @@ void Player::update(int delta) {
             this->getBoxHeight()
 		);
         // 计时器更新
-        if (isAlcoholImproved) {
+        if (isUsingAlcohol) {
             this->alcoholDur->update(delta);
         }
-        if (isBowImproved) {
+        if (isUsingArrow_) {
             this->bowDur->update(delta);
-
 		}
         if (isInvulnerable) {
             this->invulnerableTimer->update(delta);
@@ -178,8 +211,8 @@ void Player::update(int delta) {
 void Player::decreaseHP(int _damage){
     if (!isInvulnerable) {
         HP -= _damage;
-        if (HP <= 0 && !isDead) {
-			isDead = true;
+        if (HP <= 0 && !isDead_) {
+			isDead_ = true;
         }
         isInvulnerable = true;
     }
@@ -227,7 +260,7 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
     {
         // 绘制血条背景
         SDL_Rect bgRect = { 0, 0, 100, 10 };
-        if (!isBowImproved && !isAlcoholImproved) {
+        if (!isUsingArrow_ && !isUsingAlcohol) {
             SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);   // 红色背景
 
         }
@@ -241,24 +274,24 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
         SDL_RenderFillRect(SDL_renderer, &hpRect);
     }
     // 剑气
-    SDL_Texture* texture = animationHitBox->getFrameTexture();
+    SDL_Texture* texture = swordAnimation->getFrameTexture();
     if(hitBox->canCollide()){
         SDL_Rect* rect = hitBox->getWindowRect(camera);
-        SDL_RenderCopyEx(SDL_renderer, texture, nullptr, rect, 0, nullptr, animationHitBox->getAtlas()->getFlip());
+        SDL_RenderCopyEx(SDL_renderer, texture, nullptr, rect, 0, nullptr, swordAnimation->getAtlas()->getFlip());
         delete rect;
     }
     // 绘制技能
-    if (Alcohol) {
-		drawSkill(1230, 670, 50, 50, SDL_renderer, alcoholImage, "image\\Alcohol.bmp");
+    if (hasAlcohol_) {
+        drawSkill(1230, 670, 50, 50, SDL_renderer, alcoholImage, "image\\Alcohol.bmp");
     }
-    if (Bow) {
-		drawSkill(1180, 670, 50, 50, SDL_renderer, bowImage, "image\\bow.bmp");
+    if (hasArrow_) {
+        drawSkill(1180, 670, 50, 50, SDL_renderer, bowImage, "image\\bow.bmp");
     }
-	// 技能冷却
-    if(alcoholCool){
-		drawSkillcd(1230, 670, 50, 50, alcoholCD, SDL_renderer);
+    // 技能冷却
+    if (alcoholCool) {
+        drawSkillcd(1230, 670, 50, 50, alcoholCD, SDL_renderer);
     }
-	if (bowCool) {
-		drawSkillcd(1180, 670, 50, 50, bowCD, SDL_renderer);
-	}
+    if (bowCool) {
+        drawSkillcd(1180, 670, 50, 50, bowCD, SDL_renderer);
+    }
 }

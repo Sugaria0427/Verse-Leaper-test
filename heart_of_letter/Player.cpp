@@ -18,18 +18,19 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* animation
             isInvulnerable = false;
         }
     );
-    alcoholCD = new Timer();
-    this->alcoholCD->setWaitTime(5000);
-    this->alcoholCD->setCallback([this]()
-        {
+	// 酒精和弓箭持续时间计时器
+    alcoholDur = new Timer();
+    this->alcoholDur->setWaitTime(5000);
+    this->alcoholDur->setCallback(
+        [this](){
             isAlcoholImproved = false;
             this->setAD(1);
         }
     );
-    bowCD = new Timer();
-    this->bowCD->setWaitTime(5000);
-    this->bowCD->setCallback([this]()
-        {
+    bowDur = new Timer();
+    this->bowDur->setWaitTime(5000);
+    this->bowDur->setCallback(
+        [this](){
             isBowImproved = false;
             this->setAD(1);
         }
@@ -44,6 +45,24 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* animation
             this->attackCD->pause();    // 暂停冷却计时器
         }
     );
+	//酒精和弓箭冷却
+	alcoholCD = new Timer();
+	this->alcoholCD->setWaitTime(10000);
+	this->alcoholCD->setCallback(
+		[this]() {
+			alcoholCool = false;
+			this->alcoholCD->pause();
+		}
+	);
+	bowCD = new Timer();    
+	this->bowCD->setWaitTime(10000);
+    this->bowCD->setCallback(
+        [this]() {
+			bowCool = false;
+			this->bowCD->pause();
+        }
+    );
+
     /// 碰撞箱
     {
         //剑气碰撞箱
@@ -141,15 +160,18 @@ void Player::update(int delta) {
 		);
         // 计时器更新
         if (isAlcoholImproved) {
-            this->alcoholCD->update(delta);
+            this->alcoholDur->update(delta);
         }
         if (isBowImproved) {
-            this->bowCD->update(delta);
+            this->bowDur->update(delta);
+
 		}
         if (isInvulnerable) {
             this->invulnerableTimer->update(delta);
         }
+        this->bowCD->update(delta);
         this->attackCD->update(delta);
+        this->alcoholCD->update(delta);
     }
 }
 
@@ -161,6 +183,42 @@ void Player::decreaseHP(int _damage){
         }
         isInvulnerable = true;
     }
+}
+
+void Player::alcoholImprove() {
+    if (!alcoholCool) {
+        isAlcoholImproved = true;
+        this->setAD(5);
+        alcoholCool = true;
+        alcoholCD->restart();
+        alcoholCD->resume();
+    }
+}
+
+void Player::bowImprove() {
+    if (!bowCool) {
+        isBowImproved = true;
+        this->setAD(10);
+        bowCool = true;
+        bowCD->restart();
+        bowCD->resume();
+    }
+}
+
+void Player::drawSkillcd(int x, int y, int width, int height, Timer* timer, SDL_Renderer* renderer)
+{
+    float ratio = static_cast<float>(timer->getPassTime()) / timer->getWaitTime();
+    int cdWidth = (int)(width * (1.0f - ratio));
+    SDL_Rect cdRect = { x, y, cdWidth, height };
+    SDL_SetRenderDrawColor(renderer, 0, 255, 0, 128);
+    SDL_RenderFillRect(renderer, &cdRect);
+}
+
+void Player::drawSkill(int x, int y, int width, int height, SDL_Renderer* renderer, Image* image, const char* path)
+{
+    image = new Image(renderer, path);
+    SDL_Rect rect = { x, y, width, height };
+    SDL_RenderCopy(renderer, image->getImgTexture(), nullptr, &rect);
 }
 
 void Player::draw(SDL_Renderer* SDL_renderer) {
@@ -182,7 +240,6 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
         SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255); // 绿色血条
         SDL_RenderFillRect(SDL_renderer, &hpRect);
     }
-
     // 剑气
     SDL_Texture* texture = animationHitBox->getFrameTexture();
     if(hitBox->canCollide()){
@@ -192,13 +249,16 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
     }
     // 绘制技能
     if (Alcohol) {
-        alcoholImage = new Image(SDL_renderer, "image\\Alcohol.bmp");
-        SDL_Rect rect = { 1230, 670, 50, 50 };
-        SDL_RenderCopy(SDL_renderer, this->alcoholImage->getImgTexture(), nullptr, &rect);
+		drawSkill(1230, 670, 50, 50, SDL_renderer, alcoholImage, "image\\Alcohol.bmp");
     }
     if (Bow) {
-        bowImage = new Image(SDL_renderer, "image\\Bow.bmp");
-        SDL_Rect rect = { 1180, 670, 50, 50 };
-        SDL_RenderCopy(SDL_renderer, this->bowImage->getImgTexture(), nullptr, &rect);
+		drawSkill(1180, 670, 50, 50, SDL_renderer, bowImage, "image\\bow.bmp");
     }
+	// 技能冷却
+    if(alcoholCool){
+		drawSkillcd(1230, 670, 50, 50, alcoholCD, SDL_renderer);
+    }
+	if (bowCool) {
+		drawSkillcd(1180, 670, 50, 50, bowCD, SDL_renderer);
+	}
 }

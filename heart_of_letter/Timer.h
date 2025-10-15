@@ -8,36 +8,17 @@ public:
     Timer() = default;
     ~Timer() = default;
 
-    void restart()
-    {
-        passTime = 0;
-    }
+    void setWaitTime(int val){waitTime = val;}
+    int getPassTime() const { return passTime; }
+    void setCallback(std::function<void()> callback){this->callback = callback;}
+	int getWaitTime() const { return waitTime; }
 
-    void setWaitTime(int val)
-    {
-        waitTime = val;
-    }
-
-    void setCallback(std::function<void()> callback)
-    {
-        this->callback = callback;
-    }
-
-    void pause()
-    {
-        paused = true;
-    }
-
-    void resume()
-    {
-        paused = false;
-    }
-
-    void update(int delta) override
-    {
+    void restart() { passTime = 0; }
+    void pause(){paused = true;}
+    void resume(){ paused = false;}
+    void update(int delta) override{
         if (paused)
             return;
-
         passTime += delta;
         if (passTime >= waitTime)
         {

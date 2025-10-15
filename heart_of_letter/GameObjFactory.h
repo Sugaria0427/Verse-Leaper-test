@@ -14,6 +14,8 @@ public:
 	Enemy* createEnemy(GameObject::Tag tag, int x, int y);
 	Block* createBlock(GameObject::Tag tag, int x, int y);
 	DropItem* createDropItem(GameObject::Tag tag, int x, int y);
+	void createBlockRow(GameObject::Tag tag, int x, int y, int column);
+	void createBlockArea(GameObject::Tag tag, int x, int y, int row, int column);
 private:
 	GameObjFactory() {}
 	static GameObjFactory* gameObjFactory;

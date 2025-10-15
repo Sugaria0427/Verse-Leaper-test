@@ -204,6 +204,7 @@ void GameScene::onEnter(){
     GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500);
     GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500);
     GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem01, 3600, 1500);
+	GameObjFactory::instance()->createBlockArea(GameObject::Tag::Block02, 0, 2000, 2, 15);
     // “Ù¿÷≤•∑≈
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);

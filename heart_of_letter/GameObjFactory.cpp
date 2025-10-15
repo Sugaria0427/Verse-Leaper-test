@@ -72,7 +72,7 @@ Block* GameObjFactory::createBlock(GameObject::Tag tag, int x, int y)
         return temp;
         break;
     case GameObject::Tag::Block02:
-        temp =  new Block(tag, new Animation(atlasBlock, 1000), new Box(x, y, 7000, 1000));
+        temp =  new Block(tag, new Animation(atlasBlock, 1000), new Box(x, y, 500, 500));
         GameObjManager::instance()->addGameObj(temp);
         return temp;
         break;
@@ -106,3 +106,19 @@ DropItem* GameObjFactory::createDropItem(GameObject::Tag tag, int x, int y)
 		break;
     }
 }
+
+void GameObjFactory::createBlockRow(GameObject::Tag tag, int x, int y, int column)
+{
+    for(int i = 0; i < column; i++) {
+        createBlock(tag, x + i * 500, y);
+	}
+}
+
+void GameObjFactory::createBlockArea(GameObject::Tag tag, int x, int y, int row, int column)
+{
+    for(int i = 0; i < row; i++) {
+		createBlockRow(tag, x, y + i * 500, column);
+	}
+}
+
+

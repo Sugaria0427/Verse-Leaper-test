@@ -21,6 +21,7 @@ public:
     void setCallback(std::function<void()> callback_) {
         this->callback = callback_;
     }
+	int getIndexFrame() const { return idxFrame; }
 
     bool isLastFrame() const {
         return idxFrame == (atlas->getSize() - 1);

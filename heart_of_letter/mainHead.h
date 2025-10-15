@@ -54,5 +54,7 @@ Mix_Chunk* sound_jump = nullptr;
 Mix_Chunk* sound_die = nullptr;
 Mix_Chunk* sound_run = nullptr;
 Mix_Chunk* sound_hit = nullptr;
+std::vector<Mix_Chunk*> dialogueVec01;
+std::vector<Mix_Chunk*> dialogueVec02;
 
 static bool init();

@@ -90,7 +90,16 @@ static bool init() {
         sound_die = Mix_LoadWAV("music\\sound_die.wav");
         sound_run= Mix_LoadWAV("music\\sound_run.wav");
         sound_hit= Mix_LoadWAV("music\\sound_hit.wav");
-
+        dialogueVec01 = {
+            Mix_LoadWAV("dialogue\\npc01_dialogue_0.wav"),
+            Mix_LoadWAV("dialogue\\npc01_dialogue_1.wav"),
+            Mix_LoadWAV("dialogue\\npc01_dialogue_2.wav")
+        };
+        dialogueVec02 = {
+            Mix_LoadWAV("dialogue\\npc02_dialogue_0.wav"),
+            Mix_LoadWAV("dialogue\\npc02_dialogue_1.wav"),
+            Mix_LoadWAV("dialogue\\npc02_dialogue_2.wav")
+        };
         // ²Ëµ¥³¡¾°
         std::vector<Button*> menuButtonVec = {
             new Button(567, 357, 159, 53, Button::Name::menu_Continue, new Image(SDL_renderer, "image\\menu_continue.bmp")),

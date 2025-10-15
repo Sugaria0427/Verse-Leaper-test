@@ -2,6 +2,7 @@
 #include "Box.h"
 #include "Animation.h"
 #include "Drawable.h"
+#include<SDL_mixer.h>
 
 class DialogueBox :
     public Box, public Drawable
@@ -15,10 +16,14 @@ public:
     bool isExist() const { return exist; }
     void setExist(bool exist_) { exist = exist_; }
     void setAtlas(Atlas* atlas) { dialogue->setAtlas(atlas); }
+	void setDialogueVec(const std::vector<Mix_Chunk*>& dialogueVec_) { dialogueVec = dialogueVec_; }
 
     void next();    // 跳转下一条对话
+	void playDialogue(int idx); // 播放第idx条对话
+
 private:
     bool exist = false;
     Animation* dialogue = nullptr;
+    std::vector<Mix_Chunk*> dialogueVec;
 };
 

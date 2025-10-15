@@ -31,9 +31,23 @@ void DialogueBox::next() {
             // 动画结束后关闭对话框
             this->setExist(false);
             this->dialogue->reset();
+			// 停止当前音频
+			Mix_HaltChannel(-1);
         }
         else {
+			// 暂停当前音频
+			Mix_HaltChannel(-1);
+			// 播放当前帧对应音频            
             this->dialogue->nextIdxFrame();
+            this->playDialogue(this->dialogue->getIndexFrame());
+
         }
+    }
+}
+
+void DialogueBox::playDialogue(int idx)
+{
+    if (idx >= 0 && idx < dialogueVec.size()) {
+        Mix_PlayChannel(-1, dialogueVec[idx], 0);
     }
 }

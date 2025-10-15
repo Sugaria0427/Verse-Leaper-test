@@ -16,6 +16,8 @@ extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
 extern Mix_Chunk* sound_run;
 extern Mix_Chunk* sound_hit;
+extern std::vector<Mix_Chunk*> dialogueVec01;
+extern std::vector<Mix_Chunk*> dialogueVec02;
 
 extern Atlas* atlasNpc01;
 extern Atlas* atlasNpc02;
@@ -37,16 +39,20 @@ void GameScene::handleEvent(SDL_Event& event) {
             for (GameObject* obj : GameObjManager::instance()->getVec()) {
                 if (obj->getTag() == GameObject::Tag::Npc01 
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
-                    // 点击npc02，触发对话框
+                    // 点击npc01，触发对话框
+                    dialogueBox->setDialogueVec(dialogueVec01);
                     dialogueBox->setAtlas(atlasDialogue01);
                     dialogueBox->setExist(true);
+					dialogueBox->playDialogue(0);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
                 else if (obj->getTag() == GameObject::Tag::Npc02
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     // 点击了Npc02
+                    dialogueBox->setDialogueVec(dialogueVec02);
                     dialogueBox->setAtlas(atlasDialogue02);
                     dialogueBox->setExist(true);
+					dialogueBox->playDialogue(0);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
                 

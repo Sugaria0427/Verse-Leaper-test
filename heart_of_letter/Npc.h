@@ -8,5 +8,5 @@ public:
     ~Npc() override = default;
 
 private:
-
+    Npc(const Npc& npc);
 };

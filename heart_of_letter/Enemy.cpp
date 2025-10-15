@@ -8,11 +8,11 @@ extern Atlas* atlasDropItem02;
 
 Enemy::Enemy(GameObject::Tag _tag, Animation* _animation,  Box* _EnemyBox, int initHP, int initAD)
     : Entity(_tag, _animation, _EnemyBox, initHP, initAD){
-    invulnerableTimer = new Timer();
-    this->invulnerableTimer->setWaitTime(300);
-    this->invulnerableTimer->setCallback(
+    invincibleDur = new Timer();
+    this->invincibleDur->setWaitTime(300);
+    this->invincibleDur->setCallback(
         [this]() {
-            isInvulnerable = false;
+            isInvincible = false;
         }
     );
     hurtBox = CollisionManager::instance()->creatCollisionBox(this, this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
@@ -54,19 +54,19 @@ void Enemy::update(int delta) {
         Entity::update(delta);
         this->hurtBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
 
-        if (isInvulnerable) {
-            this->invulnerableTimer->update(delta);
+        if (isInvincible) {
+            this->invincibleDur->update(delta);
         }
     }
 }
 
 void Enemy::decreaseHP(int _damage) {
-    if (!isInvulnerable) {
+    if (!isInvincible) {
         HP -= _damage;
         if (HP <= 0 && !isDead_) {
             die();
         }
-        isInvulnerable = true;
+        isInvincible = true;
     }
 }
 void Enemy::draw(SDL_Renderer* SDL_renderer) {

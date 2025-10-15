@@ -93,9 +93,9 @@ void GameScene::handleEvent(SDL_Event& event) {
                 ) {
                 // 获取Player
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-                if (player->isUsingSword()) {  // 能攻击
+                if (!player->isUsingSword()) {
                     // 攻击冷却
-                    player->setUsingSword(false);
+                    player->setUsingSword(true);
                     player->getAttackCD()->resume();    // 开始攻击冷却计时
                     // 根据Player面朝方向选择图集
                     if (player->getIsFacingRight()) {
@@ -129,7 +129,7 @@ void GameScene::handleEvent(SDL_Event& event) {
             }
             if (event.key.keysym.scancode == SDL_SCANCODE_K && event.key.repeat == 0 && GameObjManager::instance()->getPlayer()->hasAlcohol()) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-                player->alcoholImprove();
+                player->useAlcohol();
 
             }
             if (event.key.keysym.scancode == SDL_SCANCODE_L                 // 按下j键（攻击键）
@@ -138,7 +138,7 @@ void GameScene::handleEvent(SDL_Event& event) {
                 && GameObjManager::instance()->getPlayer()->isExist()       // 且player存在
                 ) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-                player->bowImprove();
+                player->useArrow();
             }
         }
     }

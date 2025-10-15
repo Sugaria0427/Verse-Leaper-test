@@ -10,59 +10,70 @@ extern Atlas* atlasPlayerRunLeft;
 
 Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation* arrowAnimation_, Box* _playerBox, int initHP, int initAD)
     : Entity(_tag, _animation, _playerBox, initHP, initAD), swordAnimation(swordAnimation_), arrowAnimation(arrowAnimation_) {
-    invulnerableTimer = new Timer();
-    this->invulnerableTimer->setWaitTime(500);
-    this->invulnerableTimer->setCallback(
-        [this]()
-        {
-            isInvulnerable = false;
-        }
-    );
-	// 酒精和弓箭持续时间计时器
-    alcoholDur = new Timer();
-    this->alcoholDur->setWaitTime(5000);
-    this->alcoholDur->setCallback(
-        [this](){
-            isAlcoholImproved = false;
-            this->setAD(1);
-        }
-    );
-    bowDur = new Timer();
-    this->bowDur->setWaitTime(5000);
-    this->bowDur->setCallback(
-        [this](){
-            isBowImproved = false;
-            this->setAD(1);
-        }
-    );
-    // 设置攻击冷却
-    attackCD = new Timer();
-    this->attackCD->setWaitTime(400);   // cd
-    this->attackCD->pause();            // 暂停
-    this->attackCD->setCallback(
-        [this]() {  // 攻击冷却结束
-            this->setAttack(true);      // 设置可攻击
-            this->attackCD->pause();    // 暂停冷却计时器
-        }
-    );
-	//酒精和弓箭冷却
-	alcoholCD = new Timer();
-	this->alcoholCD->setWaitTime(10000);
-	this->alcoholCD->setCallback(
-		[this]() {
-			alcoholCool = false;
-			this->alcoholCD->pause();
-		}
-	);
-	bowCD = new Timer();    
-	this->bowCD->setWaitTime(10000);
-    this->bowCD->setCallback(
-        [this]() {
-			bowCool = false;
-			this->bowCD->pause();
-        }
-    );
-
+    
+    /// 持续时间计时器
+    {
+        // 酒持续时间计时器
+        alcoholDur = new Timer();
+        this->alcoholDur->setWaitTime(5000);
+        this->alcoholDur->setCallback(
+            [this]() {
+                this->setUsingAlcohol(false);
+                this->setAD(1);
+            }
+        );
+        // 弓箭持续时间计时器
+        arrowDur = new Timer();
+        this->arrowDur->setWaitTime(5000);
+        this->arrowDur->setCallback(
+            [this]() {
+                this->setUsingArrow(false);
+                this->setAD(1);
+            }
+        );
+        // 无敌持续时间计时器
+        invincibleDur = new Timer();
+        this->invincibleDur->setWaitTime(500);
+        this->invincibleDur->setCallback(
+            [this]()
+            {
+                isInvincible = false;
+            }
+        );
+    }
+    
+    /// 冷却
+    {
+        // 剑冷却
+        swordCD = new Timer();
+        this->swordCD->setWaitTime(400);   // cd
+        this->swordCD->pause();            // 暂停
+        this->swordCD->setCallback(
+            [this]() {  // 攻击冷却结束
+                this->setUsingSword(false); // 设置可攻击
+                this->swordCD->pause();     // 暂停冷却计时器
+            }
+        );
+        // 酒冷却
+        alcoholCD = new Timer();
+        this->alcoholCD->setWaitTime(10000);
+        this->alcoholCD->setCallback(
+            [this]() {
+                isInAlcoholCD = false;
+                this->alcoholCD->pause();
+            }
+        );
+        // 弓冷却
+        arrowCD = new Timer();
+        this->arrowCD->setWaitTime(10000);
+        this->arrowCD->setCallback(
+            [this]() {
+                isInArrowCD = false;
+                this->arrowCD->pause();
+            }
+        );
+    }
+    
     /// 碰撞箱
     {
         //剑气碰撞箱
@@ -126,7 +137,7 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnim
     }
     
     
-    // hit动画callback
+    // 设置动画callback
     swordAnimation->setCallback(
         [this]() {
             this->hitBox->setCollidable(false);
@@ -193,48 +204,42 @@ void Player::update(int delta) {
             this->getBoxHeight()
 		);
         // 计时器更新
-        if (isUsingAlcohol) {
-            this->alcoholDur->update(delta);
-        }
-        if (isUsingArrow_) {
-            this->bowDur->update(delta);
-		}
-        if (isInvulnerable) {
-            this->invulnerableTimer->update(delta);
-        }
-        this->bowCD->update(delta);
-        this->attackCD->update(delta);
+        if (this->isUsingAlcohol_) this->alcoholDur->update(delta);
+        if (this->isUsingArrow_) this->arrowDur->update(delta);
+        if (this->isInvincible) this->invincibleDur->update(delta);
+        this->arrowCD->update(delta);
+        this->swordCD->update(delta);
         this->alcoholCD->update(delta);
     }
 }
 
 void Player::decreaseHP(int _damage){
-    if (!isInvulnerable) {
+    if (!isInvincible) {
         HP -= _damage;
         if (HP <= 0 && !isDead_) {
 			isDead_ = true;
         }
-        isInvulnerable = true;
+        isInvincible = true;
     }
 }
 
-void Player::alcoholImprove() {
-    if (!alcoholCool) {
-        isAlcoholImproved = true;
+void Player::useAlcohol() {
+    if (!isInAlcoholCD) {
+        this->setUsingAlcohol(true);
         this->setAD(5);
-        alcoholCool = true;
+        isInAlcoholCD = true;
         alcoholCD->restart();
         alcoholCD->resume();
     }
 }
 
-void Player::bowImprove() {
-    if (!bowCool) {
-        isBowImproved = true;
+void Player::useArrow() {
+    if (!isInArrowCD) {
+        this->setUsingArrow(true);
         this->setAD(10);
-        bowCool = true;
-        bowCD->restart();
-        bowCD->resume();
+        isInArrowCD = true;
+        arrowCD->restart();
+        arrowCD->resume();
     }
 }
 
@@ -260,9 +265,8 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
     {
         // 绘制血条背景
         SDL_Rect bgRect = { 0, 0, 100, 10 };
-        if (!isUsingArrow_ && !isUsingAlcohol) {
+        if (!(isUsingArrow_ || isUsingAlcohol_)) {
             SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);   // 红色背景
-
         }
         else {
             SDL_SetRenderDrawColor(SDL_renderer, 255, 255, 0, 255); // 黄色背景
@@ -281,17 +285,9 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
         delete rect;
     }
     // 绘制技能
-    if (hasAlcohol_) {
-        drawSkill(1230, 670, 50, 50, SDL_renderer, alcoholImage, "image\\Alcohol.bmp");
-    }
-    if (hasArrow_) {
-        drawSkill(1180, 670, 50, 50, SDL_renderer, bowImage, "image\\bow.bmp");
-    }
+    if (hasAlcohol_) drawSkill(1230, 670, 50, 50, SDL_renderer, alcoholImage, "image\\Alcohol.bmp");
+    if (hasArrow_) drawSkill(1180, 670, 50, 50, SDL_renderer, bowImage, "image\\bow.bmp");
     // 技能冷却
-    if (alcoholCool) {
-        drawSkillcd(1230, 670, 50, 50, alcoholCD, SDL_renderer);
-    }
-    if (bowCool) {
-        drawSkillcd(1180, 670, 50, 50, bowCD, SDL_renderer);
-    }
+    if (isInAlcoholCD) drawSkillcd(1230, 670, 50, 50, alcoholCD, SDL_renderer);
+    if (isInArrowCD) drawSkillcd(1180, 670, 50, 50, arrowCD, SDL_renderer);
 }

@@ -56,22 +56,22 @@ public:
 	}
 
     Timer* getAlcoholCD() { return alcoholDur; }
-    Timer* getAttackCD() { return attackCD; }
+    Timer* getAttackCD() { return swordCD; }
 
     void decreaseHP(int _damage);
-    void alcoholImprove();
-    void bowImprove();
+    void useAlcohol();
+    void useArrow();
     void drawSkill(int x, int y, int width, int height, SDL_Renderer* renderer, Image* image, const char* path);
     void drawSkillcd(int x, int y, int width, int height, Timer* timer, SDL_Renderer* renderer);
 
 private:
     bool isFacingRight = true;
-    bool isInvulnerable = false;
+    bool isInvincible = false;
 	bool isUsingAlcohol_ = false;
 	bool isUsingArrow_ = false;
     bool isUsingSword_ = false;
-    bool alcoholCool = false;
-    bool bowCool = false;
+    bool isInAlcoholCD = false;
+    bool isInArrowCD = false;
     Animation* swordAnimation;
     Animation* arrowAnimation;
     Image* alcoholImage = nullptr;
@@ -83,9 +83,9 @@ private:
     CollisionBox* interactBox = nullptr;
     CollisionBox* hurtBox = nullptr;
     Timer* alcoholDur;
-	Timer* bowDur;
+	Timer* arrowDur;
 	Timer* alcoholCD;
-	Timer* bowCD;
-    Timer* attackCD;
-    Timer* invulnerableTimer;
+	Timer* arrowCD;
+    Timer* swordCD;
+    Timer* invincibleDur;
 };

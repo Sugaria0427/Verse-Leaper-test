@@ -89,7 +89,7 @@ protected:
     bool isExist_ = true;
 	bool isDead_ = false;
 	bool hasArrow_ = false;
-	bool hasSword_ = false;
+	bool hasSword_ = true;
 	bool hasAlcohol_ = false;
     Animation* animation;
     Box* box;

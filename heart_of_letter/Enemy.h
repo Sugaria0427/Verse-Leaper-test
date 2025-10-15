@@ -20,6 +20,6 @@ public:
     void die() override;
 private:
     CollisionBox* hurtBox = nullptr;
-    Timer* invulnerableTimer;
-    bool isInvulnerable = false;
+    Timer* invincibleDur;
+    bool isInvincible = false;
 };

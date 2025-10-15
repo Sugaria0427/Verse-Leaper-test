@@ -88,7 +88,7 @@ protected:
     GameObject::Tag tag;
     bool isExist_ = true;
 	bool isDead_ = false;
-	bool hasArrow_ = false;
+	bool hasArrow_ = true;
 	bool hasSword_ = true;
 	bool hasAlcohol_ = false;
     Animation* animation;

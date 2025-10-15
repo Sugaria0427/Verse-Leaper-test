@@ -10,9 +10,9 @@ public:
     // ctor & dtor
     Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation * arrowAnimation_, Box* _playerBox, int initHP, int initAD);
     ~Player() override {
-        delete swordAnimation;
+        delete swordAnimation_;
         CollisionManager::instance()->deleteCollisionBox(collisionBox);
-        CollisionManager::instance()->deleteCollisionBox(hitBox);
+        CollisionManager::instance()->deleteCollisionBox(swordBox);
 		CollisionManager::instance()->deleteCollisionBox(hurtBox);
     }
     // ½Ó¿Ú
@@ -33,7 +33,8 @@ public:
     bool isUsingSword() const { return isUsingSword_; }
     void setUsingSword(bool isUsingSword) { this->isUsingSword_ = isUsingSword; }
 
-    Animation* getHitBoxAnimation() const { return swordAnimation; }
+    Animation* getSwordAnimation() const { return swordAnimation_; }
+    Animation* getArrowAnimation() const { return arrowAnimation_; }
 
     CollisionBox* getCollisionBox() {
         if (collisionBox) {
@@ -41,11 +42,35 @@ public:
         }
         return nullptr;
     }
-    CollisionBox* getHitBox() {
-        if (hitBox) {
-            return hitBox;
+    CollisionBox* getSwordBox() {
+        if (swordBox) {
+            return swordBox;
         }
         return nullptr;
+    }
+    CollisionBox* getArrowBox_block() {
+        if (arrowBox_block) {
+            return arrowBox_block;
+        }
+        return nullptr;
+    }
+    CollisionBox* getArrowBox_enemy() {
+        if (arrowBox_enemy) {
+            return arrowBox_enemy;
+        }
+        return nullptr;
+    }
+    void setArrowBoxExist(bool isExist) {
+        this->arrowBox_enemy->setCollidable(isExist);
+        this->arrowBox_block->setCollidable(isExist);
+    }
+    void setSwordBoxExist(bool isExist) {
+        this->swordBox->setCollidable(isExist);
+    }
+
+    void setArrowSpeed(Vector2 speed_) {
+        this->arrowBox_enemy->speed = speed_;
+        this->arrowBox_block->speed = speed_;
     }
 
     CollisionBox* getHurtBox() {
@@ -59,6 +84,7 @@ public:
     Timer* getAttackCD() { return swordCD; }
 
     void decreaseHP(int _damage);
+    void useSword();
     void useAlcohol();
     void useArrow();
     void drawSkill(int x, int y, int width, int height, SDL_Renderer* renderer, Image* image, const char* path);
@@ -72,12 +98,12 @@ private:
     bool isUsingSword_ = false;
     bool isInAlcoholCD = false;
     bool isInArrowCD = false;
-    Animation* swordAnimation;
-    Animation* arrowAnimation;
+    Animation* swordAnimation_;
+    Animation* arrowAnimation_;
     Image* alcoholImage = nullptr;
 	Image* bowImage = nullptr;
     CollisionBox* collisionBox = nullptr;
-    CollisionBox* hitBox = nullptr;
+    CollisionBox* swordBox = nullptr;
     CollisionBox* arrowBox_enemy = nullptr;
     CollisionBox* arrowBox_block = nullptr;
     CollisionBox* interactBox = nullptr;

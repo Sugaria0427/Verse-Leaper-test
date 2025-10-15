@@ -26,6 +26,7 @@ private:
         GameObject* player = nullptr;
         gameObjVec.push_back(player);
     }
+    ~GameObjManager() = default;
     static GameObjManager* gameObjManager;
     std::vector<GameObject*> gameObjVec;
 };

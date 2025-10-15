@@ -93,39 +93,7 @@ void GameScene::handleEvent(SDL_Event& event) {
                 ) {
                 // 获取Player
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-                if (!player->isUsingSword()) {
-                    // 攻击冷却
-                    player->setUsingSword(true);
-                    player->getAttackCD()->resume();    // 开始攻击冷却计时
-                    // 根据Player面朝方向选择图集
-                    if (player->getIsFacingRight()) {
-                        player->getHitBoxAnimation()->setAtlas(atlasHitBoxRight);
-                    }
-                    else {
-                        player->getHitBoxAnimation()->setAtlas(atlasHitBoxLeft);
-                    }
-                    player->getHitBoxAnimation()->reset();
-                    // 使hitbox存在
-                    player->getHitBox()->setCollidable(true);
-                    // 调整位置
-                    if (player->getIsFacingRight()) {
-                        player->getHitBox()->setBox(
-                            player->getBoxX(),
-                            player->getBoxY() + player->getBoxHeight() * 0.2,
-                            player->getBoxWidth() * 3,
-                            player->getBoxHeight() / 1.5);
-                    }
-                    else {
-                        player->getHitBox()->setBox(
-                            player->getBoxX() - player->getBoxWidth() * 2.0,
-                            player->getBoxY() + player->getBoxHeight() * 0.2,
-                            player->getBoxWidth() * 3,
-                            player->getBoxHeight() / 1.5
-                        );
-                    }
-                    // 播放攻击音效
-                    Mix_PlayChannel(-1, sound_hit, 0);
-                }
+                player->useSword();
             }
             if (event.key.keysym.scancode == SDL_SCANCODE_K && event.key.repeat == 0 && GameObjManager::instance()->getPlayer()->hasAlcohol()) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
@@ -231,13 +199,13 @@ void GameScene::onEnter(){
     GameObjManager::instance()->addGameObj(new Npc(GameObject::Tag::Npc01, new Animation(atlasNpc01, 300), new Box(3600, 1500, 230, 230)));
 	GameObjManager::instance()->addGameObj(new Npc(GameObject::Tag::Npc02, new Animation(atlasNpc02, 300), new Box(3000, 1500, 230, 230)));
     GameObjManager::instance()->addGameObj(new Block(GameObject::Tag::Block01, new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)));
-    GameObjManager::instance()->addGameObj(new Enemy(GameObject::Tag::Enemy01, new Animation(atlasEnemy01, 300), new Box(3400, 1500, 200, 100), 10, 1));
-	GameObjManager::instance()->addGameObj(new Enemy(GameObject::Tag::Enemy02, new Animation(atlasEnemy02, 300), new Box(4000, 1500, 200, 100), 10, 1));
+    GameObjManager::instance()->addGameObj(new Block(GameObject::Tag::Block01, new Animation(atlasBlock, 1000), new Box(-100, 0, 50, 3000)));
+    GameObjManager::instance()->addGameObj(new Enemy(GameObject::Tag::Enemy01, new Animation(atlasEnemy01, 300), new Box(3400, 1500, 200, 300), 10, 1));
+	GameObjManager::instance()->addGameObj(new Enemy(GameObject::Tag::Enemy02, new Animation(atlasEnemy02, 300), new Box(4000, 1500, 200, 300), 10, 1));
     GameObjManager::instance()->addGameObj(new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem01, 500), new Box(3600, 1500, 100, 100)));
     // 音乐播放
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);
-
 }
 
 void GameScene::onExit() {

@@ -7,9 +7,16 @@ extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;
 extern Atlas* atlasPlayerRunLeft;
+extern Atlas* atlasHitBoxRight;
+extern Atlas* atlasHitBoxLeft;
+extern Atlas* atlasArrowRight;
+extern Atlas* atlasArrowLeft;
+
+extern class Mix_Chunk;
+extern Mix_Chunk* sound_hit;
 
 Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation* arrowAnimation_, Box* _playerBox, int initHP, int initAD)
-    : Entity(_tag, _animation, _playerBox, initHP, initAD), swordAnimation(swordAnimation_), arrowAnimation(arrowAnimation_) {
+    : Entity(_tag, _animation, _playerBox, initHP, initAD), swordAnimation_(swordAnimation_), arrowAnimation_(arrowAnimation_) {
     
     /// 持续时间计时器
     {
@@ -65,7 +72,7 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnim
         );
         // 弓冷却
         arrowCD = new Timer();
-        this->arrowCD->setWaitTime(10000);
+        this->arrowCD->setWaitTime(3000);
         this->arrowCD->setCallback(
             [this]() {
                 isInArrowCD = false;
@@ -77,16 +84,16 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnim
     /// 碰撞箱
     {
         //剑气碰撞箱
-        hitBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
-        this->hitBox->setLayerSrc(CollisionBox::Layer::HitBox);
-        this->hitBox->setLayerDst(CollisionBox::Layer::Enemy);
-        hitBox->setOnCollide(
+        swordBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
+        this->swordBox->setLayerSrc(CollisionBox::Layer::HitBox);
+        this->swordBox->setLayerDst(CollisionBox::Layer::Enemy);
+        swordBox->setOnCollide(
             [this](CollisionBox* boxDst) {
                 std::cout << "剑气碰撞了Enemy" << std::endl;
                 boxDst->getOwner()->decreaseHP(this->getAD());
             }
         );
-        this->hitBox->setCollidable(false);
+        this->swordBox->setCollidable(false);
         //弓箭碰撞箱
         arrowBox_enemy = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY() + 20, 100, 30);
         this->arrowBox_enemy->setLayerSrc(CollisionBox::Layer::Arrow);
@@ -138,9 +145,9 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnim
     
     
     // 设置动画callback
-    swordAnimation->setCallback(
+    swordAnimation_->setCallback(
         [this]() {
-            this->hitBox->setCollidable(false);
+            this->swordBox->setCollidable(false);
         }
     );
     animation->setCallback(
@@ -180,15 +187,21 @@ void Player::update(int delta) {
             this->setAnimationAtlas(atlasPlayerRunRight);
         }
         // 碰撞箱更新
-        if (hitBox->canCollide()) 
-            this->swordAnimation->updateIdxFrame(delta);
+        if (swordBox->canCollide()) 
+            this->swordAnimation_->updateIdxFrame(delta);
         if (arrowBox_enemy->canCollide()) {
-            this->arrowAnimation->updateIdxFrame(delta);
+            this->arrowAnimation_->updateIdxFrame(delta);
             this->arrowBox_enemy->setBox(
                 arrowBox_enemy->getX() + arrowBox_enemy->speed.getX() * delta,
                 arrowBox_enemy->getY() + arrowBox_enemy->speed.getY() * delta,
                 arrowBox_enemy->getWidth(),
                 arrowBox_enemy->getHeight()
+            );
+            this->arrowBox_block->setBox(
+                arrowBox_block->getX() + arrowBox_block->speed.getX() * delta,
+                arrowBox_block->getY() + arrowBox_block->speed.getY() * delta,
+                arrowBox_block->getWidth(),
+                arrowBox_block->getHeight()
             );
         }
         this->interactBox->setBox(
@@ -204,8 +217,8 @@ void Player::update(int delta) {
             this->getBoxHeight()
 		);
         // 计时器更新
-        if (this->isUsingAlcohol_) this->alcoholDur->update(delta);
-        if (this->isUsingArrow_) this->arrowDur->update(delta);
+        if (this->isUsingAlcohol()) this->alcoholDur->update(delta);
+        if (this->isUsingArrow()) this->arrowDur->update(delta);
         if (this->isInvincible) this->invincibleDur->update(delta);
         this->arrowCD->update(delta);
         this->swordCD->update(delta);
@@ -223,6 +236,44 @@ void Player::decreaseHP(int _damage){
     }
 }
 
+void Player::useSword()
+{
+    if (!this->isUsingSword()) {
+        // 攻击冷却
+        this->setUsingSword(true);
+        this->getAttackCD()->restart();
+        this->getAttackCD()->resume();
+        // 根据Player面朝方向选择图集
+        if (this->getIsFacingRight()) {
+            this->getSwordAnimation()->setAtlas(atlasHitBoxRight);
+        }
+        else {
+            this->getSwordAnimation()->setAtlas(atlasHitBoxLeft);
+        }
+        this->getSwordAnimation()->reset();
+        // 使hitbox存在
+        this->getSwordBox()->setCollidable(true);
+        // 调整位置
+        if (this->getIsFacingRight()) {
+            this->getSwordBox()->setBox(
+                this->getBoxX(),
+                this->getBoxY() + this->getBoxHeight() * 0.2,
+                this->getBoxWidth() * 3,
+                this->getBoxHeight() / 1.5);
+        }
+        else {
+            this->getSwordBox()->setBox(
+                this->getBoxX() - this->getBoxWidth() * 2.0,
+                this->getBoxY() + this->getBoxHeight() * 0.2,
+                this->getBoxWidth() * 3,
+                this->getBoxHeight() / 1.5
+            );
+        }
+        // 播放攻击音效
+        Mix_PlayChannel(-1, sound_hit, 0);
+    }
+}
+
 void Player::useAlcohol() {
     if (!isInAlcoholCD) {
         this->setUsingAlcohol(true);
@@ -235,11 +286,53 @@ void Player::useAlcohol() {
 
 void Player::useArrow() {
     if (!isInArrowCD) {
-        this->setUsingArrow(true);
-        this->setAD(10);
-        isInArrowCD = true;
         arrowCD->restart();
         arrowCD->resume();
+        isInArrowCD = true;
+
+        // 根据Player面朝方向选择图集
+        if (this->getIsFacingRight()) {
+            this->getArrowAnimation()->setAtlas(atlasArrowRight);
+            this->setArrowSpeed(Vector2(1, 0));
+        }
+        else {
+            this->getArrowAnimation()->setAtlas(atlasArrowLeft);
+            this->setArrowSpeed(Vector2(-1, 0));
+        }
+        this->getArrowAnimation()->reset();
+        // 使存在
+        this->setArrowBoxExist(true);
+        // 调整位置
+        if (this->getIsFacingRight()) {
+            this->getArrowBox_block()->setBox(
+                this->getBoxX() + this->getBoxWidth(),
+                this->getBoxY() + this->getBoxHeight() * 0.2,
+                this->getArrowBox_block()->getWidth(),
+                this->getArrowBox_block()->getHeight()
+            );
+            this->getArrowBox_enemy()->setBox(
+                this->getBoxX() + this->getBoxWidth(),
+                this->getBoxY() + this->getBoxHeight() * 0.2,
+                this->getArrowBox_enemy()->getWidth(),
+                this->getArrowBox_enemy()->getHeight()
+            );
+        }
+        else {
+            this->getArrowBox_block()->setBox(
+                this->getBoxX() - this->getArrowBox_block()->getWidth(),
+                this->getBoxY() + this->getBoxHeight() * 0.2,
+                this->getArrowBox_block()->getWidth(),
+                this->getArrowBox_block()->getHeight()
+            );
+            this->getArrowBox_enemy()->setBox(
+                this->getBoxX() - this->getArrowBox_enemy()->getWidth(),
+                this->getBoxY() + this->getBoxHeight() * 0.2,
+                this->getArrowBox_enemy()->getWidth(),
+                this->getArrowBox_enemy()->getHeight()
+            );
+        }
+        // 播放攻击音效
+        Mix_PlayChannel(-1, sound_hit, 0);
     }
 }
 
@@ -261,7 +354,7 @@ void Player::drawSkill(int x, int y, int width, int height, SDL_Renderer* render
 
 void Player::draw(SDL_Renderer* SDL_renderer) {
     GameObject::draw(SDL_renderer);
-    /// 主角血条
+    /// 主角血条绘制
     {
         // 绘制血条背景
         SDL_Rect bgRect = { 0, 0, 100, 10 };
@@ -277,11 +370,18 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
         SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255); // 绿色血条
         SDL_RenderFillRect(SDL_renderer, &hpRect);
     }
-    // 剑气
-    SDL_Texture* texture = swordAnimation->getFrameTexture();
-    if(hitBox->canCollide()){
-        SDL_Rect* rect = hitBox->getWindowRect(camera);
-        SDL_RenderCopyEx(SDL_renderer, texture, nullptr, rect, 0, nullptr, swordAnimation->getAtlas()->getFlip());
+    // 剑气绘制
+    SDL_Texture* swordTex = swordAnimation_->getFrameTexture();
+    if(swordBox->canCollide()){
+        SDL_Rect* rect = swordBox->getWindowRect(camera);
+        SDL_RenderCopyEx(SDL_renderer, swordTex, nullptr, rect, 0, nullptr, swordAnimation_->getAtlas()->getFlip());
+        delete rect;
+    }
+    // 弓箭绘制
+    SDL_Texture* arrowTex = arrowAnimation_->getFrameTexture();
+    if(arrowBox_enemy->canCollide()){
+        SDL_Rect* rect = arrowBox_enemy->getWindowRect(camera);
+        SDL_RenderCopyEx(SDL_renderer, arrowTex, nullptr, rect, 0, nullptr, arrowAnimation_->getAtlas()->getFlip());
         delete rect;
     }
     // 绘制技能

@@ -84,6 +84,7 @@ static bool init() {
     /// 创建场景
     {
         // 音频加载
+        Mix_VolumeMusic(128);
         music_gameBgm = Mix_LoadMUS("music\\music_gameBgm.mp3");
         music_menuBgm = Mix_LoadMUS("music\\music_menuBgm.mp3");
         sound_jump = Mix_LoadWAV("music\\sound_jump.wav");

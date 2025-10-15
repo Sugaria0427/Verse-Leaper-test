@@ -12,6 +12,11 @@ extern Atlas* atlasArrowRight;
 extern Atlas* atlasDialogue01;
 extern Atlas* atlasDialogue02;
 extern Atlas* atlasDropItem01;
+extern Atlas* atlasNpc01;
+extern Atlas* atlasNpc02;
+extern Atlas* atlasBlock;
+extern Atlas* atlasEnemy01;
+extern Atlas* atlasEnemy02;
 
 extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
@@ -20,11 +25,6 @@ extern Mix_Chunk* sound_hit;
 extern std::vector<Mix_Chunk*> dialogueVec01;
 extern std::vector<Mix_Chunk*> dialogueVec02;
 
-extern Atlas* atlasNpc01;
-extern Atlas* atlasNpc02;
-extern Atlas* atlasBlock;
-extern Atlas* atlasEnemy01;
-extern Atlas* atlasEnemy02;
 
 void GameScene::handleEvent(SDL_Event& event) {
     switch (event.type) {
@@ -44,6 +44,7 @@ void GameScene::handleEvent(SDL_Event& event) {
                     dialogueBox->setDialogueVec(dialogueVec01);
                     dialogueBox->setAtlas(atlasDialogue01);
                     dialogueBox->setExist(true);
+					Mix_HaltChannel(-1);
 					dialogueBox->playDialogue(0);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
@@ -53,6 +54,7 @@ void GameScene::handleEvent(SDL_Event& event) {
                     dialogueBox->setDialogueVec(dialogueVec02);
                     dialogueBox->setAtlas(atlasDialogue02);
                     dialogueBox->setExist(true);
+                    Mix_HaltChannel(-1);
 					dialogueBox->playDialogue(0);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
@@ -196,13 +198,12 @@ void GameScene::onEnter(){
         5, 
         1)
     );
-    GameObjManager::instance()->addGameObj(new Npc(GameObject::Tag::Npc01, new Animation(atlasNpc01, 300), new Box(3600, 1500, 230, 230)));
-	GameObjManager::instance()->addGameObj(new Npc(GameObject::Tag::Npc02, new Animation(atlasNpc02, 300), new Box(3000, 1500, 230, 230)));
-    GameObjManager::instance()->addGameObj(new Block(GameObject::Tag::Block01, new Animation(atlasBlock, 1000), new Box(0, 2000, 7000, 1000)));
-    GameObjManager::instance()->addGameObj(new Block(GameObject::Tag::Block01, new Animation(atlasBlock, 1000), new Box(-100, 0, 50, 3000)));
-    GameObjManager::instance()->addGameObj(new Enemy(GameObject::Tag::Enemy01, new Animation(atlasEnemy01, 300), new Box(3400, 1500, 200, 300), 10, 1));
-	GameObjManager::instance()->addGameObj(new Enemy(GameObject::Tag::Enemy02, new Animation(atlasEnemy02, 300), new Box(4000, 1500, 200, 300), 10, 1));
-    GameObjManager::instance()->addGameObj(new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem01, 500), new Box(3600, 1500, 100, 100)));
+    GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3600, 1500);
+    GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 3000, 1500);
+    GameObjFactory::instance()->createBlock(GameObject::Tag::Block01, 0, 2000);
+    GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500);
+    GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500);
+    GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem01, 3600, 1500);
     // “Ù¿÷≤•∑≈
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);

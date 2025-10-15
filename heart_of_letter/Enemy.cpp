@@ -6,8 +6,18 @@ extern Atlas* atlasEnemyDead;
 extern Atlas* atlasDropItem01;
 extern Atlas* atlasDropItem02;
 
-Enemy::Enemy(GameObject::Tag _tag, Animation* _animation,  Box* _EnemyBox, int initHP, int initAD)
-    : Entity(_tag, _animation, _EnemyBox, initHP, initAD){
+Enemy::Enemy(GameObject::Tag _tag, Animation* _animation,  Box* _EnemyBox)
+    : Entity(_tag, _animation, _EnemyBox){
+    switch (_tag) {
+    case GameObject::Tag::Enemy01:
+        this->setHP(5);
+        this->setAD(1);
+		break;
+	case GameObject::Tag::Enemy02:
+        this->setHP(10);
+        this->setAD(2);
+		break;
+    }
     invincibleDur = new Timer();
     this->invincibleDur->setWaitTime(300);
     this->invincibleDur->setCallback(

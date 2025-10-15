@@ -17,17 +17,11 @@ Enemy::Enemy(GameObject::Tag _tag, Animation* _animation,  Box* _EnemyBox, int i
     );
     hurtBox = CollisionManager::instance()->creatCollisionBox(this, this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
     this->hurtBox->setLayerSrc(CollisionBox::Layer::Enemy);
-    this->hurtBox->setLayerDst(CollisionBox::Layer::HitBox);
-    hurtBox->setOnCollide(
-        [this](CollisionBox* boxDst) {
-            std::cout << "hurtBox 碰撞了剑气" << std::endl;            
-            this->decreaseHP(boxDst->getOwner()->getAD());
-        }
-    );
+    this->hurtBox->setLayerDst(CollisionBox::Layer::Null);
     hurtBox->setCollidable(true);
     animation->setCallback(
         [this]() {
-            if (isDead) {
+            if (isDead_) {
                 DropItem* dropItem;
                 switch (this->getTag()) {
                 case GameObject::Tag::Enemy01:
@@ -56,7 +50,7 @@ Enemy::Enemy(GameObject::Tag _tag, Animation* _animation,  Box* _EnemyBox, int i
 }
 
 void Enemy::update(int delta) {
-    if (isExist) {
+    if (isExist_) {
         Entity::update(delta);
         this->hurtBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
 
@@ -69,7 +63,7 @@ void Enemy::update(int delta) {
 void Enemy::decreaseHP(int _damage) {
     if (!isInvulnerable) {
         HP -= _damage;
-        if (HP <= 0 && !isDead) {
+        if (HP <= 0 && !isDead_) {
             die();
         }
         isInvulnerable = true;
@@ -96,5 +90,5 @@ void Enemy::die()
     Mix_PlayChannel(-1, sound_die, 0);
     setAnimationAtlas(atlasEnemyDead);
     // 开始播放死亡动画
-    isDead = true;
+    isDead_ = true;
 }

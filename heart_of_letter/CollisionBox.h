@@ -1,6 +1,7 @@
 #pragma once
-#include "Box.h"
 #include<functional>
+#include "Box.h"
+#include "Vector2.h"
 
 extern class GameObject;
 
@@ -40,6 +41,7 @@ public:
 	void getOverlapLength(int& xLength, int& yLength, CollisionBox* box);	// 获得自身与另一个box的投影重叠长度
 	bool isAnotherCollide(CollisionBox* box);	// 判断另一个box是否在this内
 
+	Vector2 speed = Vector2();
 private:
 	CollisionBox(int x, int y, int width, int height) : Box(x, y, width, height) {}
 	~CollisionBox() = default;

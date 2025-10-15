@@ -40,6 +40,8 @@ Atlas* atlasNpc02;
 Atlas* atlasBlock;
 Atlas* atlasHitBoxRight;
 Atlas* atlasHitBoxLeft;
+Atlas* atlasArrowRight;
+Atlas* atlasArrowLeft;
 Atlas* atlasEnemy01;
 Atlas* atlasEnemy02;
 Atlas* atlasEnemyDead;

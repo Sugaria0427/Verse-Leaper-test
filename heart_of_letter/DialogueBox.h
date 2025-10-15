@@ -12,13 +12,13 @@ public:
     // 接口
     void draw(SDL_Renderer* SDL_renderer) override;
     // getters&setters
-    bool isExist() const { return exist; }
-    void setExist(bool exist_) { exist = exist_; }
+    bool isExist() const { return isExist_; }
+    void setExist(bool isExist) { isExist_ = isExist; }
     void setAtlas(Atlas* atlas) { dialogue->setAtlas(atlas); }
 
     void next();    // 跳转下一条对话
 private:
-    bool exist = false;
+    bool isExist_ = false;
     Animation* dialogue = nullptr;
 };
 

@@ -90,7 +90,7 @@ static bool init() {
         sound_die = Mix_LoadWAV("music\\sound_die.wav");
         sound_run= Mix_LoadWAV("music\\sound_run.wav");
         sound_hit= Mix_LoadWAV("music\\sound_hit.wav");
-
+        
         // ²Ëµ¥³¡¾°
         std::vector<Button*> menuButtonVec = {
             new Button(567, 357, 159, 53, Button::Name::menu_Continue, new Image(SDL_renderer, "image\\menu_continue.bmp")),
@@ -111,6 +111,8 @@ static bool init() {
             atlasBlock = new Atlas(SDL_renderer, "atlas\\block_%d.bmp", 1);
             atlasHitBoxRight = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3);
             atlasHitBoxLeft = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
+            atlasArrowRight = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2);
+            atlasArrowLeft = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2, SDL_FLIP_HORIZONTAL);
             atlasEnemy01 = new Atlas(SDL_renderer, "atlas\\enemy01_%d.bmp", 3);
 			atlasEnemy02 = new Atlas(SDL_renderer, "atlas\\enemy02_%d.bmp", 3);
             atlasEnemyDead = new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);

@@ -8,6 +8,7 @@ extern class Atlas;
 extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasHitBoxRight;
 extern Atlas* atlasHitBoxLeft;
+extern Atlas* atlasArrowRight;
 extern Atlas* atlasDialogue01;
 extern Atlas* atlasDialogue02;
 extern Atlas* atlasDropItem01;
@@ -82,13 +83,13 @@ void GameScene::handleEvent(SDL_Event& event) {
             }
             if (event.key.keysym.scancode == SDL_SCANCODE_J                 // 按下j键（攻击键）
                 && event.key.repeat == 0                                    // 且不是重复按键
-                && GameObjManager::instance()->getPlayer()->getIsExist()    // 且player存在
+                && GameObjManager::instance()->getPlayer()->isExist()    // 且player存在
                 ) {
                 // 获取Player
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-                if (player->canAttack()) {  // 能攻击
+                if (player->isUsingSword()) {  // 能攻击
                     // 攻击冷却
-                    player->setAttack(false);
+                    player->setUsingSword(false);
                     player->getAttackCD()->resume();    // 开始攻击冷却计时
                     // 根据Player面朝方向选择图集
                     if (player->getIsFacingRight()) {
@@ -120,12 +121,16 @@ void GameScene::handleEvent(SDL_Event& event) {
                     Mix_PlayChannel(-1, sound_hit, 0);
                 }
             }
-            if (event.key.keysym.scancode == SDL_SCANCODE_K && event.key.repeat == 0 && GameObjManager::instance()->getPlayer()->getAlcohol()) {
+            if (event.key.keysym.scancode == SDL_SCANCODE_K && event.key.repeat == 0 && GameObjManager::instance()->getPlayer()->hasAlcohol()) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
                 player->alcoholImprove();
 
             }
-            if (event.key.keysym.scancode == SDL_SCANCODE_L && event.key.repeat == 0 && GameObjManager::instance()->getPlayer()->getBow()) {
+            if (event.key.keysym.scancode == SDL_SCANCODE_L                 // 按下j键（攻击键）
+                && event.key.repeat == 0                                    // 且不是重复按键
+                && GameObjManager::instance()->getPlayer()->hasArrow()      // 且获得了弓箭技能
+                && GameObjManager::instance()->getPlayer()->isExist()       // 且player存在
+                ) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
                 player->bowImprove();
             }
@@ -212,6 +217,7 @@ void GameScene::onEnter(){
         GameObject::Tag::Player,
         new Animation(atlasPlayerIdleRight, 100), 
         new Animation(atlasHitBoxRight, 100), 
+        new Animation(atlasArrowRight, 100),
         new Box(3000, 1500, 110, 230),
         5, 
         1)

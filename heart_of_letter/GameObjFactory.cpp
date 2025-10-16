@@ -110,6 +110,11 @@ DropItem* GameObjFactory::createDropItem(GameObject::Tag tag, int x, int y)
         GameObjManager::instance()->addGameObj(temp);
         return temp;
         break;
+	case GameObject::Tag::DropItem04:
+        temp = new DropItem(tag, new Animation(atlasDropItem01, 500), new Box(x, y, 100, 100));
+        GameObjManager::instance()->addGameObj(temp);
+        return temp;
+		break;
     default:
         std::cout << "´´½¨´íÎó" << std::endl;
 		break;

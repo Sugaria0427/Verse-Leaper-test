@@ -18,6 +18,7 @@ Entity::Entity(GameObject::Tag tag_, Animation* _animation, Box* _NpcBox, int _H
             if (yLength < xLength) {
                 if (srcCenterY < dstCenterY) {
                     this->setBoxY(boxDst->getY() - this->getBoxHeight());
+					this->setOnFloor(true);
                 }
                 else {
                     this->setBoxY(boxDst->getY() + boxDst->getHeight());
@@ -40,6 +41,7 @@ Entity::Entity(GameObject::Tag tag_, Animation* _animation, Box* _NpcBox, int _H
 
 void Entity::update(int delta) {
     if (isExist_) {
+		this->setOnFloor(false); // 每帧开始时假设不在地面上
         // 下坠
         this->setSpeedY(this->getSpeed().getY() + this->getGravity().getY());  // 累加速度
         // 更新位置坐标

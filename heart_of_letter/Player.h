@@ -33,6 +33,8 @@ public:
     void setUsingArrow(bool isUsingArrow) { this->isUsingArrow_ = isUsingArrow; }
     bool isUsingSword() const { return isUsingSword_; }
     void setUsingSword(bool isUsingSword) { this->isUsingSword_ = isUsingSword; }
+	void setCanDoubleJump(bool canDoubleJump) { this->canDoubleJump_ = canDoubleJump; }
+	bool canDoubleJump() const { return canDoubleJump_; }
 
     Animation* getSwordAnimation() const { return swordAnimation_; }
     Animation* getArrowAnimation() const { return arrowAnimation_; }
@@ -99,6 +101,7 @@ private:
     bool isUsingSword_ = false;
     bool isInAlcoholCD = false;
     bool isInArrowCD = false;
+	bool canDoubleJump_ = false;
     Animation* swordAnimation_;
     Animation* arrowAnimation_;
     Image* alcoholImage = nullptr;

@@ -1,4 +1,19 @@
 #include "Block.h"
+
+Block::Block(GameObject::Tag _tag, Animation* _animation, Box* _Box)
+    : GameObject(_tag, _animation, _Box) {
+    initCollisionBox();
+}
+
+Block::Block(const Block& block)
+    : GameObject(block) {
+    initCollisionBox();
+}
+
+Block::~Block() {
+    CollisionManager::instance()->deleteCollisionBox(collisionBox);
+}
+
 void Block::update(int delta) {
     if (isExist_) {
         updatePosition();
@@ -8,4 +23,13 @@ void Block::update(int delta) {
     }
     else {
     }
+}
+
+void Block::initCollisionBox()
+{
+    // 创建碰撞箱
+    collisionBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
+    this->collisionBox->setLayerSrc(CollisionBox::Layer::Block);
+    this->collisionBox->setLayerDst(CollisionBox::Layer::Null); // 无碰撞对象，可不用写onCollide函数
+    this->setExist(true);
 }

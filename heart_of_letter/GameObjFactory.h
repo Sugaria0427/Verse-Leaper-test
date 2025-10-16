@@ -1,10 +1,10 @@
 #pragma once
-#include"Player.h"
-#include"Npc.h"
-#include"Block.h"
-#include"Enemy.h"
-#include"DropItem.h"
-#include"GameObjectManager.h"
+#include "Player.h"
+#include "Npc.h"
+#include "Block.h"
+#include "Enemy.h"
+#include "DropItem.h"
+#include "GameObjectManager.h"
 
 class GameObjFactory
 {

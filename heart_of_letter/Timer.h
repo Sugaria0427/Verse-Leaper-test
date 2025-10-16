@@ -6,6 +6,7 @@ class Timer : public Updatable
 {
 public:
     Timer() = default;
+    Timer(const Timer& timer) = default;
     ~Timer() = default;
 
     void setWaitTime(int val){waitTime = val;}

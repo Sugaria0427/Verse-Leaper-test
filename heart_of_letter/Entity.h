@@ -5,6 +5,11 @@ class Entity :
 {
 public:
     Entity(GameObject::Tag tag_, Animation* _animation, Box* _NpcBox, int _HP = 0, int _AD = 0);
+    Entity(const Entity& src)
+        : GameObject(src)
+    {
+        initEntityBox();
+    }
     ~Entity() override {
         CollisionManager::instance()->deleteCollisionBox(entityBox);
     }
@@ -22,6 +27,7 @@ public:
         }
         return nullptr;
     }
+    void initEntityBox();
 protected:
     CollisionBox* entityBox = nullptr;
 };

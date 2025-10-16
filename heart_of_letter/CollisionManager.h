@@ -3,6 +3,7 @@
 #include"CollisionBox.h"
 #include"Camera.h"
 #include"GameObject.h"
+#include"MapManager.h"
 
 class CollisionManager
 {
@@ -11,6 +12,7 @@ public:
     static CollisionManager* instance();
     // 创建与销毁CollisionBox由collisionManager负责
     CollisionBox* creatCollisionBox(GameObject* owner, int x, int y, int width, int height);
+    CollisionBox* clone(CollisionBox& box);
     void deleteCollisionBox(CollisionBox* box) { 
         if (box) {
             delete box;
@@ -21,10 +23,13 @@ public:
     void onDebugDraw(SDL_Renderer* SDL_renderer);
     void updateCollision();
 
-    void clear() { boxVec.clear(); }
+    void clear() { collisionBoxVec.clear(); }
+
+    void switchBoxVec(MapManager::Map map);
+    void moveVecIntoMap();
 private:
     CollisionManager() {}
     static CollisionManager* collisionManager;
-    std::vector<CollisionBox*> boxVec;
+    std::vector<CollisionBox*> collisionBoxVec;
 };
 

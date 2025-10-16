@@ -15,6 +15,7 @@ public:
         CollisionManager::instance()->deleteCollisionBox(swordBox);
 		CollisionManager::instance()->deleteCollisionBox(hurtBox);
     }
+    GameObject* clone() override { return nullptr; }
     // ½Ó¿Ú
     void update(int delta) override;
     void draw(SDL_Renderer* SDL_renderer) override;

@@ -1,7 +1,24 @@
 #include "Entity.h"
 
 Entity::Entity(GameObject::Tag tag_, Animation* _animation, Box* _NpcBox, int _HP, int _AD) : GameObject(tag_, _animation, _NpcBox, _HP, _AD){
-    // 创建碰撞箱
+    initEntityBox();
+}
+
+void Entity::update(int delta) {
+    if (isExist_) {
+        // 下坠
+        this->setSpeedY(this->getSpeed().getY() + this->getGravity().getY());  // 累加速度
+        // 更新位置坐标
+        updatePosition();
+        // 更新动画图集
+        this->animation->updateIdxFrame(delta);
+        // 碰撞箱移动
+        this->entityBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
+    }
+}
+
+void Entity::initEntityBox()
+{
     entityBox = CollisionManager::instance()->creatCollisionBox(this, this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
     this->entityBox->setLayerSrc(CollisionBox::Layer::Entity);
     this->entityBox->setLayerDst(CollisionBox::Layer::Block);
@@ -36,17 +53,4 @@ Entity::Entity(GameObject::Tag tag_, Animation* _animation, Box* _NpcBox, int _H
         }
     );
     entityBox->setCollidable(true);
-}
-
-void Entity::update(int delta) {
-    if (isExist_) {
-        // 下坠
-        this->setSpeedY(this->getSpeed().getY() + this->getGravity().getY());  // 累加速度
-        // 更新位置坐标
-        updatePosition();
-        // 更新动画图集
-        this->animation->updateIdxFrame(delta);
-        // 碰撞箱移动
-        this->entityBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
-    }
 }

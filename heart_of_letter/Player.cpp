@@ -26,6 +26,12 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnim
             [this]() {
                 this->setUsingAlcohol(false);
                 this->setAD(1);
+                for (GameObject* obj : GameObjManager::instance()->getVec()) {
+                    if (obj->getTag() == GameObject::Tag::Block03 && obj->isExist()) {
+                        obj->setExist(false);
+                        break;
+                    }
+                }
             }
         );
         // 弓箭持续时间计时器
@@ -275,6 +281,12 @@ void Player::useSword()
 
 void Player::useAlcohol() {
     if (!isInAlcoholCD) {
+       for(GameObject* obj : GameObjManager::instance()->getVec()){
+            if(obj->getTag() == GameObject::Tag::Block03 && !obj->isExist()){
+                obj->setExist(true);
+                break;
+            }
+        }
         this->setUsingAlcohol(true);
         this->setAD(5);
         isInAlcoholCD = true;

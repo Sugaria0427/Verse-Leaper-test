@@ -19,6 +19,7 @@ public:
         Player,
         Block01,
         Block02,
+		Block03,
         DropItem01, // ¾Æ
         DropItem02, // ¹­
         DropItem03, // ½£

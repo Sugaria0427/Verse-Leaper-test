@@ -48,12 +48,12 @@ Enemy* GameObjFactory::createEnemy(GameObject::Tag tag, int x, int y)
 	Enemy* temp;
     switch(tag) {
     case GameObject::Tag::Enemy01:
-        temp = new Enemy(tag, new Animation(atlasEnemy01, 300), new Box(x, y, 200, 100));
+        temp = new Enemy(tag, new Animation(atlasEnemy01, 300), new Box(x, y, 200, 200));
         GameObjManager::instance()->addGameObj(temp);
         return temp;
         break;
     case GameObject::Tag::Enemy02:
-        temp = new Enemy(tag, new Animation(atlasEnemy02, 300), new Box(x, y, 200, 100));
+        temp = new Enemy(tag, new Animation(atlasEnemy02, 300), new Box(x, y, 200, 200));
         GameObjManager::instance()->addGameObj(temp);
         return temp;
         break;
@@ -75,6 +75,12 @@ Block* GameObjFactory::createBlock(GameObject::Tag tag, int x, int y)
         break;
     case GameObject::Tag::Block02:
         temp =  new Block(tag, new Animation(atlasBlock, 1000), new Box(x, y, 500, 500));
+        GameObjManager::instance()->addGameObj(temp);
+        return temp;
+        break;
+    case GameObject::Tag::Block03:
+        temp = new Block(tag, new Animation(atlasBlock, 1000), new Box(x, y, 500, 500));
+		temp->setExist(false);
         GameObjManager::instance()->addGameObj(temp);
         return temp;
         break;

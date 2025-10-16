@@ -2,7 +2,7 @@
 
 extern Camera* camera;
 
-extern class Atlas;
+class Atlas;
 extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;
@@ -12,7 +12,6 @@ extern Atlas* atlasHitBoxLeft;
 extern Atlas* atlasArrowRight;
 extern Atlas* atlasArrowLeft;
 
-extern class Mix_Chunk;
 extern Mix_Chunk* sound_hit;
 
 Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation* arrowAnimation_, Box* _playerBox, int initHP, int initAD)
@@ -351,6 +350,7 @@ void Player::drawSkill(int x, int y, int width, int height, SDL_Renderer* render
     image = new Image(renderer, path);
     SDL_Rect rect = { x, y, width, height };
     SDL_RenderCopy(renderer, image->getImgTexture(), nullptr, &rect);
+	delete image;
 }
 
 void Player::draw(SDL_Renderer* SDL_renderer) {

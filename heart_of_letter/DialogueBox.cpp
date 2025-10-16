@@ -18,6 +18,7 @@ void DialogueBox::draw(SDL_Renderer* SDL_renderer) {
         SDL_Texture* texture = this->dialogue->getFrameTexture();
         SDL_Rect* rect = this->getWorldRect();
         int renderResult = SDL_RenderCopy(SDL_renderer, texture, NULL, rect);
+		delete rect;
         // ´´½¨Ê§°Ü
         if (renderResult != 0) {
             SDL_Log("DialogueBox::draw() SDL_RenderCopy failed: %s", SDL_GetError());

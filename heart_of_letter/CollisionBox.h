@@ -3,7 +3,7 @@
 #include "Box.h"
 #include "Vector2.h"
 
-extern class GameObject;
+class GameObject;
 
 class CollisionBox :
     public Box

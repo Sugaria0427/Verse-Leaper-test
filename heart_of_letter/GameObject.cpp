@@ -8,6 +8,7 @@ void GameObject::draw(SDL_Renderer* SDL_renderer) {
         SDL_Rect* winRect = box->getWindowRect(camera);
         SDL_RendererFlip flip = animation->getAtlas()->getFlip();
         SDL_RenderCopyEx(SDL_renderer, texture, NULL, winRect, 0, NULL, flip);
+		delete winRect;
     }
 }
 

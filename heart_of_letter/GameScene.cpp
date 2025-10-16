@@ -4,7 +4,7 @@ extern SceneManager* sceneManager;
 extern SDL_Renderer* SDL_renderer;
 extern Camera* camera;
 
-extern class Atlas;
+class Atlas;
 extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasHitBoxRight;
 extern Atlas* atlasHitBoxLeft;

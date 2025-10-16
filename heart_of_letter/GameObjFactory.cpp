@@ -40,6 +40,7 @@ Npc* GameObjFactory::createNpc(GameObject::Tag tag, int x, int y)
 		std::cout << "创建错误" << std::endl;
         break;
     }
+	return nullptr;
 }
 
 Enemy* GameObjFactory::createEnemy(GameObject::Tag tag, int x, int y)
@@ -60,6 +61,7 @@ Enemy* GameObjFactory::createEnemy(GameObject::Tag tag, int x, int y)
         std::cout << "创建错误" << std::endl;
         break;
     }
+	return nullptr;
 }
 
 Block* GameObjFactory::createBlock(GameObject::Tag tag, int x, int y)
@@ -80,6 +82,7 @@ Block* GameObjFactory::createBlock(GameObject::Tag tag, int x, int y)
         std::cout << "创建错误" << std::endl;
         break;
     }
+	return nullptr;
 }
 
 DropItem* GameObjFactory::createDropItem(GameObject::Tag tag, int x, int y)
@@ -105,6 +108,7 @@ DropItem* GameObjFactory::createDropItem(GameObject::Tag tag, int x, int y)
         std::cout << "创建错误" << std::endl;
 		break;
     }
+	return nullptr;
 }
 
 void GameObjFactory::createBlockRow(GameObject::Tag tag, int x, int y, int column)

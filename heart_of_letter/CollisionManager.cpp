@@ -48,6 +48,7 @@ void CollisionManager::onDebugDraw(SDL_Renderer* SDL_renderer)
             // »æÖÆ¾ØÐÎ±ß¿ò
             SDL_Rect* rect = box->getWindowRect(camera);
             SDL_RenderDrawRect(SDL_renderer, rect);
+			delete rect;
         }
     }
 }

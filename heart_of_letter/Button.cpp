@@ -9,6 +9,7 @@ void Button::draw(SDL_Renderer* SDL_renderer) {
         SDL_Rect* destRect = getWorldRect();
 
         int renderResult = SDL_RenderCopy(SDL_renderer, buttonTexture, NULL, destRect);
+        delete destRect;
         // 创建失败
         if (renderResult != 0) {
             SDL_Log("SDL_RenderCopy failed: %s", SDL_GetError());
@@ -17,6 +18,7 @@ void Button::draw(SDL_Renderer* SDL_renderer) {
     else {  //绘制非hover状态下按钮
 
     }
+    
 }
 
 bool Button::isMouseOn(MouseInput& msInput)

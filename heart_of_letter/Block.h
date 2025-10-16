@@ -2,6 +2,10 @@
 #include "GameObject.h"
 #include"GameObjectManager.h"
 
+extern Mix_Chunk* sound_run;
+extern Mix_Chunk* sound_run_grass;
+extern Mix_Chunk* sound_run_wood;
+
 class Block :
     public GameObject
 {
@@ -11,7 +15,23 @@ public:
         // 创建碰撞箱
         collisionBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
         this->collisionBox->setLayerSrc(CollisionBox::Layer::Block);
-        this->collisionBox->setLayerDst(CollisionBox::Layer::Null); // 无碰撞对象，可不用写onCollide函数
+        this->collisionBox->setLayerDst(CollisionBox::Layer::Player);
+        this->setExist(true);
+        collisionBox->setOnCollide(
+            [this](CollisionBox* boxDst) {
+                switch (this->getTag()) {
+                case GameObject::Tag::Block01:
+					sound_run = sound_run_grass;
+                    break;
+				case GameObject::Tag::Block02:
+					sound_run = sound_run_wood;
+                    break;
+                case GameObject::Tag::Block03:
+					sound_run = sound_run_wood;
+                    break;
+                };
+            }
+        );
         this->setExist(true);
     }
     ~Block() override {
@@ -22,6 +42,7 @@ public:
         this->isExist_ = isExist_;
         collisionBox->setCollidable(isExist_);
     }
+    CollisionBox* getCollisionBox() { return collisionBox; }
     void update(int delta) override;
 private:
     CollisionBox* collisionBox = nullptr;

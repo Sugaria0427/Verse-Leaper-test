@@ -69,7 +69,7 @@ Block* GameObjFactory::createBlock(GameObject::Tag tag, int x, int y)
 	Block* temp;
     switch (tag) {
     case GameObject::Tag::Block01:
-        temp =  new Block(tag, new Animation(atlasBlock, 1000), new Box(x, y, 7000, 1000));
+        temp =  new Block(tag, new Animation(atlasBlock, 1000), new Box(x, y, 500, 500));
         GameObjManager::instance()->addGameObj(temp);
         return temp;
         break;

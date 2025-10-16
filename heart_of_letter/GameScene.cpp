@@ -213,12 +213,12 @@ void GameScene::onEnter(){
     );
     GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3600, 1500);
     GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 3000, 1500);
-    GameObjFactory::instance()->createBlock(GameObject::Tag::Block01, 0, 2000);
+	GameObjFactory::instance()->createBlockArea(GameObject::Tag::Block01, 3500, 2000, 2, 8);
+	GameObjFactory::instance()->createBlockArea(GameObject::Tag::Block02, 0, 2000, 2, 7);
     GameObjFactory::instance()->createBlock(GameObject::Tag::Block03, 2000, 1500);
     GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500);
     GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500);
     GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem04, 3600, 1500);
-	GameObjFactory::instance()->createBlockArea(GameObject::Tag::Block02, 0, 2000, 2, 15);
 
     // “Ù¿÷≤•∑≈
     Mix_ResumeMusic();

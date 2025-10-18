@@ -2,6 +2,30 @@
 
 extern Camera* camera;
 
+GameObject::GameObject(GameObject::Tag tag_, Animation* _animation, Box* _box, int _HP, int _AD)
+    : tag(tag_), animation(_animation), box(_box), HP(_HP), AD(_AD) {}
+
+GameObject::GameObject(const GameObject& obj)
+    : tag(obj.tag),
+    isExist_(obj.isExist_),
+    isDead_(obj.isDead_),
+    hasArrow_(obj.hasArrow_),
+    hasSword_(obj.hasSword_),
+    hasAlcohol_(obj.hasAlcohol_),
+    speed(obj.speed),
+    gravity(obj.gravity),
+    HP(obj.HP),
+    AD(obj.AD) 
+{
+    this->animation = new Animation(*(obj.animation));
+    this->box = new Box(*(obj.box));
+}
+
+GameObject::~GameObject() {
+    delete animation;
+    delete box;
+}
+
 void GameObject::draw(SDL_Renderer* SDL_renderer) {
     if (this->isExist_) {
         SDL_Texture* texture = animation->getFrameTexture();

@@ -3,30 +3,13 @@
 DropItem::DropItem(GameObject::Tag tag_, Animation* _animation, Box* _DropItemBox)
     : Entity(tag_, _animation, _DropItemBox)
 {
-    //»¥¶¯Åö×²Ïä
-    interactBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
-    this->interactBox->setLayerSrc(CollisionBox::Layer::Interact);
-    this->interactBox->setLayerDst(CollisionBox::Layer::Player);
-    interactBox->setOnCollide(
-        [this](CollisionBox* boxDst) {
-            switch (this->getTag()) {
-            case GameObject::Tag::DropItem01: 
-                std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
-                boxDst->getOwner()->setAlcohol(true);
-                break;
-            case GameObject::Tag::DropItem02: 
-                std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
-                boxDst->getOwner()->setArrow(true);
-                break;
-            case GameObject::Tag::DropItem03: 
-                std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
-                boxDst->getOwner()->setSword(true);
-                break;
-            }
-			this->setExist(false);
-        }
-    );
-    this->interactBox->setCollidable(true);
+    initDropItem();
+}
+
+DropItem::DropItem(const DropItem& dropItem)
+    : Entity(dropItem)
+{
+    initDropItem();
 }
 
 void DropItem::update(int delta) {
@@ -53,4 +36,32 @@ void DropItem::setExist(bool isExist_)
 {
 	Entity::setExist(isExist_);
     interactBox->setCollidable(isExist_);
+}
+
+void DropItem::initDropItem()
+{
+    //»¥¶¯Åö×²Ïä
+    interactBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
+    this->interactBox->setLayerSrc(CollisionBox::Layer::Interact);
+    this->interactBox->setLayerDst(CollisionBox::Layer::Player);
+    interactBox->setOnCollide(
+        [this](CollisionBox* boxDst) {
+            switch (this->getTag()) {
+            case GameObject::Tag::DropItem01:
+                std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
+                boxDst->getOwner()->setAlcohol(true);
+                break;
+            case GameObject::Tag::DropItem02:
+                std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
+                boxDst->getOwner()->setArrow(true);
+                break;
+            case GameObject::Tag::DropItem03:
+                std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
+                boxDst->getOwner()->setSword(true);
+                break;
+            }
+            this->setExist(false);
+        }
+    );
+    this->interactBox->setCollidable(true);
 }

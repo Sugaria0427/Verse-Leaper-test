@@ -38,6 +38,7 @@ Atlas* atlasPlayerRunLeft;
 Atlas* atlasNpc01;
 Atlas* atlasNpc02;
 Atlas* atlasBlock;
+Atlas* atlasBlockIce;
 Atlas* atlasHitBoxRight;
 Atlas* atlasHitBoxLeft;
 Atlas* atlasArrowRight;

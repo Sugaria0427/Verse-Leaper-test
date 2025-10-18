@@ -9,6 +9,7 @@
 #include "Enemy.h"
 #include "DropItem.h"
 #include "CollisionManager.h"
+#include "MapManager.h"
 #include "DialogueBox.h"
 #include "GameObjFactory.h"
 

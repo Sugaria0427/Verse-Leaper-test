@@ -28,15 +28,15 @@ public:
         Npc02,
         Null
     };
-    GameObject(GameObject::Tag tag_, Animation* _animation, Box* _box, int _HP = 0, int _AD = 0)
-        :tag(tag_), animation(_animation), box(_box), HP(_HP), AD(_AD) {
-    }
-    virtual ~GameObject() {
-        delete animation;
-        delete box;
-    }
+    // ctor&dtor
+    GameObject(GameObject::Tag tag_, Animation* _animation, Box* _box, int _HP = 0, int _AD = 0);
+    GameObject(const GameObject& obj);
+    virtual ~GameObject();
+    // ½Ó¿Ú
     void draw(SDL_Renderer* SDL_renderer) override;
     void update(int delta) override = 0;
+    // º¯Êý
+    virtual GameObject* clone() = 0;
     // getters&setters
     Tag getTag() const { return this->tag; }
 
@@ -83,7 +83,6 @@ public:
     void setAD(int _AD) { AD = _AD; }
     virtual void decreaseHP(int _damage) {}
     virtual void die() {}
-
 protected:
     GameObject::Tag tag;
     bool isExist_ = true;

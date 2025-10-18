@@ -7,56 +7,15 @@ extern Atlas* atlasDropItem01;
 extern Atlas* atlasDropItem02;
 
 Enemy::Enemy(GameObject::Tag _tag, Animation* _animation,  Box* _EnemyBox)
-    : Entity(_tag, _animation, _EnemyBox){
-    switch (_tag) {
-    case GameObject::Tag::Enemy01:
-        this->setHP(5);
-        this->setAD(1);
-		break;
-	case GameObject::Tag::Enemy02:
-        this->setHP(10);
-        this->setAD(2);
-		break;
-    }
-    invincibleDur = new Timer();
-    this->invincibleDur->setWaitTime(300);
-    this->invincibleDur->setCallback(
-        [this]() {
-            isInvincible = false;
-        }
-    );
-    hurtBox = CollisionManager::instance()->creatCollisionBox(this, this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
-    this->hurtBox->setLayerSrc(CollisionBox::Layer::Enemy);
-    this->hurtBox->setLayerDst(CollisionBox::Layer::Null);
-    hurtBox->setCollidable(true);
-    animation->setCallback(
-        [this]() {
-            if (isDead_) {
-                DropItem* dropItem;
-                switch (this->getTag()) {
-                case GameObject::Tag::Enemy01:
-                    // 产生掉落物
-                    dropItem = new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem01, 500), new Box(3600, 1500, 100, 100));
-                    break;
-                case GameObject::Tag::Enemy02: 
-                    // 产生掉落物
-                    dropItem = new DropItem(GameObject::Tag::DropItem02, new Animation(atlasDropItem02, 500), new Box(4200, 1500, 100, 100));
-                    break;
-                default:
-                    dropItem = new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem01, 500), new Box(3600, 1500, 100, 100));
-                    break;
-                }
-                dropItem->drop(this->getBoxX(), this->getBoxY());
-                GameObjManager::instance()->addGameObj(dropItem);
-                // 移出世界外
-                setBoxY(1000);
-                setGravity(0, 0);
-                setSpeed(0, 0);
-                // 停止播放动画
-                this->getAnimation()->stop();
-            }
-        }
-    );
+    : Entity(_tag, _animation, _EnemyBox) {
+    initEnemy(_tag);
+}
+
+Enemy::Enemy(const Enemy& enemy)
+    : isInvincible(enemy.isInvincible),
+    Entity(enemy)
+{
+    initEnemy(enemy.getTag());
 }
 
 void Enemy::update(int delta) {
@@ -101,4 +60,57 @@ void Enemy::die()
     setAnimationAtlas(atlasEnemyDead);
     // 开始播放死亡动画
     isDead_ = true;
+}
+
+void Enemy::initEnemy(GameObject::Tag _tag)
+{
+    switch (_tag) {
+    case GameObject::Tag::Enemy01:
+        this->setHP(5);
+        this->setAD(1);
+        break;
+    case GameObject::Tag::Enemy02:
+        this->setHP(10);
+        this->setAD(2);
+        break;
+    }
+    invincibleDur = new Timer();
+    this->invincibleDur->setWaitTime(300);
+    this->invincibleDur->setCallback(
+        [this]() {
+            isInvincible = false;
+        }
+    );
+    hurtBox = CollisionManager::instance()->creatCollisionBox(this, this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
+    this->hurtBox->setLayerSrc(CollisionBox::Layer::Enemy);
+    this->hurtBox->setLayerDst(CollisionBox::Layer::Null);
+    hurtBox->setCollidable(true);
+    animation->setCallback(
+        [this]() {
+            if (isDead_) {
+                DropItem* dropItem;
+                switch (this->getTag()) {
+                case GameObject::Tag::Enemy01:
+                    // 产生掉落物
+                    dropItem = new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem01, 500), new Box(3600, 1500, 100, 100));
+                    break;
+                case GameObject::Tag::Enemy02:
+                    // 产生掉落物
+                    dropItem = new DropItem(GameObject::Tag::DropItem02, new Animation(atlasDropItem02, 500), new Box(4200, 1500, 100, 100));
+                    break;
+                default:
+                    dropItem = new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem01, 500), new Box(3600, 1500, 100, 100));
+                    break;
+                }
+                dropItem->drop(this->getBoxX(), this->getBoxY());
+                GameObjManager::instance()->addGameObj(dropItem);
+                // 移出世界外
+                setBoxY(1000);
+                setGravity(0, 0);
+                setSpeed(0, 0);
+                // 停止播放动画
+                this->getAnimation()->stop();
+            }
+        }
+    );
 }

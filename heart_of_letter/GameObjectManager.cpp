@@ -8,3 +8,32 @@ GameObjManager* GameObjManager::instance() {
     }
     return gameObjManager;
 }
+
+void GameObjManager::clearVec()
+{
+    GameObject* player = nullptr;
+    for (GameObject* obj : gameObjVec) {
+        if (obj) {
+            if (obj->getTag() == GameObject::Tag::Player) player = obj;
+            else delete obj;
+        }
+    }
+    gameObjVec.clear();
+    gameObjVec.push_back(player);
+}
+
+void GameObjManager::switchObjVec(MapManager::Map map) {
+    CollisionManager::instance()->clearCollisionBoxVec();
+    this->clearVec();
+    if (this->getPlayer() == nullptr) this->initPlayer();
+    else {
+        Player* palyer = dynamic_cast<Player*>(this->getPlayer());
+        palyer->initPlayerCtor();
+    }
+    std::vector<GameObject*> vecSrc = MapManager::instance()->getGameObjVec(map);
+    for (GameObject* objSrc : vecSrc) {
+        GameObject* objDst = objSrc->clone();
+        this->gameObjVec.push_back(objDst);
+    }
+}
+

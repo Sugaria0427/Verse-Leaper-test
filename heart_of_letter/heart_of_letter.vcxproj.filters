@@ -11,20 +11,11 @@
     <Filter Include="资源文件\button">
       <UniqueIdentifier>{b394ebe4-6bf3-49c1-acf0-a46d3288df62}</UniqueIdentifier>
     </Filter>
-    <Filter Include="base">
-      <UniqueIdentifier>{47ffc0d3-96dd-45f1-9951-ba0df92afbd9}</UniqueIdentifier>
-    </Filter>
     <Filter Include="gameObject">
       <UniqueIdentifier>{b508f0fd-1720-405f-b1b2-c7170b4e0a1e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="base\interface">
-      <UniqueIdentifier>{df5c38f4-745c-4c28-b944-3fcdc8571017}</UniqueIdentifier>
-    </Filter>
     <Filter Include="renderer">
       <UniqueIdentifier>{92fbc7af-d0e4-4c1e-8e08-b363a7a13f3f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="base\image">
-      <UniqueIdentifier>{072831d5-9b53-49e7-8c13-0103a12393b0}</UniqueIdentifier>
     </Filter>
     <Filter Include="main">
       <UniqueIdentifier>{faaeaf21-ed3c-48e0-8f73-a5a7576610e6}</UniqueIdentifier>
@@ -40,6 +31,15 @@
     </Filter>
     <Filter Include="gameObject\Entity">
       <UniqueIdentifier>{4cc19ed3-55ba-4624-94e1-015641216dd5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="base">
+      <UniqueIdentifier>{47ffc0d3-96dd-45f1-9951-ba0df92afbd9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="base\interface">
+      <UniqueIdentifier>{df5c38f4-745c-4c28-b944-3fcdc8571017}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="base\image">
+      <UniqueIdentifier>{072831d5-9b53-49e7-8c13-0103a12393b0}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -100,7 +100,6 @@
     <ClCompile Include="Camera.cpp">
       <Filter>base</Filter>
     </ClCompile>
-    <ClCompile Include="Timer.cpp" />
     <ClCompile Include="DropItem.cpp">
       <Filter>gameObject\Entity</Filter>
     </ClCompile>
@@ -122,7 +121,15 @@
     <ClCompile Include="GameObjectManager.cpp">
       <Filter>gameObject</Filter>
     </ClCompile>
-    <ClCompile Include="DialogueBox.cpp" />
+    <ClCompile Include="Timer.cpp">
+      <Filter>base</Filter>
+    </ClCompile>
+    <ClCompile Include="DialogueBox.cpp">
+      <Filter>box</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObjFactory.cpp">
+      <Filter>gameObject</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h">
@@ -188,7 +195,6 @@
     <ClInclude Include="Camera.h">
       <Filter>base</Filter>
     </ClInclude>
-    <ClInclude Include="Timer.h" />
     <ClInclude Include="DropItem.h">
       <Filter>gameObject\Entity</Filter>
     </ClInclude>
@@ -210,7 +216,15 @@
     <ClInclude Include="GameObjectManager.h">
       <Filter>gameObject</Filter>
     </ClInclude>
-    <ClInclude Include="DialogueBox.h" />
+    <ClInclude Include="Timer.h">
+      <Filter>base</Filter>
+    </ClInclude>
+    <ClInclude Include="DialogueBox.h">
+      <Filter>box</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObjFactory.h">
+      <Filter>gameObject</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">

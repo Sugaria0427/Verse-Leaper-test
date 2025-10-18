@@ -6,7 +6,9 @@ class Box
 {
 public:
     // ctor:
-    Box(int x, int y, int width, int height) : x(x), y(y), width(width), height(height) {  }
+    Box(int x, int y, int width, int height) : x(x), y(y), width(width), height(height) {}
+    Box(const Box& box) = default;
+    ~Box() = default;
     // getters&setters
     int getWidth() const { return width; }
     int getHeight() const { return height; }

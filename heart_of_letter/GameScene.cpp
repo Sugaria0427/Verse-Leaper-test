@@ -110,6 +110,16 @@ void GameScene::handleEvent(SDL_Event& event) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
                 player->useArrow();
             }
+            if (event.key.keysym.scancode == SDL_SCANCODE_N                 // 按下n键切换地图1
+                && event.key.repeat == 0                                    // 且不是重复按键
+                ) {
+                GameObjManager::instance()->switchObjVec(MapManager::Map::Map01);
+            }
+            if (event.key.keysym.scancode == SDL_SCANCODE_M                 // 按下m键切换地图2
+                && event.key.repeat == 0                                    // 且不是重复按键
+                ) {
+                GameObjManager::instance()->switchObjVec(MapManager::Map::Map02);
+            }
         }
     }
 }
@@ -188,23 +198,25 @@ void GameScene::update(int delta) {
 void GameScene::onEnter(){
     // 对话框创建
     dialogueBox = new DialogueBox(90, 420, 1100, 250);
+    // 不同地图游戏对象创建
+    // 图一
+    MapManager::instance()->addGameObjVec({
+        GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 3000, 1500),
+        GameObjFactory::instance()->createBlock(GameObject::Tag::Block01, 0, 2000),
+        GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500),
+        });
+    CollisionManager::instance()->clearCollisionBoxVec();
+    // 图二
+    MapManager::instance()->addGameObjVec({
+        GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 2500, 1500),
+        GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3600, 1500),
+        GameObjFactory::instance()->createBlock(GameObject::Tag::Block02, 0, 2000),
+        GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500),
+        GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem01, 3600, 1500)
+        });
+    CollisionManager::instance()->clearCollisionBoxVec();
     // 游戏对象创建
-    GameObjManager::instance()->initPlayer(new Player(
-        GameObject::Tag::Player,
-        new Animation(atlasPlayerIdleRight, 100), 
-        new Animation(atlasHitBoxRight, 100), 
-        new Animation(atlasArrowRight, 100),
-        new Box(3000, 1500, 110, 230),
-        5, 
-        1)
-    );
-    GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3600, 1500);
-    GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 3000, 1500);
-    GameObjFactory::instance()->createBlock(GameObject::Tag::Block01, 0, 2000);
-    GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500);
-    GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500);
-    GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem01, 3600, 1500);
-	GameObjFactory::instance()->createBlockArea(GameObject::Tag::Block02, 0, 2000, 2, 15);
+    GameObjManager::instance()->switchObjVec(MapManager::Map::Map01);
     // 音乐播放
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);
@@ -215,7 +227,7 @@ void GameScene::onExit() {
     delete dialogueBox;
     // 游戏对象销毁
     GameObjManager::instance()->clearVec();
-    CollisionManager::instance()->clear();
+    CollisionManager::instance()->clearCollisionBoxVec();
     // 音乐暂停
     Mix_HaltMusic();
 }

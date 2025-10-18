@@ -202,8 +202,22 @@ void GameScene::update(int delta) {
         obj->update(delta);
     }
     // 更新摄像机位置坐标
-    camera->setX(GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom()));
-    camera->setY(GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom()));
+    int x = 0;
+    int y = 0;
+    int width = 5000;
+    int height = 2500;
+    if ((GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom())) < x) 
+        camera->setX(x);
+    else if((GameObjManager::instance()->getPlayer()->getBoxCenterX() + ((camera->getWidth() / 2) / camera->getZoom())) > width)
+        camera->setX(width - camera->getWidth() / camera->getZoom());
+    else 
+        camera->setX(GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom()));
+    if ((GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom())) < y)
+        camera->setY(y);
+    else if ((GameObjManager::instance()->getPlayer()->getBoxCenterY() + ((camera->getHeight() / 2) / camera->getZoom())) > height)
+        camera->setY(height - camera->getHeight() / camera->getZoom());
+    else 
+        camera->setY(GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom()));    
     // 更新碰撞箱位置
     CollisionManager::instance()->updateCollision();
 }
@@ -252,7 +266,7 @@ void GameScene::switchMap(MapManager::Map map) {
             new Animation(atlasPlayerIdleRight, 100),
             new Animation(atlasHitBoxRight, 100),
             new Animation(atlasArrowRight, 100),
-            new Box(3000, 1500, 110, 230),
+            new Box(0, 0, 110, 230),
             5,
             1
         );

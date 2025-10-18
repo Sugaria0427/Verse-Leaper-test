@@ -11,6 +11,7 @@ public:
     DropItem(const DropItem& dropItem);
     ~DropItem() override = default;
     GameObject* clone() override { return new DropItem(*this); }
+    void beDeleted() override { delete this; }
     // ½Ó¿Ú
     void update(int delta) override;
 

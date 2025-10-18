@@ -39,6 +39,8 @@ Atlas* atlasNpc01;
 Atlas* atlasNpc02;
 Atlas* atlasBlock;
 Atlas* atlasBlockIce;
+Atlas* atlasBlock_Mist01;
+Atlas* atlasBlock_Mist02;
 Atlas* atlasHitBoxRight;
 Atlas* atlasHitBoxLeft;
 Atlas* atlasArrowRight;

@@ -10,6 +10,50 @@ Block::Block(const Block& block)
     initCollisionBox();
 }
 
+Block::~Block()
+{
+    switch (this->getTag()) {
+    case Tag::Block_Mist01:
+        this->initCollisionBox();
+        break;
+    case Tag::Block_Mist02:
+        this->initCollisionBox();
+        break;
+    default:
+        break;
+    }
+}
+
+GameObject* Block::clone() {
+    switch (this->getTag()) {
+    case Tag::Block_Mist01:
+        this->initCollisionBox();
+        return this;
+        break;
+    case Tag::Block_Mist02:
+        this->initCollisionBox();
+        return this;
+        break;
+    default:
+        return new Block(*this);
+        break;
+    }
+}
+
+void Block::beDeleted() {
+    switch (this->getTag()) {
+    case Tag::Block_Mist01:
+        return;
+        break;
+    case Tag::Block_Mist02:
+        return;
+        break;
+    default:
+        delete this;
+        break;
+    }
+}
+
 void Block::update(int delta) {
     if (isExist_) {
         updatePosition();
@@ -27,7 +71,6 @@ void Block::initCollisionBox()
     collisionBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
     this->collisionBox->setLayerSrc(CollisionBox::Layer::Block);
     this->collisionBox->setLayerDst(CollisionBox::Layer::Null); // 无碰撞对象，可不用写onCollide函数
-    this->setExist(true);
     collisionBox->setOnCollide(
         [this](CollisionBox* boxDst) {
             switch (this->getTag()) {
@@ -40,7 +83,15 @@ void Block::initCollisionBox()
             case GameObject::Tag::Block03:
                 sound_run = sound_run_wood;
                 break;
+            case GameObject::Tag::Block_Mist01:
+                sound_run = nullptr;
+                break;
+            case GameObject::Tag::Block_Mist02:
+                sound_run = nullptr;
+                break;
             };
         }
     );
+    if (!this->isExist()) collisionBox->setCollidable(false);
+    else collisionBox->setCollidable(true);
 }

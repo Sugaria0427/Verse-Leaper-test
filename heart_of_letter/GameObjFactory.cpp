@@ -11,6 +11,8 @@ extern Atlas* atlasNpc01;
 extern Atlas* atlasNpc02;
 extern Atlas* atlasBlock;
 extern Atlas* atlasBlockIce;
+extern Atlas* atlasBlock_Mist01;
+extern Atlas* atlasBlock_Mist02;
 extern Atlas* atlasEnemy01;
 extern Atlas* atlasEnemy02;
 
@@ -76,6 +78,14 @@ Block* GameObjFactory::createBlock(GameObject::Tag tag, int x, int y)
     case GameObject::Tag::Block03:
         temp = new Block(tag, new Animation(atlasBlock, 1000), new Box(x, y, 500, 500));
 		temp->setExist(false);
+        return temp;
+        break;
+    case GameObject::Tag::Block_Mist01:
+        temp = new Block(tag, new Animation(atlasBlock_Mist01, 1000), new Box(x, y, 500, 500));
+        return temp;
+        break;
+    case GameObject::Tag::Block_Mist02:
+        temp = new Block(tag, new Animation(atlasBlock_Mist02, 1000), new Box(x, y, 500, 500));
         return temp;
         break;
     default:

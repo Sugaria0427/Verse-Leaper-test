@@ -8,6 +8,7 @@ public:
     Npc(const Npc& npc) : Entity(npc) {}
     ~Npc() override = default;
     GameObject* clone() override { return new Npc(*this); }
+    void beDeleted() override { delete this; }
 
 private:
 

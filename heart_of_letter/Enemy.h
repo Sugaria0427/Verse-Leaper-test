@@ -13,6 +13,7 @@ public:
     Enemy(const Enemy& enemy);
     ~Enemy() override {}
     GameObject* clone() override { return new Enemy(*this); }
+    void beDeleted() override { delete this; }
     // ½Ó¿Ú
     void draw(SDL_Renderer* SDL_renderer) override;
     void update(int delta) override;

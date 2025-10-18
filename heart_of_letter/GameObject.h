@@ -20,6 +20,8 @@ public:
         Block01,
         Block02,
 		Block03,
+        Block_Mist01,
+        Block_Mist02,
         DropItem01, // ¾Æ
         DropItem02, // ¹­
         DropItem03, // ½£
@@ -39,6 +41,7 @@ public:
     void update(int delta) override = 0;
     // º¯Êı
     virtual GameObject* clone() = 0;
+    virtual void beDeleted() = 0;
     // getters&setters
     Tag getTag() const { return this->tag; }
 

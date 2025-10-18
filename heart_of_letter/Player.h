@@ -14,6 +14,7 @@ public:
         delete swordAnimation_;
     }
     GameObject* clone() override { return nullptr; }
+    void beDeleted() override { delete this; }
     void initPlayerCtor() override;
     // ½Ó¿Ú
     void update(int delta) override;

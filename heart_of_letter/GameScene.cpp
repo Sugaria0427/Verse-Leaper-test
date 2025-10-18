@@ -22,8 +22,6 @@ extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
 extern Mix_Chunk* sound_run;
 extern Mix_Chunk* sound_hit;
-extern std::vector<Mix_Chunk*> dialogueVec01;
-extern std::vector<Mix_Chunk*> dialogueVec02;
 
 
 void GameScene::handleEvent(SDL_Event& event) {
@@ -32,8 +30,11 @@ void GameScene::handleEvent(SDL_Event& event) {
     case SDL_MOUSEBUTTONDOWN:
         break;
     case SDL_MOUSEBUTTONUP:
-        if (event.button.button == SDL_BUTTON_RIGHT) {
-            sceneManager->switchTo(SceneManager::SceneType::Menu);
+        if (event.button.button == SDL_BUTTON_RIGHT 
+            && GameObjManager::instance()->getPlayer()->hasArrow() 
+            && GameObjManager::instance()->getPlayer()->isExist()) {
+            Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+            player->useArrow();
         }
         else if (event.button.button == SDL_BUTTON_LEFT && !(dialogueBox->isExist())) {
             // 鼠标左键抬起且未弹出对话框，检查是否处于NPC框中（即是否点击npc）
@@ -41,24 +42,22 @@ void GameScene::handleEvent(SDL_Event& event) {
                 if (obj->getTag() == GameObject::Tag::Npc01 
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     // 点击npc01，触发对话框
-                    dialogueBox->setDialogueVec(dialogueVec01);
-                    dialogueBox->setAtlas(atlasDialogue01);
-                    dialogueBox->setExist(true);
-					Mix_HaltChannel(-1);
-					dialogueBox->playDialogue(0);
+                    dialogueBox->start(DialogueBox::Dialogue::npc01);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
                 else if (obj->getTag() == GameObject::Tag::Npc02
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     // 点击了Npc02
-                    dialogueBox->setDialogueVec(dialogueVec02);
-                    dialogueBox->setAtlas(atlasDialogue02);
-                    dialogueBox->setExist(true);
-                    Mix_HaltChannel(-1);
-					dialogueBox->playDialogue(0);
+                    dialogueBox->start(DialogueBox::Dialogue::npc02);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
-                
+            }
+            if (!(dialogueBox->isExist())                                   // 按下左键且未弹出对话框
+                && GameObjManager::instance()->getPlayer()->hasSword()      // 且获得了剑技能
+                && GameObjManager::instance()->getPlayer()->isExist()) {    // 且player存在) 
+                // 则攻击
+                Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+                player->useSword();
             }
         }
         else if (event.button.button == SDL_BUTTON_LEFT && dialogueBox->isExist()) {
@@ -97,26 +96,11 @@ void GameScene::handleEvent(SDL_Event& event) {
 					player->setCanDoubleJump(false);
                 }
             }
-            if (event.key.keysym.scancode == SDL_SCANCODE_J                 // 按下j键（攻击键）
-                && event.key.repeat == 0                                    // 且不是重复按键
-                && GameObjManager::instance()->getPlayer()->isExist()    // 且player存在
-                ) {
-                // 获取Player
-                Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-                player->useSword();
-            }
-            if (event.key.keysym.scancode == SDL_SCANCODE_K && event.key.repeat == 0 && GameObjManager::instance()->getPlayer()->hasAlcohol()) {
+            if (event.key.keysym.scancode == SDL_SCANCODE_K 
+                && event.key.repeat == 0 
+                && GameObjManager::instance()->getPlayer()->hasAlcohol()) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
                 player->useAlcohol();
-
-            }
-            if (event.key.keysym.scancode == SDL_SCANCODE_L                 // 按下j键（攻击键）
-                && event.key.repeat == 0                                    // 且不是重复按键
-                && GameObjManager::instance()->getPlayer()->hasArrow()      // 且获得了弓箭技能
-                && GameObjManager::instance()->getPlayer()->isExist()       // 且player存在
-                ) {
-                Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-                player->useArrow();
             }
             if (event.key.keysym.scancode == SDL_SCANCODE_N                 // 按下n键切换地图1
                 && event.key.repeat == 0                                    // 且不是重复按键
@@ -127,6 +111,11 @@ void GameScene::handleEvent(SDL_Event& event) {
                 && event.key.repeat == 0                                    // 且不是重复按键
                 ) {
                 this->switchMap(MapManager::Map::Map02);
+            }
+            if (event.key.keysym.scancode == SDL_SCANCODE_ESCAPE            // 按下esc键退出到主菜单
+                && event.key.repeat == 0                                    // 且不是重复按键
+                ) {
+                sceneManager->switchTo(SceneManager::SceneType::Menu);
             }
         }
     }
@@ -228,7 +217,10 @@ void GameScene::onEnter(){
     // 不同地图游戏对象创建
     // 图一
     MapManager::instance()->addGameObjVec({
-        GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 3000, 1500),
+        GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3000, 1500),
+        GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 2000, 1500),
+        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Mist01, 3000, 1000),
+        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Mist02, 2000, 1000),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500),
         });
     GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map01, GameObject::Tag::Block01, 0, 2000, 2, 20),

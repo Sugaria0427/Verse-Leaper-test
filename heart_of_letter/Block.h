@@ -12,8 +12,9 @@ public:
     // ctor & dtor
     Block(GameObject::Tag _tag, Animation* _animation, Box* _Box);
     Block(const Block& block);
-    ~Block() override {}
-    GameObject* clone() override { return new Block(*this); }
+    ~Block() override;
+    GameObject* clone() override;
+    void beDeleted() override;
     // getters&setters
     void setExist(bool isExist_) override {
         this->isExist_ = isExist_;

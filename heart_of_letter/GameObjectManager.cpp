@@ -15,7 +15,7 @@ void GameObjManager::clearVec()
     for (GameObject* obj : gameObjVec) {
         if (obj) {
             if (obj->getTag() == GameObject::Tag::Player) player = obj;
-            else delete obj;
+            else obj->beDeleted();
         }
     }
     gameObjVec.clear();

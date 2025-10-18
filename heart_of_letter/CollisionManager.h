@@ -13,20 +13,11 @@ public:
     // 创建与销毁CollisionBox由collisionManager负责
     CollisionBox* creatCollisionBox(GameObject* owner, int x, int y, int width, int height);
     CollisionBox* clone(CollisionBox& box);
-    void deleteCollisionBox(CollisionBox* box) { 
-        if (box) {
-            delete box;
-            box = nullptr;
-        }
-    }
+    void deleteCollisionBox(CollisionBox*& box);
+    void clearCollisionBoxVec();
 
     void onDebugDraw(SDL_Renderer* SDL_renderer);
     void updateCollision();
-
-    void clear() { collisionBoxVec.clear(); }
-
-    void switchBoxVec(MapManager::Map map);
-    void moveVecIntoMap();
 private:
     CollisionManager() {}
     static CollisionManager* collisionManager;

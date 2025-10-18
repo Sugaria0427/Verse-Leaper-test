@@ -10,10 +10,6 @@ Block::Block(const Block& block)
     initCollisionBox();
 }
 
-Block::~Block() {
-    CollisionManager::instance()->deleteCollisionBox(collisionBox);
-}
-
 void Block::update(int delta) {
     if (isExist_) {
         updatePosition();

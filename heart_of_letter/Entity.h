@@ -10,9 +10,7 @@ public:
     {
         initEntityBox();
     }
-    ~Entity() override {
-        CollisionManager::instance()->deleteCollisionBox(entityBox);
-    }
+    ~Entity() override {}
     // ½Ó¿Ú
     void update(int delta) override;
     // getters&setters

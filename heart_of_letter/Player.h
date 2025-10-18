@@ -11,9 +11,6 @@ public:
     Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation * arrowAnimation_, Box* _playerBox, int initHP, int initAD);
     ~Player() override {
         delete swordAnimation_;
-        CollisionManager::instance()->deleteCollisionBox(collisionBox);
-        CollisionManager::instance()->deleteCollisionBox(swordBox);
-		CollisionManager::instance()->deleteCollisionBox(hurtBox);
     }
     GameObject* clone() override { return nullptr; }
     void initPlayerCtor();

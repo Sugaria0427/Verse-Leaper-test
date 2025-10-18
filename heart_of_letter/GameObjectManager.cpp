@@ -22,9 +22,8 @@ void GameObjManager::clearVec()
     gameObjVec.push_back(player);
 }
 
-void GameObjManager::switchObjVec(MapManager::Map map)
-{
-    CollisionManager::instance()->moveVecIntoMap();
+void GameObjManager::switchObjVec(MapManager::Map map) {
+    CollisionManager::instance()->clearCollisionBoxVec();
     this->clearVec();
     if (this->getPlayer() == nullptr) this->initPlayer();
     else {

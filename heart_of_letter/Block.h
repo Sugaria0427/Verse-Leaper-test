@@ -7,7 +7,7 @@ public:
     // ctor & dtor
     Block(GameObject::Tag _tag, Animation* _animation, Box* _Box);
     Block(const Block& block);
-    ~Block() override;
+    ~Block() override {}
     GameObject* clone() override { return new Block(*this); }
     // getters&setters
     void setExist(bool isExist_) override {

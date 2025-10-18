@@ -18,10 +18,6 @@ Enemy::Enemy(const Enemy& enemy)
     initEnemy(enemy.getTag());
 }
 
-Enemy::~Enemy() {
-    CollisionManager::instance()->deleteCollisionBox(hurtBox);
-}
-
 void Enemy::update(int delta) {
     if (isExist_) {
         Entity::update(delta);

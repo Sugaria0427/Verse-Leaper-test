@@ -205,7 +205,7 @@ void GameScene::onEnter(){
         GameObjFactory::instance()->createBlock(GameObject::Tag::Block01, 0, 2000),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500),
         });
-    CollisionManager::instance()->moveVecIntoMap();
+    CollisionManager::instance()->clearCollisionBoxVec();
     // 图二
     MapManager::instance()->addGameObjVec({
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 2500, 1500),
@@ -214,7 +214,7 @@ void GameScene::onEnter(){
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500),
         GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem01, 3600, 1500)
         });
-    CollisionManager::instance()->moveVecIntoMap();
+    CollisionManager::instance()->clearCollisionBoxVec();
     // 游戏对象创建
     GameObjManager::instance()->switchObjVec(MapManager::Map::Map01);
     // 音乐播放
@@ -227,7 +227,7 @@ void GameScene::onExit() {
     delete dialogueBox;
     // 游戏对象销毁
     GameObjManager::instance()->clearVec();
-    CollisionManager::instance()->clear();
+    CollisionManager::instance()->clearCollisionBoxVec();
     // 音乐暂停
     Mix_HaltMusic();
 }

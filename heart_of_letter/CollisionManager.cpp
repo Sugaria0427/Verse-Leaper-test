@@ -30,21 +30,6 @@ void CollisionManager::updateCollision() {
     }
 }
 
-void CollisionManager::switchBoxVec(MapManager::Map map)
-{
-    std::vector<CollisionBox*> vecSrc = MapManager::instance()->getCollisionBoxVec(map);
-    for (CollisionBox* objSrc : vecSrc) {
-        CollisionBox* objDst = this->clone(*objSrc);
-        collisionBoxVec.push_back(objDst);
-    }
-}
-
-void CollisionManager::moveVecIntoMap()
-{
-    MapManager::instance()->addCollisionBoxVec(this->collisionBoxVec);
-    this->collisionBoxVec.clear();
-}
-
 CollisionBox* CollisionManager::creatCollisionBox(GameObject* owner, int x, int y, int width, int height)
 {
     CollisionBox* box = new CollisionBox(x, y, width, height);
@@ -55,6 +40,21 @@ CollisionBox* CollisionManager::creatCollisionBox(GameObject* owner, int x, int 
 
 CollisionBox* CollisionManager::clone(CollisionBox& box) {
     return creatCollisionBox(box.getOwner(), box.getX(), box.getY(), box.getWidth(), box.getHeight());
+}
+
+void CollisionManager::deleteCollisionBox(CollisionBox* &box) {
+    if (box) {
+        delete box;
+        box = nullptr;
+    }
+}
+
+void CollisionManager::clearCollisionBoxVec()
+{
+    for (CollisionBox* box : this->collisionBoxVec) {
+        this->deleteCollisionBox(box);
+    }
+    this->collisionBoxVec.clear();
 }
 
 void CollisionManager::onDebugDraw(SDL_Renderer* SDL_renderer)

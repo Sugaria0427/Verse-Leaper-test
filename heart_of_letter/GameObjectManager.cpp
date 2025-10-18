@@ -25,9 +25,11 @@ void GameObjManager::clearVec()
 void GameObjManager::switchObjVec(MapManager::Map map) {
     CollisionManager::instance()->clearCollisionBoxVec();
     this->clearVec();
-    if (this->getPlayer() == nullptr) this->initPlayer();
+    if (this->getPlayer() == nullptr) {
+        hasInitPlayer_ = false;
+    }
     else {
-        Player* palyer = dynamic_cast<Player*>(this->getPlayer());
+        GameObject* palyer = this->getPlayer();
         palyer->initPlayerCtor();
     }
     std::vector<GameObject*> vecSrc = MapManager::instance()->getGameObjVec(map);

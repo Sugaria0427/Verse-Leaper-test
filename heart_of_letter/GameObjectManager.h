@@ -3,8 +3,6 @@
 #include "GameObject.h"
 #include "MapManager.h"
 
-#include"Player.h"
-
 extern Atlas;
 extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasHitBoxRight;
@@ -19,16 +17,6 @@ public:
     GameObject* getPlayer() { return gameObjVec[0]; }
     
     void initPlayer(GameObject* player) { gameObjVec[0] = player; }
-    void initPlayer() {
-        gameObjVec[0] = new Player( GameObject::Tag::Player, 
-            new Animation(atlasPlayerIdleRight, 100), 
-            new Animation(atlasHitBoxRight, 100), 
-            new Animation(atlasArrowRight, 100), 
-            new Box(3000, 1500, 110, 230), 
-            5, 
-            1
-        );
-    }
     
     void addGameObj(GameObject* obj) { gameObjVec.push_back(obj); }
 
@@ -36,6 +24,7 @@ public:
 
     void switchObjVec(MapManager::Map map);
 
+    bool hasInitPlayer() const { return hasInitPlayer_; }
 private:
     GameObjManager() {
         GameObject* player = nullptr;
@@ -44,7 +33,6 @@ private:
     ~GameObjManager() = default;
     static GameObjManager* gameObjManager;
     std::vector<GameObject*> gameObjVec;
-private:
-
+    bool hasInitPlayer_ = false;
 };
 

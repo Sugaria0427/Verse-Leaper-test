@@ -1,5 +1,10 @@
 #pragma once
 #include "GameObject.h"
+
+extern Mix_Chunk* sound_run;
+extern Mix_Chunk* sound_run_grass;
+extern Mix_Chunk* sound_run_wood;
+
 class Block :
     public GameObject
 {
@@ -14,6 +19,7 @@ public:
         this->isExist_ = isExist_;
         collisionBox->setCollidable(isExist_);
     }
+    CollisionBox* getCollisionBox() { return collisionBox; }
     void update(int delta) override;
 
     void initCollisionBox();

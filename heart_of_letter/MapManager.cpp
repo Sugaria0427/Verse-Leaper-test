@@ -20,4 +20,9 @@ void MapManager::addGameObjVec(std::vector<GameObject*> gameObjVec)
     this->gameObjVec2d_.push_back(gameObjVec);
 }
 
+void MapManager::addGameObj(Map map, GameObject* gameObj)
+{
+    this->gameObjVec2d_[(int)map].push_back(gameObj);
+}
+
 

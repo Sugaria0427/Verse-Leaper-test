@@ -35,6 +35,7 @@ void Entity::initEntityBox()
             if (yLength < xLength) {
                 if (srcCenterY < dstCenterY) {
                     this->setBoxY(boxDst->getY() - this->getBoxHeight());
+					this->setOnFloor(true);
                 }
                 else {
                     this->setBoxY(boxDst->getY() + boxDst->getHeight());

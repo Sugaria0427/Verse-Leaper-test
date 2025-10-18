@@ -29,10 +29,14 @@ public:
     // 进入与退出
     void onEnter() override;
     void onExit() override;
+
+    void switchMap(MapManager::Map map);
 private:
     DialogueBox* dialogueBox = nullptr;
     bool isRunning = false;
+    bool isFalling = false;
     int runSoundChannel = -1;
+    int doubleJumpCount = 0;
     void drawGameObj(SDL_Renderer* SDL_renderer);
     void drawBackground(SDL_Renderer* SDL_renderer) override;
 };

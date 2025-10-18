@@ -4,7 +4,6 @@
 #include "Block.h"
 #include "Enemy.h"
 #include "DropItem.h"
-#include "GameObjectManager.h"
 
 class GameObjFactory
 {
@@ -14,8 +13,8 @@ public:
 	Enemy* createEnemy(GameObject::Tag tag, int x, int y);
 	Block* createBlock(GameObject::Tag tag, int x, int y);
 	DropItem* createDropItem(GameObject::Tag tag, int x, int y);
-	void createBlockRow(GameObject::Tag tag, int x, int y, int column);
-	void createBlockArea(GameObject::Tag tag, int x, int y, int row, int column);
+	void createBlockRowInMap(MapManager::Map map, GameObject::Tag tag, int x, int y, int column);
+	void createBlockAreaInMap(MapManager::Map map, GameObject::Tag tag, int x, int y, int row, int column);
 private:
 	GameObjFactory() {}
 	static GameObjFactory* gameObjFactory;

@@ -82,11 +82,19 @@ void GameScene::handleEvent(SDL_Event& event) {
             }
         }
         else {  // 未弹出对话框，可以操作人物
-            if (event.key.keysym.scancode == SDL_SCANCODE_SPACE             // 按下空格（跳跃键）
-                && GameObjManager::instance()->getPlayer()->getSpeed().getY() == 0) {
-                if (event.key.repeat == 0) {
-                    GameObjManager::instance()->getPlayer()->addSpeed(0, -25);
+            if (event.key.keysym.scancode == SDL_SCANCODE_SPACE && event.key.repeat == 0) {
+                Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+                // 地面跳
+                if (player->isOnFloor()) {
+                    player->setSpeedY(-25);
                     Mix_PlayChannel(-1, sound_jump, 0);
+					player->setCanDoubleJump(true);
+                }
+                // 空中二段跳
+                if (!player->isOnFloor() && player->hasDoubleJump() && player->canDoubleJump()) {
+                    player->setSpeedY(-25);
+                    Mix_PlayChannel(-1, sound_jump, 0);
+					player->setCanDoubleJump(false);
                 }
             }
             if (event.key.keysym.scancode == SDL_SCANCODE_J                 // 按下j键（攻击键）
@@ -113,12 +121,12 @@ void GameScene::handleEvent(SDL_Event& event) {
             if (event.key.keysym.scancode == SDL_SCANCODE_N                 // 按下n键切换地图1
                 && event.key.repeat == 0                                    // 且不是重复按键
                 ) {
-                GameObjManager::instance()->switchObjVec(MapManager::Map::Map01);
+                this->switchMap(MapManager::Map::Map01);
             }
             if (event.key.keysym.scancode == SDL_SCANCODE_M                 // 按下m键切换地图2
                 && event.key.repeat == 0                                    // 且不是重复按键
                 ) {
-                GameObjManager::instance()->switchObjVec(MapManager::Map::Map02);
+                this->switchMap(MapManager::Map::Map01);
             }
         }
     }
@@ -132,9 +140,12 @@ void GameScene::handleState(MouseInput& msInput)
     // 处理状态
     {
         if (!dialogueBox->isExist()) {
+            Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
             // 对话框未弹出，主角可移动
             bool prevRunning = isRunning;   // 上一帧运动状态：用于控制走路音效的播放与暂停
+            bool prevFalling = isFalling;
             isRunning = false;
+            isFalling = GameObjManager::instance()->getPlayer()->getSpeed().getY();
             GameObjManager::instance()->getPlayer()->setSpeedX(0);
             if (kbState[SDL_SCANCODE_A]) {
                 GameObjManager::instance()->getPlayer()->addSpeed(-1, 0);   // 向左移动
@@ -144,10 +155,12 @@ void GameScene::handleState(MouseInput& msInput)
                 GameObjManager::instance()->getPlayer()->addSpeed(1, 0);    // 向右移动
                 isRunning = true;
             }
-            if (isRunning && !prevRunning) {// 开始移动
+            if ((isRunning && !prevRunning && player->isOnFloor()) ||               // 在地面上开始移动
+				(!isFalling && prevFalling && player->isOnFloor() && isRunning)     // 从下落状态恢复到地面上并且正在移动
+                ) {
                 runSoundChannel = Mix_PlayChannel(-1, sound_run, -1);
             }
-            else if (!isRunning && prevRunning) {// 停止移动
+			else if ((!isRunning && prevRunning) || !player->isOnFloor()) {         // 停止移动或者跳起
                 if (runSoundChannel != -1) {
                     Mix_HaltChannel(runSoundChannel);
                     runSoundChannel = -1;
@@ -202,21 +215,21 @@ void GameScene::onEnter(){
     // 图一
     MapManager::instance()->addGameObjVec({
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 3000, 1500),
-        GameObjFactory::instance()->createBlock(GameObject::Tag::Block01, 0, 2000),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500),
         });
+    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map01, GameObject::Tag::Block01, 0, 2000, 20, 5),
     CollisionManager::instance()->clearCollisionBoxVec();
     // 图二
     MapManager::instance()->addGameObjVec({
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 2500, 1500),
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3600, 1500),
-        GameObjFactory::instance()->createBlock(GameObject::Tag::Block02, 0, 2000),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500),
         GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem01, 3600, 1500)
         });
+    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map02, GameObject::Tag::Block02, 0, 2000, 20, 5),
     CollisionManager::instance()->clearCollisionBoxVec();
     // 游戏对象创建
-    GameObjManager::instance()->switchObjVec(MapManager::Map::Map01);
+    this->switchMap(MapManager::Map::Map01);
     // 音乐播放
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);
@@ -230,6 +243,21 @@ void GameScene::onExit() {
     CollisionManager::instance()->clearCollisionBoxVec();
     // 音乐暂停
     Mix_HaltMusic();
+}
+
+void GameScene::switchMap(MapManager::Map map) {
+    GameObjManager::instance()->switchObjVec(map);
+    if (!GameObjManager::instance()->hasInitPlayer()) {
+        Player* palyer = new Player(GameObject::Tag::Player,
+            new Animation(atlasPlayerIdleRight, 100),
+            new Animation(atlasHitBoxRight, 100),
+            new Animation(atlasArrowRight, 100),
+            new Box(3000, 1500, 110, 230),
+            5,
+            1
+        );
+        GameObjManager::instance()->initPlayer(palyer);
+    }
 }
 
 void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)

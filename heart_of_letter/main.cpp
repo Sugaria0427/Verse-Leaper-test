@@ -89,7 +89,8 @@ static bool init() {
         music_menuBgm = Mix_LoadMUS("music\\music_menuBgm.mp3");
         sound_jump = Mix_LoadWAV("music\\sound_jump.wav");
         sound_die = Mix_LoadWAV("music\\sound_die.wav");
-        sound_run= Mix_LoadWAV("music\\sound_run.wav");
+        sound_run_grass= Mix_LoadWAV("music\\sound_run_grass.wav");
+		sound_run_wood = Mix_LoadWAV("music\\sound_run_wood.wav");
         sound_hit= Mix_LoadWAV("music\\sound_hit.wav");
         dialogueVec01 = {
             Mix_LoadWAV("dialogue\\npc01_dialogue_0.wav"),

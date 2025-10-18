@@ -18,6 +18,8 @@ public:
         this->isExist_ = isExist_;
         entityBox->setCollidable(isExist_);
     }
+	void setOnFloor(bool onFloor) { isOnFloor_ = onFloor; }
+	bool isOnFloor() const { return isOnFloor_; }
     // »ñÈ¡Åö×²Ïä
     CollisionBox* getCollisionBox() {
         if (entityBox) {
@@ -28,5 +30,6 @@ public:
     void initEntityBox();
 protected:
     CollisionBox* entityBox = nullptr;
+    bool isOnFloor_ = false;
 };
 

@@ -47,11 +47,11 @@ Enemy* GameObjFactory::createEnemy(GameObject::Tag tag, int x, int y)
 	Enemy* temp;
     switch(tag) {
     case GameObject::Tag::Enemy01:
-        temp = new Enemy(tag, new Animation(atlasEnemy01, 300), new Box(x, y, 200, 100));
+        temp = new Enemy(tag, new Animation(atlasEnemy01, 300), new Box(x, y, 200, 200));
         return temp;
         break;
     case GameObject::Tag::Enemy02:
-        temp = new Enemy(tag, new Animation(atlasEnemy02, 300), new Box(x, y, 200, 100));
+        temp = new Enemy(tag, new Animation(atlasEnemy02, 300), new Box(x, y, 200, 200));
         return temp;
         break;
     default:
@@ -66,11 +66,16 @@ Block* GameObjFactory::createBlock(GameObject::Tag tag, int x, int y)
 	Block* temp;
     switch (tag) {
     case GameObject::Tag::Block01:
-        temp =  new Block(tag, new Animation(atlasBlock, 1000), new Box(x, y, 7000, 1000));
+        temp =  new Block(tag, new Animation(atlasBlock, 1000), new Box(x, y, 500, 500));
         return temp;
         break;
     case GameObject::Tag::Block02:
-        temp =  new Block(tag, new Animation(atlasBlockIce, 1000), new Box(x, y, 7000, 1000));
+        temp =  new Block(tag, new Animation(atlasBlockIce, 1000), new Box(x, y, 500, 500));
+        return temp;
+        break;
+    case GameObject::Tag::Block03:
+        temp = new Block(tag, new Animation(atlasBlock, 1000), new Box(x, y, 500, 500));
+		temp->setExist(false);
         return temp;
         break;
     default:
@@ -78,6 +83,21 @@ Block* GameObjFactory::createBlock(GameObject::Tag tag, int x, int y)
         break;
     }
 	return nullptr;
+}
+
+void GameObjFactory::createBlockRowInMap(MapManager::Map map, GameObject::Tag tag, int x, int y, int column)
+{
+    for (int i = 0; i < column; i++) {
+        Block* block = createBlock(tag, x + i * 500, y);
+        MapManager::instance()->addGameObj(map, block);
+    }
+}
+
+void GameObjFactory::createBlockAreaInMap(MapManager::Map map, GameObject::Tag tag, int x, int y, int row, int column)
+{
+    for (int i = 0; i < row; i++) {
+        createBlockRowInMap(map, tag, x, y + i * 500, column);
+    }
 }
 
 DropItem* GameObjFactory::createDropItem(GameObject::Tag tag, int x, int y)
@@ -96,6 +116,10 @@ DropItem* GameObjFactory::createDropItem(GameObject::Tag tag, int x, int y)
         temp =  new DropItem(tag, new Animation(atlasDropItem01, 500), new Box(x, y, 100, 100));
         return temp;
         break;
+	case GameObject::Tag::DropItem04:
+        temp = new DropItem(tag, new Animation(atlasDropItem01, 500), new Box(x, y, 100, 100));
+        return temp;
+		break;
     default:
         std::cout << "´´½¨´íÎó" << std::endl;
 		break;
@@ -103,18 +127,5 @@ DropItem* GameObjFactory::createDropItem(GameObject::Tag tag, int x, int y)
 	return nullptr;
 }
 
-void GameObjFactory::createBlockRow(GameObject::Tag tag, int x, int y, int column)
-{
-    for(int i = 0; i < column; i++) {
-        createBlock(tag, x + i * 500, y);
-	}
-}
-
-void GameObjFactory::createBlockArea(GameObject::Tag tag, int x, int y, int row, int column)
-{
-    for(int i = 0; i < row; i++) {
-		createBlockRow(tag, x, y + i * 500, column);
-	}
-}
 
 

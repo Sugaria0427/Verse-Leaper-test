@@ -19,6 +19,7 @@ public:
     std::vector<GameObject*> getGameObjVec(Map map);
 
     void addGameObjVec(std::vector<GameObject*> gameObjVec);
+    void addGameObj(Map map, GameObject* gameObj);
 private:
     MapManager() = default;
     ~MapManager() = default;

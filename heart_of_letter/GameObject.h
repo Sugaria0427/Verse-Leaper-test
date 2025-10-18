@@ -19,9 +19,11 @@ public:
         Player,
         Block01,
         Block02,
+		Block03,
         DropItem01, // ¾Æ
         DropItem02, // ¹­
         DropItem03, // ½£
+		DropItem04, // ¶þ¶ÎÌø
         Enemy01,
         Enemy02,
         Npc01,
@@ -51,6 +53,8 @@ public:
 	bool hasSword() const { return hasSword_; }
 	void setAlcohol(bool hasAlcohol) { hasAlcohol_ = hasAlcohol; } 
 	bool hasAlcohol() const { return hasAlcohol_; }
+	void setDoubleJump(bool hasDoubleJump) { hasDoubleJump_ = hasDoubleJump; }
+	bool hasDoubleJump() const { return hasDoubleJump_; }
 
     Animation* getAnimation() const { return animation; }
 
@@ -83,6 +87,9 @@ public:
     void setAD(int _AD) { AD = _AD; }
     virtual void decreaseHP(int _damage) {}
     virtual void die() {}
+
+    virtual void initPlayerCtor() {}
+
 protected:
     GameObject::Tag tag;
     bool isExist_ = true;
@@ -90,11 +97,12 @@ protected:
 	bool hasArrow_ = true;
 	bool hasSword_ = true;
 	bool hasAlcohol_ = false;
+	bool hasDoubleJump_ = false;
     Animation* animation;
     Box* box;
     Vector2 speed = Vector2(0, 0);
     Vector2 gravity = Vector2(0, 1);
-    void updatePosition();
     int HP;
     int AD;
+    void updatePosition();
 };

@@ -126,7 +126,7 @@ void GameScene::handleEvent(SDL_Event& event) {
             if (event.key.keysym.scancode == SDL_SCANCODE_M                 // 按下m键切换地图2
                 && event.key.repeat == 0                                    // 且不是重复按键
                 ) {
-                this->switchMap(MapManager::Map::Map01);
+                this->switchMap(MapManager::Map::Map02);
             }
         }
     }
@@ -217,16 +217,16 @@ void GameScene::onEnter(){
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 3000, 1500),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500),
         });
-    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map01, GameObject::Tag::Block01, 0, 2000, 20, 5),
+    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map01, GameObject::Tag::Block01, 0, 2000, 2, 20),
     CollisionManager::instance()->clearCollisionBoxVec();
     // 图二
     MapManager::instance()->addGameObjVec({
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 2500, 1500),
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3600, 1500),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500),
-        GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem01, 3600, 1500)
+        GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem04, 3600, 1500)
         });
-    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map02, GameObject::Tag::Block02, 0, 2000, 20, 5),
+    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map02, GameObject::Tag::Block02, 0, 2000, 2, 20),
     CollisionManager::instance()->clearCollisionBoxVec();
     // 游戏对象创建
     this->switchMap(MapManager::Map::Map01);
@@ -257,6 +257,7 @@ void GameScene::switchMap(MapManager::Map map) {
             1
         );
         GameObjManager::instance()->initPlayer(palyer);
+        GameObjManager::instance()->setInitPlayer(true);
     }
 }
 

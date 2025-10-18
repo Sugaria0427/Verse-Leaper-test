@@ -59,6 +59,10 @@ void DropItem::initDropItem()
                 std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
                 boxDst->getOwner()->setSword(true);
                 break;
+            case GameObject::Tag::DropItem04:
+                std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
+                boxDst->getOwner()->setDoubleJump(true);
+                break;
             }
             this->setExist(false);
         }

@@ -25,6 +25,7 @@ public:
     void switchObjVec(MapManager::Map map);
 
     bool hasInitPlayer() const { return hasInitPlayer_; }
+    void setInitPlayer(bool hasInitPlayer) { hasInitPlayer_ = hasInitPlayer; }
 private:
     GameObjManager() {
         GameObject* player = nullptr;

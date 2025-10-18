@@ -6,6 +6,7 @@ Entity::Entity(GameObject::Tag tag_, Animation* _animation, Box* _NpcBox, int _H
 
 void Entity::update(int delta) {
     if (isExist_) {
+        this->setOnFloor(false);
         // 下坠
         this->setSpeedY(this->getSpeed().getY() + this->getGravity().getY());  // 累加速度
         // 更新位置坐标

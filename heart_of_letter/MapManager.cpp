@@ -24,5 +24,3 @@ void MapManager::addGameObj(Map map, GameObject* gameObj)
 {
     this->gameObjVec2d_[(int)map].push_back(gameObj);
 }
-
-

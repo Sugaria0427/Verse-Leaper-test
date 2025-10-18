@@ -8,6 +8,7 @@
 #include"Camera.h"
 
 #include"CollisionManager.h"
+#include"MapManager.h"
 #include<iostream>
 
 class GameObject :
@@ -21,6 +22,7 @@ public:
         Block_Ice,
 		Block_Cloud,
 		Block_JumpPad,
+        Block_SavePoint,
         DropItem_Alcohol,
         DropItem_Arrow,
         DropItem_Sword,
@@ -47,6 +49,12 @@ public:
     virtual void setExist(bool isExist) { this->isExist_ = isExist; }
 
 	bool getIsDead() const { return isDead_; }
+	void setIsDead(bool isDead) { 
+        if (!isDead) {
+            this->setHP(8);
+        }
+        isDead_ = isDead; 
+    }
 
 	void setArrow(bool hasArrow) { hasArrow_ = hasArrow; }
 	bool hasArrow() const { return hasArrow_; }
@@ -58,6 +66,14 @@ public:
 	bool hasDoubleJump() const { return hasDoubleJump_; }
 
     Animation* getAnimation() const { return animation; }
+
+	Vector2 getLastSavePointPosition() const { return lastSavePointPosition_; }
+	void setLastSavePointPosition(Vector2 position) { lastSavePointPosition_ = position; }
+
+	MapManager::Map getLastSavePointMap() const { return lastSavePointMap_; }
+	void setLastSavePointMap(MapManager::Map map) { 
+        lastSavePointMap_ = map; 
+    }
 
     Vector2 getSpeed() const { return speed; }
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
@@ -103,6 +119,8 @@ protected:
 	bool hasDoubleJump_ = false;
     Animation* animation;
     Box* box;
+	Vector2 lastSavePointPosition_ = Vector2(0, 0);
+	MapManager::Map lastSavePointMap_ = MapManager::Map::Map01;
     Vector2 speed = Vector2(0, 0);
     Vector2 gravity = Vector2(0, 1);
 	int JumpSpeed = -25;

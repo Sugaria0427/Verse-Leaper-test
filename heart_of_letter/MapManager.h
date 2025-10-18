@@ -15,6 +15,13 @@ public:
     };
     static MapManager* instance();
     // getters&setters
+	void setCurrentMap(Map map) { 
+        currentMap_ = map; 
+    }
+	Map getCurrentMap() const { 
+        return currentMap_; 
+    }
+
     std::vector<std::vector<GameObject*>> getGameObjVec2d() { return gameObjVec2d_; }
     std::vector<GameObject*> getGameObjVec(Map map);
 
@@ -24,5 +31,6 @@ private:
     MapManager() = default;
     ~MapManager() = default;
     static MapManager* mapManager_;
+	Map currentMap_ = Map::Map01;
     std::vector<std::vector<GameObject*>> gameObjVec2d_;
 };

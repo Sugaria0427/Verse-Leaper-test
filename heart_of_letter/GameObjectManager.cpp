@@ -23,14 +23,15 @@ void GameObjManager::clearVec()
 }
 
 void GameObjManager::switchObjVec(MapManager::Map map) {
+	MapManager::instance()->setCurrentMap(map);
     CollisionManager::instance()->clearCollisionBoxVec();
     this->clearVec();
     if (this->getPlayer() == nullptr) {
         hasInitPlayer_ = false;
     }
     else {
-        GameObject* palyer = this->getPlayer();
-        palyer->initPlayerCtor();
+        GameObject* player = this->getPlayer();
+        player->initPlayerCtor();
     }
     std::vector<GameObject*> vecSrc = MapManager::instance()->getGameObjVec(map);
     for (GameObject* objSrc : vecSrc) {

@@ -30,6 +30,7 @@ void Block::initCollisionBox()
     this->setExist(true);
     collisionBox->setOnCollide(
         [this](CollisionBox* boxDst) {
+			Vector2 position = Vector2(0, 0);
             switch (this->getTag()) {
             case GameObject::Tag::Block_Grass:
 				boxDst->getOwner()->setJumpSpeed(-25);
@@ -45,6 +46,14 @@ void Block::initCollisionBox()
                 break;
             case GameObject::Tag::Block_JumpPad:
                 boxDst->getOwner()->setJumpSpeed(-40);
+				break;
+            case GameObject::Tag::Block_SavePoint:
+                boxDst->getOwner()->setJumpSpeed(-25);
+                position = Vector2(this->getBoxX(), this->getBoxY() - boxDst->getOwner()->getBoxHeight());
+                boxDst->getOwner()->setLastSavePointPosition(position);
+				boxDst->getOwner()->setLastSavePointMap(MapManager::instance()->getCurrentMap());
+                break;
+			default:
 				break;
             };
         }

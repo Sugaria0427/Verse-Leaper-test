@@ -123,6 +123,7 @@ static bool init() {
             atlasBlock_Ice = new Atlas(SDL_renderer, "atlas\\block_Ice_%d.bmp", 1);
 			atlasBlock_Cloud = new Atlas(SDL_renderer, "atlas\\block_Cloud_%d.bmp", 1);
 			atlasBlock_JumpPad = new Atlas(SDL_renderer, "atlas\\block_JumpPad_%d.bmp", 1);
+			atlasBlock_SavePoint = new Atlas(SDL_renderer, "atlas\\block_SavePoint_%d.bmp", 1);
             atlasHitBoxRight = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3);
             atlasHitBoxLeft = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
             atlasArrowRight = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2);

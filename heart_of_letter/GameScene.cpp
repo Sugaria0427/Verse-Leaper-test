@@ -195,7 +195,7 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
 
 void GameScene::update(int delta) {
     // 更新游戏对象
-    for (GameObject* obj : GameObjManager::instance()->getVec()) {
+    for (GameObject* &obj : GameObjManager::instance()->getVec()) {
         // 更新位置坐标与动画
         obj->update(delta);
     }
@@ -204,6 +204,14 @@ void GameScene::update(int delta) {
     camera->setY(GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom()));
     // 更新碰撞箱位置
     CollisionManager::instance()->updateCollision();
+	// 检测玩家是否死亡，若死亡则切换至最后存档点地图
+    Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+    if (GameObjManager::instance()->getPlayer()->getIsDead()) {
+        this->switchMap(GameObjManager::instance()->getPlayer()->getLastSavePointMap());
+        player->setBoxX(player->getLastSavePointPosition().getX());
+        player->setBoxY(player->getLastSavePointPosition().getY());
+        player->setIsDead(false);
+    }
 }
 
 void GameScene::onEnter(){
@@ -216,6 +224,8 @@ void GameScene::onEnter(){
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500),
 		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Cloud, 3000, 1200),
 		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_JumpPad, 3900, 1800),
+		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_SavePoint, 1800, 1900),
+        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_SavePoint, 2050, 1900)
         });
     GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map01, GameObject::Tag::Block_Grass, 0, 2000, 2, 20),
     CollisionManager::instance()->clearCollisionBoxVec();

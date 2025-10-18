@@ -160,15 +160,6 @@ void Player::initPlayerCtor()
             this->swordBox->setCollidable(false);
         }
     );
-    animation->setCallback(
-        [this]() {
-            if (isDead_) {
-                setBoxY(1000);
-                HP = 8;
-                isDead_ = false;
-            }
-        }
-    );
 }
 
 void Player::update(int delta) {
@@ -240,7 +231,7 @@ void Player::decreaseHP(int _damage){
     if (!isInvincible) {
         HP -= _damage;
         if (HP <= 0 && !isDead_) {
-			isDead_ = true;
+            this->setIsDead(true);
         }
         isInvincible = true;
     }

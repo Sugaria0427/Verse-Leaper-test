@@ -41,6 +41,7 @@ Atlas* atlasBlock_Grass;
 Atlas* atlasBlock_Ice;
 Atlas* atlasBlock_Cloud;
 Atlas* atlasBlock_JumpPad;
+Atlas* atlasBlock_SavePoint;
 Atlas* atlasHitBoxRight;
 Atlas* atlasHitBoxLeft;
 Atlas* atlasArrowRight;

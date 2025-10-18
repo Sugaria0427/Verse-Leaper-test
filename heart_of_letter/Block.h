@@ -27,7 +27,6 @@ public:
     }
     CollisionBox* getCollisionBox() { return collisionBox; }
     void update(int delta) override;
-
     void initCollisionBox();
 private:
     CollisionBox* collisionBox = nullptr;

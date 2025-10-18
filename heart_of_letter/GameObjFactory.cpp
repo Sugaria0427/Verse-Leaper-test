@@ -14,6 +14,7 @@ extern Atlas* atlasBlock_Ice;
 extern Atlas* atlasBlock_Cloud;
 extern Atlas* atlasBlock_JumpPad;
 extern Atlas* atlasBlock_SavePoint;
+extern Atlas* atlasBlock_Teleport;
 extern Atlas* atlasEnemy01;
 extern Atlas* atlasEnemy02;
 
@@ -87,6 +88,14 @@ Block* GameObjFactory::createBlock(GameObject::Tag tag, int x, int y)
 		break;
 	case GameObject::Tag::Block_SavePoint:
         temp = new Block(tag, new Animation(atlasBlock_SavePoint, 1000), new Box(x, y, 200, 100));
+		return temp;
+		break;
+    case GameObject::Tag::Block_Teleport:
+        temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, 200, 100));
+        return temp;
+		break;
+    case GameObject::Tag::Block_Teleport2:
+        temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, 200, 100));
 		return temp;
 		break;
     default:

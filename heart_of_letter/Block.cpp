@@ -30,6 +30,7 @@ void Block::initCollisionBox()
     this->setExist(true);
     collisionBox->setOnCollide(
         [this](CollisionBox* boxDst) {
+			Player* player = dynamic_cast<Player*>(boxDst->getOwner());
 			Vector2 position = Vector2(0, 0);
             switch (this->getTag()) {
             case GameObject::Tag::Block_Grass:
@@ -53,6 +54,18 @@ void Block::initCollisionBox()
                 boxDst->getOwner()->setLastSavePointPosition(position);
 				boxDst->getOwner()->setLastSavePointMap(MapManager::instance()->getCurrentMap());
                 break;
+			case GameObject::Tag::Block_Teleport:
+				player->setJumpSpeed(-25);
+				player->setWillTeleport(true);
+				MapManager::instance()->setCurrentMap(MapManager::Map::Map02);
+				player->setBoxX(0);
+				player->setBoxY(0);
+				break;
+			case GameObject::Tag::Block_Teleport2:
+                player->setJumpSpeed(-25);
+                player->setWillTeleport(true);
+                MapManager::instance()->setCurrentMap(MapManager::Map::Map01);
+				break;
 			default:
 				break;
             };

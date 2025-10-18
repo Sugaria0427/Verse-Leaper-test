@@ -212,6 +212,10 @@ void GameScene::update(int delta) {
         player->setBoxY(player->getLastSavePointPosition().getY());
         player->setIsDead(false);
     }
+    if (player->willTeleport()) {
+        this->switchMap(MapManager::instance()->getCurrentMap());
+		player->setWillTeleport(false);
+    }
 }
 
 void GameScene::onEnter(){
@@ -225,7 +229,8 @@ void GameScene::onEnter(){
 		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Cloud, 3000, 1200),
 		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_JumpPad, 3900, 1800),
 		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_SavePoint, 1800, 1900),
-        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_SavePoint, 2050, 1900)
+        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_SavePoint, 2050, 1900),
+        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Teleport, 3600, 1900)
         });
     GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map01, GameObject::Tag::Block_Grass, 0, 2000, 2, 20),
     CollisionManager::instance()->clearCollisionBoxVec();
@@ -234,7 +239,8 @@ void GameScene::onEnter(){
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 2500, 1500),
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3600, 1500),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500),
-        GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_DoubleJump, 3600, 1500)
+        GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_DoubleJump, 3600, 1500),
+		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Teleport2, 4200, 1900)
         });
     GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map02, GameObject::Tag::Block_Ice, 0, 2000, 2, 20),
     CollisionManager::instance()->clearCollisionBoxVec();

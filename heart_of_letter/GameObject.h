@@ -23,6 +23,8 @@ public:
 		Block_Cloud,
 		Block_JumpPad,
         Block_SavePoint,
+		Block_Teleport,
+		Block_Teleport2,
         DropItem_Alcohol,
         DropItem_Arrow,
         DropItem_Sword,

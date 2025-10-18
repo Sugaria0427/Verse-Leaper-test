@@ -23,8 +23,12 @@ public:
         this->isExist_ = isExist_;
         collisionBox->setCollidable(isExist_);
     }
-    void setFacingRight(bool _isFacingRight) { isFacingRight = _isFacingRight; }
+
+	bool willTeleport() const { return willTeleport_; }
+	void setWillTeleport(bool willTeleport) { willTeleport_ = willTeleport; }
+
     bool getIsFacingRight() const { return isFacingRight; }
+    void setFacingRight(bool _isFacingRight) { isFacingRight = _isFacingRight; }
 
     bool isUsingAlcohol() const { return isUsingAlcohol_; }
     void setUsingAlcohol(bool isUsingAlcohol) { this->isUsingAlcohol_ = isUsingAlcohol; }
@@ -93,6 +97,7 @@ public:
     void drawSkillcd(int x, int y, int width, int height, Timer* timer, SDL_Renderer* renderer);
 
 private:
+	bool willTeleport_ = false;
     bool hasInited_ = false;
     bool isFacingRight = true;
     bool isInvincible = false;

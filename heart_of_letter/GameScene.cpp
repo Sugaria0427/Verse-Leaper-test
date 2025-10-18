@@ -11,10 +11,8 @@ extern Atlas* atlasHitBoxLeft;
 extern Atlas* atlasArrowRight;
 extern Atlas* atlasDialogue01;
 extern Atlas* atlasDialogue02;
-extern Atlas* atlasDropItem01;
 extern Atlas* atlasNpc01;
 extern Atlas* atlasNpc02;
-extern Atlas* atlasBlock;
 extern Atlas* atlasEnemy01;
 extern Atlas* atlasEnemy02;
 
@@ -86,13 +84,13 @@ void GameScene::handleEvent(SDL_Event& event) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
                 // 地面跳
                 if (player->isOnFloor()) {
-                    player->setSpeedY(-25);
+                    player->setSpeedY(GameObjManager::instance()->getPlayer()->getJumpSpeed());
                     Mix_PlayChannel(-1, sound_jump, 0);
 					player->setCanDoubleJump(true);
                 }
                 // 空中二段跳
                 if (!player->isOnFloor() && player->hasDoubleJump() && player->canDoubleJump()) {
-                    player->setSpeedY(-25);
+                    player->setSpeedY(GameObjManager::instance()->getPlayer()->getJumpSpeed());
                     Mix_PlayChannel(-1, sound_jump, 0);
 					player->setCanDoubleJump(false);
                 }
@@ -216,17 +214,19 @@ void GameScene::onEnter(){
     MapManager::instance()->addGameObjVec({
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 3000, 1500),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500),
+		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Cloud, 3000, 1200),
+		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_JumpPad, 3900, 1800),
         });
-    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map01, GameObject::Tag::Block01, 0, 2000, 2, 20),
+    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map01, GameObject::Tag::Block_Grass, 0, 2000, 2, 20),
     CollisionManager::instance()->clearCollisionBoxVec();
     // 图二
     MapManager::instance()->addGameObjVec({
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 2500, 1500),
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3600, 1500),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500),
-        GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem04, 3600, 1500)
+        GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_DoubleJump, 3600, 1500)
         });
-    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map02, GameObject::Tag::Block02, 0, 2000, 2, 20),
+    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map02, GameObject::Tag::Block_Ice, 0, 2000, 2, 20),
     CollisionManager::instance()->clearCollisionBoxVec();
     // 游戏对象创建
     this->switchMap(MapManager::Map::Map01);

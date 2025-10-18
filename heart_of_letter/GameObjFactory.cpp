@@ -6,11 +6,13 @@ extern Atlas* atlasHitBoxLeft;
 extern Atlas* atlasArrowRight;
 extern Atlas* atlasDialogue01;
 extern Atlas* atlasDialogue02;
-extern Atlas* atlasDropItem01;
+extern Atlas* atlasDropItem_Alcohol;
 extern Atlas* atlasNpc01;
 extern Atlas* atlasNpc02;
-extern Atlas* atlasBlock;
-extern Atlas* atlasBlockIce;
+extern Atlas* atlasBlock_Grass;
+extern Atlas* atlasBlock_Ice;
+extern Atlas* atlasBlock_Cloud;
+extern Atlas* atlasBlock_JumpPad;
 extern Atlas* atlasEnemy01;
 extern Atlas* atlasEnemy02;
 
@@ -65,19 +67,23 @@ Block* GameObjFactory::createBlock(GameObject::Tag tag, int x, int y)
 {
 	Block* temp;
     switch (tag) {
-    case GameObject::Tag::Block01:
-        temp =  new Block(tag, new Animation(atlasBlock, 1000), new Box(x, y, 500, 500));
+    case GameObject::Tag::Block_Grass:
+        temp =  new Block(tag, new Animation(atlasBlock_Grass, 1000), new Box(x, y, 500, 500));
         return temp;
         break;
-    case GameObject::Tag::Block02:
-        temp =  new Block(tag, new Animation(atlasBlockIce, 1000), new Box(x, y, 500, 500));
+    case GameObject::Tag::Block_Ice:
+        temp =  new Block(tag, new Animation(atlasBlock_Ice, 1000), new Box(x, y, 500, 500));
         return temp;
         break;
-    case GameObject::Tag::Block03:
-        temp = new Block(tag, new Animation(atlasBlock, 1000), new Box(x, y, 500, 500));
+    case GameObject::Tag::Block_Cloud:
+        temp = new Block(tag, new Animation(atlasBlock_Cloud, 1000), new Box(x, y, 500, 500));
 		temp->setExist(false);
         return temp;
         break;
+	case GameObject::Tag::Block_JumpPad:
+        temp = new Block(tag, new Animation(atlasBlock_JumpPad, 1000), new Box(x, y, 500, 200));
+        return temp;
+		break;
     default:
         std::cout << "´´½¨´íÎó" << std::endl;
         break;
@@ -104,20 +110,20 @@ DropItem* GameObjFactory::createDropItem(GameObject::Tag tag, int x, int y)
 {
 	DropItem* temp;
     switch (tag) {
-    case GameObject::Tag::DropItem01:
-		temp = new DropItem(tag, new Animation(atlasDropItem01, 500), new Box(x, y, 100, 100));
+    case GameObject::Tag::DropItem_Alcohol:
+		temp = new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
         return temp;
         break;
-	case GameObject::Tag::DropItem02:
-		temp =  new DropItem(tag, new Animation(atlasDropItem01, 500), new Box(x, y, 100, 100));
+	case GameObject::Tag::DropItem_Arrow:
+		temp =  new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
         return temp;
         break;
-    case GameObject::Tag::DropItem03:
-        temp =  new DropItem(tag, new Animation(atlasDropItem01, 500), new Box(x, y, 100, 100));
+    case GameObject::Tag::DropItem_Sword:
+        temp =  new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
         return temp;
         break;
-	case GameObject::Tag::DropItem04:
-        temp = new DropItem(tag, new Animation(atlasDropItem01, 500), new Box(x, y, 100, 100));
+	case GameObject::Tag::DropItem_DoubleJump:
+        temp = new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
         return temp;
 		break;
     default:

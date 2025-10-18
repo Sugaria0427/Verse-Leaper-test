@@ -3,7 +3,7 @@
 
 extern Mix_Chunk* sound_run;
 extern Mix_Chunk* sound_run_grass;
-extern Mix_Chunk* sound_run_wood;
+extern Mix_Chunk* sound_run_ice;
 
 class Block :
     public GameObject
@@ -13,7 +13,13 @@ public:
     Block(GameObject::Tag _tag, Animation* _animation, Box* _Box);
     Block(const Block& block);
     ~Block() override {}
-    GameObject* clone() override { return new Block(*this); }
+    GameObject* clone() override { 
+        Block* block = new Block(*this);
+        if(getTag() == GameObject::Tag::Block_Cloud){
+            block->setExist(false);
+		}
+		return block;
+    }
     // getters&setters
     void setExist(bool isExist_) override {
         this->isExist_ = isExist_;

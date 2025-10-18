@@ -33,7 +33,7 @@ void Player::initPlayerCtor()
                 this->setUsingAlcohol(false);
                 this->setAD(1);
                 for (GameObject* obj : GameObjManager::instance()->getVec()) {
-                    if (obj->getTag() == GameObject::Tag::Block03 && obj->isExist()) {
+                    if (obj->getTag() == GameObject::Tag::Block_Cloud && obj->isExist()) {
                         obj->setExist(false);
                         break;
                     }
@@ -287,7 +287,7 @@ void Player::useSword()
 void Player::useAlcohol() {
     if (!isInAlcoholCD) {
        for(GameObject* obj : GameObjManager::instance()->getVec()){
-            if(obj->getTag() == GameObject::Tag::Block03 && !obj->isExist()){
+            if(obj->getTag() == GameObject::Tag::Block_Cloud && !obj->isExist()){
                 obj->setExist(true);
                 break;
             }

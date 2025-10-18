@@ -90,7 +90,7 @@ static bool init() {
         sound_jump = Mix_LoadWAV("music\\sound_jump.wav");
         sound_die = Mix_LoadWAV("music\\sound_die.wav");
         sound_run_grass= Mix_LoadWAV("music\\sound_run_grass.wav");
-		sound_run_wood = Mix_LoadWAV("music\\sound_run_wood.wav");
+		sound_run_ice = Mix_LoadWAV("music\\sound_run_ice.wav");
         sound_hit= Mix_LoadWAV("music\\sound_hit.wav");
         dialogueVec01 = {
             Mix_LoadWAV("dialogue\\npc01_dialogue_0.wav"),
@@ -119,8 +119,10 @@ static bool init() {
             atlasPlayerRunLeft = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
             atlasNpc01 = new Atlas(SDL_renderer, "atlas\\SuShi01_%d.bmp", 2);
 			atlasNpc02 = new Atlas(SDL_renderer, "atlas\\SuShi02_%d.bmp", 2);
-            atlasBlock = new Atlas(SDL_renderer, "atlas\\block_%d.bmp", 1);
-            atlasBlockIce = new Atlas(SDL_renderer, "atlas\\blockIce_%d.bmp", 1);
+            atlasBlock_Grass = new Atlas(SDL_renderer, "atlas\\block_Grass_%d.bmp", 1);
+            atlasBlock_Ice = new Atlas(SDL_renderer, "atlas\\block_Ice_%d.bmp", 1);
+			atlasBlock_Cloud = new Atlas(SDL_renderer, "atlas\\block_Cloud_%d.bmp", 1);
+			atlasBlock_JumpPad = new Atlas(SDL_renderer, "atlas\\block_JumpPad_%d.bmp", 1);
             atlasHitBoxRight = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3);
             atlasHitBoxLeft = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
             atlasArrowRight = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2);
@@ -128,8 +130,10 @@ static bool init() {
             atlasEnemy01 = new Atlas(SDL_renderer, "atlas\\enemy01_%d.bmp", 3);
 			atlasEnemy02 = new Atlas(SDL_renderer, "atlas\\enemy02_%d.bmp", 3);
             atlasEnemyDead = new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);
-            atlasDropItem01 = new Atlas(SDL_renderer, "atlas\\dropItem01_%d.bmp", 2);
-			atlasDropItem02 = new Atlas(SDL_renderer, "atlas\\dropItem02_%d.bmp", 2);
+            atlasDropItem_Alcohol = new Atlas(SDL_renderer, "atlas\\dropItem_Alcohol_%d.bmp", 2);
+			atlasDropItem_Arrow = new Atlas(SDL_renderer, "atlas\\dropItem_Arrow_%d.bmp", 2);
+            atlasDropItem_Sword = new Atlas(SDL_renderer, "atlas\\dropItem_Sword_%d.bmp", 2);
+            atlasDropItem_DoubleJump = new Atlas(SDL_renderer, "atlas\\dropItem_DoubleJump_%d.bmp", 2);
             atlasDialogue01 = new Atlas(SDL_renderer, "atlas\\dialogue01_%d.bmp", 3);
             atlasDialogue02 = new Atlas(SDL_renderer, "atlas\\dialogue02_%d.bmp", 3);
         }

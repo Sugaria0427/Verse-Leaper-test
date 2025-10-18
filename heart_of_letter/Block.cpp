@@ -26,20 +26,26 @@ void Block::initCollisionBox()
     // 创建碰撞箱
     collisionBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
     this->collisionBox->setLayerSrc(CollisionBox::Layer::Block);
-    this->collisionBox->setLayerDst(CollisionBox::Layer::Null); // 无碰撞对象，可不用写onCollide函数
+    this->collisionBox->setLayerDst(CollisionBox::Layer::Player);
     this->setExist(true);
     collisionBox->setOnCollide(
         [this](CollisionBox* boxDst) {
             switch (this->getTag()) {
-            case GameObject::Tag::Block01:
+            case GameObject::Tag::Block_Grass:
+				boxDst->getOwner()->setJumpSpeed(-25);
                 sound_run = sound_run_grass;
                 break;
-            case GameObject::Tag::Block02:
-                sound_run = sound_run_wood;
+            case GameObject::Tag::Block_Ice:
+				boxDst->getOwner()->setJumpSpeed(-25);
+                sound_run = sound_run_ice;
                 break;
-            case GameObject::Tag::Block03:
-                sound_run = sound_run_wood;
+            case GameObject::Tag::Block_Cloud:
+				boxDst->getOwner()->setJumpSpeed(-25);
+                sound_run = sound_run_ice;
                 break;
+            case GameObject::Tag::Block_JumpPad:
+                boxDst->getOwner()->setJumpSpeed(-40);
+				break;
             };
         }
     );

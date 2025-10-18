@@ -17,13 +17,14 @@ public:
     enum class Tag
     {
         Player,
-        Block01,
-        Block02,
-		Block03,
-        DropItem01, // ¾Æ
-        DropItem02, // ¹­
-        DropItem03, // ½£
-		DropItem04, // ¶þ¶ÎÌø
+        Block_Grass,
+        Block_Ice,
+		Block_Cloud,
+		Block_JumpPad,
+        DropItem_Alcohol,
+        DropItem_Arrow,
+        DropItem_Sword,
+		DropItem_DoubleJump,
         Enemy01,
         Enemy02,
         Npc01,
@@ -65,6 +66,8 @@ public:
     void setSpeedY(double y) { speed.setY(y); }
     void setSpeedUnit();
     void addSpeed(double x, double y) { speed += Vector2(x, y); }
+	void setJumpSpeed(int jumpSpeed) { JumpSpeed = jumpSpeed; }
+	int getJumpSpeed() const { return JumpSpeed; }
 
     Vector2 getGravity() const { return gravity; }
     void setGravity(double x, double y) { gravity = Vector2(x, y); }
@@ -102,6 +105,7 @@ protected:
     Box* box;
     Vector2 speed = Vector2(0, 0);
     Vector2 gravity = Vector2(0, 1);
+	int JumpSpeed = -25;
     int HP;
     int AD;
     void updatePosition();

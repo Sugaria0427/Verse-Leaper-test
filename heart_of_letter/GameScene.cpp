@@ -11,10 +11,8 @@ extern Atlas* atlasHitBoxLeft;
 extern Atlas* atlasArrowRight;
 extern Atlas* atlasDialogue01;
 extern Atlas* atlasDialogue02;
-extern Atlas* atlasDropItem01;
 extern Atlas* atlasNpc01;
 extern Atlas* atlasNpc02;
-extern Atlas* atlasBlock;
 extern Atlas* atlasEnemy01;
 extern Atlas* atlasEnemy02;
 
@@ -85,13 +83,13 @@ void GameScene::handleEvent(SDL_Event& event) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
                 // 地面跳
                 if (player->isOnFloor()) {
-                    player->setSpeedY(-25);
+                    player->setSpeedY(GameObjManager::instance()->getPlayer()->getJumpSpeed());
                     Mix_PlayChannel(-1, sound_jump, 0);
 					player->setCanDoubleJump(true);
                 }
                 // 空中二段跳
                 if (!player->isOnFloor() && player->hasDoubleJump() && player->canDoubleJump()) {
-                    player->setSpeedY(-25);
+                    player->setSpeedY(GameObjManager::instance()->getPlayer()->getJumpSpeed());
                     Mix_PlayChannel(-1, sound_jump, 0);
 					player->setCanDoubleJump(false);
                 }
@@ -186,7 +184,7 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
 
 void GameScene::update(int delta) {
     // 更新游戏对象
-    for (GameObject* obj : GameObjManager::instance()->getVec()) {
+    for (GameObject* &obj : GameObjManager::instance()->getVec()) {
         // 更新位置坐标与动画
         obj->update(delta);
     }
@@ -209,6 +207,18 @@ void GameScene::update(int delta) {
         camera->setY(GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom()));    
     // 更新碰撞箱位置
     CollisionManager::instance()->updateCollision();
+	// 检测玩家是否死亡，若死亡则切换至最后存档点地图
+    Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+    if (GameObjManager::instance()->getPlayer()->getIsDead()) {
+        this->switchMap(GameObjManager::instance()->getPlayer()->getLastSavePointMap());
+        player->setBoxX(player->getLastSavePointPosition().getX());
+        player->setBoxY(player->getLastSavePointPosition().getY());
+        player->setIsDead(false);
+    }
+    if (player->willTeleport()) {
+        this->switchMap(MapManager::instance()->getCurrentMap());
+		player->setWillTeleport(false);
+    }
 }
 
 void GameScene::onEnter(){
@@ -222,17 +232,23 @@ void GameScene::onEnter(){
         GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Mist01, 3000, 1000),
         GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Mist02, 2000, 1000),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500),
+		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Cloud, 3000, 1200),
+		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_JumpPad, 3900, 1800),
+		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_SavePoint, 1800, 1900),
+        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_SavePoint, 2050, 1900),
+        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Teleport, 3600, 1900)
         });
-    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map01, GameObject::Tag::Block01, 0, 2000, 2, 20),
+    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map01, GameObject::Tag::Block_Grass, 0, 2000, 2, 20),
     CollisionManager::instance()->clearCollisionBoxVec();
     // 图二
     MapManager::instance()->addGameObjVec({
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 2500, 1500),
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3600, 1500),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500),
-        GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem04, 3600, 1500)
+        GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_DoubleJump, 3600, 1500),
+		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Teleport2, 4200, 1900)
         });
-    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map02, GameObject::Tag::Block02, 0, 2000, 2, 20),
+    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map02, GameObject::Tag::Block_Ice, 0, 2000, 2, 20),
     CollisionManager::instance()->clearCollisionBoxVec();
     // 游戏对象创建
     this->switchMap(MapManager::Map::Map01);

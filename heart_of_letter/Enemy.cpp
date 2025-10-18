@@ -3,8 +3,8 @@
 extern Camera* camera;
 extern Mix_Chunk* sound_die;
 extern Atlas* atlasEnemyDead;
-extern Atlas* atlasDropItem01;
-extern Atlas* atlasDropItem02;
+extern Atlas* atlasDropItem_Alcohol;
+extern Atlas* atlasDropItem_DoubleJump;
 
 Enemy::Enemy(GameObject::Tag _tag, Animation* _animation,  Box* _EnemyBox)
     : Entity(_tag, _animation, _EnemyBox) {
@@ -92,14 +92,14 @@ void Enemy::initEnemy(GameObject::Tag _tag)
                 switch (this->getTag()) {
                 case GameObject::Tag::Enemy01:
                     // 产生掉落物
-                    dropItem = new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem01, 500), new Box(3600, 1500, 100, 100));
+                    dropItem = new DropItem(GameObject::Tag::DropItem_Alcohol, new Animation(atlasDropItem_Alcohol, 500), new Box(3600, 1500, 100, 100));
                     break;
                 case GameObject::Tag::Enemy02:
                     // 产生掉落物
-                    dropItem = new DropItem(GameObject::Tag::DropItem02, new Animation(atlasDropItem02, 500), new Box(4200, 1500, 100, 100));
+                    dropItem = new DropItem(GameObject::Tag::DropItem_DoubleJump, new Animation(atlasDropItem_DoubleJump, 500), new Box(4200, 1500, 100, 100));
                     break;
                 default:
-                    dropItem = new DropItem(GameObject::Tag::DropItem01, new Animation(atlasDropItem01, 500), new Box(3600, 1500, 100, 100));
+                    dropItem = new DropItem(GameObject::Tag::DropItem_Alcohol, new Animation(atlasDropItem_Alcohol, 500), new Box(3600, 1500, 100, 100));
                     break;
                 }
                 dropItem->drop(this->getBoxX(), this->getBoxY());

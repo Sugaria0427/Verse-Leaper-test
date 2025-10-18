@@ -1,9 +1,10 @@
 #pragma once
 #include "GameObject.h"
+#include "Player.h"
 
 extern Mix_Chunk* sound_run;
 extern Mix_Chunk* sound_run_grass;
-extern Mix_Chunk* sound_run_wood;
+extern Mix_Chunk* sound_run_ice;
 
 class Block :
     public GameObject
@@ -22,7 +23,6 @@ public:
     }
     CollisionBox* getCollisionBox() { return collisionBox; }
     void update(int delta) override;
-
     void initCollisionBox();
 private:
     CollisionBox* collisionBox = nullptr;

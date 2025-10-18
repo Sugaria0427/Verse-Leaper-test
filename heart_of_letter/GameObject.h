@@ -8,6 +8,7 @@
 #include"Camera.h"
 
 #include"CollisionManager.h"
+#include"MapManager.h"
 #include<iostream>
 
 class GameObject :
@@ -17,15 +18,19 @@ public:
     enum class Tag
     {
         Player,
-        Block01,
-        Block02,
-		Block03,
+        Block_Grass,
+        Block_Ice,
+		Block_Cloud,
+		Block_JumpPad,
+        Block_SavePoint,
+		Block_Teleport,
+		Block_Teleport2,
         Block_Mist01,
         Block_Mist02,
-        DropItem01, // ¾Æ
-        DropItem02, // ¹­
-        DropItem03, // ½£
-		DropItem04, // ¶þ¶ÎÌø
+        DropItem_Alcohol,
+        DropItem_Arrow,
+        DropItem_Sword,
+		DropItem_DoubleJump,
         Enemy01,
         Enemy02,
         Npc01,
@@ -49,6 +54,12 @@ public:
     virtual void setExist(bool isExist) { this->isExist_ = isExist; }
 
 	bool getIsDead() const { return isDead_; }
+	void setIsDead(bool isDead) { 
+        if (!isDead) {
+            this->setHP(8);
+        }
+        isDead_ = isDead; 
+    }
 
 	void setArrow(bool hasArrow) { hasArrow_ = hasArrow; }
 	bool hasArrow() const { return hasArrow_; }
@@ -61,6 +72,14 @@ public:
 
     Animation* getAnimation() const { return animation; }
 
+	Vector2 getLastSavePointPosition() const { return lastSavePointPosition_; }
+	void setLastSavePointPosition(Vector2 position) { lastSavePointPosition_ = position; }
+
+	MapManager::Map getLastSavePointMap() const { return lastSavePointMap_; }
+	void setLastSavePointMap(MapManager::Map map) { 
+        lastSavePointMap_ = map; 
+    }
+
     Vector2 getSpeed() const { return speed; }
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
     void setSpeed(Vector2 &vec2) { speed = vec2; }
@@ -68,6 +87,8 @@ public:
     void setSpeedY(double y) { speed.setY(y); }
     void setSpeedUnit();
     void addSpeed(double x, double y) { speed += Vector2(x, y); }
+	void setJumpSpeed(int jumpSpeed) { JumpSpeed = jumpSpeed; }
+	int getJumpSpeed() const { return JumpSpeed; }
 
     Vector2 getGravity() const { return gravity; }
     void setGravity(double x, double y) { gravity = Vector2(x, y); }
@@ -103,8 +124,11 @@ protected:
 	bool hasDoubleJump_ = false;
     Animation* animation;
     Box* box;
+	Vector2 lastSavePointPosition_ = Vector2(0, 0);
+	MapManager::Map lastSavePointMap_ = MapManager::Map::Map01;
     Vector2 speed = Vector2(0, 0);
     Vector2 gravity = Vector2(0, 1);
+	int JumpSpeed = -25;
     int HP;
     int AD;
     void updatePosition();

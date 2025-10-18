@@ -25,6 +25,7 @@ Block::~Block()
 }
 
 GameObject* Block::clone() {
+    Block* block = nullptr;
     switch (this->getTag()) {
     case Tag::Block_Mist01:
         this->initCollisionBox();
@@ -33,6 +34,11 @@ GameObject* Block::clone() {
     case Tag::Block_Mist02:
         this->initCollisionBox();
         return this;
+        break;
+    case Tag::Block_Cloud:
+        block = new Block(*this);
+        block->setExist(false);
+        return block;
         break;
     default:
         return new Block(*this);
@@ -70,25 +76,47 @@ void Block::initCollisionBox()
     // 创建碰撞箱
     collisionBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
     this->collisionBox->setLayerSrc(CollisionBox::Layer::Block);
-    this->collisionBox->setLayerDst(CollisionBox::Layer::Null); // 无碰撞对象，可不用写onCollide函数
+    this->collisionBox->setLayerDst(CollisionBox::Layer::Player);
     collisionBox->setOnCollide(
         [this](CollisionBox* boxDst) {
+			Player* player = dynamic_cast<Player*>(boxDst->getOwner());
+			Vector2 position = Vector2(0, 0);
             switch (this->getTag()) {
-            case GameObject::Tag::Block01:
+            case GameObject::Tag::Block_Grass:
+				boxDst->getOwner()->setJumpSpeed(-25);
                 sound_run = sound_run_grass;
                 break;
-            case GameObject::Tag::Block02:
-                sound_run = sound_run_wood;
+            case GameObject::Tag::Block_Ice:
+				boxDst->getOwner()->setJumpSpeed(-25);
+                sound_run = sound_run_ice;
                 break;
-            case GameObject::Tag::Block03:
-                sound_run = sound_run_wood;
+            case GameObject::Tag::Block_Cloud:
+				boxDst->getOwner()->setJumpSpeed(-25);
+                sound_run = sound_run_ice;
                 break;
-            case GameObject::Tag::Block_Mist01:
-                sound_run = nullptr;
+            case GameObject::Tag::Block_JumpPad:
+                boxDst->getOwner()->setJumpSpeed(-40);
+				break;
+            case GameObject::Tag::Block_SavePoint:
+                boxDst->getOwner()->setJumpSpeed(-25);
+                position = Vector2(this->getBoxX(), this->getBoxY() - boxDst->getOwner()->getBoxHeight());
+                boxDst->getOwner()->setLastSavePointPosition(position);
+				boxDst->getOwner()->setLastSavePointMap(MapManager::instance()->getCurrentMap());
                 break;
-            case GameObject::Tag::Block_Mist02:
-                sound_run = nullptr;
-                break;
+			case GameObject::Tag::Block_Teleport:
+				player->setJumpSpeed(-25);
+				player->setWillTeleport(true);
+				MapManager::instance()->setCurrentMap(MapManager::Map::Map02);
+				player->setBoxX(0);
+				player->setBoxY(0);
+				break;
+			case GameObject::Tag::Block_Teleport2:
+                player->setJumpSpeed(-25);
+                player->setWillTeleport(true);
+                MapManager::instance()->setCurrentMap(MapManager::Map::Map01);
+				break;
+			default:
+				break;
             };
         }
     );

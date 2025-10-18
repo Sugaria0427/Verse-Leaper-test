@@ -33,7 +33,7 @@ void Player::initPlayerCtor()
                 this->setUsingAlcohol(false);
                 this->setAD(1);
                 for (GameObject* obj : GameObjManager::instance()->getVec()) {
-                    if (obj->getTag() == GameObject::Tag::Block03 && obj->isExist()) {
+                    if (obj->getTag() == GameObject::Tag::Block_Cloud && obj->isExist()) {
                         obj->setExist(false);
                         break;
                     }
@@ -160,15 +160,6 @@ void Player::initPlayerCtor()
             this->swordBox->setCollidable(false);
         }
     );
-    animation->setCallback(
-        [this]() {
-            if (isDead_) {
-                setBoxY(1000);
-                HP = 8;
-                isDead_ = false;
-            }
-        }
-    );
 }
 
 void Player::update(int delta) {
@@ -240,7 +231,7 @@ void Player::decreaseHP(int _damage){
     if (!isInvincible) {
         HP -= _damage;
         if (HP <= 0 && !isDead_) {
-			isDead_ = true;
+            this->setIsDead(true);
         }
         isInvincible = true;
     }
@@ -287,7 +278,7 @@ void Player::useSword()
 void Player::useAlcohol() {
     if (!isInAlcoholCD) {
        for(GameObject* obj : GameObjManager::instance()->getVec()){
-            if(obj->getTag() == GameObject::Tag::Block03 && !obj->isExist()){
+            if(obj->getTag() == GameObject::Tag::Block_Cloud && !obj->isExist()){
                 obj->setExist(true);
                 break;
             }

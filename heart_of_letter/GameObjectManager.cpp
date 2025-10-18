@@ -11,19 +11,26 @@ GameObjManager* GameObjManager::instance() {
 
 void GameObjManager::clearVec()
 {
-    for (GameObject* GameObj : gameObjVec) {
-        delete GameObj;
+    GameObject* player = nullptr;
+    for (GameObject* obj : gameObjVec) {
+        if (obj) {
+            if (obj->getTag() == GameObject::Tag::Player) player = obj;
+            else delete obj;
+        }
     }
     gameObjVec.clear();
-    GameObject* player = nullptr;
     gameObjVec.push_back(player);
-    initPlayer();
 }
 
 void GameObjManager::switchObjVec(MapManager::Map map)
 {
     CollisionManager::instance()->moveVecIntoMap();
     this->clearVec();
+    if (this->getPlayer() == nullptr) this->initPlayer();
+    else {
+        Player* palyer = dynamic_cast<Player*>(this->getPlayer());
+        palyer->initPlayerCtor();
+    }
     std::vector<GameObject*> vecSrc = MapManager::instance()->getGameObjVec(map);
     for (GameObject* objSrc : vecSrc) {
         GameObject* objDst = objSrc->clone();

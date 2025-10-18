@@ -16,6 +16,7 @@ public:
 		CollisionManager::instance()->deleteCollisionBox(hurtBox);
     }
     GameObject* clone() override { return nullptr; }
+    void initPlayerCtor();
     // ½Ó¿Ú
     void update(int delta) override;
     void draw(SDL_Renderer* SDL_renderer) override;
@@ -92,6 +93,7 @@ public:
     void drawSkillcd(int x, int y, int width, int height, Timer* timer, SDL_Renderer* renderer);
 
 private:
+    bool hasInited_ = false;
     bool isFacingRight = true;
     bool isInvincible = false;
 	bool isUsingAlcohol_ = false;

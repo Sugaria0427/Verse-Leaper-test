@@ -32,7 +32,7 @@ public:
 private:
     int passTime = 0;         // 已过时间
     int waitTime = 0;         // 等待时间
-    bool paused = false;       // 是否暂停
+    bool paused = false;      // 是否暂停
     std::function<void()> callback; // 触发回调
 };
 

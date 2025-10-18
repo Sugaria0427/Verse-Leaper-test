@@ -17,7 +17,13 @@ extern Mix_Chunk* sound_hit;
 
 Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation* arrowAnimation_, Box* _playerBox, int initHP, int initAD)
     : Entity(_tag, _animation, _playerBox, initHP, initAD), swordAnimation_(swordAnimation_), arrowAnimation_(arrowAnimation_) {
-    
+    this->initPlayerCtor();
+}
+
+void Player::initPlayerCtor()
+{
+    if(hasInited_) this->initEntityBox();
+    else hasInited_ = true;
     /// 持续时间计时器
     {
         // 酒持续时间计时器
@@ -48,7 +54,7 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnim
             }
         );
     }
-    
+
     /// 冷却
     {
         // 剑冷却
@@ -80,7 +86,7 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnim
             }
         );
     }
-    
+
     /// 碰撞箱
     {
         //剑气碰撞箱
@@ -142,8 +148,7 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnim
         );
         this->hurtBox->setCollidable(true);
     }
-    
-    
+
     // 设置动画callback
     swordAnimation_->setCallback(
         [this]() {
@@ -155,7 +160,7 @@ Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnim
             if (isDead_) {
                 setBoxY(1000);
                 HP = 8;
-				isDead_ = false;
+                isDead_ = false;
             }
         }
     );

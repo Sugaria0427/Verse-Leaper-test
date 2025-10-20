@@ -188,6 +188,8 @@ void GameScene::update(int delta) {
         // 更新位置坐标与动画
         obj->update(delta);
     }
+    // 更新碰撞箱位置
+    CollisionManager::instance()->updateCollision();
     // 更新摄像机位置坐标
     int x = 0;
     int y = 0;
@@ -205,8 +207,6 @@ void GameScene::update(int delta) {
         camera->setY(height - camera->getHeight() / camera->getZoom());
     else 
         camera->setY(GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom()));    
-    // 更新碰撞箱位置
-    CollisionManager::instance()->updateCollision();
 	// 检测玩家是否死亡，若死亡则切换至最后存档点地图
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     if (GameObjManager::instance()->getPlayer()->getIsDead()) {
@@ -229,6 +229,7 @@ void GameScene::onEnter(){
     MapManager::instance()->addGameObjVec({
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3000, 1500),
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 2000, 1500),
+        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Ice, 1000, 1500),
         GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Mist01, 3000, 1000),
         GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Mist02, 2000, 1000),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500),

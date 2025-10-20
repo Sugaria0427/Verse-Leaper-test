@@ -20,6 +20,10 @@ public:
         this->width = width;
         this->height = height;
     }
+    void setBoxPosition(int x, int y) {
+        this->x = x;
+        this->y = y;
+    }
     void setX(int x) { this->x = x; }
     void setY(int y) { this->y = y; }
     void setWidth(int width) { this->width = width; }

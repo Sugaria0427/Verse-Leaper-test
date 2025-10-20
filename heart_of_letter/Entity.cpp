@@ -14,7 +14,7 @@ void Entity::update(int delta) {
         // 更新动画图集
         this->animation->updateIdxFrame(delta);
         // 碰撞箱移动
-        this->entityBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
+        this->entityBox->setBoxPosition(this->getBoxX(), this->getBoxY());
     }
 }
 
@@ -36,19 +36,23 @@ void Entity::initEntityBox()
             if (yLength < xLength) {
                 if (srcCenterY < dstCenterY) {
                     this->setBoxY(boxDst->getY() - this->getBoxHeight());
+                    this->entityBox->setBoxPosition(this->entityBox->getX(), boxDst->getY() - this->getBoxHeight());
 					this->setOnFloor(true);
                 }
                 else {
                     this->setBoxY(boxDst->getY() + boxDst->getHeight());
+                    this->entityBox->setBoxPosition(this->entityBox->getX(), boxDst->getY() + boxDst->getHeight());
                 }
                 this->setSpeedY(0);
             }
             else {
                 if (srcCenterX > dstCenterX) {
                     this->setBoxX(boxDst->getX() + boxDst->getWidth());
+                    this->entityBox->setBoxPosition(boxDst->getX() + boxDst->getWidth(), this->entityBox->getY());
                 }
                 else {
                     this->setBoxX(boxDst->getX() - this->getBoxWidth());
+                    this->entityBox->setBoxPosition(boxDst->getX() - this->getBoxWidth(), this->entityBox->getY());
                 }
                 this->setSpeedX(0);
             }

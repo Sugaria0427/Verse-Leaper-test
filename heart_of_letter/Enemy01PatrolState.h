@@ -12,7 +12,6 @@ public:
     void update(int delta) override;
     void onExit() override;
 private:
-    Timer patroTimer;
-    bool isMoveRight = false;
+    Timer patroTimer_;
+    bool isMoveRight_ = false;
 };
-

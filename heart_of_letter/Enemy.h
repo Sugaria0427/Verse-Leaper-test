@@ -21,7 +21,11 @@ public:
     void die() override;
 
     void initEnemy(GameObject::Tag _tag);
+
+    Box& getChaseRange() { return chaseRange; }
+    void setChaseRange(int x, int y, int width, int height) { chaseRange.setBox(x, y, width, height); }
 private:
+    Box chaseRange = Box();
     CollisionBox* hurtBox = nullptr;
     Timer* invincibleDur;
     bool isInvincible = false;

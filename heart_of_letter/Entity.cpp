@@ -23,6 +23,7 @@ void Entity::update(int delta) {
 
 void Entity::initEntityBox()
 {
+    initPosition = {(double)this->getBoxX(), (double)this->getBoxY()};
     entityBox = CollisionManager::instance()->creatCollisionBox(this, this->box->getX(), this->box->getY(), this->box->getWidth(), this->box->getHeight());
     this->entityBox->setLayerSrc(CollisionBox::Layer::Entity);
     this->entityBox->setLayerDst(CollisionBox::Layer::Block);

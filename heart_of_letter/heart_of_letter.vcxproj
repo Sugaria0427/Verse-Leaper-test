@@ -153,6 +153,8 @@
     <ClCompile Include="Drawable.cpp" />
     <ClCompile Include="DropItem.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="Enemy01ChaseState.cpp" />
+    <ClCompile Include="Enemy01GobakState.cpp" />
     <ClCompile Include="Enemy01PatrolState.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="GameObject.cpp" />
@@ -191,6 +193,8 @@
     <ClInclude Include="Drawable.h" />
     <ClInclude Include="DropItem.h" />
     <ClInclude Include="Enemy.h" />
+    <ClInclude Include="Enemy01ChaseState.h" />
+    <ClInclude Include="Enemy01GobakState.h" />
     <ClInclude Include="Enemy01PatrolState.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="GameObject.h" />

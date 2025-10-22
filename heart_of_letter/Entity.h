@@ -31,9 +31,13 @@ public:
         return nullptr;
     }
     void initEntityBox();
+
+    Vector2 getInitPosition() const { return initPosition; }
+    void setInitPosition(const Vector2& position) { initPosition = position; }
 protected:
     CollisionBox* entityBox = nullptr;
     StateMacine stateMacine;
     bool isOnFloor_ = false;
+    Vector2 initPosition = { 0,0 };
 };
 

@@ -7,6 +7,7 @@ class Box
 public:
     // ctor:
     Box(int x, int y, int width, int height) : x(x), y(y), width(width), height(height) {}
+    Box() : Box(0, 0, 0, 0) {}
     Box(const Box& box) = default;
     ~Box() = default;
     // getters&setters

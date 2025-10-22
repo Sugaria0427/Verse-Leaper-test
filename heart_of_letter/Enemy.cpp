@@ -1,6 +1,8 @@
 #include "Enemy.h"
 #include "GameObjFactory.h"
 #include "Enemy01PatrolState.h"
+#include "Enemy01ChaseState.h"
+#include "Enemy01GobakState.h"
 
 extern Camera* camera;
 extern Mix_Chunk* sound_die;
@@ -24,7 +26,8 @@ void Enemy::update(int delta) {
     if (isExist_) {
         Entity::update(delta);
         this->hurtBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
-
+        this->chaseRange.setBoxPosition(this->getBoxCenterX() - chaseRange.getWidth() / 2, 
+            this->getBoxCenterY() - chaseRange.getHeight() / 2);
         if (isInvincible) {
             this->invincibleDur->update(delta);
         }
@@ -72,8 +75,15 @@ void Enemy::initEnemy(GameObject::Tag _tag)
         this->setAD(1);
         /// ÓÐÏÞ×´Ì¬»ú
         {
+            chaseRange.setBox(this->getBoxCenterX() - chaseRange.getWidth() / 2,
+                this->getBoxCenterY() - chaseRange.getHeight() / 2, 
+                1000,
+                500
+            );
             stateMacine = StateMacine();
             stateMacine.addStateNode("Patrol", new Enemy01PatrolState(this));
+            stateMacine.addStateNode("Chase", new Enemy01ChaseState(this));
+            stateMacine.addStateNode("Goback", new Enemy01GobakState(this));
             stateMacine.setInitState("Patrol");
         }
         break;

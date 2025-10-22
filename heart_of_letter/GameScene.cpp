@@ -247,6 +247,7 @@ void GameScene::onExit() {
 }
 
 void GameScene::switchMap(MapManager::Map map) {
+    Mix_HaltChannel(-1); // 停止所有音效播放
     GameObjManager::instance()->switchObjVec(map);
     if (!GameObjManager::instance()->hasInitPlayer()) {
         Player* palyer = new Player(GameObject::Tag::Player,

@@ -6,12 +6,15 @@ Entity::Entity(GameObject::Tag tag_, Animation* _animation, Box* _NpcBox, int _H
 
 void Entity::update(int delta) {
     if (isExist_) {
+        // 状态机更新
+        stateMacine.update(delta);
+
         this->setOnFloor(false);
         // 下坠
         this->setSpeedY(this->getSpeed().getY() + this->getGravity().getY());  // 累加速度
         // 更新位置坐标
         updatePosition();
-        // 更新动画图集
+        // 更新动画
         this->animation->updateIdxFrame(delta);
         // 碰撞箱移动
         this->entityBox->setBoxPosition(this->getBoxX(), this->getBoxY());

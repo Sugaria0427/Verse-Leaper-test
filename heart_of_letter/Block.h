@@ -1,6 +1,5 @@
 #pragma once
 #include "GameObject.h"
-#include "Player.h"
 
 extern Mix_Chunk* sound_run;
 extern Mix_Chunk* sound_run_grass;

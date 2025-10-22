@@ -2,7 +2,6 @@
 #include "Entity.h"
 #include "GameObjectManager.h"
 #include"Timer.h"
-#include "DropItem.h"
 
 class Enemy :
     public Entity

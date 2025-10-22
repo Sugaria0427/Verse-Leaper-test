@@ -49,7 +49,11 @@ Atlas* atlasHitBoxRight;
 Atlas* atlasHitBoxLeft;
 Atlas* atlasArrowRight;
 Atlas* atlasArrowLeft;
+
 Atlas* atlasEnemy01;
+Atlas* atlasEnemy01RunRight;
+Atlas* atlasEnemy01RunLeft;
+
 Atlas* atlasEnemy02;
 Atlas* atlasEnemyDead;
 Atlas* atlasDropItem_Alcohol;

@@ -16,7 +16,7 @@ public:
 
     void restart() { passTime = 0; }
     void pause(){paused = true;}
-    void resume(){ paused = false;}
+    void resume(){ paused = false; }
     void update(int delta) override{
         if (paused)
             return;

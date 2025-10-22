@@ -1,4 +1,7 @@
 #include "Player.h"
+#include "PlayerIdleState.h"
+#include "PlayerRunState.h"
+#include "PlayerJumpState.h"
 
 extern Camera* camera;
 
@@ -23,6 +26,15 @@ void Player::initPlayerCtor()
 {
     if(hasInited_) this->initEntityBox();
     else hasInited_ = true;
+    /// 有限状态机
+    {
+        stateMacine = StateMacine();
+        stateMacine.addStateNode("Idle", new PlayerIdleState(this));
+        stateMacine.addStateNode("Run", new PlayerRunState(this));
+        stateMacine.addStateNode("Jump", new PlayerJumpState(this));
+        stateMacine.setInitState("Idle");
+    }
+    
     /// 持续时间计时器
     {
         // 酒持续时间计时器
@@ -164,30 +176,13 @@ void Player::initPlayerCtor()
 
 void Player::update(int delta) {
     if (isExist_) {
-        Entity::update(delta);
         // 根据不同移动方向切换面朝方向
-        if (this->speed.getX() < 0) {
+        if (this->speed.getX() < 0)
             this->setFacingRight(false);
-        }
-        else if (this->speed.getX() > 0) {
+        else if (this->speed.getX() > 0)
             this->setFacingRight(true);
-        }
-        // 动画图集更新
-        if (this->speed.getX() < 0) {
-            this->setAnimationAtlas(atlasPlayerRunLeft);
-        }
-        else if (this->speed.getX() == 0) {
-            if (isFacingRight) {
-                this->setAnimationAtlas(atlasPlayerIdleRight);
-            }
-            else {
-                this->setAnimationAtlas(atlasPlayerIdleLeft);
-            }
-        }
-        else {
-            this->setAnimationAtlas(atlasPlayerRunRight);
-        }
         // 碰撞箱更新
+        Entity::update(delta);
         if (swordBox->canCollide()) 
             this->swordAnimation_->updateIdxFrame(delta);
         if (arrowBox_enemy->canCollide()) {
@@ -399,4 +394,53 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
     // 技能冷却
     if (isInAlcoholCD) drawSkillcd(1230, 670, 50, 50, alcoholCD, SDL_renderer);
     if (isInArrowCD) drawSkillcd(1180, 670, 50, 50, arrowCD, SDL_renderer);
+}
+
+inline CollisionBox* Player::getCollisionBox() {
+    if (collisionBox) {
+        return collisionBox;
+    }
+    return nullptr;
+}
+
+inline CollisionBox* Player::getSwordBox() {
+    if (swordBox) {
+        return swordBox;
+    }
+    return nullptr;
+}
+
+inline CollisionBox* Player::getArrowBox_block() {
+    if (arrowBox_block) {
+        return arrowBox_block;
+    }
+    return nullptr;
+}
+
+inline CollisionBox* Player::getArrowBox_enemy() {
+    if (arrowBox_enemy) {
+        return arrowBox_enemy;
+    }
+    return nullptr;
+}
+
+inline void Player::setArrowBoxExist(bool isExist) {
+    this->arrowBox_enemy->setCollidable(isExist);
+    this->arrowBox_block->setCollidable(isExist);
+}
+
+inline void Player::setSwordBoxExist(bool isExist) {
+    this->swordBox->setCollidable(isExist);
+}
+
+inline void Player::setArrowSpeed(Vector2 speed_) {
+    this->arrowBox_enemy->speed = speed_;
+    this->arrowBox_block->speed = speed_;
+}
+
+inline CollisionBox* Player::getHurtBox() {
+    if (hurtBox) {
+        return hurtBox;
+    }
+    return nullptr;
 }

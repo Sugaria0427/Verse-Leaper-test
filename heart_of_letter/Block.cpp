@@ -1,4 +1,5 @@
 #include "Block.h"
+#include "Player.h"
 
 Block::Block(GameObject::Tag _tag, Animation* _animation, Box* _Box)
     : GameObject(_tag, _animation, _Box) {

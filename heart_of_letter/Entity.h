@@ -1,5 +1,6 @@
 #pragma once
 #include "GameObject.h"
+#include "StateMacine.h"
 class Entity :
     public GameObject
 {
@@ -18,6 +19,8 @@ public:
         this->isExist_ = isExist_;
         entityBox->setCollidable(isExist_);
     }
+    StateMacine& getStateMacine() { return stateMacine; }
+    void setState(std::string state) { stateMacine.switchTo(state); }
 	void setOnFloor(bool onFloor) { isOnFloor_ = onFloor; }
 	bool isOnFloor() const { return isOnFloor_; }
     // »ñÈ¡Åö×²Ïä
@@ -30,6 +33,7 @@ public:
     void initEntityBox();
 protected:
     CollisionBox* entityBox = nullptr;
+    StateMacine stateMacine;
     bool isOnFloor_ = false;
 };
 

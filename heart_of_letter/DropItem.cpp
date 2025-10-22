@@ -61,7 +61,7 @@ void DropItem::initDropItem()
                 break;
             case GameObject::Tag::DropItem_DoubleJump:
                 std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
-                boxDst->getOwner()->setDoubleJump(true);
+                boxDst->getOwner()->setDoubleJumpSkill(true);
                 break;
             }
             this->setExist(false);

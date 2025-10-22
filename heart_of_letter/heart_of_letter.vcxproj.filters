@@ -41,6 +41,18 @@
     <Filter Include="base\image">
       <UniqueIdentifier>{072831d5-9b53-49e7-8c13-0103a12393b0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="StateNode">
+      <UniqueIdentifier>{cc71d58b-7987-4984-9966-83dcb7976989}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StateNode\Player">
+      <UniqueIdentifier>{a3d036a3-c9c6-4133-8580-3b383145aa8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StateNode\Enemy">
+      <UniqueIdentifier>{715fb3ed-e1ce-4917-bd09-86425ebb6700}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StateNode\Enemy\Enemy01">
+      <UniqueIdentifier>{192f4a95-6712-40c1-9fdd-25f8c4f56f2c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Renderer.cpp">
@@ -130,6 +142,23 @@
     <ClCompile Include="GameObjFactory.cpp">
       <Filter>gameObject</Filter>
     </ClCompile>
+    <ClCompile Include="MapManager.cpp" />
+    <ClCompile Include="StateNode.cpp">
+      <Filter>StateNode</Filter>
+    </ClCompile>
+    <ClCompile Include="StateMacine.cpp">
+      <Filter>StateNode</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerIdleState.cpp">
+      <Filter>StateNode\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerRunState.cpp">
+      <Filter>StateNode\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerJumpState.cpp">
+      <Filter>StateNode\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy01PatrolState.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h">
@@ -225,6 +254,23 @@
     <ClInclude Include="GameObjFactory.h">
       <Filter>gameObject</Filter>
     </ClInclude>
+    <ClInclude Include="MapManager.h" />
+    <ClInclude Include="StateNode.h">
+      <Filter>StateNode</Filter>
+    </ClInclude>
+    <ClInclude Include="StateMacine.h">
+      <Filter>StateNode</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerIdleState.h">
+      <Filter>StateNode\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerRunState.h">
+      <Filter>StateNode\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerJumpState.h">
+      <Filter>StateNode\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy01PatrolState.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">

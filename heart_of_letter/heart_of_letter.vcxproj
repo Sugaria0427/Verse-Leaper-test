@@ -153,6 +153,7 @@
     <ClCompile Include="Drawable.cpp" />
     <ClCompile Include="DropItem.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="Enemy01PatrolState.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameObjectManager.cpp" />
@@ -165,9 +166,14 @@
     <ClCompile Include="Npc.cpp" />
     <ClCompile Include="OptionScene.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayerIdleState.cpp" />
+    <ClCompile Include="PlayerJumpState.cpp" />
+    <ClCompile Include="PlayerRunState.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SceneManager.cpp" />
+    <ClCompile Include="StateMacine.cpp" />
+    <ClCompile Include="StateNode.cpp" />
     <ClCompile Include="Timer.cpp" />
     <ClCompile Include="Updatable.cpp" />
     <ClCompile Include="Vector2.cpp" />
@@ -185,6 +191,7 @@
     <ClInclude Include="Drawable.h" />
     <ClInclude Include="DropItem.h" />
     <ClInclude Include="Enemy.h" />
+    <ClInclude Include="Enemy01PatrolState.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="GameObjectManager.h" />
@@ -198,10 +205,15 @@
     <ClInclude Include="Npc.h" />
     <ClInclude Include="OptionScene.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerIdleState.h" />
+    <ClInclude Include="PlayerJumpState.h" />
+    <ClInclude Include="PlayerRunState.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneManager.h" />
+    <ClInclude Include="StateMacine.h" />
+    <ClInclude Include="StateNode.h" />
     <ClInclude Include="Timer.h" />
     <ClInclude Include="Updatable.h" />
     <ClInclude Include="Vector2.h" />

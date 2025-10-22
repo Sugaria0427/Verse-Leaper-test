@@ -67,8 +67,8 @@ public:
 	bool hasSword() const { return hasSword_; }
 	void setAlcohol(bool hasAlcohol) { hasAlcohol_ = hasAlcohol; } 
 	bool hasAlcohol() const { return hasAlcohol_; }
-	void setDoubleJump(bool hasDoubleJump) { hasDoubleJump_ = hasDoubleJump; }
-	bool hasDoubleJump() const { return hasDoubleJump_; }
+	void setDoubleJumpSkill(bool hasDoubleJumpSkill) { hasDoubleJumpSkill_ = hasDoubleJumpSkill; }
+	bool hasDoubleJumpSkill() const { return hasDoubleJumpSkill_; }
 
     Animation* getAnimation() const { return animation; }
 
@@ -80,6 +80,7 @@ public:
         lastSavePointMap_ = map; 
     }
 
+    bool isRunning() const { return speed.getX() != 0; }
     Vector2 getSpeed() const { return speed; }
     void setSpeed(double x, double y) { speed = Vector2(x, y); }
     void setSpeed(Vector2 &vec2) { speed = vec2; }
@@ -89,6 +90,7 @@ public:
     void addSpeed(double x, double y) { speed += Vector2(x, y); }
 	void setJumpSpeed(int jumpSpeed) { JumpSpeed = jumpSpeed; }
 	int getJumpSpeed() const { return JumpSpeed; }
+    void jump();
 
     Vector2 getGravity() const { return gravity; }
     void setGravity(double x, double y) { gravity = Vector2(x, y); }
@@ -121,7 +123,7 @@ protected:
 	bool hasArrow_ = true;
 	bool hasSword_ = true;
 	bool hasAlcohol_ = false;
-	bool hasDoubleJump_ = false;
+	bool hasDoubleJumpSkill_ = false;
     Animation* animation;
     Box* box;
 	Vector2 lastSavePointPosition_ = Vector2(0, 0);

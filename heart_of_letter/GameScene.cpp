@@ -81,18 +81,7 @@ void GameScene::handleEvent(SDL_Event& event) {
         else {  // 未弹出对话框，可以操作人物
             if (event.key.keysym.scancode == SDL_SCANCODE_SPACE && event.key.repeat == 0) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-                // 地面跳
-                if (player->isOnFloor()) {
-                    player->setSpeedY(GameObjManager::instance()->getPlayer()->getJumpSpeed());
-                    Mix_PlayChannel(-1, sound_jump, 0);
-					player->setCanDoubleJump(true);
-                }
-                // 空中二段跳
-                if (!player->isOnFloor() && player->hasDoubleJump() && player->canDoubleJump()) {
-                    player->setSpeedY(GameObjManager::instance()->getPlayer()->getJumpSpeed());
-                    Mix_PlayChannel(-1, sound_jump, 0);
-					player->setCanDoubleJump(false);
-                }
+                player->setWillJump(true);
             }
             if (event.key.keysym.scancode == SDL_SCANCODE_K 
                 && event.key.repeat == 0 
@@ -141,17 +130,6 @@ void GameScene::handleState(MouseInput& msInput)
             if (kbState[SDL_SCANCODE_D]) {
                 GameObjManager::instance()->getPlayer()->addSpeed(1, 0);    // 向右移动
                 isRunning = true;
-            }
-            if ((isRunning && !prevRunning && player->isOnFloor()) ||               // 在地面上开始移动
-				(!isFalling && prevFalling && player->isOnFloor() && isRunning)     // 从下落状态恢复到地面上并且正在移动
-                ) {
-                runSoundChannel = Mix_PlayChannel(-1, sound_run, -1);
-            }
-			else if ((!isRunning && prevRunning) || !player->isOnFloor()) {         // 停止移动或者跳起
-                if (runSoundChannel != -1) {
-                    Mix_HaltChannel(runSoundChannel);
-                    runSoundChannel = -1;
-                }
             }
         }
         // 摄像机移动

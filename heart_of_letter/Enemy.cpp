@@ -1,4 +1,6 @@
 #include "Enemy.h"
+#include "GameObjFactory.h"
+#include "Enemy01PatrolState.h"
 
 extern Camera* camera;
 extern Mix_Chunk* sound_die;
@@ -68,10 +70,20 @@ void Enemy::initEnemy(GameObject::Tag _tag)
     case GameObject::Tag::Enemy01:
         this->setHP(5);
         this->setAD(1);
+        /// 有限状态机
+        {
+            stateMacine = StateMacine();
+            stateMacine.addStateNode("Patrol", new Enemy01PatrolState(this));
+            stateMacine.setInitState("Patrol");
+        }
         break;
     case GameObject::Tag::Enemy02:
         this->setHP(10);
         this->setAD(2);
+        /// 有限状态机
+        {
+            stateMacine = StateMacine();
+        }
         break;
     }
     invincibleDur = new Timer();
@@ -88,18 +100,18 @@ void Enemy::initEnemy(GameObject::Tag _tag)
     animation->setCallback(
         [this]() {
             if (isDead_) {
-                DropItem* dropItem;
+                DropItem* dropItem = nullptr;
                 switch (this->getTag()) {
                 case GameObject::Tag::Enemy01:
                     // 产生掉落物
-                    dropItem = new DropItem(GameObject::Tag::DropItem_Alcohol, new Animation(atlasDropItem_Alcohol, 500), new Box(3600, 1500, 100, 100));
+                    dropItem = GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_Alcohol, this->getBoxX(), this->getBoxY());
                     break;
                 case GameObject::Tag::Enemy02:
                     // 产生掉落物
-                    dropItem = new DropItem(GameObject::Tag::DropItem_DoubleJump, new Animation(atlasDropItem_DoubleJump, 500), new Box(4200, 1500, 100, 100));
+                    dropItem = GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_DoubleJump, this->getBoxX(), this->getBoxY());
                     break;
                 default:
-                    dropItem = new DropItem(GameObject::Tag::DropItem_Alcohol, new Animation(atlasDropItem_Alcohol, 500), new Box(3600, 1500, 100, 100));
+                    dropItem = GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_Alcohol, this->getBoxX(), this->getBoxY());
                     break;
                 }
                 dropItem->drop(this->getBoxX(), this->getBoxY());

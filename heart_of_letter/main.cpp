@@ -132,6 +132,8 @@ static bool init() {
             atlasArrowRight = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2);
             atlasArrowLeft = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2, SDL_FLIP_HORIZONTAL);
             atlasEnemy01 = new Atlas(SDL_renderer, "atlas\\enemy01_%d.bmp", 3);
+            atlasEnemy01RunRight = new Atlas(SDL_renderer, "atlas\\enemy01Patrol_%d.bmp", 5);
+            atlasEnemy01RunLeft = new Atlas(SDL_renderer, "atlas\\enemy01Patrol_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
 			atlasEnemy02 = new Atlas(SDL_renderer, "atlas\\enemy02_%d.bmp", 3);
             atlasEnemyDead = new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);
             atlasDropItem_Alcohol = new Atlas(SDL_renderer, "atlas\\dropItem_Alcohol_%d.bmp", 2);

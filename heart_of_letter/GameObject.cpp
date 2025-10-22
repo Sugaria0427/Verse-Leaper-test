@@ -1,6 +1,7 @@
 #include "GameObject.h"
 
 extern Camera* camera;
+extern Mix_Chunk* sound_jump;
 
 GameObject::GameObject(GameObject::Tag tag_, Animation* _animation, Box* _box, int _HP, int _AD)
     : tag(tag_), animation(_animation), box(_box), HP(_HP), AD(_AD) {}
@@ -40,6 +41,12 @@ void GameObject::draw(SDL_Renderer* SDL_renderer) {
 void GameObject::setSpeedUnit()
 {
     this->speed.setUnit();
+}
+
+void GameObject::jump() {
+    speed.setY(JumpSpeed);
+    // ≤•∑≈Ã¯‘æ“Ù–ß
+    Mix_PlayChannel(-1, sound_jump, 0);
 }
 
 void GameObject::updatePosition()

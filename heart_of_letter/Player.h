@@ -28,6 +28,9 @@ public:
 	bool willTeleport() const { return willTeleport_; }
 	void setWillTeleport(bool willTeleport) { willTeleport_ = willTeleport; }
 
+    bool willJump() const { return willJump_; }
+    void setWillJump(bool willJump) { willJump_ = willJump; }
+
     bool getIsFacingRight() const { return isFacingRight; }
     void setFacingRight(bool _isFacingRight) { isFacingRight = _isFacingRight; }
 
@@ -43,49 +46,16 @@ public:
     Animation* getSwordAnimation() const { return swordAnimation_; }
     Animation* getArrowAnimation() const { return arrowAnimation_; }
 
-    CollisionBox* getCollisionBox() {
-        if (collisionBox) {
-            return collisionBox;
-        }
-        return nullptr;
-    }
-    CollisionBox* getSwordBox() {
-        if (swordBox) {
-            return swordBox;
-        }
-        return nullptr;
-    }
-    CollisionBox* getArrowBox_block() {
-        if (arrowBox_block) {
-            return arrowBox_block;
-        }
-        return nullptr;
-    }
-    CollisionBox* getArrowBox_enemy() {
-        if (arrowBox_enemy) {
-            return arrowBox_enemy;
-        }
-        return nullptr;
-    }
-    void setArrowBoxExist(bool isExist) {
-        this->arrowBox_enemy->setCollidable(isExist);
-        this->arrowBox_block->setCollidable(isExist);
-    }
-    void setSwordBoxExist(bool isExist) {
-        this->swordBox->setCollidable(isExist);
-    }
+    CollisionBox* getCollisionBox();
+    CollisionBox* getSwordBox();
+    CollisionBox* getArrowBox_block();
+    CollisionBox* getArrowBox_enemy();
+    void setArrowBoxExist(bool isExist);
+    void setSwordBoxExist(bool isExist);
 
-    void setArrowSpeed(Vector2 speed_) {
-        this->arrowBox_enemy->speed = speed_;
-        this->arrowBox_block->speed = speed_;
-    }
+    void setArrowSpeed(Vector2 speed_);
 
-    CollisionBox* getHurtBox() {
-        if (hurtBox) {
-            return hurtBox;
-        }
-        return nullptr;
-	}
+    CollisionBox* getHurtBox();
 
     Timer* getAlcoholCD() { return alcoholDur; }
     Timer* getAttackCD() { return swordCD; }
@@ -99,6 +69,7 @@ public:
 
 private:
 	bool willTeleport_ = false;
+    bool willJump_ = false;
     bool hasInited_ = false;
     bool isFacingRight = true;
     bool isInvincible = false;

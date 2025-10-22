@@ -1,4 +1,5 @@
 #include "Enemy01PatrolState.h"
+
 #include "Enemy.h"
 
 class Atlas;
@@ -30,11 +31,15 @@ void Enemy01PatrolState::onEnter() {
 }
 
 void Enemy01PatrolState::update(int delta) {
+	Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
     this->patroTimer.update(delta);
     if (this->getOwner()->getSpeed().getX() >= 0)
         this->getOwner()->setAnimationAtlas(atlasEnemy01RunRight);
     else
         this->getOwner()->setAnimationAtlas(atlasEnemy01RunLeft);
+    if (enemy->getInvincible()) {
+		enemy->setState("Hurt");
+    }
 }
 
 void Enemy01PatrolState::onExit() {}

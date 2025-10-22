@@ -207,7 +207,7 @@ void GameScene::onEnter(){
     MapManager::instance()->addGameObjVec({
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3000, 1500),
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 2000, 1500),
-        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Ice, 1000, 1500),
+        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Ice, 1000, 100),
         GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Mist01, 3000, 1000),
         GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Mist02, 2000, 1000),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500),

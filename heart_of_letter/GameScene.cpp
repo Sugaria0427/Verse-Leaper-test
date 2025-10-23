@@ -112,8 +112,11 @@ void GameScene::handleState(MouseInput& msInput)
 {
     // 获取状态
     SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
+    const Uint8* GSkbState = SDL_GetKeyboardState(NULL);
+    SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
     const Uint8* kbState = SDL_GetKeyboardState(NULL);
     // 处理状态
+    Button::updateButtonHover(msInput, buttonVec);
     {
         if (!dialogueBox->isExist()) {
             Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());

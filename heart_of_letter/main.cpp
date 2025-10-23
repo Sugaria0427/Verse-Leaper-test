@@ -147,7 +147,9 @@ static bool init() {
         }
         {
             // 按钮
-            std::vector<Button*> gameButtonVec = {};
+            std::vector<Button*> gameButtonVec = {
+                new Button(1180, 0, 100, 100, Button::Name::menu_Continue, new Image(SDL_renderer, "image\\menu_continue.bmp"))
+            };
             gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec);
         }
         // 选项场景

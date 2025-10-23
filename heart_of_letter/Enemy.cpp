@@ -3,10 +3,10 @@
 #include "Enemy01PatrolState.h"
 #include "Enemy01ChaseState.h"
 #include "Enemy01GobakState.h"
+#include "Enemy01DeadState.h"
+#include "Enemy01HurtState.h"
 
 extern Camera* camera;
-extern Mix_Chunk* sound_die;
-extern Atlas* atlasEnemyDead;
 extern Atlas* atlasDropItem_Alcohol;
 extern Atlas* atlasDropItem_DoubleJump;
 
@@ -38,7 +38,7 @@ void Enemy::decreaseHP(int _damage) {
     if (!isInvincible) {
         HP -= _damage;
         if (HP <= 0 && !isDead_) {
-            die();
+            setIsDead(true);
         }
         isInvincible = true;
     }
@@ -59,14 +59,6 @@ void Enemy::draw(SDL_Renderer* SDL_renderer) {
     }
 }
 
-void Enemy::die()
-{
-    Mix_PlayChannel(-1, sound_die, 0);
-    setAnimationAtlas(atlasEnemyDead);
-    // 开始播放死亡动画
-    isDead_ = true;
-}
-
 void Enemy::initEnemy(GameObject::Tag _tag)
 {
     switch (_tag) {
@@ -84,6 +76,8 @@ void Enemy::initEnemy(GameObject::Tag _tag)
             stateMacine.addStateNode("Patrol", new Enemy01PatrolState(this));
             stateMacine.addStateNode("Chase", new Enemy01ChaseState(this));
             stateMacine.addStateNode("Goback", new Enemy01GobakState(this));
+            stateMacine.addStateNode("Dead", new Enemy01DeadState(this));
+			stateMacine.addStateNode("Hurt", new Enemy01HurtState(this));
             stateMacine.setInitState("Patrol");
         }
         break;
@@ -110,28 +104,9 @@ void Enemy::initEnemy(GameObject::Tag _tag)
     animation->setCallback(
         [this]() {
             if (isDead_) {
-                DropItem* dropItem = nullptr;
-                switch (this->getTag()) {
-                case GameObject::Tag::Enemy01:
-                    // 产生掉落物
-                    dropItem = GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_Alcohol, this->getBoxX(), this->getBoxY());
-                    break;
-                case GameObject::Tag::Enemy02:
-                    // 产生掉落物
-                    dropItem = GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_DoubleJump, this->getBoxX(), this->getBoxY());
-                    break;
-                default:
-                    dropItem = GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_Alcohol, this->getBoxX(), this->getBoxY());
-                    break;
-                }
-                dropItem->drop(this->getBoxX(), this->getBoxY());
-                GameObjManager::instance()->addGameObj(dropItem);
-                // 移出世界外
-                setBoxY(1000);
-                setGravity(0, 0);
-                setSpeed(0, 0);
                 // 停止播放动画
                 this->getAnimation()->stop();
+                this->setWillDrop(true);
             }
         }
     );

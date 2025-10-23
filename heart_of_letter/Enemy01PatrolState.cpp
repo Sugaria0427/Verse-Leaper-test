@@ -1,4 +1,5 @@
 #include "Enemy01PatrolState.h"
+
 #include "Enemy.h"
 #include "Player.h"
 
@@ -47,6 +48,9 @@ void Enemy01PatrolState::update(int delta) {
         this->getOwner()->setAnimationAtlas(atlasEnemy01RunRight);
     else
         this->getOwner()->setAnimationAtlas(atlasEnemy01RunLeft);
+    if (enemy->getInvincible()) {
+		enemy->setState("Hurt");
+    }
 }
 
 void Enemy01PatrolState::onExit() {}

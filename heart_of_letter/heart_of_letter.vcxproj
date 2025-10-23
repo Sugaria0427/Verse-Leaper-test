@@ -154,6 +154,7 @@
     <ClCompile Include="DropItem.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyDogStates.cpp" />
+    <ClCompile Include="EnemyEagleStates.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameObjectManager.cpp" />
@@ -168,6 +169,7 @@
     <ClCompile Include="Npc.cpp" />
     <ClCompile Include="OptionScene.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayerHurtState.cpp" />
     <ClCompile Include="PlayerIdleState.cpp" />
     <ClCompile Include="PlayerJumpState.cpp" />
     <ClCompile Include="PlayerRunState.cpp" />
@@ -194,6 +196,7 @@
     <ClInclude Include="DropItem.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyDogStates.h" />
+    <ClInclude Include="EnemyEagleStates.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="GameObjectManager.h" />
@@ -209,6 +212,7 @@
     <ClInclude Include="Npc.h" />
     <ClInclude Include="OptionScene.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerHurtState.h" />
     <ClInclude Include="PlayerIdleState.h" />
     <ClInclude Include="PlayerJumpState.h" />
     <ClInclude Include="PlayerRunState.h" />

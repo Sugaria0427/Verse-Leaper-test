@@ -22,7 +22,7 @@ enum class Tag
     DropItem_Sword,
     DropItem_DoubleJump,
     Enemy_Dog,
-    Enemy02,
+    Enemy_Eagle,
     Npc01,
     Npc02,
     Null

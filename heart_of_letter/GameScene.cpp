@@ -15,7 +15,7 @@ extern Atlas* atlasDialogue02;
 extern Atlas* atlasNpc01;
 extern Atlas* atlasNpc02;
 extern Atlas* atlasEnemyDog;
-extern Atlas* atlasEnemy02;
+extern Atlas* atlasEnemyEagle;
 
 extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
@@ -56,7 +56,7 @@ void GameScene::handleEvent(SDL_Event& event) {
                 && GameObjManager::instance()->getPlayer()->isExist()) {    // 且player存在) 
                 // 则攻击
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-                player->useSword();
+                player->useSword();      
             }
         }
         else if (event.button.button == SDL_BUTTON_LEFT && dialogueBox->isExist()) {
@@ -118,8 +118,11 @@ void GameScene::handleState(MouseInput& msInput)
 {
     // 获取状态
     SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
+    const Uint8* GSkbState = SDL_GetKeyboardState(NULL);
+    SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));
     const Uint8* kbState = SDL_GetKeyboardState(NULL);
     // 处理状态
+    Button::updateButtonHover(msInput, buttonVec);
     {
         if (!dialogueBox->isExist()) {
             Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());

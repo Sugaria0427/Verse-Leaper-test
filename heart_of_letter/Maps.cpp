@@ -36,16 +36,6 @@ void InitialMap::onEnter() {
         GameObjManager::instance()->getPlayer()->setSpeed(0, 0);
         break;
     case MapManager::TeleportFlag::Null:
-        player = new Player(Tag::Player,
-            new Animation(atlasPlayerIdleRight, 100),
-            new Animation(atlasHitBoxRight, 100),
-            new Animation(atlasArrowRight, 100),
-            new Box(0, 0, 110, 230),
-            5,
-            1
-        );
-        GameObjManager::instance()->initPlayer(player);
-        GameObjManager::instance()->setInitPlayer(true);
         break;
     default:
         throw "InitialMap::onEnter: Unknown Flag";
@@ -72,7 +62,7 @@ IceMap::IceMap(int width, int height) : Map(width, height) {
         GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_02, 10000, 5000),
         GameObjFactory::instance()->createNpc(Tag::Npc01, 2500, 1500),
         GameObjFactory::instance()->createNpc(Tag::Npc01, 3600, 1500),
-        GameObjFactory::instance()->createEnemy(Tag::Enemy02, 4000, 1500),
+        GameObjFactory::instance()->createEnemy(Tag::Enemy_Eagle, 4000, 1500),
         GameObjFactory::instance()->createDropItem(Tag::DropItem_DoubleJump, 3600, 1500),
         GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, 4200, 1900)
     };

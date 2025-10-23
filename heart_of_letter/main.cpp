@@ -87,11 +87,22 @@ static bool init() {
         Mix_VolumeMusic(128);
         music_gameBgm = Mix_LoadMUS("music\\music_gameBgm.mp3");
         music_menuBgm = Mix_LoadMUS("music\\music_menuBgm.mp3");
-        sound_jump = Mix_LoadWAV("music\\sound_jump.wav");
-        sound_die = Mix_LoadWAV("music\\sound_die.wav");
+        sound_jump_normal = Mix_LoadWAV("music\\sound_jump.wav");
+        sound_jumpPad = Mix_LoadWAV("music\\sound_jumpPad.wav");
         sound_run_grass= Mix_LoadWAV("music\\sound_run_grass.wav");
 		sound_run_ice = Mix_LoadWAV("music\\sound_run_ice.wav");
         sound_hit= Mix_LoadWAV("music\\sound_hit.wav");
+		sound_button = Mix_LoadWAV("music\\sound_button.wav");
+		sound_grunt = Mix_LoadWAV("music\\sound_grunt.wav");
+		sound_arrow = Mix_LoadWAV("music\\sound_arrow.wav");
+
+        sound_die = Mix_LoadWAV("music\\sound_die.wav");
+		sound_dogRun = Mix_LoadWAV("music\\sound_dogRun.wav");
+		sound_dogChase = Mix_LoadWAV("music\\sound_dogChase.wav");
+		sound_dogGoback = Mix_LoadWAV("music\\sound_dogGoback.wav");
+		sound_eagleFly = Mix_LoadWAV("music\\sound_eagleFly.wav");
+		sound_eagleHawk = Mix_LoadWAV("music\\sound_eagleHawk.wav");
+
         dialogueVec01 = {
             Mix_LoadWAV("dialogue\\npc01_dialogue_0.wav"),
             Mix_LoadWAV("dialogue\\npc01_dialogue_1.wav"),
@@ -139,7 +150,9 @@ static bool init() {
             atlasEnemyDog = new Atlas(SDL_renderer, "atlas\\enemy01_%d.bmp", 3);
             atlasEnemyDogRunRight = new Atlas(SDL_renderer, "atlas\\enemy01Patrol_%d.bmp", 5);
             atlasEnemyDogRunLeft = new Atlas(SDL_renderer, "atlas\\enemy01Patrol_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
-			atlasEnemy02 = new Atlas(SDL_renderer, "atlas\\enemy02_%d.bmp", 3);
+			atlasEnemyEagle = new Atlas(SDL_renderer, "atlas\\enemy02_%d.bmp", 3);
+			atlasEnemyEagleFlyRight = new Atlas(SDL_renderer, "atlas\\enemy01Patrol_%d.bmp", 5);
+			atlasEnemyEagleFlyLeft = new Atlas(SDL_renderer, "atlas\\enemy01Patrol_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
             atlasEnemyDead = new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);
             atlasDropItem_Alcohol = new Atlas(SDL_renderer, "atlas\\dropItem_Alcohol_%d.bmp", 2);
 			atlasDropItem_Arrow = new Atlas(SDL_renderer, "atlas\\dropItem_Arrow_%d.bmp", 2);
@@ -150,7 +163,9 @@ static bool init() {
         }
         {
             // 按钮
-            std::vector<Button*> gameButtonVec = {};
+            std::vector<Button*> gameButtonVec = {
+                new Button(1180, 0, 100, 100, Button::Name::menu_Continue, new Image(SDL_renderer, "image\\menu_continue.bmp"))
+            };
             gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec);
         }
         // 选项场景

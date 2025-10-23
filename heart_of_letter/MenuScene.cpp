@@ -4,13 +4,18 @@ extern SceneManager* sceneManager;
 extern Camera* camera;
 extern bool running;
 extern Mix_Music* music_menuBgm;
+extern Mix_Chunk* sound_button;
 
 void MenuScene::handleEvent(SDL_Event& event)
 {
+    MouseInput mouseInput;
     switch (event.type) {
         // ЪѓБъ
     case SDL_MOUSEBUTTONDOWN:
-        break;
+        if (event.button.button == SDL_BUTTON_LEFT && Button::findHoverInVec(this->buttonVec) != Button::Name::Null) {
+			Mix_PlayChannel(-1, sound_button, 0);
+        }
+		break;
     case SDL_MOUSEBUTTONUP:
         if (event.button.button == SDL_BUTTON_LEFT) {
             switch (Button::findHoverInVec(this->buttonVec)) {

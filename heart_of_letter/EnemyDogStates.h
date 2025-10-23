@@ -12,7 +12,7 @@ public:
     void update(int delta) override;
     void onExit() override;
 private:
-    Timer patroTimer_;
+    Timer patrolTimer_;
     bool isMoveRight_ = false;
 };
 

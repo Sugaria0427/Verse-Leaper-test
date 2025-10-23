@@ -4,6 +4,9 @@
 extern Mix_Chunk* sound_run;
 extern Mix_Chunk* sound_run_grass;
 extern Mix_Chunk* sound_run_ice;
+extern Mix_Chunk* sound_jump;
+extern Mix_Chunk* sound_jump_normal;
+extern Mix_Chunk* sound_jumpPad;
 
 class Block :
     public GameObject

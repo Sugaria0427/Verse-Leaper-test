@@ -10,7 +10,7 @@ class Block :
 {
 public:
     // ctor & dtor
-    Block(GameObject::Tag _tag, Animation* _animation, Box* _Box);
+    Block(Tag _tag, Animation* _animation, Box* _Box);
     Block(const Block& block);
     ~Block() override;
     GameObject* clone() override;

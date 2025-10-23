@@ -6,39 +6,17 @@
 #include"Box.h"
 #include"Vector2.h"
 #include"Camera.h"
+#include"Tag.h"
 
 #include"CollisionManager.h"
-#include"MapManager.h"
 #include<iostream>
 
 class GameObject :
     public Drawable, public Updatable
 {
 public:
-    enum class Tag
-    {
-        Player,
-        Block_Grass,
-        Block_Ice,
-		Block_Cloud,
-		Block_JumpPad,
-        Block_SavePoint,
-		Block_Teleport,
-		Block_Teleport2,
-        Block_Mist01,
-        Block_Mist02,
-        DropItem_Alcohol,
-        DropItem_Arrow,
-        DropItem_Sword,
-		DropItem_DoubleJump,
-        Enemy_Dog,
-        Enemy02,
-        Npc01,
-        Npc02,
-        Null
-    };
     // ctor&dtor
-    GameObject(GameObject::Tag tag_, Animation* _animation, Box* _box, int _HP = 0, int _AD = 0);
+    GameObject(Tag tag_, Animation* _animation, Box* _box, int _HP = 0, int _AD = 0);
     GameObject(const GameObject& obj);
     virtual ~GameObject();
     // ½Ó¿Ú
@@ -71,12 +49,6 @@ public:
 	bool hasDoubleJumpSkill() const { return hasDoubleJumpSkill_; }
 
     Animation* getAnimation() const { return animation; }
-
-	Vector2 getLastSavePointPosition() const { return lastSavePointPosition_; }
-	void setLastSavePointPosition(Vector2 position) { lastSavePointPosition_ = position; }
-
-	std::string getLastSavePointMap() const { return lastSavePointMap_; }
-	void setLastSavePointMap(std::string mapName) { lastSavePointMap_ = mapName; }
 
     bool isRunning() const { return speed.getX() != 0; }
     Vector2 getSpeed() const { return speed; }
@@ -115,7 +87,7 @@ public:
     virtual void initPlayerCtor() {}
 
 protected:
-    GameObject::Tag tag;
+    Tag tag;
     bool isExist_ = true;
 	bool isDead_ = false;
 	bool hasArrow_ = true;
@@ -124,8 +96,6 @@ protected:
 	bool hasDoubleJumpSkill_ = false;
     Animation* animation;
     Box* box;
-	Vector2 lastSavePointPosition_ = Vector2(0, 0);
-	std::string lastSavePointMap_ = "initialMap";
     Vector2 speed = Vector2(0, 0);
     Vector2 gravity = Vector2(0, 1);
 	int JumpSpeed = -25;

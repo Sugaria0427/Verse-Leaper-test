@@ -6,7 +6,7 @@ extern Camera* camera;
 extern Atlas* atlasDropItem_Alcohol;
 extern Atlas* atlasDropItem_DoubleJump;
 
-Enemy::Enemy(GameObject::Tag _tag, Animation* _animation,  Box* _EnemyBox)
+Enemy::Enemy(Tag _tag, Animation* _animation,  Box* _EnemyBox)
     : Entity(_tag, _animation, _EnemyBox) {
     initEnemy(_tag);
 }
@@ -55,10 +55,10 @@ void Enemy::draw(SDL_Renderer* SDL_renderer) {
     }
 }
 
-void Enemy::initEnemy(GameObject::Tag _tag)
+void Enemy::initEnemy(Tag _tag)
 {
     switch (_tag) {
-    case GameObject::Tag::Enemy_Dog:
+    case Tag::Enemy_Dog:
         this->setHP(5);
         this->setAD(1);
         /// 有限状态机
@@ -77,7 +77,7 @@ void Enemy::initEnemy(GameObject::Tag _tag)
             stateMacine.setInitState("Patrol");
         }
         break;
-    case GameObject::Tag::Enemy02:
+    case Tag::Enemy02:
         this->setHP(10);
         this->setAD(2);
         /// 有限状态机

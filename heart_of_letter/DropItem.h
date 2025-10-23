@@ -7,7 +7,7 @@ class DropItem :
 {
 public:
     // ctor&dtor
-    DropItem(GameObject::Tag tag, Animation* _animation, Box* _DropItemBox);
+    DropItem(Tag tag, Animation* _animation, Box* _DropItemBox);
     DropItem(const DropItem& dropItem);
     ~DropItem() override = default;
     GameObject* clone() override { return new DropItem(*this); }

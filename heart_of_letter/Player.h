@@ -4,12 +4,13 @@
 #include"Camera.h"
 #include"Timer.h"
 #include"Image.h"
+#include"Map.h"
 
 class Player : public Entity
 {
 public:
     // ctor & dtor
-    Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation * arrowAnimation_, Box* _playerBox, int initHP, int initAD);
+    Player(Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation * arrowAnimation_, Box* _playerBox, int initHP, int initAD);
     ~Player() override {
         delete swordAnimation_;
     }
@@ -25,9 +26,6 @@ public:
         collisionBox->setCollidable(isExist_);
     }
 
-	bool willTeleport() const { return willTeleport_; }
-	void setWillTeleport(bool willTeleport) { willTeleport_ = willTeleport; }
-
     bool willJump() const { return willJump_; }
     void setWillJump(bool willJump) { willJump_ = willJump; }
 
@@ -42,6 +40,11 @@ public:
     void setUsingSword(bool isUsingSword) { this->isUsingSword_ = isUsingSword; }
 	void setCanDoubleJump(bool canDoubleJump) { this->canDoubleJump_ = canDoubleJump; }
 	bool canDoubleJump() const { return canDoubleJump_; }
+
+    Vector2 getLastSavePointPosition() const { return lastSavePointPosition_; }
+    void setLastSavePointPosition(const Vector2& position) { lastSavePointPosition_ = position; }
+    Map* getLastSavePointMap() const { return lastSavePointMap_; }
+    void setLastSavePointMap(Map* map) { lastSavePointMap_ = map; }
 
     Animation* getSwordAnimation() const { return swordAnimation_; }
     Animation* getArrowAnimation() const { return arrowAnimation_; }
@@ -68,7 +71,6 @@ public:
     void drawSkillcd(int x, int y, int width, int height, Timer* timer, SDL_Renderer* renderer);
 
 private:
-	bool willTeleport_ = false;
     bool willJump_ = false;
     bool hasInited_ = false;
     bool isFacingRight = true;
@@ -79,6 +81,8 @@ private:
     bool isInAlcoholCD = false;
     bool isInArrowCD = false;
 	bool canDoubleJump_ = false;
+    Vector2 lastSavePointPosition_ = Vector2(0, 0);
+    Map* lastSavePointMap_ = nullptr;
     Animation* swordAnimation_;
     Animation* arrowAnimation_;
     Image* alcoholImage = nullptr;

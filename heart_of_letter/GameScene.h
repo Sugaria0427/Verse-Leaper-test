@@ -29,8 +29,6 @@ public:
     // 进入与退出
     void onEnter() override;
     void onExit() override;
-
-    void switchMap(std::string mapName);
 private:
     DialogueBox* dialogueBox = nullptr;
     bool isRunning = false;

@@ -42,10 +42,10 @@ void DialogueBox::next() {
             for (GameObject* obj : GameObjManager::instance()->getVec()) {
                 switch (dialogue) {
                 case Dialogue::npc01:
-                    if (obj->getTag() == GameObject::Tag::Block_Mist01) obj->setExist(false);
+                    if (obj->getTag() == Tag::Block_Mist01) obj->setExist(false);
                     break;
                 case Dialogue::npc02:
-                    if (obj->getTag() == GameObject::Tag::Block_Mist02) obj->setExist(false);
+                    if (obj->getTag() == Tag::Block_Mist02) obj->setExist(false);
                     break;
                 }
             }

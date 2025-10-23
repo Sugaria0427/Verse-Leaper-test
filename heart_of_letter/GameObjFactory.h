@@ -9,12 +9,12 @@ class GameObjFactory
 {
 public:
 	static GameObjFactory* instance();
-	Npc* createNpc(GameObject::Tag tag, int x, int y);
-	Enemy* createEnemy(GameObject::Tag tag, int x, int y);
-	Block* createBlock(GameObject::Tag tag, int x, int y);
-	DropItem* createDropItem(GameObject::Tag tag, int x, int y);
-	void createBlockRowInMap(std::string mapName, GameObject::Tag tag, int x, int y, int column);
-	void createBlockAreaInMap(std::string mapName, GameObject::Tag tag, int x, int y, int row, int column);
+	Npc* createNpc(Tag tag, int x, int y);
+	Enemy* createEnemy(Tag tag, int x, int y);
+	Block* createBlock(Tag tag, int x, int y);
+	DropItem* createDropItem(Tag tag, int x, int y);
+	std::vector<GameObject*> createBlockRowInMap(Tag tag, int x, int y, int column);
+	std::vector<std::vector<GameObject*>> createBlockAreaInMap(Tag tag, int x, int y, int row, int column);
 private:
 	GameObjFactory() {}
 	static GameObjFactory* gameObjFactory;

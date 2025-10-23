@@ -1,7 +1,8 @@
 #include "Block.h"
 #include "Player.h"
+#include "MapManager.h"
 
-Block::Block(GameObject::Tag _tag, Animation* _animation, Box* _Box)
+Block::Block(Tag _tag, Animation* _animation, Box* _Box)
     : GameObject(_tag, _animation, _Box) {
     initCollisionBox();
 }
@@ -82,40 +83,30 @@ void Block::initCollisionBox()
         [this](CollisionBox* boxDst) {
 			Player* player = dynamic_cast<Player*>(boxDst->getOwner());
 			Vector2 position = Vector2(0, 0);
+            boxDst->getOwner()->setJumpSpeed(-25);
             switch (this->getTag()) {
-            case GameObject::Tag::Block_Grass:
-				boxDst->getOwner()->setJumpSpeed(-25);
+            case Tag::Block_Grass:
                 sound_run = sound_run_grass;
                 break;
-            case GameObject::Tag::Block_Ice:
-				boxDst->getOwner()->setJumpSpeed(-25);
+            case Tag::Block_Ice:
                 sound_run = sound_run_ice;
                 break;
-            case GameObject::Tag::Block_Cloud:
-				boxDst->getOwner()->setJumpSpeed(-25);
+            case Tag::Block_Cloud:
                 sound_run = sound_run_ice;
                 break;
-            case GameObject::Tag::Block_JumpPad:
-                boxDst->getOwner()->setJumpSpeed(-40);
+            case Tag::Block_JumpPad:
+                player->setJumpSpeed(-40);
 				break;
-            case GameObject::Tag::Block_SavePoint:
-                boxDst->getOwner()->setJumpSpeed(-25);
-                position = Vector2(this->getBoxX(), this->getBoxY() - boxDst->getOwner()->getBoxHeight());
-                boxDst->getOwner()->setLastSavePointPosition(position);
-				boxDst->getOwner()->setLastSavePointMap(MapManager::instance()->getCurrentMap());
+            case Tag::Block_SavePoint:
+                position = Vector2(this->getBoxX(), this->getBoxY() - player->getBoxHeight());
+                player->setLastSavePointPosition(position);
+                player->setLastSavePointMap(MapManager::instance()->getCurrentMap());
                 break;
-			case GameObject::Tag::Block_Teleport:
-				player->setJumpSpeed(-25);
-                // 告诉GameScene玩家要传送了
-				player->setWillTeleport(true);
-				MapManager::instance()->setCurrentMap("initialMap");
-				player->setBoxX(0);
-				player->setBoxY(0);
+			case Tag::Block_TeleportNext:
+                MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Next);
 				break;
-			case GameObject::Tag::Block_Teleport2:
-                player->setJumpSpeed(-25);
-                player->setWillTeleport(true);
-                MapManager::instance()->setCurrentMap("iceMap");
+			case Tag::Block_TeleportPrior:
+                MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Prior);
 				break;
 			default:
 				break;

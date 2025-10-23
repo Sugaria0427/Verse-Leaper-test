@@ -1,4 +1,5 @@
 #include "GameScene.h"
+#include "Maps.h"
 
 extern SceneManager* sceneManager;
 extern SDL_Renderer* SDL_renderer;
@@ -37,13 +38,13 @@ void GameScene::handleEvent(SDL_Event& event) {
         else if (event.button.button == SDL_BUTTON_LEFT && !(dialogueBox->isExist())) {
             // 鼠标左键抬起且未弹出对话框，检查是否处于NPC框中（即是否点击npc）
             for (GameObject* obj : GameObjManager::instance()->getVec()) {
-                if (obj->getTag() == GameObject::Tag::Npc01 
+                if (obj->getTag() == Tag::Npc01 
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     // 点击npc01，触发对话框
                     dialogueBox->start(DialogueBox::Dialogue::npc01);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
-                else if (obj->getTag() == GameObject::Tag::Npc02
+                else if (obj->getTag() == Tag::Npc02
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     // 点击了Npc02
                     dialogueBox->start(DialogueBox::Dialogue::npc02);
@@ -89,15 +90,20 @@ void GameScene::handleEvent(SDL_Event& event) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
                 player->useAlcohol();
             }
-            if (event.key.keysym.scancode == SDL_SCANCODE_N                 // 按下n键切换地图1
+            if (event.key.keysym.scancode == SDL_SCANCODE_N                 // 按下n键Prior
                 && event.key.repeat == 0                                    // 且不是重复按键
                 ) {
-                this->switchMap("initialMap");
+                MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Prior);
             }
-            if (event.key.keysym.scancode == SDL_SCANCODE_M                 // 按下m键切换地图2
+            if (event.key.keysym.scancode == SDL_SCANCODE_M                 // 按下m键Next
                 && event.key.repeat == 0                                    // 且不是重复按键
                 ) {
-                this->switchMap("iceMap");
+                MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Next);
+            }
+            if (event.key.keysym.scancode == SDL_SCANCODE_B                 // 按下b键Extra
+                && event.key.repeat == 0                                    // 且不是重复按键
+                ) {
+                MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Extra);
             }
             if (event.key.keysym.scancode == SDL_SCANCODE_ESCAPE            // 按下esc键退出到主菜单
                 && event.key.repeat == 0                                    // 且不是重复按键
@@ -161,6 +167,8 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
 }
 
 void GameScene::update(int delta) {
+    // 
+    MapManager::instance()->update(delta);
     // 更新游戏对象
     for (GameObject* &obj : GameObjManager::instance()->getVec()) {
         // 更新位置坐标与动画
@@ -188,51 +196,23 @@ void GameScene::update(int delta) {
 	// 检测玩家是否死亡，若死亡则切换至最后存档点地图
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     if (GameObjManager::instance()->getPlayer()->getIsDead()) {
-        this->switchMap(GameObjManager::instance()->getPlayer()->getLastSavePointMap());
+        MapManager::instance()->switchMap(player->getLastSavePointMap());
         player->setBoxX(player->getLastSavePointPosition().getX());
         player->setBoxY(player->getLastSavePointPosition().getY());
         player->setIsDead(false);
-    }
-    if (player->willTeleport()) {
-		player->setWillTeleport(false);
-        this->switchMap(MapManager::instance()->getCurrentMap());
     }
 }
 
 void GameScene::onEnter(){
     // 对话框创建
     dialogueBox = new DialogueBox(90, 420, 1100, 250);
-    // 不同地图游戏对象创建
-    // 图一
-    MapManager::instance()->addGameObjVec(
-        "initialMap", {
-        GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3000, 1500),
-        GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 2000, 1500),
-        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Ice, 1000, 100),
-        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Mist01, 3000, 1000),
-        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Mist02, 2000, 1000),
-        GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy_Dog, 3400, 1500),
-		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Cloud, 3000, 1200),
-		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_JumpPad, 3900, 1800),
-		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_SavePoint, 1800, 1900),
-        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_SavePoint, 2050, 1900),
-        GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Teleport, 3600, 1900)
-        });
-    GameObjFactory::instance()->createBlockAreaInMap("initialMap", GameObject::Tag::Block_Grass, 0, 2000, 2, 20),
-    CollisionManager::instance()->clearCollisionBoxVec();
-    // 图二
-    MapManager::instance()->addGameObjVec(
-        "iceMap", {
-        GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 2500, 1500),
-        GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3600, 1500),
-        GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500),
-        GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_DoubleJump, 3600, 1500),
-		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Teleport2, 4200, 1900)
-        });
-    GameObjFactory::instance()->createBlockAreaInMap("iceMap", GameObject::Tag::Block_Ice, 0, 2000, 2, 20),
-    CollisionManager::instance()->clearCollisionBoxVec();
+    // 不同地图创建
+    MapManager::instance()->addMap("InitialMap", new InitialMap());
+    MapManager::instance()->addMap("IceMap", new IceMap());
+    MapManager::instance()->addMap("TigerMap", new TigerMap());
+    MapManager::instance()->addMap("BossMap", new BossMap());
     // 初始地图切换
-    this->switchMap("initialMap");
+    MapManager::instance()->setInitialMap("InitialMap");
     // 音乐播放
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);
@@ -246,23 +226,6 @@ void GameScene::onExit() {
     CollisionManager::instance()->clearCollisionBoxVec();
     // 音乐暂停
     Mix_HaltMusic();
-}
-
-void GameScene::switchMap(std::string mapName) {
-    Mix_HaltChannel(-1); // 停止所有音效播放
-    GameObjManager::instance()->switchObjVec(mapName);
-    if (!GameObjManager::instance()->hasInitPlayer()) {
-        Player* palyer = new Player(GameObject::Tag::Player,
-            new Animation(atlasPlayerIdleRight, 100),
-            new Animation(atlasHitBoxRight, 100),
-            new Animation(atlasArrowRight, 100),
-            new Box(0, 0, 110, 230),
-            5,
-            1
-        );
-        GameObjManager::instance()->initPlayer(palyer);
-        GameObjManager::instance()->setInitPlayer(true);
-    }
 }
 
 void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)

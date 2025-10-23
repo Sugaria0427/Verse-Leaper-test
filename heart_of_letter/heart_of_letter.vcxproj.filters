@@ -50,7 +50,7 @@
     <Filter Include="StateNode\Enemy">
       <UniqueIdentifier>{715fb3ed-e1ce-4917-bd09-86425ebb6700}</UniqueIdentifier>
     </Filter>
-    <Filter Include="StateNode\Enemy\Enemy01">
+    <Filter Include="StateNode\Enemy\Dog">
       <UniqueIdentifier>{192f4a95-6712-40c1-9fdd-25f8c4f56f2c}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -158,9 +158,11 @@
     <ClCompile Include="PlayerJumpState.cpp">
       <Filter>StateNode\Player</Filter>
     </ClCompile>
-    <ClCompile Include="EnemyDogStates.cpp" />
     <ClCompile Include="Map.cpp" />
     <ClCompile Include="Maps.cpp" />
+    <ClCompile Include="EnemyDogStates.cpp">
+      <Filter>StateNode\Enemy\Dog</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h">
@@ -272,9 +274,14 @@
     <ClInclude Include="PlayerJumpState.h">
       <Filter>StateNode\Player</Filter>
     </ClInclude>
-    <ClInclude Include="EnemyDogStates.h" />
     <ClInclude Include="Map.h" />
     <ClInclude Include="Maps.h" />
+    <ClInclude Include="EnemyDogStates.h">
+      <Filter>StateNode\Enemy\Dog</Filter>
+    </ClInclude>
+    <ClInclude Include="Tag.h">
+      <Filter>base</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">

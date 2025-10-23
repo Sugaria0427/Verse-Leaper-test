@@ -1,6 +1,6 @@
 #include "DropItem.h"
 
-DropItem::DropItem(GameObject::Tag tag_, Animation* _animation, Box* _DropItemBox)
+DropItem::DropItem(Tag tag_, Animation* _animation, Box* _DropItemBox)
     : Entity(tag_, _animation, _DropItemBox)
 {
     initDropItem();
@@ -47,19 +47,19 @@ void DropItem::initDropItem()
     interactBox->setOnCollide(
         [this](CollisionBox* boxDst) {
             switch (this->getTag()) {
-            case GameObject::Tag::DropItem_Alcohol:
+            case Tag::DropItem_Alcohol:
                 std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
                 boxDst->getOwner()->setAlcohol(true);
                 break;
-            case GameObject::Tag::DropItem_Arrow:
+            case Tag::DropItem_Arrow:
                 std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
                 boxDst->getOwner()->setArrow(true);
                 break;
-            case GameObject::Tag::DropItem_Sword:
+            case Tag::DropItem_Sword:
                 std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
                 boxDst->getOwner()->setSword(true);
                 break;
-            case GameObject::Tag::DropItem_DoubleJump:
+            case Tag::DropItem_DoubleJump:
                 std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
                 boxDst->getOwner()->setDoubleJumpSkill(true);
                 break;

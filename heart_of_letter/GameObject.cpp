@@ -3,7 +3,7 @@
 extern Camera* camera;
 extern Mix_Chunk* sound_jump;
 
-GameObject::GameObject(GameObject::Tag tag_, Animation* _animation, Box* _box, int _HP, int _AD)
+GameObject::GameObject(Tag tag_, Animation* _animation, Box* _box, int _HP, int _AD)
     : tag(tag_), animation(_animation), box(_box), HP(_HP), AD(_AD) {}
 
 GameObject::GameObject(const GameObject& obj)

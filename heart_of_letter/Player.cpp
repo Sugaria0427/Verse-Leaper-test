@@ -17,7 +17,7 @@ extern Atlas* atlasArrowLeft;
 
 extern Mix_Chunk* sound_hit;
 
-Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation* arrowAnimation_, Box* _playerBox, int initHP, int initAD)
+Player::Player(Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation* arrowAnimation_, Box* _playerBox, int initHP, int initAD)
     : Entity(_tag, _animation, _playerBox, initHP, initAD), swordAnimation_(swordAnimation_), arrowAnimation_(arrowAnimation_) {
     this->initPlayerCtor();
 }
@@ -26,6 +26,7 @@ void Player::initPlayerCtor()
 {
     if(hasInited_) this->initEntityBox();
     else hasInited_ = true;
+    this->lastSavePointMap_ = MapManager::instance()->getCurrentMap();
     /// ÓÐÏÞ×´Ì¬»ú
     {
         stateMacine = StateMacine();
@@ -45,7 +46,7 @@ void Player::initPlayerCtor()
                 this->setUsingAlcohol(false);
                 this->setAD(1);
                 for (GameObject* obj : GameObjManager::instance()->getVec()) {
-                    if (obj->getTag() == GameObject::Tag::Block_Cloud && obj->isExist()) {
+                    if (obj->getTag() == Tag::Block_Cloud && obj->isExist()) {
                         obj->setExist(false);
                         break;
                     }
@@ -273,7 +274,7 @@ void Player::useSword()
 void Player::useAlcohol() {
     if (!isInAlcoholCD) {
        for(GameObject* obj : GameObjManager::instance()->getVec()){
-            if(obj->getTag() == GameObject::Tag::Block_Cloud && !obj->isExist()){
+            if(obj->getTag() == Tag::Block_Cloud && !obj->isExist()){
                 obj->setExist(true);
                 break;
             }

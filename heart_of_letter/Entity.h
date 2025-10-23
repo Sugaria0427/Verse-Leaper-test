@@ -5,7 +5,7 @@ class Entity :
     public GameObject
 {
 public:
-    Entity(GameObject::Tag tag_, Animation* _animation, Box* _NpcBox, int _HP = 0, int _AD = 0);
+    Entity(Tag tag_, Animation* _animation, Box* _NpcBox, int _HP = 0, int _AD = 0);
     Entity(const Entity& src)
         : GameObject(src)
     {

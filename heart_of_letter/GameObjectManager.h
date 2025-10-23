@@ -22,7 +22,7 @@ public:
 
     void clearVec();
 
-    void switchObjVec(std::string mapName);
+    void switchObjVec();
 
     bool hasInitPlayer() const { return hasInitPlayer_; }
     void setInitPlayer(bool hasInitPlayer) { hasInitPlayer_ = hasInitPlayer; }

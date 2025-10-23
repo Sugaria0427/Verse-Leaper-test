@@ -2,6 +2,7 @@
 #include "PlayerIdleState.h"
 #include "PlayerRunState.h"
 #include "PlayerJumpState.h"
+#include "PlayerHurtState.h"
 
 extern Camera* camera;
 
@@ -16,6 +17,8 @@ extern Atlas* atlasArrowRight;
 extern Atlas* atlasArrowLeft;
 
 extern Mix_Chunk* sound_hit;
+extern Mix_Chunk* sound_grunt;
+extern Mix_Chunk* sound_arrow;
 
 Player::Player(GameObject::Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation* arrowAnimation_, Box* _playerBox, int initHP, int initAD)
     : Entity(_tag, _animation, _playerBox, initHP, initAD), swordAnimation_(swordAnimation_), arrowAnimation_(arrowAnimation_) {
@@ -32,6 +35,7 @@ void Player::initPlayerCtor()
         stateMacine.addStateNode("Idle", new PlayerIdleState(this));
         stateMacine.addStateNode("Run", new PlayerRunState(this));
         stateMacine.addStateNode("Jump", new PlayerJumpState(this));
+		stateMacine.addStateNode("Hurt", new PlayerHurtState(this));
         stateMacine.setInitState("Idle");
     }
     
@@ -225,6 +229,7 @@ void Player::update(int delta) {
 void Player::decreaseHP(int _damage){
     if (!isInvincible) {
         HP -= _damage;
+		Mix_PlayChannel(-1, sound_grunt, 0);
         if (HP <= 0 && !isDead_) {
             this->setIsDead(true);
         }
@@ -334,7 +339,7 @@ void Player::useArrow() {
             );
         }
         // ²¥·Å¹¥»÷ÒôÐ§
-        Mix_PlayChannel(-1, sound_hit, 0);
+        Mix_PlayChannel(-1, sound_arrow, 0);
     }
 }
 

@@ -7,6 +7,9 @@ extern Atlas* atlasEnemyDogRunLeft;
 extern Atlas* atlasEnemyDead;
 
 extern Mix_Chunk* sound_die;
+extern Mix_Chunk* sound_dogRun;
+extern Mix_Chunk* sound_dogChase;
+extern Mix_Chunk* sound_dogGoback;
 
 EnemyDogPatrolState::EnemyDogPatrolState(GameObject* owner) : StateNode(owner)
 {
@@ -122,6 +125,7 @@ void EnemyDogGobakState::onEnter() {
         this->getOwner()->setAnimationAtlas(atlasEnemyDogRunRight);
     else
         this->getOwner()->setAnimationAtlas(atlasEnemyDogRunLeft);
+	Mix_PlayChannel(-1, sound_dogGoback, 0);
 }
 void EnemyDogGobakState::update(int delta) {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
@@ -143,12 +147,16 @@ void EnemyDogGobakState::update(int delta) {
     else
         this->getOwner()->setAnimationAtlas(atlasEnemyDogRunLeft);
 }
-void EnemyDogGobakState::onExit() {}
+void EnemyDogGobakState::onExit() {
+	Mix_HaltChannel(-1);
+}
 
 void EnemyDogChaseState::onEnter() {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
     enemy->getChaseRange().setBoxPosition(enemy->getBoxCenterX() - enemy->getChaseRange().getWidth() / 2,
         enemy->getBoxCenterY() - enemy->getChaseRange().getHeight() / 2);
+	Mix_PlayChannel(-1, sound_dogRun, 0);
+	Mix_PlayChannel(-1, sound_dogChase, 0);
 }
 void EnemyDogChaseState::update(int delta) {
     // 获取敌人和玩家对象
@@ -177,4 +185,6 @@ void EnemyDogChaseState::update(int delta) {
     else
         this->getOwner()->setAnimationAtlas(atlasEnemyDogRunLeft);
 }
-void EnemyDogChaseState::onExit() {}
+void EnemyDogChaseState::onExit() {
+	Mix_HaltChannel(-1);
+}

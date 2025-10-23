@@ -5,6 +5,8 @@ extern Atlas* atlasEnemyEagleFlyRight;
 extern Atlas* atlasEnemyEagleFlyLeft;
 extern Atlas* atlasEnemyDead;
 extern Mix_Chunk* sound_die;
+extern Mix_Chunk* sound_eagleFly;
+extern Mix_Chunk* sound_eagleHawk;
 
 EnemyEaglePatrolState::EnemyEaglePatrolState(GameObject* owner) : StateNode(owner)
 {
@@ -25,6 +27,7 @@ EnemyEaglePatrolState::EnemyEaglePatrolState(GameObject* owner) : StateNode(owne
 }
 void EnemyEaglePatrolState::onEnter() {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
+    Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     this->patrolTimer_.restart();
     this->isMoveRight_ = false;
     this->getOwner()->setSpeedX(-0.5);
@@ -45,8 +48,13 @@ void EnemyEaglePatrolState::update(int delta) {
         this->getOwner()->setAnimationAtlas(atlasEnemyEagleFlyRight);
     else
         this->getOwner()->setAnimationAtlas(atlasEnemyEagleFlyLeft);
+    if (enemy->getChaseRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY()) && player->isExist()) {
+        Mix_PlayChannel(-1, sound_eagleFly, -1);
+    }
 }
-void EnemyEaglePatrolState::onExit() {}
+void EnemyEaglePatrolState::onExit() {
+	Mix_HaltChannel(-1);
+}
 
 EnemyEagleHurtState::EnemyEagleHurtState(GameObject* owner) : StateNode(owner) {
     this->hurtTimer = new Timer();
@@ -64,6 +72,7 @@ void EnemyEagleHurtState::onEnter() {
     else {
         this->getOwner()->setSpeedX(-1);
     }
+	Mix_PlayChannel(-1, sound_eagleHawk, 0);
 }
 void EnemyEagleHurtState::update(int delta) {
     this->hurtTimer->update(delta);
@@ -73,7 +82,9 @@ void EnemyEagleHurtState::update(int delta) {
         return;
     }
 }
-void EnemyEagleHurtState::onExit() {}
+void EnemyEagleHurtState::onExit() {
+	Mix_HaltChannel(-1);
+}
 
 EnemyEagleDeadState::EnemyEagleDeadState(GameObject* owner) : StateNode(owner) {}
 void EnemyEagleDeadState::onEnter() {

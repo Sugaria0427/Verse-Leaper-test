@@ -55,7 +55,7 @@ void GameScene::handleEvent(SDL_Event& event) {
                 && GameObjManager::instance()->getPlayer()->isExist()) {    // ÇÒplayer´æÔÚ) 
                 // Ôò¹¥»÷
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-                player->useSword();
+                player->useSword();      
             }
         }
         else if (event.button.button == SDL_BUTTON_LEFT && dialogueBox->isExist()) {

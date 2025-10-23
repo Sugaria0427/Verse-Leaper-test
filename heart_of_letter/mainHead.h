@@ -69,11 +69,23 @@ Atlas* atlasDialogue02;
 Mix_Music* music_gameBgm = nullptr; 
 Mix_Music* music_menuBgm = nullptr;
 Mix_Chunk* sound_jump = nullptr;
-Mix_Chunk* sound_die = nullptr;
+Mix_Chunk* sound_jump_normal = nullptr;
+Mix_Chunk* sound_jumpPad = nullptr;
 Mix_Chunk* sound_run_grass = nullptr;
 Mix_Chunk* sound_run_ice = nullptr;
 Mix_Chunk* sound_run = nullptr;
 Mix_Chunk* sound_hit = nullptr;
+Mix_Chunk* sound_button = nullptr;
+Mix_Chunk* sound_grunt = nullptr;
+Mix_Chunk* sound_arrow = nullptr;
+
+Mix_Chunk* sound_die = nullptr;
+Mix_Chunk* sound_dogRun = nullptr;
+Mix_Chunk* sound_dogChase = nullptr;
+Mix_Chunk* sound_dogGoback = nullptr;
+Mix_Chunk* sound_eagleFly = nullptr;
+Mix_Chunk* sound_eagleHawk = nullptr;
+
 std::vector<Mix_Chunk*> dialogueVec01;
 std::vector<Mix_Chunk*> dialogueVec02;
 

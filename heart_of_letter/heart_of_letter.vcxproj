@@ -169,6 +169,7 @@
     <ClCompile Include="Npc.cpp" />
     <ClCompile Include="OptionScene.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayerHurtState.cpp" />
     <ClCompile Include="PlayerIdleState.cpp" />
     <ClCompile Include="PlayerJumpState.cpp" />
     <ClCompile Include="PlayerRunState.cpp" />
@@ -211,6 +212,7 @@
     <ClInclude Include="Npc.h" />
     <ClInclude Include="OptionScene.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerHurtState.h" />
     <ClInclude Include="PlayerIdleState.h" />
     <ClInclude Include="PlayerJumpState.h" />
     <ClInclude Include="PlayerRunState.h" />

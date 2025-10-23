@@ -80,6 +80,7 @@ void Block::initCollisionBox()
     this->collisionBox->setLayerDst(CollisionBox::Layer::Player);
     collisionBox->setOnCollide(
         [this](CollisionBox* boxDst) {
+            sound_jump = sound_jump_normal;
 			Player* player = dynamic_cast<Player*>(boxDst->getOwner());
 			Vector2 position = Vector2(0, 0);
             switch (this->getTag()) {
@@ -96,6 +97,7 @@ void Block::initCollisionBox()
                 sound_run = sound_run_ice;
                 break;
             case GameObject::Tag::Block_JumpPad:
+				sound_jump = sound_jumpPad;
                 boxDst->getOwner()->setJumpSpeed(-40);
 				break;
             case GameObject::Tag::Block_SavePoint:

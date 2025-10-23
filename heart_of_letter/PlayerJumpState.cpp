@@ -16,6 +16,10 @@ void PlayerJumpState::onEnter() {
 
 void PlayerJumpState::update(int delta) {
     Player* player = dynamic_cast<Player*>(this->getOwner());
+    if (player->getIsInvincible()) {
+        player->setState("Hurt");
+        return;
+    }
     if (player->willJump()) {
         player->setWillJump(false);
         if (player->canDoubleJump() && player->hasDoubleJumpSkill()) {

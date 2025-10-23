@@ -87,11 +87,22 @@ static bool init() {
         Mix_VolumeMusic(128);
         music_gameBgm = Mix_LoadMUS("music\\music_gameBgm.mp3");
         music_menuBgm = Mix_LoadMUS("music\\music_menuBgm.mp3");
-        sound_jump = Mix_LoadWAV("music\\sound_jump.wav");
-        sound_die = Mix_LoadWAV("music\\sound_die.wav");
+        sound_jump_normal = Mix_LoadWAV("music\\sound_jump.wav");
+        sound_jumpPad = Mix_LoadWAV("music\\sound_jumpPad.wav");
         sound_run_grass= Mix_LoadWAV("music\\sound_run_grass.wav");
 		sound_run_ice = Mix_LoadWAV("music\\sound_run_ice.wav");
         sound_hit= Mix_LoadWAV("music\\sound_hit.wav");
+		sound_button = Mix_LoadWAV("music\\sound_button.wav");
+		sound_grunt = Mix_LoadWAV("music\\sound_grunt.wav");
+		sound_arrow = Mix_LoadWAV("music\\sound_arrow.wav");
+
+        sound_die = Mix_LoadWAV("music\\sound_die.wav");
+		sound_dogRun = Mix_LoadWAV("music\\sound_dogRun.wav");
+		sound_dogChase = Mix_LoadWAV("music\\sound_dogChase.wav");
+		sound_dogGoback = Mix_LoadWAV("music\\sound_dogGoback.wav");
+		sound_eagleFly = Mix_LoadWAV("music\\sound_eagleFly.wav");
+		sound_eagleHawk = Mix_LoadWAV("music\\sound_eagleHawk.wav");
+
         dialogueVec01 = {
             Mix_LoadWAV("dialogue\\npc01_dialogue_0.wav"),
             Mix_LoadWAV("dialogue\\npc01_dialogue_1.wav"),

@@ -34,6 +34,9 @@ public:
     bool getIsFacingRight() const { return isFacingRight; }
     void setFacingRight(bool _isFacingRight) { isFacingRight = _isFacingRight; }
 
+	bool getIsInvincible() const { return isInvincible; }
+	void setIsInvincible(bool isInvincible) { this->isInvincible = isInvincible; }
+
     bool isUsingAlcohol() const { return isUsingAlcohol_; }
     void setUsingAlcohol(bool isUsingAlcohol) { this->isUsingAlcohol_ = isUsingAlcohol; }
     bool isUsingArrow() const { return isUsingArrow_; }

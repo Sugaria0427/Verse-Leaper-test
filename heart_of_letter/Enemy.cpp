@@ -1,6 +1,7 @@
 #include "Enemy.h"
 #include "GameObjFactory.h"
 #include "EnemyDogStates.h"
+#include "EnemyEagleStates.h"
 
 extern Camera* camera;
 extern Atlas* atlasDropItem_Alcohol;
@@ -77,12 +78,17 @@ void Enemy::initEnemy(GameObject::Tag _tag)
             stateMacine.setInitState("Patrol");
         }
         break;
-    case GameObject::Tag::Enemy02:
+    case GameObject::Tag::Enemy_Eagle:
         this->setHP(10);
         this->setAD(2);
+		this->setGravity(0, 0);
         /// ÓÐÏÞ×´Ì¬»ú
         {
             stateMacine = StateMacine();
+            stateMacine.addStateNode("Patrol", new EnemyEaglePatrolState(this));
+            stateMacine.addStateNode("Dead", new EnemyEagleDeadState(this));
+            stateMacine.addStateNode("Hurt", new EnemyEagleHurtState(this));
+            stateMacine.setInitState("Patrol");
         }
         break;
     }

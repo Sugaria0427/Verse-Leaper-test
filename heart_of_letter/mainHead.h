@@ -54,7 +54,10 @@ Atlas* atlasEnemyDog;
 Atlas* atlasEnemyDogRunRight;
 Atlas* atlasEnemyDogRunLeft;
 
-Atlas* atlasEnemy02;
+Atlas* atlasEnemyEagle;
+Atlas* atlasEnemyEagleFlyRight;
+Atlas* atlasEnemyEagleFlyLeft;
+
 Atlas* atlasEnemyDead;
 Atlas* atlasDropItem_Alcohol;
 Atlas* atlasDropItem_Arrow;

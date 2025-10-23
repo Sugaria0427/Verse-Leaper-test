@@ -14,7 +14,7 @@ extern Atlas* atlasDialogue02;
 extern Atlas* atlasNpc01;
 extern Atlas* atlasNpc02;
 extern Atlas* atlasEnemyDog;
-extern Atlas* atlasEnemy02;
+extern Atlas* atlasEnemyEagle;
 
 extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
@@ -225,7 +225,7 @@ void GameScene::onEnter(){
         "iceMap", {
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 2500, 1500),
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3600, 1500),
-        GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500),
+        GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy_Eagle, 4000, 1500),
         GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_DoubleJump, 3600, 1500),
 		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Teleport2, 4200, 1900)
         });

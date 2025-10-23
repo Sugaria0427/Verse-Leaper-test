@@ -35,6 +35,8 @@ public:
     Map* getMap(std::string mapName);
     void addMap(std::string mapName, Map* map);
 
+    Vector2 getMapSize() const { return currentMap_ ? currentMap_->getMapSize() : Vector2(0, 0); }
+
     void setTeleportFlag(TeleportFlag flag) { this->flag_ = flag; }
     TeleportFlag getTeleportFlag() const { return flag_; }
 private:

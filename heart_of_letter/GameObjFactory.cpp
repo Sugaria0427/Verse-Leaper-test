@@ -1,5 +1,10 @@
 #include "GameObjFactory.h"
 
+extern Atlas* atlasBG01;
+extern Atlas* atlasBG02;
+extern Atlas* atlasBG03;
+extern Atlas* atlasBG04;
+
 extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasHitBoxRight;
 extern Atlas* atlasHitBoxLeft;
@@ -42,7 +47,7 @@ Npc* GameObjFactory::createNpc(Tag tag, int x, int y)
         return temp;
         break;
     default:
-		std::cout << "创建错误" << std::endl;
+        throw std::runtime_error("创建错误");
         break;
     }
 	return nullptr;
@@ -61,7 +66,7 @@ Enemy* GameObjFactory::createEnemy(Tag tag, int x, int y)
         return temp;
         break;
     default:
-        std::cout << "创建错误" << std::endl;
+        throw std::runtime_error("创建错误");
         break;
     }
 	return nullptr;
@@ -109,7 +114,7 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
 		return temp;
 		break;
     default:
-        std::cout << "创建错误" << std::endl;
+        throw std::runtime_error("创建错误");
         break;
     }
 	return nullptr;
@@ -156,10 +161,31 @@ DropItem* GameObjFactory::createDropItem(Tag tag, int x, int y)
         return temp;
 		break;
     default:
-        std::cout << "创建错误" << std::endl;
+        throw std::runtime_error("创建错误");
 		break;
     }
 	return nullptr;
+}
+
+GameObject* GameObjFactory::createPosterBG(Tag tag, int width, int height)
+{
+    switch (tag) {
+    case Tag::Poster_BG_01:
+        return new Poster(tag, new Animation(atlasBG01, 1000), new Box(0, 0, width, height));
+        break;
+    case Tag::Poster_BG_02:
+        return new Poster(tag, new Animation(atlasBG02, 1000), new Box(0, 0, width, height));
+        break;
+    case Tag::Poster_BG_03:
+        return new Poster(tag, new Animation(atlasBG03, 1000), new Box(0, 0, width, height));
+        break;
+    case Tag::Poster_BG_04:
+        return new Poster(tag, new Animation(atlasBG04, 1000), new Box(0, 0, width, height));
+        break;
+    default:
+        throw std::runtime_error("创建错误");
+        break;
+    };
 }
 
 

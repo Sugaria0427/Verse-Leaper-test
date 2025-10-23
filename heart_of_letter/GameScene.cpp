@@ -159,7 +159,7 @@ void GameScene::handleState(MouseInput& msInput)
 }
 
 void GameScene::draw(SDL_Renderer* SDL_renderer) {
-    drawBackground(SDL_renderer);           // 绘制背景
+    //drawBackground(SDL_renderer);           // 绘制背景
     drawButtonVec(SDL_renderer);            // 绘制按钮
     drawGameObj(SDL_renderer);              // 绘制游戏对象
     this->dialogueBox->draw(SDL_renderer);  // 绘制对话框
@@ -179,8 +179,8 @@ void GameScene::update(int delta) {
     // 更新摄像机位置坐标
     int x = 0;
     int y = 0;
-    int width = 5000;
-    int height = 2500;
+    int width = MapManager::instance()->getMapSize().getX();
+    int height = MapManager::instance()->getMapSize().getY();
     if ((GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom())) < x) 
         camera->setX(x);
     else if((GameObjManager::instance()->getPlayer()->getBoxCenterX() + ((camera->getWidth() / 2) / camera->getZoom())) > width)
@@ -207,10 +207,10 @@ void GameScene::onEnter(){
     // 对话框创建
     dialogueBox = new DialogueBox(90, 420, 1100, 250);
     // 不同地图创建
-    MapManager::instance()->addMap("InitialMap", new InitialMap());
-    MapManager::instance()->addMap("IceMap", new IceMap());
-    MapManager::instance()->addMap("TigerMap", new TigerMap());
-    MapManager::instance()->addMap("BossMap", new BossMap());
+    MapManager::instance()->addMap("InitialMap", new InitialMap(2000, 5000));
+    MapManager::instance()->addMap("IceMap", new IceMap(4000, 5000));
+    MapManager::instance()->addMap("TigerMap", new TigerMap(10000, 5000));
+    MapManager::instance()->addMap("BossMap", new BossMap(10000, 5000));
     // 初始地图切换
     MapManager::instance()->setInitialMap("InitialMap");
     // 音乐播放

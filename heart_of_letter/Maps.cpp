@@ -1,8 +1,9 @@
 #include "Maps.h"
 #include"GameObjFactory.h"
 
-InitialMap::InitialMap() {
+InitialMap::InitialMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
+        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_01, 10000, 5000),
         GameObjFactory::instance()->createNpc(Tag::Npc01, 3000, 1500),
         GameObjFactory::instance()->createNpc(Tag::Npc02, 2000, 1500),
         GameObjFactory::instance()->createBlock(Tag::Block_Ice, 1000, 100),
@@ -66,8 +67,9 @@ void InitialMap::onExit() {
     Mix_HaltChannel(-1); // 停止所有音效播放
 }
 
-IceMap::IceMap() {
+IceMap::IceMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
+        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_02, 10000, 5000),
         GameObjFactory::instance()->createNpc(Tag::Npc01, 2500, 1500),
         GameObjFactory::instance()->createNpc(Tag::Npc01, 3600, 1500),
         GameObjFactory::instance()->createEnemy(Tag::Enemy02, 4000, 1500),
@@ -126,8 +128,9 @@ void IceMap::onExit() {
     Mix_HaltChannel(-1); // 停止所有音效播放
 }
 
-TigerMap::TigerMap() {
+TigerMap::TigerMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
+        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_03, 10000, 5000),
         GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, 4200, 1900)
     };
     std::vector<std::vector<GameObject*>> objs = GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0, 2000, 2, 20);
@@ -166,9 +169,10 @@ void TigerMap::onExit() {
     Mix_HaltChannel(-1); // 停止所有音效播放
 }
 
-BossMap::BossMap()
+BossMap::BossMap(int width, int height) : Map(width, height)
 {
     this->gameObjVec_ = {
+        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_04, 10000, 5000),
         GameObjFactory::instance()->createBlock(Tag::Block_Mist01, 4200, 1900)
     };
     std::vector<std::vector<GameObject*>> objs = GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0, 2000, 2, 20);
@@ -206,6 +210,3 @@ void BossMap::onUpdate(int delta) {
 void BossMap::onExit() {
     Mix_HaltChannel(-1); // 停止所有音效播放
 }
-
-
-

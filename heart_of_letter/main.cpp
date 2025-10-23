@@ -113,7 +113,12 @@ static bool init() {
         // 游戏场景
         {
             // 赋值图集对象
-            atlasPlayerIdleRight= new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 4);
+            atlasBG01 = new Atlas(SDL_renderer, "atlas\\BG01_%d.bmp", 1);
+            atlasBG02 = new Atlas(SDL_renderer, "atlas\\BG02_%d.bmp", 1);
+            atlasBG03 = new Atlas(SDL_renderer, "atlas\\BG03_%d.bmp", 1);
+            atlasBG04 = new Atlas(SDL_renderer, "atlas\\BG04_%d.bmp", 1);
+
+            atlasPlayerIdleRight = new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 4);
             atlasPlayerIdleLeft= new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
             atlasPlayerRunRight = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5);
             atlasPlayerRunLeft = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5, SDL_FLIP_HORIZONTAL);

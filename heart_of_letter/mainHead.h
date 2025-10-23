@@ -31,6 +31,11 @@ Scene* optionScene;
 bool running = true;
 Camera* camera;
 
+Atlas* atlasBG01;
+Atlas* atlasBG02;
+Atlas* atlasBG03;
+Atlas* atlasBG04;
+
 Atlas* atlasPlayerIdleRight;
 Atlas* atlasPlayerIdleLeft;
 Atlas* atlasPlayerRunRight;

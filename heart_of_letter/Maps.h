@@ -4,7 +4,7 @@
 class InitialMap : public Map 
 {
 public:
-    InitialMap();
+    InitialMap(int width, int height);
     ~InitialMap() {}
     void onEnter() override;
     void onUpdate(int delta) override;
@@ -14,7 +14,7 @@ public:
 class IceMap : public Map 
 {
 public:
-    IceMap();
+    IceMap(int width, int height);
     ~IceMap() {}
     void onEnter() override;
     void onUpdate(int delta) override;
@@ -24,7 +24,7 @@ public:
 class TigerMap : public Map 
 {
 public:
-    TigerMap();
+    TigerMap(int width, int height);
     ~TigerMap() {}
     void onEnter() override;
     void onUpdate(int delta) override;
@@ -34,7 +34,7 @@ public:
 class BossMap : public Map 
 {
 public:
-    BossMap();
+    BossMap(int width, int height);
     ~BossMap() {}
     void onEnter() override;
     void onUpdate(int delta) override;

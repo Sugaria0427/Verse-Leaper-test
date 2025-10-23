@@ -282,6 +282,9 @@
     <ClInclude Include="Tag.h">
       <Filter>base</Filter>
     </ClInclude>
+    <ClInclude Include="Poster.h">
+      <Filter>gameObject</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">

@@ -158,13 +158,9 @@
     <ClCompile Include="PlayerJumpState.cpp">
       <Filter>StateNode\Player</Filter>
     </ClCompile>
-    <ClCompile Include="Enemy01PatrolState.cpp">
-      <Filter>StateNode\Enemy\Enemy01</Filter>
-    </ClCompile>
-    <ClCompile Include="Enemy01ChaseState.cpp">
-      <Filter>StateNode\Enemy\Enemy01</Filter>
-    </ClCompile>
-    <ClCompile Include="Enemy01GobakState.cpp" />
+    <ClCompile Include="EnemyDogStates.cpp" />
+    <ClCompile Include="Map.cpp" />
+    <ClCompile Include="Maps.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h">
@@ -276,13 +272,9 @@
     <ClInclude Include="PlayerJumpState.h">
       <Filter>StateNode\Player</Filter>
     </ClInclude>
-    <ClInclude Include="Enemy01PatrolState.h">
-      <Filter>StateNode\Enemy\Enemy01</Filter>
-    </ClInclude>
-    <ClInclude Include="Enemy01ChaseState.h">
-      <Filter>StateNode\Enemy\Enemy01</Filter>
-    </ClInclude>
-    <ClInclude Include="Enemy01GobakState.h" />
+    <ClInclude Include="EnemyDogStates.h" />
+    <ClInclude Include="Map.h" />
+    <ClInclude Include="Maps.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">

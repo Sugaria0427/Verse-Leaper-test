@@ -50,9 +50,9 @@ Atlas* atlasHitBoxLeft;
 Atlas* atlasArrowRight;
 Atlas* atlasArrowLeft;
 
-Atlas* atlasEnemy01;
-Atlas* atlasEnemy01RunRight;
-Atlas* atlasEnemy01RunLeft;
+Atlas* atlasEnemyDog;
+Atlas* atlasEnemyDogRunRight;
+Atlas* atlasEnemyDogRunLeft;
 
 Atlas* atlasEnemy02;
 Atlas* atlasEnemyDead;

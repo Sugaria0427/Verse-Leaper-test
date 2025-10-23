@@ -31,7 +31,7 @@ public:
         DropItem_Arrow,
         DropItem_Sword,
 		DropItem_DoubleJump,
-        Enemy01,
+        Enemy_Dog,
         Enemy02,
         Npc01,
         Npc02,
@@ -75,10 +75,8 @@ public:
 	Vector2 getLastSavePointPosition() const { return lastSavePointPosition_; }
 	void setLastSavePointPosition(Vector2 position) { lastSavePointPosition_ = position; }
 
-	MapManager::Map getLastSavePointMap() const { return lastSavePointMap_; }
-	void setLastSavePointMap(MapManager::Map map) { 
-        lastSavePointMap_ = map; 
-    }
+	std::string getLastSavePointMap() const { return lastSavePointMap_; }
+	void setLastSavePointMap(std::string mapName) { lastSavePointMap_ = mapName; }
 
     bool isRunning() const { return speed.getX() != 0; }
     Vector2 getSpeed() const { return speed; }
@@ -127,7 +125,7 @@ protected:
     Animation* animation;
     Box* box;
 	Vector2 lastSavePointPosition_ = Vector2(0, 0);
-	MapManager::Map lastSavePointMap_ = MapManager::Map::Map01;
+	std::string lastSavePointMap_ = "initialMap";
     Vector2 speed = Vector2(0, 0);
     Vector2 gravity = Vector2(0, 1);
 	int JumpSpeed = -25;

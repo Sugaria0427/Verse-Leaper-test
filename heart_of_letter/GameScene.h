@@ -30,7 +30,7 @@ public:
     void onEnter() override;
     void onExit() override;
 
-    void switchMap(MapManager::Map map);
+    void switchMap(std::string mapName);
 private:
     DialogueBox* dialogueBox = nullptr;
     bool isRunning = false;

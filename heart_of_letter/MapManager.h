@@ -1,36 +1,28 @@
 #pragma once
 #include <vector>
 #include <iostream>
+#include <unordered_map>
+#include "Map.h"
 
-extern class GameObject;
-extern class CollisionBox;
+class GameObject;
+class CollisionBox;
 
 class MapManager
 {
 public:
-    enum class Map
-    {
-        Map01,
-        Map02
-    };
     static MapManager* instance();
     // getters&setters
-	void setCurrentMap(Map map) { 
-        currentMap_ = map; 
-    }
-	Map getCurrentMap() const { 
-        return currentMap_; 
-    }
+	void setCurrentMap(std::string mapName);
+	std::string getCurrentMap() const;
 
-    std::vector<std::vector<GameObject*>> getGameObjVec2d() { return gameObjVec2d_; }
-    std::vector<GameObject*> getGameObjVec(Map map);
+    std::vector<GameObject*> getGameObjVec(std::string mapName);
 
-    void addGameObjVec(std::vector<GameObject*> gameObjVec);
-    void addGameObj(Map map, GameObject* gameObj);
+    void addGameObjVec(std::string mapName, std::vector<GameObject*> gameObjVec);
+    void addGameObj(std::string mapName, GameObject* gameObj);
 private:
     MapManager() = default;
     ~MapManager() = default;
     static MapManager* mapManager_;
-	Map currentMap_ = Map::Map01;
-    std::vector<std::vector<GameObject*>> gameObjVec2d_;
+    std::unordered_map<std::string, std::vector<GameObject*>> gameObjVecPool_;
+    std::string currentMap_;
 };

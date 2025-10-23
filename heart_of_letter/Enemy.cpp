@@ -1,10 +1,6 @@
 #include "Enemy.h"
 #include "GameObjFactory.h"
-#include "Enemy01PatrolState.h"
-#include "Enemy01ChaseState.h"
-#include "Enemy01GobakState.h"
-#include "Enemy01DeadState.h"
-#include "Enemy01HurtState.h"
+#include "EnemyDogStates.h"
 
 extern Camera* camera;
 extern Atlas* atlasDropItem_Alcohol;
@@ -62,7 +58,7 @@ void Enemy::draw(SDL_Renderer* SDL_renderer) {
 void Enemy::initEnemy(GameObject::Tag _tag)
 {
     switch (_tag) {
-    case GameObject::Tag::Enemy01:
+    case GameObject::Tag::Enemy_Dog:
         this->setHP(5);
         this->setAD(1);
         /// ÓÐÏÞ×´Ì¬»ú
@@ -73,11 +69,11 @@ void Enemy::initEnemy(GameObject::Tag _tag)
                 500
             );
             stateMacine = StateMacine();
-            stateMacine.addStateNode("Patrol", new Enemy01PatrolState(this));
-            stateMacine.addStateNode("Chase", new Enemy01ChaseState(this));
-            stateMacine.addStateNode("Goback", new Enemy01GobakState(this));
-            stateMacine.addStateNode("Dead", new Enemy01DeadState(this));
-			stateMacine.addStateNode("Hurt", new Enemy01HurtState(this));
+            stateMacine.addStateNode("Patrol", new EnemyDogPatrolState(this));
+            stateMacine.addStateNode("Chase", new EnemyDogChaseState(this));
+            stateMacine.addStateNode("Goback", new EnemyDogGobakState(this));
+            stateMacine.addStateNode("Dead", new EnemyDogDeadState(this));
+			stateMacine.addStateNode("Hurt", new EnemyDogHurtState(this));
             stateMacine.setInitState("Patrol");
         }
         break;

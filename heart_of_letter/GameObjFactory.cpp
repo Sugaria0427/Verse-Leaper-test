@@ -17,7 +17,7 @@ extern Atlas* atlasBlock_SavePoint;
 extern Atlas* atlasBlock_Teleport;
 extern Atlas* atlasBlock_Mist01;
 extern Atlas* atlasBlock_Mist02;
-extern Atlas* atlasEnemy01;
+extern Atlas* atlasEnemyDog;
 extern Atlas* atlasEnemy02;
 
 GameObjFactory* GameObjFactory::gameObjFactory = nullptr;
@@ -52,8 +52,8 @@ Enemy* GameObjFactory::createEnemy(GameObject::Tag tag, int x, int y)
 {
 	Enemy* temp;
     switch(tag) {
-    case GameObject::Tag::Enemy01:
-        temp = new Enemy(tag, new Animation(atlasEnemy01, 300), new Box(x, y, 200, 200));
+    case GameObject::Tag::Enemy_Dog:
+        temp = new Enemy(tag, new Animation(atlasEnemyDog, 300), new Box(x, y, 200, 200));
         return temp;
         break;
     case GameObject::Tag::Enemy02:
@@ -115,18 +115,18 @@ Block* GameObjFactory::createBlock(GameObject::Tag tag, int x, int y)
 	return nullptr;
 }
 
-void GameObjFactory::createBlockRowInMap(MapManager::Map map, GameObject::Tag tag, int x, int y, int column)
+void GameObjFactory::createBlockRowInMap(std::string mapName, GameObject::Tag tag, int x, int y, int column)
 {
     for (int i = 0; i < column; i++) {
         Block* block = createBlock(tag, x + i * 500, y);
-        MapManager::instance()->addGameObj(map, block);
+        MapManager::instance()->addGameObj(mapName, block);
     }
 }
 
-void GameObjFactory::createBlockAreaInMap(MapManager::Map map, GameObject::Tag tag, int x, int y, int row, int column)
+void GameObjFactory::createBlockAreaInMap(std::string mapName, GameObject::Tag tag, int x, int y, int row, int column)
 {
     for (int i = 0; i < row; i++) {
-        createBlockRowInMap(map, tag, x, y + i * 500, column);
+        createBlockRowInMap(mapName, tag, x, y + i * 500, column);
     }
 }
 

@@ -13,7 +13,7 @@ extern Atlas* atlasDialogue01;
 extern Atlas* atlasDialogue02;
 extern Atlas* atlasNpc01;
 extern Atlas* atlasNpc02;
-extern Atlas* atlasEnemy01;
+extern Atlas* atlasEnemyDog;
 extern Atlas* atlasEnemy02;
 
 extern Mix_Music* music_gameBgm;
@@ -92,12 +92,12 @@ void GameScene::handleEvent(SDL_Event& event) {
             if (event.key.keysym.scancode == SDL_SCANCODE_N                 // 按下n键切换地图1
                 && event.key.repeat == 0                                    // 且不是重复按键
                 ) {
-                this->switchMap(MapManager::Map::Map01);
+                this->switchMap("initialMap");
             }
             if (event.key.keysym.scancode == SDL_SCANCODE_M                 // 按下m键切换地图2
                 && event.key.repeat == 0                                    // 且不是重复按键
                 ) {
-                this->switchMap(MapManager::Map::Map02);
+                this->switchMap("iceMap");
             }
             if (event.key.keysym.scancode == SDL_SCANCODE_ESCAPE            // 按下esc键退出到主菜单
                 && event.key.repeat == 0                                    // 且不是重复按键
@@ -194,8 +194,8 @@ void GameScene::update(int delta) {
         player->setIsDead(false);
     }
     if (player->willTeleport()) {
-        this->switchMap(MapManager::instance()->getCurrentMap());
 		player->setWillTeleport(false);
+        this->switchMap(MapManager::instance()->getCurrentMap());
     }
 }
 
@@ -204,33 +204,35 @@ void GameScene::onEnter(){
     dialogueBox = new DialogueBox(90, 420, 1100, 250);
     // 不同地图游戏对象创建
     // 图一
-    MapManager::instance()->addGameObjVec({
+    MapManager::instance()->addGameObjVec(
+        "initialMap", {
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3000, 1500),
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc02, 2000, 1500),
         GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Ice, 1000, 100),
         GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Mist01, 3000, 1000),
         GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Mist02, 2000, 1000),
-        GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy01, 3400, 1500),
+        GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy_Dog, 3400, 1500),
 		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Cloud, 3000, 1200),
 		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_JumpPad, 3900, 1800),
 		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_SavePoint, 1800, 1900),
         GameObjFactory::instance()->createBlock(GameObject::Tag::Block_SavePoint, 2050, 1900),
         GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Teleport, 3600, 1900)
         });
-    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map01, GameObject::Tag::Block_Grass, 0, 2000, 2, 20),
+    GameObjFactory::instance()->createBlockAreaInMap("initialMap", GameObject::Tag::Block_Grass, 0, 2000, 2, 20),
     CollisionManager::instance()->clearCollisionBoxVec();
     // 图二
-    MapManager::instance()->addGameObjVec({
+    MapManager::instance()->addGameObjVec(
+        "iceMap", {
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 2500, 1500),
         GameObjFactory::instance()->createNpc(GameObject::Tag::Npc01, 3600, 1500),
         GameObjFactory::instance()->createEnemy(GameObject::Tag::Enemy02, 4000, 1500),
         GameObjFactory::instance()->createDropItem(GameObject::Tag::DropItem_DoubleJump, 3600, 1500),
 		GameObjFactory::instance()->createBlock(GameObject::Tag::Block_Teleport2, 4200, 1900)
         });
-    GameObjFactory::instance()->createBlockAreaInMap(MapManager::Map::Map02, GameObject::Tag::Block_Ice, 0, 2000, 2, 20),
+    GameObjFactory::instance()->createBlockAreaInMap("iceMap", GameObject::Tag::Block_Ice, 0, 2000, 2, 20),
     CollisionManager::instance()->clearCollisionBoxVec();
-    // 游戏对象创建
-    this->switchMap(MapManager::Map::Map01);
+    // 初始地图切换
+    this->switchMap("initialMap");
     // 音乐播放
     Mix_ResumeMusic();
     Mix_PlayMusic(music_gameBgm, -1);
@@ -246,9 +248,9 @@ void GameScene::onExit() {
     Mix_HaltMusic();
 }
 
-void GameScene::switchMap(MapManager::Map map) {
+void GameScene::switchMap(std::string mapName) {
     Mix_HaltChannel(-1); // 停止所有音效播放
-    GameObjManager::instance()->switchObjVec(map);
+    GameObjManager::instance()->switchObjVec(mapName);
     if (!GameObjManager::instance()->hasInitPlayer()) {
         Player* palyer = new Player(GameObject::Tag::Player,
             new Animation(atlasPlayerIdleRight, 100),

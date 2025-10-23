@@ -22,8 +22,8 @@ void GameObjManager::clearVec()
     gameObjVec.push_back(player);
 }
 
-void GameObjManager::switchObjVec(MapManager::Map map) {
-	MapManager::instance()->setCurrentMap(map);
+void GameObjManager::switchObjVec(std::string mapName) {
+    // 清理现有对象
     CollisionManager::instance()->clearCollisionBoxVec();
     this->clearVec();
     if (this->getPlayer() == nullptr) {
@@ -33,7 +33,9 @@ void GameObjManager::switchObjVec(MapManager::Map map) {
         GameObject* player = this->getPlayer();
         player->initPlayerCtor();
     }
-    std::vector<GameObject*> vecSrc = MapManager::instance()->getGameObjVec(map);
+    // 更换地图对象
+	MapManager::instance()->setCurrentMap(mapName);
+    std::vector<GameObject*> vecSrc = MapManager::instance()->getGameObjVec(mapName);
     for (GameObject* objSrc : vecSrc) {
         GameObject* objDst = objSrc->clone();
         this->gameObjVec.push_back(objDst);

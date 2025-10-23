@@ -106,15 +106,16 @@ void Block::initCollisionBox()
                 break;
 			case GameObject::Tag::Block_Teleport:
 				player->setJumpSpeed(-25);
+                // 告诉GameScene玩家要传送了
 				player->setWillTeleport(true);
-				MapManager::instance()->setCurrentMap(MapManager::Map::Map02);
+				MapManager::instance()->setCurrentMap("initialMap");
 				player->setBoxX(0);
 				player->setBoxY(0);
 				break;
 			case GameObject::Tag::Block_Teleport2:
                 player->setJumpSpeed(-25);
                 player->setWillTeleport(true);
-                MapManager::instance()->setCurrentMap(MapManager::Map::Map01);
+                MapManager::instance()->setCurrentMap("iceMap");
 				break;
 			default:
 				break;

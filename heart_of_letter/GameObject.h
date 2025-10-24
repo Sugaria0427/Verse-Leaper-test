@@ -16,7 +16,7 @@ class GameObject :
 {
 public:
     // ctor&dtor
-    GameObject(Tag tag_, Animation* _animation, Box* _box, int _HP = 0, int _AD = 0);
+    GameObject(Tag tag_, Animation* _animation, Box* _box, int _HP = 0, int _AD = 0, int _MaxHP = 0);
     GameObject(const GameObject& obj);
     virtual ~GameObject();
     // ½Ó¿Ú
@@ -77,6 +77,9 @@ public:
 
     void setAnimationAtlas(Atlas* atlas) { this->animation->setAtlas(atlas); }
 
+
+	int getMaxHP() const { return MaxHP; }
+	void setMaxHP(int _MaxHP) { MaxHP = _MaxHP; }
     int getHP() const { return HP; }
     void setHP(int _HP) { HP = _HP; }
     int getAD() const { return AD; }
@@ -99,6 +102,7 @@ protected:
     Vector2 speed = Vector2(0, 0);
     Vector2 gravity = Vector2(0, 1);
 	int JumpSpeed = -25;
+    int MaxHP;
     int HP;
     int AD;
     void updatePosition();

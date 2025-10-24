@@ -147,17 +147,23 @@ static bool init() {
             atlasHitBoxLeft = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
             atlasArrowRight = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2);
             atlasArrowLeft = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2, SDL_FLIP_HORIZONTAL);
+
             atlasEnemyDog = new Atlas(SDL_renderer, "atlas\\enemy01_%d.bmp", 3);
-            atlasEnemyDogRunRight = new Atlas(SDL_renderer, "atlas\\enemy01Patrol_%d.bmp", 5);
-            atlasEnemyDogRunLeft = new Atlas(SDL_renderer, "atlas\\enemy01Patrol_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
-			atlasEnemyEagle = new Atlas(SDL_renderer, "atlas\\enemy02_%d.bmp", 3);
-			atlasEnemyEagleFlyRight = new Atlas(SDL_renderer, "atlas\\enemy01Patrol_%d.bmp", 5);
-			atlasEnemyEagleFlyLeft = new Atlas(SDL_renderer, "atlas\\enemy01Patrol_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
-            atlasEnemyDead = new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);
+            atlasEnemyDogRunRight = new Atlas(SDL_renderer, "atlas\\dog\\dogPatrol_%d.bmp", 7, SDL_FLIP_HORIZONTAL);
+            atlasEnemyDogRunLeft = new Atlas(SDL_renderer, "atlas\\dog\\dogPatrol_%d.bmp", 7);
+			atlasEnemyDogDead = new Atlas(SDL_renderer, "atlas\\dog\\dogDead_%d.bmp", 5);
+
+            atlasEnemyEagle = new Atlas(SDL_renderer, "atlas\\enemy02_%d.bmp", 3);
+			atlasEnemyEagleFlyRight = new Atlas(SDL_renderer, "atlas\\eagle\\eaglePatrol_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
+			atlasEnemyEagleFlyLeft = new Atlas(SDL_renderer, "atlas\\eagle\\eaglePatrol_%d.bmp", 6);
+			atlasEnemyEagleDead = new Atlas(SDL_renderer, "atlas\\eagle\\eagleDead_%d.bmp", 5);
+            atlasEnemyDead 			= new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);
+
             atlasDropItem_Alcohol = new Atlas(SDL_renderer, "atlas\\dropItem_Alcohol_%d.bmp", 2);
 			atlasDropItem_Arrow = new Atlas(SDL_renderer, "atlas\\dropItem_Arrow_%d.bmp", 2);
             atlasDropItem_Sword = new Atlas(SDL_renderer, "atlas\\dropItem_Sword_%d.bmp", 2);
             atlasDropItem_DoubleJump = new Atlas(SDL_renderer, "atlas\\dropItem_DoubleJump_%d.bmp", 2);
+
             atlasDialogue01 = new Atlas(SDL_renderer, "atlas\\dialogue01_%d.bmp", 3);
             atlasDialogue02 = new Atlas(SDL_renderer, "atlas\\dialogue02_%d.bmp", 3);
         }

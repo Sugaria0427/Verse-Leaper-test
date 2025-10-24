@@ -4,7 +4,7 @@
 class Atlas;
 extern Atlas* atlasEnemyDogRunRight;
 extern Atlas* atlasEnemyDogRunLeft;
-extern Atlas* atlasEnemyDead;
+extern Atlas* atlasEnemyDogDead;
 
 extern Mix_Chunk* sound_die;
 extern Mix_Chunk* sound_dogRun;
@@ -91,7 +91,7 @@ void EnemyDogDeadState::onEnter() {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
     Mix_PlayChannel(-1, sound_die, 0);
     enemy->setSpeed(0, 0);
-    enemy->setAnimationAtlas(atlasEnemyDead);
+    enemy->setAnimationAtlas(atlasEnemyDogDead);
 }
 void EnemyDogDeadState::update(int delta) {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());

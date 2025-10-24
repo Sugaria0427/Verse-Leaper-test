@@ -3,7 +3,7 @@
 
 extern Atlas* atlasEnemyEagleFlyRight;
 extern Atlas* atlasEnemyEagleFlyLeft;
-extern Atlas* atlasEnemyDead;
+extern Atlas* atlasEnemyEagleDead;
 extern Mix_Chunk* sound_die;
 extern Mix_Chunk* sound_eagleFly;
 extern Mix_Chunk* sound_eagleHawk;
@@ -91,7 +91,7 @@ void EnemyEagleDeadState::onEnter() {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
     Mix_PlayChannel(-1, sound_die, 0);
     enemy->setSpeed(0, 0);
-    enemy->setAnimationAtlas(atlasEnemyDead);
+    enemy->setAnimationAtlas(atlasEnemyEagleDead);
 }
 void EnemyEagleDeadState::update(int delta) {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());

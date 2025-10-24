@@ -33,15 +33,16 @@ void GameObjManager::switchObjVec() {
             new Animation(atlasHitBoxRight, 100),
             new Animation(atlasArrowRight, 100),
             new Box(0, 0, 110, 230),
-            5,
-            1
+            10,
+            1,
+            10
         );
         GameObjManager::instance()->initPlayer(palyer);
         GameObjManager::instance()->setInitPlayer(true);
     }
     else {
-        GameObject* player = this->getPlayer();
-        player->initPlayerCtor();
+        Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer()); 
+        player->initPlayerCollisionBox();
     }
     // 更换地图对象
     std::vector<GameObject*> vecSrc = MapManager::instance()->getCurrentMap()->getGameObjVec();

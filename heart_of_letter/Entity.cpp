@@ -1,6 +1,6 @@
 #include "Entity.h"
 
-Entity::Entity(Tag tag_, Animation* _animation, Box* _NpcBox, int _HP, int _AD) : GameObject(tag_, _animation, _NpcBox, _HP, _AD){
+Entity::Entity(Tag tag_, Animation* _animation, Box* _NpcBox, int _HP, int _AD, int _MaxHP) : GameObject(tag_, _animation, _NpcBox, _HP, _AD, _MaxHP){
     initEntityBox();
 }
 

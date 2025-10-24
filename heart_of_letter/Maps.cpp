@@ -95,6 +95,9 @@ void IceMap::onEnter() {
         GameObjManager::instance()->getPlayer()->setBoxY(200);
         GameObjManager::instance()->getPlayer()->setSpeed(0, 0);
         break;
+    case MapManager::TeleportFlag::Null:
+        GameObjManager::instance()->getPlayer()->setSpeed(0, 0);
+        break;
     default:
         throw "IceMap::onEnter: Unknown Flag";
         break;

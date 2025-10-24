@@ -3,8 +3,8 @@
 extern Camera* camera;
 extern Mix_Chunk* sound_jump;
 
-GameObject::GameObject(Tag tag_, Animation* _animation, Box* _box, int _HP, int _AD)
-    : tag(tag_), animation(_animation), box(_box), HP(_HP), AD(_AD) {}
+GameObject::GameObject(Tag tag_, Animation* _animation, Box* _box, int _HP, int _AD, int _MaxHP)
+    : tag(tag_), animation(_animation), box(_box), HP(_HP), AD(_AD), MaxHP(_MaxHP) {}
 
 GameObject::GameObject(const GameObject& obj)
     : tag(obj.tag),
@@ -16,7 +16,8 @@ GameObject::GameObject(const GameObject& obj)
     speed(obj.speed),
     gravity(obj.gravity),
     HP(obj.HP),
-    AD(obj.AD) 
+    AD(obj.AD),
+    MaxHP(obj.MaxHP)
 {
     this->animation = new Animation(*(obj.animation));
     this->box = new Box(*(obj.box));

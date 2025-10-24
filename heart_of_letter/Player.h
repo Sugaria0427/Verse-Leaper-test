@@ -10,12 +10,13 @@ class Player : public Entity
 {
 public:
     // ctor & dtor
-    Player(Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation * arrowAnimation_, Box* _playerBox, int initHP, int initAD);
+    Player(Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation * arrowAnimation_, Box* _playerBox, int initHP, int initAD, int initMaxHP);
     ~Player() override {
         delete swordAnimation_;
     }
     GameObject* clone() override { return nullptr; }
     void beDeleted() override { delete this; }
+	void initPlayerCollisionBox();
     void initPlayerCtor() override;
     // ½Ó¿Ú
     void update(int delta) override;
@@ -72,6 +73,7 @@ public:
     void useArrow();
     void drawSkill(int x, int y, int width, int height, SDL_Renderer* renderer, Image* image, const char* path);
     void drawSkillcd(int x, int y, int width, int height, Timer* timer, SDL_Renderer* renderer);
+	void drawHP(int x, int y, int width, int height, SDL_Renderer* SDL_renderer, Image* image1, Image* image2, const char* path1, const char* path2);
 
 private:
     bool willJump_ = false;
@@ -90,6 +92,8 @@ private:
     Animation* arrowAnimation_;
     Image* alcoholImage = nullptr;
 	Image* bowImage = nullptr;
+	Image* BloodImage1 = nullptr;
+	Image* BloodImage2 = nullptr;
     CollisionBox* collisionBox = nullptr;
     CollisionBox* swordBox = nullptr;
     CollisionBox* arrowBox_enemy = nullptr;

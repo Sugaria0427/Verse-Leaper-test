@@ -20,15 +20,78 @@ extern Mix_Chunk* sound_hit;
 extern Mix_Chunk* sound_grunt;
 extern Mix_Chunk* sound_arrow;
 
-Player::Player(Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation* arrowAnimation_, Box* _playerBox, int initHP, int initAD)
-    : Entity(_tag, _animation, _playerBox, initHP, initAD), swordAnimation_(swordAnimation_), arrowAnimation_(arrowAnimation_) {
+Player::Player(Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation* arrowAnimation_, Box* _playerBox, int initHP, int initAD, int MaxHP)
+    : Entity(_tag, _animation, _playerBox, initHP, initAD, MaxHP), swordAnimation_(swordAnimation_), arrowAnimation_(arrowAnimation_) {
     this->initPlayerCtor();
+    this->initPlayerCollisionBox();
 }
-
+void Player::initPlayerCollisionBox(){
+    if (hasInited_) this->initEntityBox();
+    else hasInited_ = true;
+    /// ≈ˆ◊≤œ‰
+    {
+        //Ω£∆¯≈ˆ◊≤œ‰
+        swordBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
+        this->swordBox->setLayerSrc(CollisionBox::Layer::HitBox);
+        this->swordBox->setLayerDst(CollisionBox::Layer::Enemy);
+        swordBox->setOnCollide(
+            [this](CollisionBox* boxDst) {
+                std::cout << "Ω£∆¯≈ˆ◊≤¡ÀEnemy" << std::endl;
+                boxDst->getOwner()->decreaseHP(this->getAD());
+            }
+        );
+        this->swordBox->setCollidable(false);
+        //π≠º˝≈ˆ◊≤œ‰
+        arrowBox_enemy = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY() + 20, 100, 30);
+        this->arrowBox_enemy->setLayerSrc(CollisionBox::Layer::Arrow);
+        this->arrowBox_enemy->setLayerDst(CollisionBox::Layer::Enemy);
+        arrowBox_enemy->setOnCollide(
+            [this](CollisionBox* boxDst) {
+                std::cout << "π≠º˝≈ˆ◊≤¡ÀEnemy" << std::endl;
+                boxDst->getOwner()->decreaseHP(this->getAD() * 2);
+                this->arrowBox_enemy->setCollidable(false);
+                this->arrowBox_block->setCollidable(false);
+            }
+        );
+        this->arrowBox_enemy->setCollidable(false);
+        arrowBox_block = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY() + 20, 100, 30);
+        this->arrowBox_block->setLayerSrc(CollisionBox::Layer::Arrow);
+        this->arrowBox_block->setLayerDst(CollisionBox::Layer::Block);
+        arrowBox_block->setOnCollide(
+            [this](CollisionBox* boxDst) {
+                std::cout << "π≠º˝≈ˆ◊≤¡ÀBlock" << std::endl;
+                this->arrowBox_enemy->setCollidable(false);
+                this->arrowBox_block->setCollidable(false);
+            }
+        );
+        this->arrowBox_block->setCollidable(false);
+        //ª•∂Ø≈ˆ◊≤œ‰
+        interactBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
+        this->interactBox->setLayerSrc(CollisionBox::Layer::Player);
+        this->interactBox->setLayerDst(CollisionBox::Layer::Interact);
+        interactBox->setOnCollide(
+            [this](CollisionBox* boxDst) {
+                std::cout << "Player≈ˆ◊≤¡ÀDropItem" << std::endl;
+            }
+        );
+        this->interactBox->setCollidable(true);
+        //  ‹ª˜≈ˆ◊≤œ‰
+        hurtBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
+        this->hurtBox->setLayerSrc(CollisionBox::Layer::Player);
+        this->hurtBox->setLayerDst(CollisionBox::Layer::Enemy);
+        hurtBox->setOnCollide(
+            [this](CollisionBox* boxDst) {
+                std::cout << "player ’µΩenemyµƒ…À∫¶" << std::endl;
+                if (!boxDst->getOwner()->getIsDead()) {
+                    this->decreaseHP(boxDst->getOwner()->getAD());
+                }
+            }
+        );
+        this->hurtBox->setCollidable(true);
+    }
+}
 void Player::initPlayerCtor()
 {
-    if(hasInited_) this->initEntityBox();
-    else hasInited_ = true;
     this->lastSavePointMap_ = MapManager::instance()->getCurrentMap();
     /// ”–œﬁ◊¥Ã¨ª˙
     {
@@ -107,68 +170,6 @@ void Player::initPlayerCtor()
                 this->arrowCD->pause();
             }
         );
-    }
-
-    /// ≈ˆ◊≤œ‰
-    {
-        //Ω£∆¯≈ˆ◊≤œ‰
-        swordBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
-        this->swordBox->setLayerSrc(CollisionBox::Layer::HitBox);
-        this->swordBox->setLayerDst(CollisionBox::Layer::Enemy);
-        swordBox->setOnCollide(
-            [this](CollisionBox* boxDst) {
-                std::cout << "Ω£∆¯≈ˆ◊≤¡ÀEnemy" << std::endl;
-                boxDst->getOwner()->decreaseHP(this->getAD());
-            }
-        );
-        this->swordBox->setCollidable(false);
-        //π≠º˝≈ˆ◊≤œ‰
-        arrowBox_enemy = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY() + 20, 100, 30);
-        this->arrowBox_enemy->setLayerSrc(CollisionBox::Layer::Arrow);
-        this->arrowBox_enemy->setLayerDst(CollisionBox::Layer::Enemy);
-        arrowBox_enemy->setOnCollide(
-            [this](CollisionBox* boxDst) {
-                std::cout << "π≠º˝≈ˆ◊≤¡ÀEnemy" << std::endl;
-                boxDst->getOwner()->decreaseHP(this->getAD() * 2);
-                this->arrowBox_enemy->setCollidable(false);
-                this->arrowBox_block->setCollidable(false);
-            }
-        );
-        this->arrowBox_enemy->setCollidable(false);
-        arrowBox_block = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY() + 20, 100, 30);
-        this->arrowBox_block->setLayerSrc(CollisionBox::Layer::Arrow);
-        this->arrowBox_block->setLayerDst(CollisionBox::Layer::Block);
-        arrowBox_block->setOnCollide(
-            [this](CollisionBox* boxDst) {
-                std::cout << "π≠º˝≈ˆ◊≤¡ÀBlock" << std::endl;
-                this->arrowBox_enemy->setCollidable(false);
-                this->arrowBox_block->setCollidable(false);
-            }
-        );
-        this->arrowBox_block->setCollidable(false);
-        //ª•∂Ø≈ˆ◊≤œ‰
-        interactBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
-        this->interactBox->setLayerSrc(CollisionBox::Layer::Player);
-        this->interactBox->setLayerDst(CollisionBox::Layer::Interact);
-        interactBox->setOnCollide(
-            [this](CollisionBox* boxDst) {
-                std::cout << "Player≈ˆ◊≤¡ÀDropItem" << std::endl;
-            }
-        );
-        this->interactBox->setCollidable(true);
-        //  ‹ª˜≈ˆ◊≤œ‰
-        hurtBox = CollisionManager::instance()->creatCollisionBox(this, box->getX(), box->getY(), box->getWidth(), box->getHeight());
-        this->hurtBox->setLayerSrc(CollisionBox::Layer::Player);
-        this->hurtBox->setLayerDst(CollisionBox::Layer::Enemy);
-        hurtBox->setOnCollide(
-            [this](CollisionBox* boxDst) {
-                std::cout << "player ’µΩenemyµƒ…À∫¶" << std::endl;
-                if (!boxDst->getOwner()->getIsDead()) {
-                    this->decreaseHP(boxDst->getOwner()->getAD());
-                }
-            }
-        );
-        this->hurtBox->setCollidable(true);
     }
 
     // …Ë÷√∂Øª≠callback
@@ -362,24 +363,41 @@ void Player::drawSkill(int x, int y, int width, int height, SDL_Renderer* render
 	delete image;
 }
 
+void Player::drawHP(int x, int y, int width, int height, SDL_Renderer* SDL_renderer, Image* image1, Image* image2, const char* path1, const char* path2)
+{
+	image1 = new Image(SDL_renderer, path1);
+    image2 = new Image(SDL_renderer, path2);
+    for(int i = 0; i < getMaxHP(); i++) {
+        SDL_Rect rect = { x + i * (width + 5), y, width, height };
+        SDL_RenderCopy(SDL_renderer, image1->getImgTexture(), nullptr, &rect);
+	}
+    for (int i = 0; i < getHP(); i++) {
+        SDL_Rect rect = { x + i * (width + 5), y, width, height };
+        SDL_RenderCopy(SDL_renderer, image2->getImgTexture(), nullptr, &rect);
+    }
+	delete image1;
+	delete image2;
+}
+
 void Player::draw(SDL_Renderer* SDL_renderer) {
     GameObject::draw(SDL_renderer);
     /// ÷˜Ω«—™ÃıªÊ÷∆
     {
-        // ªÊ÷∆—™Ãı±≥æ∞
-        SDL_Rect bgRect = { 0, 0, 100, 10 };
-        if (!(isUsingArrow_ || isUsingAlcohol_)) {
-            SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);   // ∫Ï…´±≥æ∞
-        }
-        else {
-            SDL_SetRenderDrawColor(SDL_renderer, 255, 255, 0, 255); // ª∆…´±≥æ∞
-        }
-        SDL_RenderFillRect(SDL_renderer, &bgRect);
-        // ªÊ÷∆—™Ãı
-        SDL_Rect hpRect = { bgRect.x, bgRect.y, (int)(bgRect.w * ((float)HP / 10)), bgRect.h };
-        SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255); // ¬Ã…´—™Ãı
-        SDL_RenderFillRect(SDL_renderer, &hpRect);
+        //// ªÊ÷∆—™Ãı±≥æ∞
+        //SDL_Rect bgRect = { 0, 0, 100, 10 };
+        //if (!(isUsingArrow_ || isUsingAlcohol_)) {
+        //    SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);   // ∫Ï…´±≥æ∞
+        //}
+        //else {
+        //    SDL_SetRenderDrawColor(SDL_renderer, 255, 255, 0, 255); // ª∆…´±≥æ∞
+        //}
+        //SDL_RenderFillRect(SDL_renderer, &bgRect);
+        //// ªÊ÷∆—™Ãı
+        //SDL_Rect hpRect = { bgRect.x, bgRect.y, (int)(bgRect.w * ((float)HP / 10)), bgRect.h };
+        //SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255); // ¬Ã…´—™Ãı
+        //SDL_RenderFillRect(SDL_renderer, &hpRect);
     }
+	this->drawHP(0, 0, 20, 20, SDL_renderer, BloodImage1, BloodImage2, "image\\blood_0.bmp", "image\\blood_1.bmp");
     // Ω£∆¯ªÊ÷∆
     SDL_Texture* swordTex = swordAnimation_->getFrameTexture();
     if(swordBox->canCollide()){

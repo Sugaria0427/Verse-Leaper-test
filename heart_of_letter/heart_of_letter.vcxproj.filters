@@ -53,6 +53,9 @@
     <Filter Include="StateNode\Enemy\Dog">
       <UniqueIdentifier>{192f4a95-6712-40c1-9fdd-25f8c4f56f2c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Map">
+      <UniqueIdentifier>{978d7aed-e777-4f57-9ad2-e8e84985c79f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Renderer.cpp">
@@ -142,7 +145,6 @@
     <ClCompile Include="GameObjFactory.cpp">
       <Filter>gameObject</Filter>
     </ClCompile>
-    <ClCompile Include="MapManager.cpp" />
     <ClCompile Include="StateNode.cpp">
       <Filter>StateNode</Filter>
     </ClCompile>
@@ -158,10 +160,19 @@
     <ClCompile Include="PlayerJumpState.cpp">
       <Filter>StateNode\Player</Filter>
     </ClCompile>
-    <ClCompile Include="Map.cpp" />
-    <ClCompile Include="Maps.cpp" />
     <ClCompile Include="EnemyDogStates.cpp">
       <Filter>StateNode\Enemy\Dog</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyEagleStates.cpp" />
+    <ClCompile Include="PlayerHurtState.cpp" />
+    <ClCompile Include="Map.cpp">
+      <Filter>Map</Filter>
+    </ClCompile>
+    <ClCompile Include="MapManager.cpp">
+      <Filter>Map</Filter>
+    </ClCompile>
+    <ClCompile Include="Maps.cpp">
+      <Filter>Map</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -258,7 +269,6 @@
     <ClInclude Include="GameObjFactory.h">
       <Filter>gameObject</Filter>
     </ClInclude>
-    <ClInclude Include="MapManager.h" />
     <ClInclude Include="StateNode.h">
       <Filter>StateNode</Filter>
     </ClInclude>
@@ -274,8 +284,6 @@
     <ClInclude Include="PlayerJumpState.h">
       <Filter>StateNode\Player</Filter>
     </ClInclude>
-    <ClInclude Include="Map.h" />
-    <ClInclude Include="Maps.h" />
     <ClInclude Include="EnemyDogStates.h">
       <Filter>StateNode\Enemy\Dog</Filter>
     </ClInclude>
@@ -284,6 +292,17 @@
     </ClInclude>
     <ClInclude Include="Poster.h">
       <Filter>gameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyEagleStates.h" />
+    <ClInclude Include="PlayerHurtState.h" />
+    <ClInclude Include="Map.h">
+      <Filter>Map</Filter>
+    </ClInclude>
+    <ClInclude Include="MapManager.h">
+      <Filter>Map</Filter>
+    </ClInclude>
+    <ClInclude Include="Maps.h">
+      <Filter>Map</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -31,6 +31,7 @@ public:
     void onExit() override;
 private:
     DialogueBox* dialogueBox = nullptr;
+    bool isCameraFollowing_ = true;
     bool isRunning = false;
     bool isFalling = false;
     int doubleJumpCount = 0;

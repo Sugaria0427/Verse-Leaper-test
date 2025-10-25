@@ -90,6 +90,11 @@ void GameScene::handleEvent(SDL_Event& event) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
                 player->useAlcohol();
             }
+            if (event.key.keysym.scancode == SDL_SCANCODE_C                 // 按下c键脱离/跟随玩家
+                && event.key.repeat == 0                                    // 且不是重复按键
+                ) {
+                isCameraFollowing_ = !isCameraFollowing_;
+            }
             if (event.key.keysym.scancode == SDL_SCANCODE_N                 // 按下n键Prior
                 && event.key.repeat == 0                                    // 且不是重复按键
                 ) {
@@ -142,7 +147,7 @@ void GameScene::handleState(MouseInput& msInput)
             }
         }
         // 摄像机移动
-        {
+        if(!isCameraFollowing_){
             camera->setSpeed(Vector2(0, 0));
             if (kbState[SDL_SCANCODE_RIGHT]) {
                 camera->addSpeed(Vector2(1, 0));
@@ -184,19 +189,35 @@ void GameScene::update(int delta) {
     int y = 0;
     int width = MapManager::instance()->getMapSize().getX();
     int height = MapManager::instance()->getMapSize().getY();
-    if ((GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom())) < x) 
-        camera->setX(x);
-    else if((GameObjManager::instance()->getPlayer()->getBoxCenterX() + ((camera->getWidth() / 2) / camera->getZoom())) > width)
-        camera->setX(width - camera->getWidth() / camera->getZoom());
-    else 
-        camera->setX(GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom()));
-    if ((GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom())) < y)
-        camera->setY(y);
-    else if ((GameObjManager::instance()->getPlayer()->getBoxCenterY() + ((camera->getHeight() / 2) / camera->getZoom())) > height)
-        camera->setY(height - camera->getHeight() / camera->getZoom());
-    else 
-        camera->setY(GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom()));    
-	// 检测玩家是否死亡，若死亡则切换至最后存档点地图
+    if(isCameraFollowing_){
+        if ((GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom())) < x)
+            camera->setX(x);
+        else if ((GameObjManager::instance()->getPlayer()->getBoxCenterX() + ((camera->getWidth() / 2) / camera->getZoom())) > width)
+            camera->setX(width - camera->getWidth() / camera->getZoom());
+        else
+            camera->setX(GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom()));
+        if ((GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom())) < y)
+            camera->setY(y);
+        else if ((GameObjManager::instance()->getPlayer()->getBoxCenterY() + ((camera->getHeight() / 2) / camera->getZoom())) > height)
+            camera->setY(height - camera->getHeight() / camera->getZoom());
+        else
+            camera->setY(GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom()));
+    }
+    else {
+        if ((camera->getX() / camera->getZoom() < x))
+            camera->setX(x);
+        else if (camera->getX() + camera->getWidth() / camera->getZoom() > width)
+            camera->setX(width - camera->getWidth() / camera->getZoom());
+        else
+            camera->setX(camera->getX() + camera->getSpeed().getX() * 10);
+        if (camera->getY() / camera->getZoom() < y)
+            camera->setY(y);
+        else if (camera->getY() + camera->getHeight() / camera->getZoom() > height)
+            camera->setY(height - camera->getHeight() / camera->getZoom());
+        else
+            camera->setY(camera->getY() + camera->getSpeed().getY() * 10);
+    }
+    // 检测玩家是否死亡，若死亡则切换至最后存档点地图
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     if (GameObjManager::instance()->getPlayer()->getIsDead()) {
         MapManager::instance()->switchMap(player->getLastSavePointMap());

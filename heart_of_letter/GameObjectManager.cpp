@@ -29,6 +29,7 @@ void GameObjManager::clearVec()
         if (obj) obj->beDeleted();
     }
     gameObjVec.clear();
+    this->clearVecWithoutPlayer();
 }
 
 void GameObjManager::switchObjVec() {

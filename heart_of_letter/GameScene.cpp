@@ -24,16 +24,16 @@ extern Mix_Chunk* sound_hit;
 
 
 void GameScene::handleEvent(SDL_Event& event) {
+    Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     switch (event.type) {
     // 鼠标
     case SDL_MOUSEBUTTONDOWN:
         break;
     case SDL_MOUSEBUTTONUP:
-        if (event.button.button == SDL_BUTTON_RIGHT 
-            && GameObjManager::instance()->getPlayer()->hasArrow() 
-            && GameObjManager::instance()->getPlayer()->isExist()) {
-            Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-            player->useArrow();
+        if (event.button.button == SDL_BUTTON_RIGHT
+            && player->hasArrow() && player->isExist()&& !player->isInArrowCD()) {
+            // 鼠标右键抬起、且获得了箭技能、且player存在、且不在箭冷却时间内，准备发射箭
+            player->setWillUseArrow(true);
         }
         else if (event.button.button == SDL_BUTTON_LEFT && !(dialogueBox->isExist())) {
             // 鼠标左键抬起且未弹出对话框，检查是否处于NPC框中（即是否点击npc）

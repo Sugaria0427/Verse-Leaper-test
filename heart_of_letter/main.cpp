@@ -129,10 +129,13 @@ static bool init() {
             atlasBG03 = new Atlas(SDL_renderer, "atlas\\BG03_%d.bmp", 1);
             atlasBG04 = new Atlas(SDL_renderer, "atlas\\BG04_%d.bmp", 1);
 
-            atlasPlayerIdleRight = new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 4);
-            atlasPlayerIdleLeft= new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
-            atlasPlayerRunRight = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5);
-            atlasPlayerRunLeft = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
+            atlasPlayerIdleRight = new Atlas(SDL_renderer, "atlas\\Player\\player_idle_%d.bmp", 4);
+            atlasPlayerIdleLeft= new Atlas(SDL_renderer, "atlas\\Player\\player_idle_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
+            atlasPlayerRunRight = new Atlas(SDL_renderer, "atlas\\Player\\run_%d.bmp", 6);
+            atlasPlayerRunLeft = new Atlas(SDL_renderer, "atlas\\Player\\run_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
+            atlasPlayerUseArrowRight = new Atlas(SDL_renderer, "atlas\\Player\\useArrow_%d.bmp", 3);
+            atlasPlayerUseArrowLeft = new Atlas(SDL_renderer, "atlas\\Player\\useArrow_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
+
             atlasNpc01 = new Atlas(SDL_renderer, "atlas\\SuShi01_%d.bmp", 2);
 			atlasNpc02 = new Atlas(SDL_renderer, "atlas\\SuShi02_%d.bmp", 2);
             atlasBlock_Grass = new Atlas(SDL_renderer, "atlas\\block_Grass_%d.bmp", 1);

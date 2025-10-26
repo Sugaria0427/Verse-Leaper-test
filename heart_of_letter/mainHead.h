@@ -40,6 +40,9 @@ Atlas* atlasPlayerIdleRight;
 Atlas* atlasPlayerIdleLeft;
 Atlas* atlasPlayerRunRight;
 Atlas* atlasPlayerRunLeft;
+Atlas* atlasPlayerUseArrowRight;
+Atlas* atlasPlayerUseArrowLeft;
+
 Atlas* atlasNpc01;
 Atlas* atlasNpc02;
 Atlas* atlasBlock_Grass;

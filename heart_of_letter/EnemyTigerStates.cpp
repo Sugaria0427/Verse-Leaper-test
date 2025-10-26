@@ -73,6 +73,7 @@ void EnemyTigerAttackState::onEnter() {
     EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
     // 重置attack计时器
     this->attackStartup_.restart();
+    this->attackTimer_.restart();
 
     // 设置攻击朝向主角
     double playerX = GameObjManager::instance()->getPlayer()->getBoxCenterX();
@@ -89,7 +90,6 @@ void EnemyTigerAttackState::onEnter() {
         tiger->setAtlas(atlasEnemyTigerIdleRight);
         tiger->getBiteBox()->setBoxPosition(tiger->getBoxX() + tiger->getBoxWidth(), tiger->getBoxY());
     }
-    
     // 设置速度为0
     tiger->setSpeed(0, 0);
 }

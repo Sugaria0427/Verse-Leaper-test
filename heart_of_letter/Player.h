@@ -30,6 +30,9 @@ public:
     bool willJump() const { return willJump_; }
     void setWillJump(bool willJump) { willJump_ = willJump; }
 
+    bool willUseArrow() const { return willUseArrow_; }
+    void setWillUseArrow(bool willUseArrow) { willUseArrow_ = willUseArrow; }
+
     bool getIsFacingRight() const { return isFacingRight; }
     void setFacingRight(bool _isFacingRight) { isFacingRight = _isFacingRight; }
 
@@ -44,6 +47,8 @@ public:
     void setUsingSword(bool isUsingSword) { this->isUsingSword_ = isUsingSword; }
 	void setCanDoubleJump(bool canDoubleJump) { this->canDoubleJump_ = canDoubleJump; }
 	bool canDoubleJump() const { return canDoubleJump_; }
+
+    bool isInArrowCD() const { return isInArrowCD_; }
 
     Vector2 getLastSavePointPosition() const { return lastSavePointPosition_; }
     void setLastSavePointPosition(const Vector2& position) { lastSavePointPosition_ = position; }
@@ -77,6 +82,7 @@ public:
 
 private:
     bool willJump_ = false;
+    bool willUseArrow_ = false;
     bool hasInited_ = false;
     bool isFacingRight = true;
     bool isInvincible = false;
@@ -84,7 +90,7 @@ private:
 	bool isUsingArrow_ = false;
     bool isUsingSword_ = false;
     bool isInAlcoholCD = false;
-    bool isInArrowCD = false;
+    bool isInArrowCD_ = false;
 	bool canDoubleJump_ = false;
     Vector2 lastSavePointPosition_ = Vector2(0, 0);
     Map* lastSavePointMap_ = nullptr;

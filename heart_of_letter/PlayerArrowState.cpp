@@ -1,0 +1,35 @@
+#include "PlayerArrowState.h"
+#include "Player.h"
+
+extern Atlas* atlasPlayerUseArrowRight;
+extern Atlas* atlasPlayerUseArrowLeft;
+
+PlayerArrowState::PlayerArrowState(GameObject* owner) : StateNode(owner) {
+    usingArrowTimer_ = Timer();
+    usingArrowTimer_.setWaitTime(200);
+}
+
+void PlayerArrowState::onEnter() {
+    // 重置射箭计时器
+    this->usingArrowTimer_.restart();
+    // 切换射箭图集
+    Player* player = dynamic_cast<Player*>(this->getOwner());
+    if (player->getIsFacingRight())
+        player->setAtlas(atlasPlayerUseArrowRight);
+    else
+        player->setAtlas(atlasPlayerUseArrowLeft);
+    // 执行射箭动作
+    player->useArrow();
+}
+
+void PlayerArrowState::update(int delta) {
+    // 更新射箭计时器
+    usingArrowTimer_.update(delta);
+    // 检查射箭动作是否完成
+    Player* player = dynamic_cast<Player*>(this->getOwner());
+    if (player->willJump()) player->setWillJump(false);         // 取消跳跃请求
+    if (player->willUseArrow()) player->setWillUseArrow(false); // 取消射箭请求
+    if (usingArrowTimer_.isShotted()) {
+        player->setState("Idle");   // 切换回待机状态
+    }
+}

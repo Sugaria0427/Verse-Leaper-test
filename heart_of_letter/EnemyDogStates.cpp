@@ -96,19 +96,8 @@ void EnemyDogDeadState::update(int delta) {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
     DropItem* dropItem = nullptr;
     if (enemy->willDrop()) {
-        switch (enemy->getTag()) {
-        case Tag::Enemy_Dog:
-            // 产生掉落物
-            dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Alcohol, enemy->getBoxX(), enemy->getBoxY());
-            break;
-        case Tag::Enemy_Eagle:
-            // 产生掉落物
-            dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_DoubleJump, enemy->getBoxX(), enemy->getBoxY());
-            break;
-        default:
-            dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Alcohol, enemy->getBoxX(), enemy->getBoxY());
-            break;
-        }
+        // 产生掉落物
+        dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Alcohol, enemy->getBoxX(), enemy->getBoxY());
         dropItem->drop(enemy->getBoxX(), enemy->getBoxY());
         GameObjManager::instance()->addGameObj(dropItem);
         enemy->setWillDrop(false);

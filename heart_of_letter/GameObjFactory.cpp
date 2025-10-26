@@ -166,6 +166,9 @@ DropItem* GameObjFactory::createDropItem(Tag tag, int x, int y)
         temp = new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
         return temp;
 		break;
+    case Tag::DropItem_Tiger:
+        temp = new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
+		return temp;
     default:
         throw std::runtime_error("´´½¨´íÎó");
 		break;

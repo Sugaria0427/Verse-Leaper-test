@@ -84,7 +84,7 @@ void EnemyEagleHurtState::onExit() {
 EnemyEagleDeadState::EnemyEagleDeadState(GameObject* owner) : StateNode(owner) {}
 void EnemyEagleDeadState::onEnter() {
     EnemyEagle* eagle = dynamic_cast<EnemyEagle*>(this->getOwner());
-    Mix_PlayChannel(-1, sound_die, 0);
+    dieChannel = Mix_PlayChannel(-1, sound_die, 0);
     eagle->setSpeed(0, 0);
     eagle->setAtlas(atlasEnemyEagleDead);
 }
@@ -92,23 +92,14 @@ void EnemyEagleDeadState::update(int delta) {
     EnemyEagle* enemy = dynamic_cast<EnemyEagle*>(this->getOwner());
     DropItem* dropItem = nullptr;
     if (enemy->willDrop()) {
-        switch (enemy->getTag()) {
-        case Tag::Enemy_Dog:
-            // 产生掉落物
-            dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Alcohol, enemy->getBoxX(), enemy->getBoxY());
-            break;
-        case Tag::Enemy_Eagle:
-            // 产生掉落物
-            dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_DoubleJump, enemy->getBoxX(), enemy->getBoxY());
-            break;
-        default:
-            dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Alcohol, enemy->getBoxX(), enemy->getBoxY());
-            break;
-        }
+        // 产生掉落物
+        dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_DoubleJump, enemy->getBoxX(), enemy->getBoxY());
         dropItem->drop(enemy->getBoxX(), enemy->getBoxY());
         GameObjManager::instance()->addGameObj(dropItem);
         enemy->setWillDrop(false);
         enemy->setExist(false);
     }
 }
-void EnemyEagleDeadState::onExit() {}
+void EnemyEagleDeadState::onExit() {
+	Mix_HaltMusic();
+}

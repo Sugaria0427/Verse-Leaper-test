@@ -1,5 +1,6 @@
 #include "EnemyTigerStates.h"
 #include "GameObjectManager.h"
+#include "GameObjFactory.h"
 #include "GameObject.h"
 #include "Enemy_sub.h"
 #include "Player.h"
@@ -15,6 +16,8 @@ extern Atlas* atlasEnemyTigerAttackLeft;
 extern Atlas* atlasEnemyTigerJumpRight;
 extern Atlas* atlasEnemyTigerJumpLeft;
 extern Atlas* atlasEnemyTigerDead;
+
+extern Mix_Chunk* sound_die;
 
 
 EnemyTigerIdleState::EnemyTigerIdleState(GameObject* owner) : StateNode(owner) {
@@ -112,4 +115,27 @@ void EnemyTigerAttackState::update(int delta) {
 void EnemyTigerAttackState::onExit() {
     EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
     tiger->getBiteBox()->setCollidable(false);      // ÍË³ö¹¥»÷×´Ì¬Ê±¹Ø±ÕÒ§»÷Åö×²Ïä
+}
+
+EnemyTigerDeadState::EnemyTigerDeadState(GameObject* owner) : StateNode(owner) {}
+
+void EnemyTigerDeadState::onEnter() {
+    EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
+    Mix_PlayChannel(-1, sound_die, 0);
+    tiger->setSpeed(0, 0);
+    tiger->setAtlas(atlasEnemyTigerDead);
+}
+void EnemyTigerDeadState::update(int delta) {
+    EnemyTiger* enemy = dynamic_cast<EnemyTiger*>(this->getOwner());
+    DropItem* dropItem = nullptr;
+    if (enemy->willDrop()) {
+        // ²úÉúµôÂäÎï
+        dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Tiger, enemy->getBoxX(), enemy->getBoxY());
+        dropItem->drop(enemy->getBoxX(), enemy->getBoxY());
+        GameObjManager::instance()->addGameObj(dropItem);
+        enemy->setWillDrop(false);
+        enemy->setExist(false);
+    }
+}
+void EnemyTigerDeadState::onExit() {
 }

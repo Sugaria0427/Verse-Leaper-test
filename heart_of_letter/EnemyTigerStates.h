@@ -50,8 +50,8 @@ public:
     EnemyTigerDeadState(GameObject* owner) : StateNode(owner) {
     }
     ~EnemyTigerDeadState() = default;
-    void onEnter() override {}
-    void update(int delta) override {}
-    void onExit() override {}
+    void onEnter() override;
+    void update(int delta) override;
+    void onExit() override;
 private:
 };

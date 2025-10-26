@@ -39,6 +39,7 @@ public:
     void update(int delta) override;
     void onExit() override;
 private:
+    int dieChannel = -1;
 };
 
 class EnemyDogGobakState :
@@ -50,6 +51,8 @@ public:
     void onEnter() override;
     void update(int delta) override;
     void onExit() override;
+private:
+    int dogGobackChannel = -1;
 };
 
 class EnemyDogChaseState :
@@ -62,4 +65,6 @@ public:
     void update(int delta) override;
     void onExit() override;
 private:
+	int dogChaseChannel = -1;
+	int dogRunChannel = -1;
 };

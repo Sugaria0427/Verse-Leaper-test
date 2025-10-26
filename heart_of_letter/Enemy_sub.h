@@ -25,8 +25,12 @@ public:
     EnemyEagle(const EnemyEagle& Eagle);
     ~EnemyEagle() {}
     void initEagle();
+    void update(int delta) override;
     GameObject* clone() override { return new EnemyEagle(*this); }
+
+    Box& getPatrolRange() { return patrolRange; }
 private:
+    Box patrolRange = Box();
 };
 
 class EnemyTiger :

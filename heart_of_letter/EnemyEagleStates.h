@@ -13,6 +13,7 @@ public:
 private:
     Timer patrolTimer_;
     bool isMoveRight_ = false;
+	int eagleFlyChannel = -1;
 };
 
 class EnemyEagleHurtState :
@@ -26,6 +27,7 @@ public:
     void onExit() override;
 private:
     Timer* hurtTimer;
+	int eagleHawkChannel = -1;
 };
 
 class EnemyEagleDeadState :
@@ -38,5 +40,6 @@ public:
     void update(int delta) override;
     void onExit() override;
 private:
+	int dieChannel = -1;
 };
 

@@ -31,6 +31,5 @@ void PlayerRunState::update(int delta) {
 
 void PlayerRunState::onExit() {
     // Í£Ö¹×ßÂ·ÒôÐ§
-    int num = Mix_HaltChannel(runSoundChannel);
-    runSoundChannel = -1;
+    Mix_HaltChannel(runSoundChannel);
 }

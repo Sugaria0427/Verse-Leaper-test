@@ -15,8 +15,8 @@ public:
 	Block* createBlock(Tag tag, int x, int y);
 	DropItem* createDropItem(Tag tag, int x, int y);
     GameObject* createPosterBG(Tag tag, int width, int height);
-	std::vector<GameObject*> createBlockRowInMap(Tag tag, int x, int y, int column);
-	std::vector<std::vector<GameObject*>> createBlockAreaInMap(Tag tag, int x, int y, int row, int column);
+	void createBlockRowInMap(Tag tag, int x, int y, int column, std::vector<GameObject*>& dstVec);
+	void createBlockAreaInMap(Tag tag, int x, int y, int row, int column, std::vector<GameObject*>& dstVec);
 private:
 	GameObjFactory() {}
 	static GameObjFactory* gameObjFactory;

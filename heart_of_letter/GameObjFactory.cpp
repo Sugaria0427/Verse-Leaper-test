@@ -75,30 +75,32 @@ Enemy* GameObjFactory::createEnemy(Tag tag, int x, int y)
 Block* GameObjFactory::createBlock(Tag tag, int x, int y)
 {
 	Block* temp;
+	int width = 150;
+	int height = 150;
     switch (tag) {
     case Tag::Block_Grass:
-        temp =  new Block(tag, new Animation(atlasBlock_Grass, 1000), new Box(x, y, 500, 500));
+        temp =  new Block(tag, new Animation(atlasBlock_Grass, 1000), new Box(x, y, width, height));
         return temp;
         break;
     case Tag::Block_Ice:
-        temp =  new Block(tag, new Animation(atlasBlock_Ice, 1000), new Box(x, y, 500, 500));
+        temp = new Block(tag, new Animation(atlasBlock_Ice, 1000), new Box(x, y, width, height));
         return temp;
         break;
     case Tag::Block_Cloud:
-        temp = new Block(tag, new Animation(atlasBlock_Cloud, 1000), new Box(x, y, 500, 500));
-		temp->setExist(false);
+        temp = new Block(tag, new Animation(atlasBlock_Cloud, 1000), new Box(x, y, width, height));
+        temp->setExist(false);
         return temp;
         break;
     case Tag::Block_Mist01:
-        temp = new Block(tag, new Animation(atlasBlock_Mist01, 1000), new Box(x, y, 500, 500));
+        temp = new Block(tag, new Animation(atlasBlock_Mist01, 1000), new Box(x, y, width, height));
         return temp;
         break;
     case Tag::Block_Mist02:
-        temp = new Block(tag, new Animation(atlasBlock_Mist02, 1000), new Box(x, y, 500, 500));
+        temp = new Block(tag, new Animation(atlasBlock_Mist02, 1000), new Box(x, y, width, height));
         return temp;
         break;
-	case Tag::Block_JumpPad:
-        temp = new Block(tag, new Animation(atlasBlock_JumpPad, 1000), new Box(x, y, 500, 200));
+    case Tag::Block_JumpPad:
+        temp = new Block(tag, new Animation(atlasBlock_JumpPad, 1000), new Box(x, y, width, height));
         return temp;
 		break;
 	case Tag::Block_SavePoint:
@@ -120,24 +122,18 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
 	return nullptr;
 }
 
-std::vector<GameObject*> GameObjFactory::createBlockRowInMap(Tag tag, int x, int y, int column)
+void GameObjFactory::createBlockRowInMap(Tag tag, int x, int y, int column, std::vector<GameObject*>& dstVec)
 {
-    std::vector<GameObject*> tempVec;
     for (int i = 0; i < column; i++) {
-        tempVec.push_back(createBlock(tag, x + i * 500, y));
+        dstVec.push_back(createBlock(tag, x + i * 150, y));
     }
-    return tempVec;
 }
 
-std::vector<std::vector<GameObject*>> GameObjFactory::createBlockAreaInMap(Tag tag, int x, int y, int row, int column)
+void GameObjFactory::createBlockAreaInMap(Tag tag, int x, int y, int row, int column, std::vector<GameObject*>& dstVec)
 {
-    std::vector<GameObject*> tempVec;
-    std::vector<std::vector<GameObject*>> tempVec2d;
     for (int i = 0; i < row; i++) {
-        tempVec = createBlockRowInMap(tag, x, y + i * 500, column);
-        tempVec2d.push_back(tempVec);
+        createBlockRowInMap(tag, x, y + i * 150, column, dstVec);
     }
-    return tempVec2d;
 }
 
 DropItem* GameObjFactory::createDropItem(Tag tag, int x, int y)

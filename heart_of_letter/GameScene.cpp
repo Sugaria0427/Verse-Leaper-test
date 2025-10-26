@@ -210,8 +210,8 @@ void GameScene::onEnter(){
     // 对话框创建
     dialogueBox = new DialogueBox(90, 420, 1100, 250);
     // 不同地图创建
-    MapManager::instance()->addMap("InitialMap", new InitialMap(2000, 5000));
-    MapManager::instance()->addMap("IceMap", new IceMap(4000, 5000));
+    MapManager::instance()->addMap("InitialMap", new InitialMap(40 * 150, 12 * 150));
+    MapManager::instance()->addMap("IceMap", new IceMap(32 * 150, 10 * 150));
     MapManager::instance()->addMap("TigerMap", new TigerMap(10000, 5000));
     MapManager::instance()->addMap("BossMap", new BossMap(10000, 5000));
     // 初始地图切换

@@ -63,4 +63,6 @@ void Entity::initEntityBox()
         }
     );
     entityBox->setCollidable(true);
+    if (!this->isExist()) 
+        entityBox->setCollidable(false);
 }

@@ -44,7 +44,7 @@ public:
     GameObject* clone() override;
     void update(int delta) override;
     void draw(SDL_Renderer* SDL_renderer) override;
-
+    void beDeleted() override {}
     CollisionBox* getBiteBox() { return biteBox; }
 
     Box& getAttackRange() { return attackRange; }

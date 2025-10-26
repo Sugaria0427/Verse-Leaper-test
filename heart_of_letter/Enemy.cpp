@@ -77,4 +77,6 @@ void Enemy::initEnemy()
             }
         }
     );
+    if (!this->isExist())
+        hurtBox->setCollidable(false);
 }

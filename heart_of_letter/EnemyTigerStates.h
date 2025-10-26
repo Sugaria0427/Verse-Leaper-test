@@ -32,16 +32,28 @@ private:
 	bool isPlayedAttack = false;
 };
 
+class EnemyTigerMoveState :
+    public StateNode
+{
+public:
+    EnemyTigerMoveState(GameObject* owner);
+    ~EnemyTigerMoveState() = default;
+    void onEnter() override;
+    void update(int delta) override;
+    void onExit() override;
+private:
+    Timer moveTimer_;
+};
+
 class EnemyTigerJumpState :
     public StateNode
 {
 public:
-    EnemyTigerJumpState(GameObject* owner) : StateNode(owner) {
-    }
+    EnemyTigerJumpState(GameObject* owner);
     ~EnemyTigerJumpState() = default;
-    void onEnter() override {}
-    void update(int delta) override {}
-    void onExit() override {}
+    void onEnter() override;
+    void update(int delta) override;
+    void onExit() override;
 private:
 	int tigerJumpChannel = -1;
 };

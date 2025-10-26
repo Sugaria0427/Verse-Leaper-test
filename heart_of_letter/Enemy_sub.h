@@ -52,10 +52,7 @@ public:
 private:
     Animation biteBoxAnimation;
     CollisionBox* biteBox = nullptr;
-    Box attackRange = Box(this->getBoxCenterX() - attackRange.getWidth() / 2,
-        this->getBoxCenterY() - attackRange.getHeight() / 2,
-        700, 500
-    );
+    Box attackRange = Box();
     Box jumpRange = Box();
 };
 

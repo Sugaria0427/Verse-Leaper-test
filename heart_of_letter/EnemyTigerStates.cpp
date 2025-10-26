@@ -10,6 +10,8 @@ extern Atlas* atlasEnemyTigerIdleRight;
 extern Atlas* atlasEnemyTigerIdleLeft;
 extern Atlas* atlasEnemyTigerMoveRight;
 extern Atlas* atlasEnemyTigerMoveLeft;
+extern Atlas* atlasEnemyTigerRetreatRight;
+extern Atlas* atlasEnemyTigerRetreatLeft;
 extern Atlas* atlasEnemyTigerAttackRight;
 extern Atlas* atlasEnemyTigerAttackLeft;
 extern Atlas* atlasEnemyTigerJumpRight;
@@ -51,17 +53,14 @@ void EnemyTigerIdleState::update(int delta) {
     // ¼ì²é×´Ì¬ÇÐ»»
     EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-    if (tiger->IsDead()) {
+    if (tiger->IsDead()) 
         tiger->setState("Dead");
-    }
     else if (this->idleTimer_.isShotted()) 
     {
-        if (tiger->getAttackRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
+        if (tiger->getAttackRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) 
             tiger->setState("Attack");
-        }
-        //else if (tiger->getJumpRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
-        //    tiger->setState("Jump");
-        //}
+        else if (tiger->getJumpRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) 
+            tiger->setState("Jump");
     }
 }
 
@@ -117,7 +116,7 @@ void EnemyTigerAttackState::update(int delta) {
     if (tiger->IsDead()) 
         tiger->setState("Dead");
     else if (this->attackTimer_.isShotted())
-        tiger->setState("Idle");    // ¹¥»÷½áÊøºóÇÐ»»»ØIdle×´Ì¬
+        tiger->setState("Move");    // ¹¥»÷½áÊøºóÇÐ»»»ØMove×´Ì¬
 }
 
 void EnemyTigerAttackState::onExit() {
@@ -126,3 +125,71 @@ void EnemyTigerAttackState::onExit() {
 	isPlayedAttack = false;
 	Mix_HaltChannel(tigerAttackChannel);
 }
+
+EnemyTigerMoveState::EnemyTigerMoveState(GameObject* owner) : StateNode(owner)
+{
+    moveTimer_ = Timer();
+    moveTimer_.setWaitTime(1000);
+}
+
+void EnemyTigerMoveState::onEnter() {
+    moveTimer_.restart();
+    EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
+    Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+    if (!tiger->getAttackRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
+        if (tiger->getBoxCenterX() >= player->getBoxCenterX()) {
+            tiger->setAtlas(atlasEnemyTigerMoveLeft);
+            tiger->setSpeedX(-1);
+        }
+        else {
+            tiger->setAtlas(atlasEnemyTigerMoveRight);
+            tiger->setSpeedX(1);
+        }
+    }
+    else {
+        if (tiger->getBoxCenterX() >= player->getBoxCenterX()) {
+            tiger->setAtlas(atlasEnemyTigerRetreatLeft);
+            tiger->setSpeedX(1);
+        }
+        else {
+            tiger->setAtlas(atlasEnemyTigerRetreatRight);
+            tiger->setSpeedX(-1);
+        }
+    }
+}
+
+void EnemyTigerMoveState::update(int delta) {
+    moveTimer_.update(delta);
+    if(moveTimer_.isShotted()) {
+        EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
+        tiger->setState("Idle");    // ÒÆ¶¯½áÊøºóÇÐ»»»ØIdle×´Ì¬
+    }
+}
+
+void EnemyTigerMoveState::onExit() {}
+
+EnemyTigerJumpState::EnemyTigerJumpState(GameObject* owner) : StateNode(owner) {
+}
+
+void EnemyTigerJumpState::onEnter() {
+    EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
+    Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+    // ÉèÖÃÌøÔ¾³¯ÏòÖ÷½Ç
+    if (tiger->getBoxCenterX() >= player->getBoxCenterX()) {
+        tiger->setAtlas(atlasEnemyTigerJumpLeft);
+        tiger->setSpeedX(-2);
+    }
+    else {
+        tiger->setAtlas(atlasEnemyTigerJumpRight);
+        tiger->setSpeedX(2);
+    }
+    tiger->setSpeedY(-30); // ÉèÖÃ³õÊ¼ÌøÔ¾ËÙ¶È
+}
+
+void EnemyTigerJumpState::update(int delta) {
+    EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
+    if (tiger->isOnFloor())
+        tiger->setState("Attack");  // ÂäµØºóÇÐ»»µ½Attack×´Ì¬
+}
+
+void EnemyTigerJumpState::onExit() {}

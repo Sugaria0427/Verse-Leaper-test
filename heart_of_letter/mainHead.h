@@ -73,6 +73,8 @@ Atlas* atlasEnemyTigerIdleRight;
 Atlas* atlasEnemyTigerIdleLeft;
 Atlas* atlasEnemyTigerMoveRight;
 Atlas* atlasEnemyTigerMoveLeft;
+Atlas* atlasEnemyTigerRetreatRight;
+Atlas* atlasEnemyTigerRetreatLeft;
 Atlas* atlasEnemyTigerAttackRight;
 Atlas* atlasEnemyTigerAttackLeft;
 Atlas* atlasEnemyTigerBiteBoxRight;

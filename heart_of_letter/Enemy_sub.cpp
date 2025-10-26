@@ -117,11 +117,11 @@ void EnemyTiger::initTiger()
         this->setAD(1);
         this->attackRange = Box(this->getBoxCenterX() - attackRange.getWidth() / 2,
             this->getBoxCenterY() - attackRange.getHeight() / 2,
-            700, 500
+            1200, 1000
         );
         this->jumpRange = Box(this->getBoxCenterX() - jumpRange.getWidth() / 2,
             this->getBoxCenterY() - jumpRange.getHeight() / 2,
-            1500, 500
+            2000, 1000
         );
     }
     /// ÓÐÏÞ×´Ì¬»ú
@@ -129,7 +129,8 @@ void EnemyTiger::initTiger()
         stateMacine = StateMacine();
         stateMacine.addStateNode("Idle", new EnemyTigerIdleState(this));
         stateMacine.addStateNode("Attack", new EnemyTigerAttackState(this));
-        //stateMacine.addStateNode("Jump", new EnemyTigerJumpState(this));
+        stateMacine.addStateNode("Move", new EnemyTigerMoveState(this));
+        stateMacine.addStateNode("Jump", new EnemyTigerJumpState(this));
         //stateMacine.addStateNode("Dead", new EnemyTigerDeadState(this));
         stateMacine.setInitState("Idle");
     }
@@ -159,6 +160,24 @@ void EnemyTiger::update(int delta) {
 
 void EnemyTiger::draw(SDL_Renderer* SDL_renderer) {
     Enemy::draw(SDL_renderer);
+    // »æÖÆÌøÔ¾·¶Î§£¨ÂÌÉ«£©
+    SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
+    SDL_Rect rect = SDL_Rect{
+            (int)((attackRange.getX() - camera->getX()) * camera->getZoom()),
+            (int)((attackRange.getY() - camera->getY()) * camera->getZoom()),
+            (int)(attackRange.getWidth() * camera->getZoom()),
+            (int)(attackRange.getHeight() * camera->getZoom())
+    };
+    SDL_RenderDrawRect(SDL_renderer, &rect);
+    // »æÖÆÌøÔ¾·¶Î§£¨À¶É«£©
+    SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
+    rect = SDL_Rect{
+            (int)((jumpRange.getX() - camera->getX()) * camera->getZoom()),
+            (int)((jumpRange.getY() - camera->getY()) * camera->getZoom()),
+            (int)(jumpRange.getWidth() * camera->getZoom()),
+            (int)(jumpRange.getHeight() * camera->getZoom())
+    };
+    SDL_RenderDrawRect(SDL_renderer, &rect);
     // »æÖÆ¹¥»÷
     SDL_Texture* swordTex = biteBoxAnimation.getFrameTexture();
     if (biteBox->canCollide()) {

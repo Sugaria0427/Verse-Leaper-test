@@ -7,6 +7,7 @@ public:
     Animation(Atlas* atlas, int interval_ms = 1000)
         : atlas(atlas), interval_ms(interval_ms), timer(0), idxFrame(0) {
     }
+    Animation() : Animation(nullptr) {}
     Animation(const Animation& animation) 
         : isStopped(animation.isStopped), 
         atlas(animation.atlas),

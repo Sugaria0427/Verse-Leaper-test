@@ -1,4 +1,5 @@
 #include "GameObjFactory.h"
+#include "Enemy_sub.h"
 
 extern Atlas* atlasBG01;
 extern Atlas* atlasBG02;
@@ -24,6 +25,7 @@ extern Atlas* atlasBlock_Mist01;
 extern Atlas* atlasBlock_Mist02;
 extern Atlas* atlasEnemyDog;
 extern Atlas* atlasEnemyEagle;
+extern Atlas* atlasEnemyTigerIdleLeft;
 
 GameObjFactory* GameObjFactory::gameObjFactory = nullptr;
 
@@ -58,11 +60,15 @@ Enemy* GameObjFactory::createEnemy(Tag tag, int x, int y)
 	Enemy* temp;
     switch(tag) {
     case Tag::Enemy_Dog:
-        temp = new Enemy(tag, new Animation(atlasEnemyDog, 300), new Box(x, y, 200, 200));
+        temp = new EnemyDog(tag, new Animation(atlasEnemyDog, 300), new Box(x, y, 200, 200));
         return temp;
         break;
     case Tag::Enemy_Eagle:
-        temp = new Enemy(tag, new Animation(atlasEnemyEagle, 300), new Box(x, y, 200, 200));
+        temp = new EnemyEagle(tag, new Animation(atlasEnemyEagle, 300), new Box(x, y, 200, 200));
+        return temp;
+        break;
+    case Tag::Enemy_Tiger:
+        temp = new EnemyTiger(tag, new Animation(atlasEnemyTigerIdleLeft, 300), new Box(x, y, 400, 400));
         return temp;
         break;
     default:

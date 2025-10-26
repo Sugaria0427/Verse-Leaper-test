@@ -8,9 +8,9 @@ extern Mix_Chunk* sound_run;
 void PlayerRunState::onEnter() {
     Player* player = dynamic_cast<Player*>(this->getOwner());
     if (player->getSpeed().getX() >= 0)
-        player->setAnimationAtlas(atlasPlayerRunRight);
+        player->setAtlas(atlasPlayerRunRight);
     else
-        player->setAnimationAtlas(atlasPlayerRunLeft);
+        player->setAtlas(atlasPlayerRunLeft);
     // 播放走路音效
     runSoundChannel = Mix_PlayChannel(-1, sound_run, -1);
 }

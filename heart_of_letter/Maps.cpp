@@ -27,7 +27,6 @@ InitialMap::InitialMap(int width, int height) : Map(width, height) {
 void InitialMap::onEnter() {
     MapManager::instance()->setCurrentMap("InitialMap");
     GameObjManager::instance()->switchObjVec();
-    Player* player = nullptr;
     // 根据传入的Flag设置玩家位置
     switch (MapManager::instance()->getTeleportFlag()) {
     case MapManager::TeleportFlag::Prior: 
@@ -63,6 +62,7 @@ IceMap::IceMap(int width, int height) : Map(width, height) {
         GameObjFactory::instance()->createNpc(Tag::Npc01, 2500, 1500),
         GameObjFactory::instance()->createNpc(Tag::Npc01, 3600, 1500),
         GameObjFactory::instance()->createEnemy(Tag::Enemy_Eagle, 4000, 1500),
+        GameObjFactory::instance()->createEnemy(Tag::Enemy_Tiger, 3000, 1500),
         GameObjFactory::instance()->createDropItem(Tag::DropItem_DoubleJump, 3600, 1500),
         GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, 4200, 1900)
     };

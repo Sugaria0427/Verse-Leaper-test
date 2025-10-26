@@ -155,6 +155,8 @@
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyDogStates.cpp" />
     <ClCompile Include="EnemyEagleStates.cpp" />
+    <ClCompile Include="EnemyTigerStates.cpp" />
+    <ClCompile Include="Enemy_sub.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameObjectManager.cpp" />
@@ -197,6 +199,8 @@
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyDogStates.h" />
     <ClInclude Include="EnemyEagleStates.h" />
+    <ClInclude Include="EnemyTigerStates.h" />
+    <ClInclude Include="Enemy_sub.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="GameObjectManager.h" />
@@ -226,6 +230,7 @@
     <ClInclude Include="Tag.h" />
     <ClInclude Include="Timer.h" />
     <ClInclude Include="Updatable.h" />
+    <ClInclude Include="utils.h" />
     <ClInclude Include="Vector2.h" />
   </ItemGroup>
   <ItemGroup>

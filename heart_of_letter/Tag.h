@@ -5,7 +5,9 @@ enum class Tag
     Poster_BG_02,
     Poster_BG_03,
     Poster_BG_04,
+
     Player,
+
     Block_Grass,
     Block_Ice,
     Block_Cloud,
@@ -17,13 +19,18 @@ enum class Tag
     Block_TeleportInit,
     Block_Mist01,
     Block_Mist02,
+
     DropItem_Alcohol,
     DropItem_Arrow,
     DropItem_Sword,
     DropItem_DoubleJump,
+
     Enemy_Dog,
     Enemy_Eagle,
+    Enemy_Tiger,
+
     Npc01,
     Npc02,
+
     Null
 };

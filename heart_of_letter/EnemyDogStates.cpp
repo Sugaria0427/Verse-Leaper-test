@@ -1,5 +1,6 @@
 #include "EnemyDogStates.h"
 #include "GameObjFactory.h"
+#include "Enemy_sub.h"
 
 class Atlas;
 extern Atlas* atlasEnemyDogRunRight;
@@ -15,16 +16,14 @@ EnemyDogPatrolState::EnemyDogPatrolState(GameObject* owner) : StateNode(owner)
 {
     this->patrolTimer_ = Timer();
     this->patrolTimer_.setWaitTime(2000);
+    this->patrolTimer_.setOneShot(false);
     this->patrolTimer_.setCallback(
         [this]() {
-            if (this->isMoveRight_) {
+            if (this->isMoveRight_) 
                 this->getOwner()->setSpeedX(-0.5);
-                this->isMoveRight_ = false;
-            }
-            else {
+            else 
                 this->getOwner()->setSpeedX(0.5);
-                this->isMoveRight_ = true;
-            }
+            this->isMoveRight_ = !this->isMoveRight_;
         }
     );
 }
@@ -36,39 +35,35 @@ void EnemyDogPatrolState::onEnter() {
     this->isMoveRight_ = false;
     this->getOwner()->setSpeedX(-0.5);
     if (this->getOwner()->getSpeed().getX() >= 0)
-        this->getOwner()->setAnimationAtlas(atlasEnemyDogRunRight);
+        this->getOwner()->setAtlas(atlasEnemyDogRunRight);
     else
-        this->getOwner()->setAnimationAtlas(atlasEnemyDogRunLeft);
+        this->getOwner()->setAtlas(atlasEnemyDogRunLeft);
 }
 void EnemyDogPatrolState::update(int delta) {
-    Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
+    EnemyDog* dog = dynamic_cast<EnemyDog*>(this->getOwner());
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-    if (enemy->getInvincible()) {
-        enemy->setState("Hurt");
+    if (dog->getInvincible()) {
+        dog->setState("Hurt");
         return;
     }
-    else if (enemy->getChaseRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
-        enemy->setState("Chase");
+    else if (dog->getChaseRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
+        dog->setState("Chase");
         return;
     }
     this->patrolTimer_.update(delta);
     if (this->getOwner()->getSpeed().getX() >= 0)
-        this->getOwner()->setAnimationAtlas(atlasEnemyDogRunRight);
+        this->getOwner()->setAtlas(atlasEnemyDogRunRight);
     else
-        this->getOwner()->setAnimationAtlas(atlasEnemyDogRunLeft);
+        this->getOwner()->setAtlas(atlasEnemyDogRunLeft);
 }
 void EnemyDogPatrolState::onExit() {}
 
 EnemyDogHurtState::EnemyDogHurtState(GameObject* owner) : StateNode(owner) {
     this->hurtTimer = new Timer();
     this->hurtTimer->setWaitTime(500);
-    this->hurtTimer->setCallback(
-        [this]() {
-            Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
-            enemy->setState("Patrol");
-        });
 }
 void EnemyDogHurtState::onEnter() {
+    this->hurtTimer->restart();
     if (GameObjManager::instance()->getPlayer()->getBoxCenterX() < this->getOwner()->getBoxCenterX()) {
         this->getOwner()->setSpeedX(1);
     }
@@ -79,8 +74,12 @@ void EnemyDogHurtState::onEnter() {
 void EnemyDogHurtState::update(int delta) {
     this->hurtTimer->update(delta);
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
-    if (this->getOwner()->getIsDead()) {
+    if (this->getOwner()->IsDead()) {
         enemy->setState("Dead");
+        return;
+    }
+    else if (this->hurtTimer->isShotted()) {
+        enemy->setState("Patrol");
         return;
     }
 }
@@ -91,7 +90,7 @@ void EnemyDogDeadState::onEnter() {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
     Mix_PlayChannel(-1, sound_die, 0);
     enemy->setSpeed(0, 0);
-    enemy->setAnimationAtlas(atlasEnemyDogDead);
+    enemy->setAtlas(atlasEnemyDogDead);
 }
 void EnemyDogDeadState::update(int delta) {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
@@ -122,9 +121,9 @@ EnemyDogGobakState::EnemyDogGobakState(GameObject* owner) : StateNode(owner) {}
 void EnemyDogGobakState::onEnter() {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
     if (this->getOwner()->getSpeed().getX() >= 0)
-        this->getOwner()->setAnimationAtlas(atlasEnemyDogRunRight);
+        this->getOwner()->setAtlas(atlasEnemyDogRunRight);
     else
-        this->getOwner()->setAnimationAtlas(atlasEnemyDogRunLeft);
+        this->getOwner()->setAtlas(atlasEnemyDogRunLeft);
 	Mix_PlayChannel(-1, sound_dogGoback, 0);
 }
 void EnemyDogGobakState::update(int delta) {
@@ -143,48 +142,46 @@ void EnemyDogGobakState::update(int delta) {
     }
     // «–ªª∂Øª≠ÕººØ
     if (this->getOwner()->getSpeed().getX() >= 0)
-        this->getOwner()->setAnimationAtlas(atlasEnemyDogRunRight);
+        this->getOwner()->setAtlas(atlasEnemyDogRunRight);
     else
-        this->getOwner()->setAnimationAtlas(atlasEnemyDogRunLeft);
+        this->getOwner()->setAtlas(atlasEnemyDogRunLeft);
 }
 void EnemyDogGobakState::onExit() {
-	Mix_HaltChannel(-1);
 }
 
 void EnemyDogChaseState::onEnter() {
-    Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
-    enemy->getChaseRange().setBoxPosition(enemy->getBoxCenterX() - enemy->getChaseRange().getWidth() / 2,
-        enemy->getBoxCenterY() - enemy->getChaseRange().getHeight() / 2);
+    EnemyDog* dog = dynamic_cast<EnemyDog*>(this->getOwner());
+    dog->getChaseRange().setBoxPosition(dog->getBoxCenterX() - dog->getChaseRange().getWidth() / 2,
+        dog->getBoxCenterY() - dog->getChaseRange().getHeight() / 2);
 	Mix_PlayChannel(-1, sound_dogRun, 0);
 	Mix_PlayChannel(-1, sound_dogChase, 0);
 }
 void EnemyDogChaseState::update(int delta) {
     // ªÒ»°µ–»À∫ÕÕÊº“∂‘œÛ
-    Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
+    EnemyDog* dog = dynamic_cast<EnemyDog*>(this->getOwner());
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     // ∏¸–¬◊∑÷∑∂Œß
-    enemy->getChaseRange().setBoxPosition(enemy->getBoxCenterX() - enemy->getChaseRange().getWidth() / 2,
-        enemy->getBoxCenterY() - enemy->getChaseRange().getHeight() / 2);
-    if (enemy->getInvincible()) {
-        enemy->setState("Hurt");    // «–ªªµΩ ‹…À◊¥Ã¨
+    dog->getChaseRange().setBoxPosition(dog->getBoxCenterX() - dog->getChaseRange().getWidth() / 2,
+        dog->getBoxCenterY() - dog->getChaseRange().getHeight() / 2);
+    if (dog->getInvincible()) {
+        dog->setState("Hurt");    // «–ªªµΩ ‹…À◊¥Ã¨
         return;
     }
-    else if (!enemy->getChaseRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
-        enemy->setState("Goback");  // ≥¨≥ˆ◊∑÷∑∂Œß£¨«–ªªµΩªÿπÈ◊¥Ã¨
+    else if (!dog->getChaseRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
+        dog->setState("Goback");  // ≥¨≥ˆ◊∑÷∑∂Œß£¨«–ªªµΩªÿπÈ◊¥Ã¨
         return;
     }
     // ◊∑÷ÕÊº“
-    if (player->getBoxCenterX() > enemy->getBoxCenterX())
-        enemy->setSpeedX(0.2);
-    else if (player->getBoxCenterX() < enemy->getBoxCenterX())
-        enemy->setSpeedX(-0.2);
-    else enemy->setSpeedX(0);
+    if (player->getBoxCenterX() > dog->getBoxCenterX())
+        dog->setSpeedX(0.2);
+    else if (player->getBoxCenterX() < dog->getBoxCenterX())
+        dog->setSpeedX(-0.2);
+    else dog->setSpeedX(0);
     // …Ë÷√∂Øª≠ÕººØ
     if (this->getOwner()->getSpeed().getX() >= 0)
-        this->getOwner()->setAnimationAtlas(atlasEnemyDogRunRight);
+        this->getOwner()->setAtlas(atlasEnemyDogRunRight);
     else
-        this->getOwner()->setAnimationAtlas(atlasEnemyDogRunLeft);
+        this->getOwner()->setAtlas(atlasEnemyDogRunLeft);
 }
 void EnemyDogChaseState::onExit() {
-	Mix_HaltChannel(-1);
 }

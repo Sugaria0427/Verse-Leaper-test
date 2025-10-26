@@ -32,9 +32,9 @@ void PlayerJumpState::update(int delta) {
             player->setState("Run");
         else {
             if (player->getIsFacingRight())
-                player->setAnimationAtlas(atlasPlayerRunRight);
+                player->setAtlas(atlasPlayerRunRight);
             else
-                player->setAnimationAtlas(atlasPlayerRunLeft);
+                player->setAtlas(atlasPlayerRunLeft);
         }
     }
     else if(!player->isRunning()) {
@@ -42,9 +42,9 @@ void PlayerJumpState::update(int delta) {
             player->setState("Idle");
         else {
             if (player->getIsFacingRight())
-                player->setAnimationAtlas(atlasPlayerIdleRight);
+                player->setAtlas(atlasPlayerIdleRight);
             else
-                player->setAnimationAtlas(atlasPlayerIdleLeft);
+                player->setAtlas(atlasPlayerIdleLeft);
         }
     }
 }

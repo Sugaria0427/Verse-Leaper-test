@@ -157,7 +157,19 @@ static bool init() {
 			atlasEnemyEagleFlyRight = new Atlas(SDL_renderer, "atlas\\eagle\\eaglePatrol_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
 			atlasEnemyEagleFlyLeft = new Atlas(SDL_renderer, "atlas\\eagle\\eaglePatrol_%d.bmp", 6);
 			atlasEnemyEagleDead = new Atlas(SDL_renderer, "atlas\\eagle\\eagleDead_%d.bmp", 5);
-            atlasEnemyDead 			= new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);
+            atlasEnemyDead = new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);
+
+            atlasEnemyTigerIdleRight = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Idle_%d.bmp", 1, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerIdleLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Idle_%d.bmp", 1);
+            atlasEnemyTigerMoveRight = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Move_%d.bmp", 2, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerMoveLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Move_%d.bmp", 2);
+            atlasEnemyTigerAttackRight = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Attack_%d.bmp", 1, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerAttackLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Attack_%d.bmp", 1);
+            atlasEnemyTigerBiteBoxRight = new Atlas(SDL_renderer, "atlas\\Tiger\\bit_%d.bmp", 3);
+            atlasEnemyTigerBiteBoxLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\bit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerJumpRight = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Jump_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerJumpLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Jump_%d.bmp", 4);
+            atlasEnemyTigerDead = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Idle_%d.bmp", 1);
 
             atlasDropItem_Alcohol = new Atlas(SDL_renderer, "atlas\\dropItem_Alcohol_%d.bmp", 2);
 			atlasDropItem_Arrow = new Atlas(SDL_renderer, "atlas\\dropItem_Arrow_%d.bmp", 2);

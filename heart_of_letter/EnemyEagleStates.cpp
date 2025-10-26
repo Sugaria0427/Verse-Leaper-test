@@ -1,5 +1,6 @@
 #include "EnemyEagleStates.h"
 #include "GameObjFactory.h"
+#include "Enemy_sub.h"
 
 extern Atlas* atlasEnemyEagleFlyRight;
 extern Atlas* atlasEnemyEagleFlyLeft;
@@ -12,6 +13,7 @@ EnemyEaglePatrolState::EnemyEaglePatrolState(GameObject* owner) : StateNode(owne
 {
     this->patrolTimer_ = Timer();
     this->patrolTimer_.setWaitTime(2000);
+    this->patrolTimer_.setOneShot(false);
     this->patrolTimer_.setCallback(
         [this]() {
             if (this->isMoveRight_) {
@@ -26,46 +28,36 @@ EnemyEaglePatrolState::EnemyEaglePatrolState(GameObject* owner) : StateNode(owne
     );
 }
 void EnemyEaglePatrolState::onEnter() {
-    Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
-    Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     this->patrolTimer_.restart();
     this->isMoveRight_ = false;
     this->getOwner()->setSpeedX(-0.5);
     if (this->getOwner()->getSpeed().getX() >= 0)
-        this->getOwner()->setAnimationAtlas(atlasEnemyEagleFlyRight);
+        this->getOwner()->setAtlas(atlasEnemyEagleFlyRight);
     else
-        this->getOwner()->setAnimationAtlas(atlasEnemyEagleFlyLeft);
+        this->getOwner()->setAtlas(atlasEnemyEagleFlyLeft);
 }
 void EnemyEaglePatrolState::update(int delta) {
-    Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
+    EnemyEagle* eagle = dynamic_cast<EnemyEagle*>(this->getOwner());
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-    if (enemy->getInvincible()) {
-        enemy->setState("Hurt");
+    if (eagle->getInvincible()) {
+        eagle->setState("Hurt");
         return;
     }
     this->patrolTimer_.update(delta);
     if (this->getOwner()->getSpeed().getX() >= 0)
-        this->getOwner()->setAnimationAtlas(atlasEnemyEagleFlyRight);
+        this->getOwner()->setAtlas(atlasEnemyEagleFlyRight);
     else
-        this->getOwner()->setAnimationAtlas(atlasEnemyEagleFlyLeft);
-    if (enemy->getChaseRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY()) && player->isExist()) {
-        Mix_PlayChannel(-1, sound_eagleFly, -1);
-    }
+        this->getOwner()->setAtlas(atlasEnemyEagleFlyLeft);
 }
 void EnemyEaglePatrolState::onExit() {
-	Mix_HaltChannel(-1);
 }
 
 EnemyEagleHurtState::EnemyEagleHurtState(GameObject* owner) : StateNode(owner) {
     this->hurtTimer = new Timer();
     this->hurtTimer->setWaitTime(500);
-    this->hurtTimer->setCallback(
-        [this]() {
-            Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
-            enemy->setState("Patrol");
-        });
 }
 void EnemyEagleHurtState::onEnter() {
+    hurtTimer->restart();   // 重置受击计时器
     if (GameObjManager::instance()->getPlayer()->getBoxCenterX() < this->getOwner()->getBoxCenterX()) {
         this->getOwner()->setSpeedX(1);
     }
@@ -76,25 +68,28 @@ void EnemyEagleHurtState::onEnter() {
 }
 void EnemyEagleHurtState::update(int delta) {
     this->hurtTimer->update(delta);
-    Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
-    if (this->getOwner()->getIsDead()) {
-        enemy->setState("Dead");
+    EnemyEagle* eagle = dynamic_cast<EnemyEagle*>(this->getOwner());
+    if (this->getOwner()->IsDead()) {
+        eagle->setState("Dead");
+        return;
+    }
+    else if (hurtTimer->isShotted()) {
+        eagle->setState("Patrol");
         return;
     }
 }
 void EnemyEagleHurtState::onExit() {
-	Mix_HaltChannel(-1);
 }
 
 EnemyEagleDeadState::EnemyEagleDeadState(GameObject* owner) : StateNode(owner) {}
 void EnemyEagleDeadState::onEnter() {
-    Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
+    EnemyEagle* eagle = dynamic_cast<EnemyEagle*>(this->getOwner());
     Mix_PlayChannel(-1, sound_die, 0);
-    enemy->setSpeed(0, 0);
-    enemy->setAnimationAtlas(atlasEnemyEagleDead);
+    eagle->setSpeed(0, 0);
+    eagle->setAtlas(atlasEnemyEagleDead);
 }
 void EnemyEagleDeadState::update(int delta) {
-    Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
+    EnemyEagle* enemy = dynamic_cast<EnemyEagle*>(this->getOwner());
     DropItem* dropItem = nullptr;
     if (enemy->willDrop()) {
         switch (enemy->getTag()) {

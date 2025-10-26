@@ -8,7 +8,7 @@ class Enemy :
 {
 public:
     // ctor&dtor
-    Enemy(Tag _tag, Animation* _animation, Box* _EnemyBoxBox);
+    Enemy(Tag _tag, Animation* _animation, Box* _EnemyBox);
     Enemy(const Enemy& enemy);
     ~Enemy() override {}
     GameObject* clone() override { return new Enemy(*this); }
@@ -31,12 +31,8 @@ public:
     // ÉËº¦¼õÑª
     void decreaseHP(int _damage) override;
 
-    void initEnemy(Tag _tag);
-
-    Box& getChaseRange() { return chaseRange; }
-    void setChaseRange(int x, int y, int width, int height) { chaseRange.setBox(x, y, width, height); }
+    void initEnemy();
 private:
-    Box chaseRange = Box();
     CollisionBox* hurtBox = nullptr;
     Timer* invincibleDur;
     bool isInvincible = false;

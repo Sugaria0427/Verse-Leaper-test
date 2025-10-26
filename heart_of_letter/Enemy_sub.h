@@ -1,0 +1,59 @@
+#pragma once
+#include "Enemy.h"
+class EnemyDog :
+    public Enemy
+{
+public:
+    EnemyDog(Tag _tag, Animation* _animation, Box* _EnemyBox);
+    EnemyDog(const EnemyDog& dog);
+    ~EnemyDog() {}
+    void initDog();
+    GameObject* clone() override { return new EnemyDog(*this); }
+    void update(int delta) override;
+
+    Box& getChaseRange() { return chaseRange; }
+    void setChaseRange(int x, int y, int width, int height) { chaseRange.setBox(x, y, width, height); }
+private:
+    Box chaseRange = Box();
+};
+
+class EnemyEagle :
+    public Enemy
+{
+public:
+    EnemyEagle(Tag _tag, Animation* _animation, Box* _EnemyBox);
+    EnemyEagle(const EnemyEagle& Eagle);
+    ~EnemyEagle() {}
+    void initEagle();
+    GameObject* clone() override { return new EnemyEagle(*this); }
+private:
+};
+
+class EnemyTiger :
+    public Enemy
+{
+public:
+    EnemyTiger(Tag _tag, Animation* _animation, Box* _EnemyBox);
+    EnemyTiger(const EnemyTiger& tiger);
+    ~EnemyTiger() {}
+    void initTiger();
+    GameObject* clone() override;
+    void update(int delta) override;
+    void draw(SDL_Renderer* SDL_renderer) override;
+
+    CollisionBox* getBiteBox() { return biteBox; }
+
+    Box& getAttackRange() { return attackRange; }
+    Box& getJumpRange() { return jumpRange; }
+private:
+    Animation biteBoxAnimation;
+    CollisionBox* biteBox = nullptr;
+    Box attackRange = Box(this->getBoxCenterX() - attackRange.getWidth() / 2,
+        this->getBoxCenterY() - attackRange.getHeight() / 2,
+        700, 500
+    );
+    Box jumpRange = Box();
+};
+
+
+

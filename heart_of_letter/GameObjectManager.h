@@ -20,6 +20,7 @@ public:
     
     void addGameObj(GameObject* obj) { gameObjVec.push_back(obj); }
 
+    void clearVecWithoutPlayer();
     void clearVec();
 
     void switchObjVec();

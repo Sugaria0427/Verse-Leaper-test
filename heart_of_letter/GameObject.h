@@ -31,7 +31,7 @@ public:
     bool isExist() { return this->isExist_; }
     virtual void setExist(bool isExist) { this->isExist_ = isExist; }
 
-	bool getIsDead() const { return isDead_; }
+	bool IsDead() const { return isDead_; }
 	void setIsDead(bool isDead) { 
         if (!isDead) {
             this->setHP(8);
@@ -75,7 +75,7 @@ public:
     void setBoxY(int y) { box->setY(y); }
     void setBoxX(int x) { box->setX(x); }
 
-    void setAnimationAtlas(Atlas* atlas) { this->animation->setAtlas(atlas); }
+    void setAtlas(Atlas* atlas) { this->animation->setAtlas(atlas); }
 
 
 	int getMaxHP() const { return MaxHP; }

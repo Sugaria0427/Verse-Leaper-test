@@ -82,7 +82,7 @@ void Player::initPlayerCollisionBox(){
         hurtBox->setOnCollide(
             [this](CollisionBox* boxDst) {
                 std::cout << "playerÊÕµ½enemyµÄÉËº¦" << std::endl;
-                if (!boxDst->getOwner()->getIsDead()) {
+                if (!boxDst->getOwner()->IsDead()) {
                     this->decreaseHP(boxDst->getOwner()->getAD());
                 }
             }

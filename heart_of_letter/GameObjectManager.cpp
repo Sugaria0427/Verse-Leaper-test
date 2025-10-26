@@ -10,7 +10,7 @@ GameObjManager* GameObjManager::instance() {
     return gameObjManager;
 }
 
-void GameObjManager::clearVec()
+void GameObjManager::clearVecWithoutPlayer()
 {
     GameObject* player = nullptr;
     for (GameObject* obj : gameObjVec) {
@@ -23,10 +23,18 @@ void GameObjManager::clearVec()
     gameObjVec.push_back(player);
 }
 
+void GameObjManager::clearVec()
+{
+    for (GameObject* obj : gameObjVec) {
+        if (obj) obj->beDeleted();
+    }
+    gameObjVec.clear();
+}
+
 void GameObjManager::switchObjVec() {
     // 清理现有对象
     CollisionManager::instance()->clearCollisionBoxVec();
-    this->clearVec();
+    this->clearVecWithoutPlayer();
     if (this->getPlayer() == nullptr) {
         Player* palyer = new Player(Tag::Player,
             new Animation(atlasPlayerIdleRight, 100),

@@ -219,7 +219,7 @@ void GameScene::update(int delta) {
     }
     // 检测玩家是否死亡，若死亡则切换至最后存档点地图
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
-    if (GameObjManager::instance()->getPlayer()->getIsDead()) {
+    if (GameObjManager::instance()->getPlayer()->IsDead()) {
         MapManager::instance()->switchMap(player->getLastSavePointMap());
         player->setBoxX(player->getLastSavePointPosition().getX());
         player->setBoxY(player->getLastSavePointPosition().getY());

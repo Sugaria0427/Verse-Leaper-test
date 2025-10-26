@@ -1,0 +1,115 @@
+#include "EnemyTigerStates.h"
+#include "GameObjectManager.h"
+#include "GameObject.h"
+#include "Enemy_sub.h"
+#include "Player.h"
+#include "utils.h"
+
+class Atlas;
+extern Atlas* atlasEnemyTigerIdleRight;
+extern Atlas* atlasEnemyTigerIdleLeft;
+extern Atlas* atlasEnemyTigerMoveRight;
+extern Atlas* atlasEnemyTigerMoveLeft;
+extern Atlas* atlasEnemyTigerAttackRight;
+extern Atlas* atlasEnemyTigerAttackLeft;
+extern Atlas* atlasEnemyTigerJumpRight;
+extern Atlas* atlasEnemyTigerJumpLeft;
+extern Atlas* atlasEnemyTigerDead;
+
+
+EnemyTigerIdleState::EnemyTigerIdleState(GameObject* owner) : StateNode(owner) {
+    this->idleTimer_ = Timer();
+    this->idleTimer_.setWaitTime(1000);
+}
+
+void EnemyTigerIdleState::onEnter() {
+    // 重置idle计时器
+    this->idleTimer_.restart();
+    // 设置图集朝向主角
+    if (GameObjManager::instance()->getPlayer()) {
+        double playerX = GameObjManager::instance()->getPlayer()->getBoxCenterX();
+        if (this->getOwner()->getBoxCenterX() >= playerX) {
+            this->getOwner()->setAtlas(atlasEnemyTigerIdleLeft);
+        }
+        else {
+            this->getOwner()->setAtlas(atlasEnemyTigerIdleRight);
+        }
+    }
+    else this->getOwner()->setAtlas(atlasEnemyTigerIdleLeft);
+    // 设置速度为0
+    this->getOwner()->setSpeed(0, 0);
+}
+
+void EnemyTigerIdleState::update(int delta) {
+    // 更新计时器
+    this->idleTimer_.update(delta);
+    // 检查状态切换
+    EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
+    Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+    if (tiger->IsDead()) {
+        tiger->setState("Dead");
+    }
+    else if (this->idleTimer_.isShotted()) 
+    {
+        if (tiger->getAttackRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
+            tiger->setState("Attack");
+        }
+        //else if (tiger->getJumpRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
+        //    tiger->setState("Jump");
+        //}
+    }
+}
+
+void EnemyTigerIdleState::onExit() {}
+
+EnemyTigerAttackState::EnemyTigerAttackState(GameObject* owner) : StateNode(owner) {
+    this->attackStartup_ = Timer();
+    this->attackStartup_.setWaitTime(1000);
+    this->attackTimer_ = Timer();
+    this->attackTimer_.setWaitTime(2000);
+}
+
+void EnemyTigerAttackState::onEnter() {
+    EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
+    // 重置attack计时器
+    this->attackStartup_.restart();
+
+    // 设置攻击朝向主角
+    double playerX = GameObjManager::instance()->getPlayer()->getBoxCenterX();
+    if (tiger->getBoxCenterX() >= playerX) {
+        // 设置图集
+        tiger->setAtlas(atlasEnemyTigerIdleLeft);
+        // 设置咬击碰撞箱位置
+        tiger->getBiteBox()->setBoxPosition(
+            tiger->getBoxX() - tiger->getBiteBox()->getWidth(), 
+            tiger->getBoxY() + 20
+        );
+    }
+    else {
+        tiger->setAtlas(atlasEnemyTigerIdleRight);
+        tiger->getBiteBox()->setBoxPosition(tiger->getBoxX() + tiger->getBoxWidth(), tiger->getBoxY());
+    }
+    
+    // 设置速度为0
+    tiger->setSpeed(0, 0);
+}
+
+void EnemyTigerAttackState::update(int delta) {
+    // 更新计时器
+    this->attackStartup_.update(delta);
+    this->attackTimer_.update(delta);
+    // 检查攻击前摇结束
+    EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
+    if (this->attackStartup_.isShotted())
+        tiger->getBiteBox()->setCollidable(true);   // 攻击前摇结束后开启咬击碰撞箱
+    // 检查状态切换
+    if (tiger->IsDead()) 
+        tiger->setState("Dead");
+    else if (this->attackTimer_.isShotted())
+        tiger->setState("Idle");    // 攻击结束后切换回Idle状态
+}
+
+void EnemyTigerAttackState::onExit() {
+    EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
+    tiger->getBiteBox()->setCollidable(false);      // 退出攻击状态时关闭咬击碰撞箱
+}

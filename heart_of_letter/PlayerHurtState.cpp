@@ -13,14 +13,14 @@ PlayerHurtState::PlayerHurtState(GameObject* owner) : StateNode(owner) {
 void PlayerHurtState::onEnter() {
     Player* player = dynamic_cast<Player*>(this->getOwner());
     //if(player->getIsFacingRight())
-    //    player->setAnimationAtlas(atlasHurtRight);
+    //    player->setAtlas(atlasHurtRight);
 	//else
-	//    player->setAnimationAtlas(atlasHurtLeft);
+	//    player->setAtlas(atlasHurtLeft);
 }
 void PlayerHurtState::update(int delta) {
     this->hurtTimer->update(delta);
     //Player* player = dynamic_cast<Player*>(this->getOwner());
-    //if (this->getOwner()->getIsDead()) {
+    //if (this->getOwner()->IsDead()) {
     //    player->setState("Dead");
     //    return;
     //}

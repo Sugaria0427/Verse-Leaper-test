@@ -9,22 +9,20 @@ extern Atlas* atlasDropItem_DoubleJump;
 
 Enemy::Enemy(Tag _tag, Animation* _animation,  Box* _EnemyBox)
     : Entity(_tag, _animation, _EnemyBox) {
-    initEnemy(_tag);
+    initEnemy();
 }
 
 Enemy::Enemy(const Enemy& enemy)
     : isInvincible(enemy.isInvincible),
     Entity(enemy)
 {
-    initEnemy(enemy.getTag());
+    initEnemy();
 }
 
 void Enemy::update(int delta) {
     if (isExist_) {
         Entity::update(delta);
         this->hurtBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
-        this->chaseRange.setBoxPosition(this->getBoxCenterX() - chaseRange.getWidth() / 2, 
-            this->getBoxCenterY() - chaseRange.getHeight() / 2);
         if (isInvincible) {
             this->invincibleDur->update(delta);
         }
@@ -56,44 +54,11 @@ void Enemy::draw(SDL_Renderer* SDL_renderer) {
     }
 }
 
-void Enemy::initEnemy(Tag _tag)
+void Enemy::initEnemy()
 {
-    switch (_tag) {
-    case Tag::Enemy_Dog:
-        this->setHP(5);
-        this->setAD(1);
-        /// 有限状态机
-        {
-            chaseRange.setBox(this->getBoxCenterX() - chaseRange.getWidth() / 2,
-                this->getBoxCenterY() - chaseRange.getHeight() / 2, 
-                1000,
-                500
-            );
-            stateMacine = StateMacine();
-            stateMacine.addStateNode("Patrol", new EnemyDogPatrolState(this));
-            stateMacine.addStateNode("Chase", new EnemyDogChaseState(this));
-            stateMacine.addStateNode("Goback", new EnemyDogGobakState(this));
-            stateMacine.addStateNode("Dead", new EnemyDogDeadState(this));
-			stateMacine.addStateNode("Hurt", new EnemyDogHurtState(this));
-            stateMacine.setInitState("Patrol");
-        }
-        break;
-    case Tag::Enemy_Eagle:
-        this->setHP(10);
-        this->setAD(2);
-		this->setGravity(0, 0);
-        /// 有限状态机
-        {
-            stateMacine = StateMacine();
-            stateMacine.addStateNode("Patrol", new EnemyEaglePatrolState(this));
-            stateMacine.addStateNode("Dead", new EnemyEagleDeadState(this));
-            stateMacine.addStateNode("Hurt", new EnemyEagleHurtState(this));
-            stateMacine.setInitState("Patrol");
-        }
-        break;
-    }
     invincibleDur = new Timer();
     this->invincibleDur->setWaitTime(300);
+    this->invincibleDur->setOneShot(false);
     this->invincibleDur->setCallback(
         [this]() {
             isInvincible = false;

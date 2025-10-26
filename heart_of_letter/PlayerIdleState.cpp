@@ -7,9 +7,9 @@ extern Atlas* atlasPlayerIdleLeft;
 void PlayerIdleState::onEnter() {
     Player* player = dynamic_cast<Player*>(this->getOwner());
     if(player->getIsFacingRight()) 
-        player->setAnimationAtlas(atlasPlayerIdleRight);
+        player->setAtlas(atlasPlayerIdleRight);
     else
-        player->setAnimationAtlas(atlasPlayerIdleLeft);
+        player->setAtlas(atlasPlayerIdleLeft);
 }
 
 void PlayerIdleState::update(int delta) {

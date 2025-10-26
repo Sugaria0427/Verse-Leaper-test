@@ -56,6 +56,15 @@
     <Filter Include="Map">
       <UniqueIdentifier>{978d7aed-e777-4f57-9ad2-e8e84985c79f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="StateNode\Enemy\Eagle">
+      <UniqueIdentifier>{2c560a6c-f87e-4dd5-ad54-614fb76abb5d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StateNode\Enemy\Tiger">
+      <UniqueIdentifier>{2e3eb359-8bdc-45d2-8f22-49017661f616}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="gameObject\Entity\Enemy">
+      <UniqueIdentifier>{8efbfcd5-a260-4881-a998-25a5240f8ece}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Renderer.cpp">
@@ -118,12 +127,6 @@
     <ClCompile Include="DropItem.cpp">
       <Filter>gameObject\Entity</Filter>
     </ClCompile>
-    <ClCompile Include="Enemy.cpp">
-      <Filter>gameObject\Entity</Filter>
-    </ClCompile>
-    <ClCompile Include="Entity.cpp">
-      <Filter>gameObject\Entity</Filter>
-    </ClCompile>
     <ClCompile Include="Npc.cpp">
       <Filter>gameObject\Entity</Filter>
     </ClCompile>
@@ -163,8 +166,6 @@
     <ClCompile Include="EnemyDogStates.cpp">
       <Filter>StateNode\Enemy\Dog</Filter>
     </ClCompile>
-    <ClCompile Include="EnemyEagleStates.cpp" />
-    <ClCompile Include="PlayerHurtState.cpp" />
     <ClCompile Include="Map.cpp">
       <Filter>Map</Filter>
     </ClCompile>
@@ -173,6 +174,24 @@
     </ClCompile>
     <ClCompile Include="Maps.cpp">
       <Filter>Map</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyEagleStates.cpp">
+      <Filter>StateNode\Enemy\Eagle</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerHurtState.cpp">
+      <Filter>StateNode\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyTigerStates.cpp">
+      <Filter>StateNode\Enemy\Tiger</Filter>
+    </ClCompile>
+    <ClCompile Include="Entity.cpp">
+      <Filter>gameObject\Entity</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>gameObject\Entity\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy_sub.cpp">
+      <Filter>gameObject\Entity\Enemy</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -242,9 +261,6 @@
     <ClInclude Include="DropItem.h">
       <Filter>gameObject\Entity</Filter>
     </ClInclude>
-    <ClInclude Include="Enemy.h">
-      <Filter>gameObject\Entity</Filter>
-    </ClInclude>
     <ClInclude Include="Entity.h">
       <Filter>gameObject\Entity</Filter>
     </ClInclude>
@@ -293,8 +309,6 @@
     <ClInclude Include="Poster.h">
       <Filter>gameObject</Filter>
     </ClInclude>
-    <ClInclude Include="EnemyEagleStates.h" />
-    <ClInclude Include="PlayerHurtState.h" />
     <ClInclude Include="Map.h">
       <Filter>Map</Filter>
     </ClInclude>
@@ -303,6 +317,24 @@
     </ClInclude>
     <ClInclude Include="Maps.h">
       <Filter>Map</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyEagleStates.h">
+      <Filter>StateNode\Enemy\Eagle</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerHurtState.h">
+      <Filter>StateNode\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyTigerStates.h">
+      <Filter>StateNode\Enemy\Tiger</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>gameObject\Entity\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy_sub.h">
+      <Filter>gameObject\Entity\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="utils.h">
+      <Filter>base</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

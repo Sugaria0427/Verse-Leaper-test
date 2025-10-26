@@ -66,6 +66,18 @@ Atlas* atlasEnemyEagleFlyLeft;
 Atlas* atlasEnemyEagleDead;
 Atlas* atlasEnemyDead;
 
+Atlas* atlasEnemyTigerIdleRight;
+Atlas* atlasEnemyTigerIdleLeft;
+Atlas* atlasEnemyTigerMoveRight;
+Atlas* atlasEnemyTigerMoveLeft;
+Atlas* atlasEnemyTigerAttackRight;
+Atlas* atlasEnemyTigerAttackLeft;
+Atlas* atlasEnemyTigerBiteBoxRight;
+Atlas* atlasEnemyTigerBiteBoxLeft;
+Atlas* atlasEnemyTigerJumpRight;
+Atlas* atlasEnemyTigerJumpLeft;
+Atlas* atlasEnemyTigerDead;
+
 Atlas* atlasDropItem_Alcohol;
 Atlas* atlasDropItem_Arrow;
 Atlas* atlasDropItem_Sword;

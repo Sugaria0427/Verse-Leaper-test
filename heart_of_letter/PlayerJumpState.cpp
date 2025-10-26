@@ -1,7 +1,6 @@
 #include "PlayerJumpState.h"
 #include "Player.h"
 
-extern Mix_Chunk* sound_jump;
 extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;

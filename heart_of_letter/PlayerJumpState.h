@@ -9,5 +9,7 @@ public:
     void onEnter() override;
     void update(int delta) override;
     void onExit() override;
+private:
+    int jumpChannel = -1;
 };
 

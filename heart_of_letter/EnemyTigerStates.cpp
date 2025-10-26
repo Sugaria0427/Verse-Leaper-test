@@ -16,6 +16,11 @@ extern Atlas* atlasEnemyTigerJumpRight;
 extern Atlas* atlasEnemyTigerJumpLeft;
 extern Atlas* atlasEnemyTigerDead;
 
+extern Mix_Chunk* sound_die;
+extern Mix_Chunk* sound_tigerAttack;
+extern Mix_Chunk* sound_tigerJump;
+extern Mix_Chunk* sound_tigerRun;
+
 
 EnemyTigerIdleState::EnemyTigerIdleState(GameObject* owner) : StateNode(owner) {
     this->idleTimer_ = Timer();
@@ -100,8 +105,14 @@ void EnemyTigerAttackState::update(int delta) {
     this->attackTimer_.update(delta);
     // ¼ì²é¹¥»÷Ç°Ò¡½áÊø
     EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
-    if (this->attackStartup_.isShotted())
+    if (this->attackStartup_.isShotted()) {
         tiger->getBiteBox()->setCollidable(true);   // ¹¥»÷Ç°Ò¡½áÊøºó¿ªÆôÒ§»÷Åö×²Ïä
+        // ²¥·Å¹¥»÷ÒôĞ§
+        if (!isPlayedAttack) {
+            tigerAttackChannel = Mix_PlayChannel(-1, sound_tigerAttack, 0);
+            isPlayedAttack = true;
+        }
+    }
     // ¼ì²é×´Ì¬ÇĞ»»
     if (tiger->IsDead()) 
         tiger->setState("Dead");
@@ -112,4 +123,6 @@ void EnemyTigerAttackState::update(int delta) {
 void EnemyTigerAttackState::onExit() {
     EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
     tiger->getBiteBox()->setCollidable(false);      // ÍË³ö¹¥»÷×´Ì¬Ê±¹Ø±ÕÒ§»÷Åö×²Ïä
+	isPlayedAttack = false;
+	Mix_HaltChannel(tigerAttackChannel);
 }

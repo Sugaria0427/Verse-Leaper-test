@@ -130,7 +130,7 @@ void EnemyTiger::initTiger()
         stateMacine.addStateNode("Idle", new EnemyTigerIdleState(this));
         stateMacine.addStateNode("Attack", new EnemyTigerAttackState(this));
         //stateMacine.addStateNode("Jump", new EnemyTigerJumpState(this));
-        //stateMacine.addStateNode("Dead", new EnemyTigerDeadState(this));
+        stateMacine.addStateNode("Dead", new EnemyTigerDeadState(this));
         stateMacine.setInitState("Idle");
     }
 }

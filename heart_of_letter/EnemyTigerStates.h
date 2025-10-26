@@ -50,8 +50,7 @@ class EnemyTigerDeadState :
     public StateNode
 {
 public:
-    EnemyTigerDeadState(GameObject* owner) : StateNode(owner) {
-    }
+    EnemyTigerDeadState(GameObject* owner);
     ~EnemyTigerDeadState() = default;
     void onEnter() override;
     void update(int delta) override;

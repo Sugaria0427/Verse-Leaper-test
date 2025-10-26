@@ -1,16 +1,15 @@
 #pragma once
 #include "StateNode.h"
 #include "Timer.h"
-class PlayerHurtState :
+class PlayerArrowState :
     public StateNode
 {
 public:
-    PlayerHurtState(GameObject* owner);
-    ~PlayerHurtState() = default;
+    PlayerArrowState(GameObject* owner);
+    ~PlayerArrowState() = default;
     void onEnter() override;
     void update(int delta) override;
-    void onExit() override;
+    void onExit() override {}
 private:
-    Timer* hurtTimer;
+    Timer usingArrowTimer_;
 };
-

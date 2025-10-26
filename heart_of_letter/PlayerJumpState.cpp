@@ -1,7 +1,6 @@
 #include "PlayerJumpState.h"
 #include "Player.h"
 
-extern Mix_Chunk* sound_jump;
 extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasPlayerIdleLeft;
 extern Atlas* atlasPlayerRunRight;
@@ -16,12 +15,10 @@ void PlayerJumpState::onEnter() {
 
 void PlayerJumpState::update(int delta) {
     Player* player = dynamic_cast<Player*>(this->getOwner());
-    if (player->getIsInvincible()) {
-        player->setState("Hurt");
-        return;
-    }
+    if (player->willUseArrow()) player->setWillUseArrow(false); // 取消射箭请求
     if (player->willJump()) {
-        player->setWillJump(false);
+        // 执行二段跳
+        player->setWillJump(false); // 取消跳跃请求
         if (player->canDoubleJump() && player->hasDoubleJumpSkill()) {
             player->jump();
             player->setCanDoubleJump(false);

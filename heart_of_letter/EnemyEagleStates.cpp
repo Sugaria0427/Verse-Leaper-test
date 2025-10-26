@@ -28,6 +28,8 @@ EnemyEaglePatrolState::EnemyEaglePatrolState(GameObject* owner) : StateNode(owne
     );
 }
 void EnemyEaglePatrolState::onEnter() {
+    EnemyEagle* eagle = dynamic_cast<EnemyEagle*>(this->getOwner());
+	Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     this->patrolTimer_.restart();
     this->isMoveRight_ = false;
     this->getOwner()->setSpeedX(-0.5);
@@ -39,6 +41,15 @@ void EnemyEaglePatrolState::onEnter() {
 void EnemyEaglePatrolState::update(int delta) {
     EnemyEagle* eagle = dynamic_cast<EnemyEagle*>(this->getOwner());
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+    if (player && eagle->getPatrolRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY()) && !isPlayedFly) {
+        eagleFlyChannel = Mix_PlayChannel(-1, sound_eagleFly, -1);
+        isPlayedFly=true;
+    }
+    else if(player && !eagle->getPatrolRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
+        if(eagleFlyChannel != -1)
+		    Mix_HaltChannel(eagleFlyChannel);
+		isPlayedFly = false;
+    }
     if (eagle->getInvincible()) {
         eagle->setState("Hurt");
         return;
@@ -50,6 +61,8 @@ void EnemyEaglePatrolState::update(int delta) {
         this->getOwner()->setAtlas(atlasEnemyEagleFlyLeft);
 }
 void EnemyEaglePatrolState::onExit() {
+	Mix_HaltChannel(eagleFlyChannel);
+    isPlayedFly = false;
 }
 
 EnemyEagleHurtState::EnemyEagleHurtState(GameObject* owner) : StateNode(owner) {
@@ -64,7 +77,7 @@ void EnemyEagleHurtState::onEnter() {
     else {
         this->getOwner()->setSpeedX(-1);
     }
-	Mix_PlayChannel(-1, sound_eagleHawk, 0);
+	eagleHawkChannel = Mix_PlayChannel(-1, sound_eagleHawk, 0);
 }
 void EnemyEagleHurtState::update(int delta) {
     this->hurtTimer->update(delta);
@@ -79,6 +92,7 @@ void EnemyEagleHurtState::update(int delta) {
     }
 }
 void EnemyEagleHurtState::onExit() {
+	Mix_HaltChannel(eagleHawkChannel);
 }
 
 EnemyEagleDeadState::EnemyEagleDeadState(GameObject* owner) : StateNode(owner) {}
@@ -101,5 +115,5 @@ void EnemyEagleDeadState::update(int delta) {
     }
 }
 void EnemyEagleDeadState::onExit() {
-	Mix_HaltMusic();
+	Mix_HaltChannel(dieChannel);
 }

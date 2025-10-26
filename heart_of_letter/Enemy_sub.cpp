@@ -59,6 +59,10 @@ EnemyEagle::EnemyEagle(const EnemyEagle& Eagle) : Enemy(Eagle) {
 
 void EnemyEagle::initEagle()
 {
+    // 初始化patorlRange
+    this->patrolRange = Box(this->getBoxCenterX() - patrolRange.getWidth() / 2,
+        this->getBoxCenterY() - patrolRange.getHeight() / 2,
+        2000, 2000);
     this->setHP(2);
     this->setAD(1);
     this->setGravity(0, 0); // 飞行敌人不受重力影响
@@ -70,6 +74,18 @@ void EnemyEagle::initEagle()
         stateMacine.addStateNode("Hurt", new EnemyEagleHurtState(this));
         stateMacine.setInitState("Patrol");
     }
+}
+
+void EnemyEagle::update(int delta)
+{
+    if (isExist()) {
+        Enemy::update(delta);
+        // 更新巡逻范围
+        this->patrolRange.setBoxPosition(
+            this->getBoxCenterX() - patrolRange.getWidth() / 2,
+            this->getBoxCenterY() - patrolRange.getHeight() / 2
+        );
+	}
 }
 
 EnemyTiger::EnemyTiger(Tag _tag, Animation* _animation, Box* _EnemyBox) : Enemy(_tag, _animation, _EnemyBox) {

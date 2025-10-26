@@ -88,7 +88,7 @@ void EnemyDogHurtState::onExit() {}
 EnemyDogDeadState::EnemyDogDeadState(GameObject* owner) : StateNode(owner) {}
 void EnemyDogDeadState::onEnter() {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
-    Mix_PlayChannel(-1, sound_die, 0);
+    dieChannel = Mix_PlayChannel(-1, sound_die, 0);
     enemy->setSpeed(0, 0);
     enemy->setAtlas(atlasEnemyDogDead);
 }
@@ -104,7 +104,9 @@ void EnemyDogDeadState::update(int delta) {
         enemy->setExist(false);
     }
 }
-void EnemyDogDeadState::onExit() {}
+void EnemyDogDeadState::onExit() {
+    Mix_HaltChannel(dieChannel);
+}
 
 EnemyDogGobakState::EnemyDogGobakState(GameObject* owner) : StateNode(owner) {}
 void EnemyDogGobakState::onEnter() {
@@ -113,7 +115,7 @@ void EnemyDogGobakState::onEnter() {
         this->getOwner()->setAtlas(atlasEnemyDogRunRight);
     else
         this->getOwner()->setAtlas(atlasEnemyDogRunLeft);
-	Mix_PlayChannel(-1, sound_dogGoback, 0);
+    dogGobackChannel = Mix_PlayChannel(-1, sound_dogGoback, 0);
 }
 void EnemyDogGobakState::update(int delta) {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
@@ -136,14 +138,15 @@ void EnemyDogGobakState::update(int delta) {
         this->getOwner()->setAtlas(atlasEnemyDogRunLeft);
 }
 void EnemyDogGobakState::onExit() {
+	Mix_HaltChannel(dogGobackChannel);
 }
 
 void EnemyDogChaseState::onEnter() {
     EnemyDog* dog = dynamic_cast<EnemyDog*>(this->getOwner());
     dog->getChaseRange().setBoxPosition(dog->getBoxCenterX() - dog->getChaseRange().getWidth() / 2,
         dog->getBoxCenterY() - dog->getChaseRange().getHeight() / 2);
-	Mix_PlayChannel(-1, sound_dogRun, 0);
-	Mix_PlayChannel(-1, sound_dogChase, 0);
+	dogRunChannel = Mix_PlayChannel(-1, sound_dogRun, 0);
+	dogChaseChannel = Mix_PlayChannel(-1, sound_dogChase, 0);
 }
 void EnemyDogChaseState::update(int delta) {
     // 获取敌人和玩家对象
@@ -173,4 +176,6 @@ void EnemyDogChaseState::update(int delta) {
         this->getOwner()->setAtlas(atlasEnemyDogRunLeft);
 }
 void EnemyDogChaseState::onExit() {
+    Mix_HaltChannel(dogRunChannel);
+	Mix_HaltChannel(dogChaseChannel);
 }

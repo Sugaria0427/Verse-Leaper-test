@@ -178,9 +178,6 @@
     <ClCompile Include="EnemyEagleStates.cpp">
       <Filter>StateNode\Enemy\Eagle</Filter>
     </ClCompile>
-    <ClCompile Include="PlayerHurtState.cpp">
-      <Filter>StateNode\Player</Filter>
-    </ClCompile>
     <ClCompile Include="EnemyTigerStates.cpp">
       <Filter>StateNode\Enemy\Tiger</Filter>
     </ClCompile>
@@ -192,6 +189,9 @@
     </ClCompile>
     <ClCompile Include="Enemy_sub.cpp">
       <Filter>gameObject\Entity\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerArrowState.cpp">
+      <Filter>StateNode\Player</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -321,9 +321,6 @@
     <ClInclude Include="EnemyEagleStates.h">
       <Filter>StateNode\Enemy\Eagle</Filter>
     </ClInclude>
-    <ClInclude Include="PlayerHurtState.h">
-      <Filter>StateNode\Player</Filter>
-    </ClInclude>
     <ClInclude Include="EnemyTigerStates.h">
       <Filter>StateNode\Enemy\Tiger</Filter>
     </ClInclude>
@@ -335,6 +332,9 @@
     </ClInclude>
     <ClInclude Include="utils.h">
       <Filter>base</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerArrowState.h">
+      <Filter>StateNode\Player</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

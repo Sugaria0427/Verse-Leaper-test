@@ -28,6 +28,8 @@ public:
 private:
     Timer attackStartup_;
     Timer attackTimer_;
+    int tigerAttackChannel = -1;
+	bool isPlayedAttack = false;
 };
 
 class EnemyTigerJumpState :
@@ -41,6 +43,7 @@ public:
     void update(int delta) override {}
     void onExit() override {}
 private:
+	int tigerJumpChannel = -1;
 };
 
 class EnemyTigerDeadState :
@@ -54,4 +57,5 @@ public:
     void update(int delta) override;
     void onExit() override;
 private:
+	int dieChannel = -1;
 };

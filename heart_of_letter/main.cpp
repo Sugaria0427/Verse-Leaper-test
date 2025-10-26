@@ -97,11 +97,14 @@ static bool init() {
 		sound_arrow = Mix_LoadWAV("music\\sound_arrow.wav");
 
         sound_die = Mix_LoadWAV("music\\sound_die.wav");
-		sound_dogRun = Mix_LoadWAV("music\\sound_dogRun.wav");
-		sound_dogChase = Mix_LoadWAV("music\\sound_dogChase.wav");
-		sound_dogGoback = Mix_LoadWAV("music\\sound_dogGoback.wav");
-		sound_eagleFly = Mix_LoadWAV("music\\sound_eagleFly.wav");
-		sound_eagleHawk = Mix_LoadWAV("music\\sound_eagleHawk.wav");
+		sound_dogRun = Mix_LoadWAV("music\\dog\\sound_dogRun.wav");
+		sound_dogChase = Mix_LoadWAV("music\\dog\\sound_dogChase.wav");
+		sound_dogGoback = Mix_LoadWAV("music\\dog\\sound_dogGoback.wav");
+		sound_eagleFly = Mix_LoadWAV("music\\eagle\\sound_eagleFly.wav");
+		sound_eagleHawk = Mix_LoadWAV("music\\eagle\\sound_eagleHawk.wav");
+		sound_tigerAttack = Mix_LoadWAV("music\\tiger\\sound_tigerAttack.wav");
+		sound_tigerRun = Mix_LoadWAV("music\\tiger\\sound_tigerRun.wav");
+		sound_tigerJump = Mix_LoadWAV("music\\tiger\\sound_tigerJump.wav");
 
         dialogueVec01 = {
             Mix_LoadWAV("dialogue\\npc01_dialogue_0.wav"),
@@ -129,10 +132,13 @@ static bool init() {
             atlasBG03 = new Atlas(SDL_renderer, "atlas\\BG03_%d.bmp", 1);
             atlasBG04 = new Atlas(SDL_renderer, "atlas\\BG04_%d.bmp", 1);
 
-            atlasPlayerIdleRight = new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 4);
-            atlasPlayerIdleLeft= new Atlas(SDL_renderer, "atlas\\player_idle_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
-            atlasPlayerRunRight = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5);
-            atlasPlayerRunLeft = new Atlas(SDL_renderer, "atlas\\player_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
+            atlasPlayerIdleRight = new Atlas(SDL_renderer, "atlas\\Player\\player_idle_%d.bmp", 4);
+            atlasPlayerIdleLeft= new Atlas(SDL_renderer, "atlas\\Player\\player_idle_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
+            atlasPlayerRunRight = new Atlas(SDL_renderer, "atlas\\Player\\run_%d.bmp", 6);
+            atlasPlayerRunLeft = new Atlas(SDL_renderer, "atlas\\Player\\run_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
+            atlasPlayerUseArrowRight = new Atlas(SDL_renderer, "atlas\\Player\\useArrow_%d.bmp", 3);
+            atlasPlayerUseArrowLeft = new Atlas(SDL_renderer, "atlas\\Player\\useArrow_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
+
             atlasNpc01 = new Atlas(SDL_renderer, "atlas\\SuShi01_%d.bmp", 2);
 			atlasNpc02 = new Atlas(SDL_renderer, "atlas\\SuShi02_%d.bmp", 2);
             atlasBlock_Grass = new Atlas(SDL_renderer, "atlas\\block_Grass_%d.bmp", 1);

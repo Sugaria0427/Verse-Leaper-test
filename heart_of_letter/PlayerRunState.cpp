@@ -17,20 +17,15 @@ void PlayerRunState::onEnter() {
 
 void PlayerRunState::update(int delta) {
     Player* player = dynamic_cast<Player*>(this->getOwner());
-    if (player->getIsInvincible()) {
-        player->setState("Hurt");
-        return;
-    }
-    if (player->willJump()) {
+    if (player->willJump()) 
         player->setState("Jump");
-    }
-    else if (player->getSpeed().getX() == 0) {
+    else if(player->willUseArrow())
+        player->setState("Arrow");
+    else if (player->getSpeed().getX() == 0) 
         player->setState("Idle");
-    }
 }
 
 void PlayerRunState::onExit() {
     // Í£Ö¹×ßÂ·ÒôÐ§
-    int num = Mix_HaltChannel(runSoundChannel);
-    runSoundChannel = -1;
+    Mix_HaltChannel(runSoundChannel);
 }

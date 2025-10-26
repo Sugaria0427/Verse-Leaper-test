@@ -2,7 +2,7 @@
 #include "PlayerIdleState.h"
 #include "PlayerRunState.h"
 #include "PlayerJumpState.h"
-#include "PlayerHurtState.h"
+#include "PlayerArrowState.h"
 
 extern Camera* camera;
 
@@ -99,7 +99,7 @@ void Player::initPlayerCtor()
         stateMacine.addStateNode("Idle", new PlayerIdleState(this));
         stateMacine.addStateNode("Run", new PlayerRunState(this));
         stateMacine.addStateNode("Jump", new PlayerJumpState(this));
-		stateMacine.addStateNode("Hurt", new PlayerHurtState(this));
+        stateMacine.addStateNode("Arrow", new PlayerArrowState(this));
         stateMacine.setInitState("Idle");
     }
     
@@ -132,6 +132,7 @@ void Player::initPlayerCtor()
         // 无敌持续时间计时器
         invincibleDur = new Timer();
         this->invincibleDur->setWaitTime(500);
+        this->invincibleDur->setOneShot(true);
         this->invincibleDur->setCallback(
             [this]()
             {
@@ -166,7 +167,7 @@ void Player::initPlayerCtor()
         this->arrowCD->setWaitTime(3000);
         this->arrowCD->setCallback(
             [this]() {
-                isInArrowCD = false;
+                isInArrowCD_ = false;
                 this->arrowCD->pause();
             }
         );
@@ -235,6 +236,7 @@ void Player::decreaseHP(int _damage){
         if (HP <= 0 && !isDead_) {
             this->setIsDead(true);
         }
+        this->invincibleDur->restart();
         isInvincible = true;
     }
 }
@@ -294,10 +296,10 @@ void Player::useAlcohol() {
 }
 
 void Player::useArrow() {
-    if (!isInArrowCD) {
+    if (!isInArrowCD_) {
         arrowCD->restart();
         arrowCD->resume();
-        isInArrowCD = true;
+        isInArrowCD_ = true;
 
         // 根据Player面朝方向选择图集
         if (this->getIsFacingRight()) {
@@ -417,7 +419,7 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
     if (hasArrow_) drawSkill(1180, 670, 50, 50, SDL_renderer, bowImage, "image\\bow.bmp");
     // 技能冷却
     if (isInAlcoholCD) drawSkillcd(1230, 670, 50, 50, alcoholCD, SDL_renderer);
-    if (isInArrowCD) drawSkillcd(1180, 670, 50, 50, arrowCD, SDL_renderer);
+    if (isInArrowCD_) drawSkillcd(1180, 670, 50, 50, arrowCD, SDL_renderer);
 }
 
 inline CollisionBox* Player::getCollisionBox() {

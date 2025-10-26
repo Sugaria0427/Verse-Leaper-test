@@ -37,13 +37,18 @@ void EnemyEaglePatrolState::onEnter() {
         this->getOwner()->setAtlas(atlasEnemyEagleFlyRight);
     else
         this->getOwner()->setAtlas(atlasEnemyEagleFlyLeft);
-    if (player)
-        if (eagle->getPatrolRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY()))
-            eagleFlyChannel = Mix_PlayChannel(-1, sound_eagleFly, -1);
 }
 void EnemyEaglePatrolState::update(int delta) {
     EnemyEagle* eagle = dynamic_cast<EnemyEagle*>(this->getOwner());
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+    if (player && eagle->getPatrolRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY()) && !isPlayedFly) {
+        eagleFlyChannel = Mix_PlayChannel(-1, sound_eagleFly, -1);
+        isPlayedFly=true;
+    }
+    else if(player && !eagle->getPatrolRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
+		Mix_HaltChannel(eagleFlyChannel);
+		isPlayedFly = false;
+    }
     if (eagle->getInvincible()) {
         eagle->setState("Hurt");
         return;
@@ -56,6 +61,7 @@ void EnemyEaglePatrolState::update(int delta) {
 }
 void EnemyEaglePatrolState::onExit() {
 	Mix_HaltChannel(eagleFlyChannel);
+    isPlayedFly = false;
 }
 
 EnemyEagleHurtState::EnemyEagleHurtState(GameObject* owner) : StateNode(owner) {

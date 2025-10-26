@@ -13,6 +13,7 @@ public:
 private:
     Timer patrolTimer_;
     bool isMoveRight_ = false;
+    bool isPlayedFly = false;
 	int eagleFlyChannel = -1;
 };
 

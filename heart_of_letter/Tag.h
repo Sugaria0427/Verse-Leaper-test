@@ -24,6 +24,7 @@ enum class Tag
     DropItem_Arrow,
     DropItem_Sword,
     DropItem_DoubleJump,
+    DropItem_Tiger,
 
     Enemy_Dog,
     Enemy_Eagle,

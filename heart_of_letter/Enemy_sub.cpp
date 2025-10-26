@@ -62,7 +62,7 @@ void EnemyEagle::initEagle()
     // 初始化patorlRange
     this->patrolRange = Box(this->getBoxCenterX() - patrolRange.getWidth() / 2,
         this->getBoxCenterY() - patrolRange.getHeight() / 2,
-        1000, 1000);
+        2000, 2000);
     this->setHP(2);
     this->setAD(1);
     this->setGravity(0, 0); // 飞行敌人不受重力影响

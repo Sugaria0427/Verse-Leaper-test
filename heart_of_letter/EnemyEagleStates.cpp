@@ -46,7 +46,8 @@ void EnemyEaglePatrolState::update(int delta) {
         isPlayedFly=true;
     }
     else if(player && !eagle->getPatrolRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
-		Mix_HaltChannel(eagleFlyChannel);
+        if(eagleFlyChannel != -1)
+		    Mix_HaltChannel(eagleFlyChannel);
 		isPlayedFly = false;
     }
     if (eagle->getInvincible()) {

@@ -20,6 +20,7 @@ void PlayerArrowState::onEnter() {
         player->setAtlas(atlasPlayerUseArrowLeft);
     // 执行射箭动作
     player->useArrow();
+    player->getBox()->setBox(player->getBoxX(), player->getBoxY(), player->getBoxWidth() + 50, player->getBoxHeight());
 }
 
 void PlayerArrowState::update(int delta) {
@@ -30,6 +31,7 @@ void PlayerArrowState::update(int delta) {
     if (player->willJump()) player->setWillJump(false);         // 取消跳跃请求
     if (player->willUseArrow()) player->setWillUseArrow(false); // 取消射箭请求
     if (usingArrowTimer_.isShotted()) {
+        player->getBox()->setBox(player->getBoxX(), player->getBoxY(), player->getBoxWidth() - 50, player->getBoxHeight());
         player->setState("Idle");   // 切换回待机状态
     }
 }

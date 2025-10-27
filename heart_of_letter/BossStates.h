@@ -25,7 +25,22 @@ public:
     void update(int delta) override;
     void onExit() override;
 private:
+    Timer laserStartupTimer_;
     Timer laserTimer_;
+};
+
+class BossBarrageState :
+    public StateNode
+{
+public:
+    BossBarrageState(GameObject* owner);
+    ~BossBarrageState() = default;
+    void onEnter() override;
+    void update(int delta) override;
+    void onExit() override;
+private:
+    Timer barrageStartupTimer_;
+    Timer barrageTimer_;
 };
 
 class BossWeakState :

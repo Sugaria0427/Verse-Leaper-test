@@ -71,9 +71,12 @@ public:
 
     Box& getLaserRange() { return laserRange; }
     CollisionBox* getLaserBox() { return laserBox; }
+    std::vector<CollisionBox*>& getBarrageBoxes() { return barrageBoxes; }
 private:
     Animation laserBoxAnimation;
+    Animation barrageBoxAnimation;
     CollisionBox* laserBox = nullptr;
+    std::vector<CollisionBox*> barrageBoxes;
     Box laserRange = Box();
 };
 

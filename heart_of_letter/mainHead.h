@@ -89,6 +89,7 @@ Atlas* atlasEnemyTigerDead;
 
 Atlas* atlasEnemyBossIdle;
 Atlas* atlasEnemyBossLaser;
+Atlas* atlasEnemyBossBarrage;
 Atlas* atlasEnemyBossWeak;
 Atlas* atlasLaser;
 Atlas* atlasBarrage;

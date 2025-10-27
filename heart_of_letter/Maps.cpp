@@ -62,7 +62,6 @@ IceMap::IceMap(int width, int height) : Map(width, height) {
         GameObjFactory::instance()->createNpc(Tag::Npc01, 2500, 1500),
         GameObjFactory::instance()->createNpc(Tag::Npc01, 3600, 1500),
         GameObjFactory::instance()->createEnemy(Tag::Enemy_Eagle, 4000, 1500),
-        GameObjFactory::instance()->createEnemy(Tag::Enemy_Tiger, 3000, 1500),
         GameObjFactory::instance()->createDropItem(Tag::DropItem_DoubleJump, 3600, 1500),
         GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, 4200, 1900)
     };
@@ -124,7 +123,8 @@ void IceMap::onExit() {
 TigerMap::TigerMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
         GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_03, 10000, 5000),
-        GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, 4200, 1900)
+        GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, 4200, 1900),
+        GameObjFactory::instance()->createEnemy(Tag::Enemy_Tiger, 3000, 1500),
     };
     std::vector<std::vector<GameObject*>> objs = GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0, 2000, 2, 20);
     for(auto& row : objs) {
@@ -166,9 +166,10 @@ BossMap::BossMap(int width, int height) : Map(width, height)
 {
     this->gameObjVec_ = {
         GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_04, 10000, 5000),
-        GameObjFactory::instance()->createBlock(Tag::Block_Mist01, 4200, 1900)
+        GameObjFactory::instance()->createBlock(Tag::Block_Mist01, 4200, 1900),
+        GameObjFactory::instance()->createEnemy(Tag::Enemy_Boss, 3000, 1000),
     };
-    std::vector<std::vector<GameObject*>> objs = GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0, 2000, 2, 20);
+    std::vector<std::vector<GameObject*>> objs = GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0, 2000, 2, 5);
     for (auto& row : objs) {
         for (auto& obj : row) {
             this->gameObjVec_.push_back(obj);

@@ -26,6 +26,7 @@ extern Atlas* atlasBlock_Mist02;
 extern Atlas* atlasEnemyDog;
 extern Atlas* atlasEnemyEagle;
 extern Atlas* atlasEnemyTigerIdleLeft;
+extern Atlas* atlasEnemyBossIdle;
 
 GameObjFactory* GameObjFactory::gameObjFactory = nullptr;
 
@@ -69,6 +70,10 @@ Enemy* GameObjFactory::createEnemy(Tag tag, int x, int y)
         break;
     case Tag::Enemy_Tiger:
         temp = new EnemyTiger(tag, new Animation(atlasEnemyTigerIdleLeft, 300), new Box(x, y, 400, 400));
+        return temp;
+        break;
+    case Tag::Enemy_Boss:
+        temp = new EnemyBoss(tag, new Animation(atlasEnemyBossIdle, 500), new Box(x, y, 1000, 1000));
         return temp;
         break;
     default:

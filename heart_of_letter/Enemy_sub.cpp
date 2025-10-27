@@ -2,11 +2,14 @@
 #include "EnemyDogStates.h"
 #include "EnemyEagleStates.h"
 #include "EnemyTigerStates.h"
+#include "BossStates.h"
 #include "GameObjectManager.h"
 
 class Atlas;
 extern Atlas* atlasEnemyTigerBiteBoxRight;
 extern Atlas* atlasEnemyTigerBiteBoxLeft;
+extern Atlas* atlasEnemyBossLaser;
+extern Atlas* atlasLaser;
 class Camera;
 extern Camera* camera;
 
@@ -183,6 +186,97 @@ void EnemyTiger::draw(SDL_Renderer* SDL_renderer) {
     if (biteBox->canCollide()) {
         SDL_Rect* rect = biteBox->getWindowRect(camera);
         SDL_RenderCopyEx(SDL_renderer, swordTex, nullptr, rect, 0, nullptr, biteBoxAnimation.getAtlas()->getFlip());
+        delete rect;
+    }
+}
+
+EnemyBoss::EnemyBoss(Tag _tag, Animation* _animation, Box* _EnemyBox) : Enemy(_tag, _animation, _EnemyBox)
+{
+    initBoss();
+}
+
+EnemyBoss::EnemyBoss(const EnemyBoss& tiger) : Enemy(tiger)
+{
+    initBoss();
+}
+
+void EnemyBoss::initBoss()
+{
+    this->setGravity(0, 0); // Boss不受重力影响
+    // 初始化攻击动画
+    this->laserBoxAnimation = Animation(atlasLaser, 500);
+    // 设置攻击碰撞箱
+    this->laserBox = CollisionManager::instance()->creatCollisionBox(this, 0, 0, 500, 500);
+    this->laserBox->setLayerSrc(CollisionBox::Layer::Null);
+    this->laserBox->setLayerDst(CollisionBox::Layer::Player);
+    this->laserBox->setOnCollide(
+        [this](CollisionBox* boxDst) {
+            GameObjManager::instance()->getPlayer()->decreaseHP(2);
+        }
+    );
+    this->laserBox->setCollidable(false);
+    /// 基础属性
+    this->setHP(10);
+    this->setAD(1);
+    this->laserRange = Box(this->getBoxCenterX() - laserRange.getWidth() / 2,
+        this->getBoxCenterY() - this->getBoxHeight(),
+        5000, 100
+    );
+    /// 有限状态机
+    {
+        stateMacine = StateMacine();
+        stateMacine.addStateNode("Idle", new BossIdleState(this));
+        stateMacine.addStateNode("Laser", new BossLaserState(this));
+        stateMacine.addStateNode("Weak", new BossWeakState(this));
+        stateMacine.addStateNode("Move", new BossMoveState(this));
+        stateMacine.setInitState("Idle");
+    }
+}
+
+GameObject* EnemyBoss::clone() {
+    this->initEntityBox();
+    this->initEnemy();
+    this->initBoss();
+    return this;
+}
+
+void EnemyBoss::update(int delta) {
+    if (isExist()) {
+        Enemy::update(delta);
+        // 更新激光范围位置
+        this->laserRange.setBoxPosition(
+            this->getBoxCenterX() - laserRange.getWidth() / 2,
+            this->getBoxCenterY() - this->getBoxHeight() / 3
+        );
+        // 更新激光位置
+        if (laserBox->canCollide()) {
+            this->laserBoxAnimation.updateIdxFrame(delta);
+            this->laserBox->setBox(
+                laserBox->getX() + laserBox->speed.getX() * delta,
+                laserBox->getY() + laserBox->speed.getY() * delta,
+                laserBox->getWidth(),
+                laserBox->getHeight()
+            );
+        }
+    }
+}
+
+void EnemyBoss::draw(SDL_Renderer* SDL_renderer) {
+    Enemy::draw(SDL_renderer);
+    // 绘制激光范围（绿色）
+    SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
+    SDL_Rect rect = SDL_Rect{
+        (int)((laserRange.getX() - camera->getX()) * camera->getZoom()),
+        (int)((laserRange.getY() - camera->getY()) * camera->getZoom()),
+        (int)(laserRange.getWidth() * camera->getZoom()),
+        (int)(laserRange.getHeight() * camera->getZoom())
+    };
+    SDL_RenderDrawRect(SDL_renderer, &rect);
+    // 绘制激光
+    SDL_Texture* swordTex = laserBoxAnimation.getFrameTexture();
+    if (laserBox->canCollide()) {
+        SDL_Rect* rect = laserBox->getWindowRect(camera);
+        SDL_RenderCopyEx(SDL_renderer, swordTex, nullptr, rect, 0, nullptr, laserBoxAnimation.getAtlas()->getFlip());
         delete rect;
     }
 }

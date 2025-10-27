@@ -65,6 +65,9 @@
     <Filter Include="gameObject\Entity\Enemy">
       <UniqueIdentifier>{8efbfcd5-a260-4881-a998-25a5240f8ece}</UniqueIdentifier>
     </Filter>
+    <Filter Include="StateNode\Enemy\Boss">
+      <UniqueIdentifier>{f22119b3-f03a-45c3-8054-caf8eeeaa80d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Renderer.cpp">
@@ -192,6 +195,9 @@
     </ClCompile>
     <ClCompile Include="PlayerArrowState.cpp">
       <Filter>StateNode\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="BossStates.cpp">
+      <Filter>StateNode\Enemy\Boss</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -335,6 +341,9 @@
     </ClInclude>
     <ClInclude Include="PlayerArrowState.h">
       <Filter>StateNode\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="BossStates.h">
+      <Filter>StateNode\Enemy\Boss</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

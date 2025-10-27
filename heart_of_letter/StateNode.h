@@ -12,7 +12,7 @@ public:
     virtual void update(int delta) {}
     virtual void onExit() {}
     GameObject* getOwner() { return owner_; }
-private:
+protected:
     GameObject* owner_;
 };
 

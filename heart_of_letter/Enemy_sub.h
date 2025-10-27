@@ -56,5 +56,24 @@ private:
     Box jumpRange = Box();
 };
 
+class EnemyBoss :
+    public Enemy
+{
+public:
+    EnemyBoss(Tag _tag, Animation* _animation, Box* _EnemyBox);
+    EnemyBoss(const EnemyBoss& boss);
+    ~EnemyBoss() {}
+    void initBoss();
+    GameObject* clone() override;
+    void update(int delta) override;
+    void draw(SDL_Renderer* SDL_renderer) override;
+    void beDeleted() override {}
 
+    Box& getLaserRange() { return laserRange; }
+    CollisionBox* getLaserBox() { return laserBox; }
+private:
+    Animation laserBoxAnimation;
+    CollisionBox* laserBox = nullptr;
+    Box laserRange = Box();
+};
 

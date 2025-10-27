@@ -29,6 +29,7 @@ enum class Tag
     Enemy_Dog,
     Enemy_Eagle,
     Enemy_Tiger,
+    Enemy_Boss,
 
     Npc01,
     Npc02,

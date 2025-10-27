@@ -83,6 +83,12 @@ Atlas* atlasEnemyTigerJumpRight;
 Atlas* atlasEnemyTigerJumpLeft;
 Atlas* atlasEnemyTigerDead;
 
+Atlas* atlasEnemyBossIdle;
+Atlas* atlasEnemyBossLaser;
+Atlas* atlasEnemyBossWeak;
+Atlas* atlasLaser;
+Atlas* atlasBarrage;
+
 Atlas* atlasDropItem_Alcohol;
 Atlas* atlasDropItem_Arrow;
 Atlas* atlasDropItem_Sword;

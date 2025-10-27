@@ -60,6 +60,7 @@ Atlas* atlasHitBoxLeft;
 Atlas* atlasArrowRight;
 Atlas* atlasArrowLeft;
 Atlas* atlasBell;
+Atlas* atlasDrum;
 
 Atlas* atlasEnemyDog;
 Atlas* atlasEnemyDogRunRight;

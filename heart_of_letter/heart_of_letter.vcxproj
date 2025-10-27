@@ -153,6 +153,7 @@
     <ClCompile Include="DialogueBox.cpp" />
     <ClCompile Include="Drawable.cpp" />
     <ClCompile Include="DropItem.cpp" />
+    <ClCompile Include="Drum.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyDogStates.cpp" />
     <ClCompile Include="EnemyEagleStates.cpp" />
@@ -198,6 +199,7 @@
     <ClInclude Include="DialogueBox.h" />
     <ClInclude Include="Drawable.h" />
     <ClInclude Include="DropItem.h" />
+    <ClInclude Include="Drum.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyDogStates.h" />
     <ClInclude Include="EnemyEagleStates.h" />

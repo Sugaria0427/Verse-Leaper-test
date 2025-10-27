@@ -159,6 +159,7 @@ static bool init() {
             atlasArrowRight = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2);
             atlasArrowLeft = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2, SDL_FLIP_HORIZONTAL);
             atlasBell = new Atlas(SDL_renderer, "atlas\\bell_%d.bmp", 1);   
+			atlasDrum = new Atlas(SDL_renderer, "atlas\\drum_%d.bmp", 1);
 
             atlasEnemyDog = new Atlas(SDL_renderer, "atlas\\enemy01_%d.bmp", 3);
             atlasEnemyDogRunRight = new Atlas(SDL_renderer, "atlas\\dog\\dogPatrol_%d.bmp", 7, SDL_FLIP_HORIZONTAL);

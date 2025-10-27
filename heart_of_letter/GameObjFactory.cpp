@@ -29,6 +29,7 @@ extern Atlas* atlasEnemyDog;
 extern Atlas* atlasEnemyEagle;
 extern Atlas* atlasEnemyTigerIdleLeft;
 extern Atlas* atlasBell;
+extern Atlas* atlasDrum;
 
 GameObjFactory* GameObjFactory::gameObjFactory = nullptr;
 
@@ -211,12 +212,13 @@ GameObject* GameObjFactory::createPosterBG(Tag tag, int width, int height)
 Bell* GameObjFactory::createBell(Tag tag, int x, int y)
 {
     Bell* temp;
-    temp = new Bell(
-        tag,
-        new Animation(atlasBell, 500),
-        new Box(x, y, 100, 100)
-    );
+    temp = new Bell(tag, new Animation(atlasBell, 500), new Box(x, y, 100, 100));
     return temp;
 }
 
-
+Drum* GameObjFactory::createDrum(Tag tag, int x, int y)
+{
+    Drum* temp;
+    temp = new Drum(tag, new Animation(atlasDrum, 500), new Box(x, y, 100, 100));
+    return temp;
+}

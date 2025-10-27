@@ -36,6 +36,7 @@ enum class Tag
     Npc02,
 
 	Bell,
+	Drum,
 
     Null
 };

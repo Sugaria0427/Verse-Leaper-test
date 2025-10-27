@@ -20,7 +20,8 @@ InitialMap::InitialMap(int width, int height) : Map(width, height) {
         GameObjFactory::instance()->createBlock(Tag::Block_SavePoint, 1800, 1900),
         GameObjFactory::instance()->createBlock(Tag::Block_SavePoint, 2050, 1900),
         GameObjFactory::instance()->createBlock(Tag::Block_TeleportNext, 3600, 1900),
-		GameObjFactory::instance()->createBell(Tag::Bell, 2500, 1400)
+		GameObjFactory::instance()->createBell(Tag::Bell, 2500, 1400),
+		GameObjFactory::instance()->createDrum(Tag::Drum, 2500, 1900)
     };
     std::vector<std::vector<GameObject*>> objs = GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0, 2000, 2, 20);
     for (auto& row : objs) {

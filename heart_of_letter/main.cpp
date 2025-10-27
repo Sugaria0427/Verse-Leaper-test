@@ -98,6 +98,8 @@ static bool init() {
 		sound_button = Mix_LoadWAV("music\\sound_button.wav");
 		sound_grunt = Mix_LoadWAV("music\\sound_grunt.wav");
 		sound_arrow = Mix_LoadWAV("music\\sound_arrow.wav");
+		sound_bell = Mix_LoadWAV("music\\sound_bell.wav");
+		sound_board = Mix_LoadWAV("music\\sound_board.wav");
 
         sound_die = Mix_LoadWAV("music\\sound_die.wav");
 		sound_dogRun = Mix_LoadWAV("music\\dog\\sound_dogRun.wav");
@@ -110,6 +112,8 @@ static bool init() {
 		sound_tigerJump = Mix_LoadWAV("music\\tiger\\sound_tigerJump.wav");
 		sound_bossLasser = Mix_LoadWAV("music\\boss\\sound_bossLasser.wav");
 		sound_bossMove = Mix_LoadWAV("music\\boss\\sound_bossMove.wav");
+		sound_bossFire = Mix_LoadWAV("music\\boss\\sound_bossFire.wav");
+		sound_bossWeak = Mix_LoadWAV("music\\boss\\sound_bossWeak.wav");
 
         dialogueVec01 = {
             Mix_LoadWAV("dialogue\\npc01_dialogue_0.wav"),

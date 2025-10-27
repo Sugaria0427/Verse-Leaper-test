@@ -20,6 +20,8 @@ extern Atlas* atlasEnemyEagle;
 extern Mix_Chunk* sound_jump;
 extern Mix_Chunk* sound_run;
 extern Mix_Chunk* sound_hit;
+extern Mix_Chunk* sound_bell;
+extern Mix_Chunk* sound_board;
 
 
 void GameScene::handleEvent(SDL_Event& event) {
@@ -52,10 +54,12 @@ void GameScene::handleEvent(SDL_Event& event) {
                 else if(obj->getTag() == Tag::Bell
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     // 点击了Bell
+					Mix_PlayChannel(-1, sound_bell, 0);
 					Bell* bell = dynamic_cast<Bell*>(obj);
 					bell->setGravity(0, 5);
                     for (GameObject* obje : GameObjManager::instance()->getVec()) {
                         if (obje->getTag() == Tag::Block_Board && obje->isExist()) {
+							Mix_PlayChannel(-1, sound_board, 0);
 							obje->setExist(false);
                         }
                     }
@@ -256,6 +260,8 @@ void GameScene::onExit() {
     // 游戏对象销毁
     GameObjManager::instance()->clearVec();
     CollisionManager::instance()->clearCollisionBoxVec();
+	//停止所有音效
+	Mix_HaltChannel(-1);
 }
 
 void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)

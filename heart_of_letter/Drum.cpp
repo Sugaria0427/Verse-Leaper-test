@@ -37,6 +37,11 @@ void Drum::initDrum()
 		[this](CollisionBox* boxDst) {
 			std::cout << "Drum collided with Bell" << std::endl;
 			this->setWillDrop(true);
+			for (GameObject* obje : GameObjManager::instance()->getVec()) {
+				if (obje->getTag() == Tag::Enemy_Dog && obje->isExist()) {
+					obje->setExist(false);
+				}
+			}
 			this->setExist(false);
 		}
 	);

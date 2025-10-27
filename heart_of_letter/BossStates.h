@@ -27,6 +27,7 @@ public:
 private:
     Timer laserTimer_;
 	int bossLasserChannel = -1;
+	int bossFireChannel = -1;
 };
 
 class BossWeakState :
@@ -40,6 +41,7 @@ public:
     void onExit() override;
 private:
     Timer weakTimer_;
+	int bossWeakChannel = -1;
 };
 
 class BossMoveState :

@@ -11,6 +11,9 @@ extern Atlas* atlasEnemyBossWeak;
 
 extern Mix_Chunk* sound_bossLasser;
 extern Mix_Chunk* sound_bossMove;
+extern Mix_Chunk* sound_bossFire;
+extern Mix_Chunk* sound_bossWeak;
+extern Mix_Chunk* sound_die;
 
 BossIdleState::BossIdleState(GameObject* owner) : StateNode(owner)
 {
@@ -64,7 +67,8 @@ void BossLaserState::onEnter() {
     boss->getLaserBox()->setBoxPosition(boss->getBoxX(), boss->getBoxY());
     boss->getLaserBox()->setCollidable(true);   
 	// 播放激光音效
-	Mix_PlayChannel(-1, sound_bossLasser, 0);
+	bossLasserChannel = Mix_PlayChannel(-1, sound_bossLasser, 0);
+	bossFireChannel = Mix_PlayChannel(-1, sound_bossFire, 0);
 	
 }
 
@@ -83,6 +87,7 @@ void BossLaserState::onExit() {
     boss->getLaserBox()->setCollidable(false);
 	// 停止激光音效
 	Mix_HaltChannel(bossLasserChannel);
+	Mix_HaltChannel(bossFireChannel);
 }
 
 BossWeakState::BossWeakState(GameObject* owner) : StateNode(owner)
@@ -99,6 +104,8 @@ void BossWeakState::onEnter() {
     boss->setAtlas(atlasEnemyBossWeak);
     // 设置速度为0
     boss->setSpeed(0, 0);
+	// 播放虚弱音效
+	bossWeakChannel = Mix_PlayChannel(-1, sound_bossWeak, 0);
 }
 
 void BossWeakState::update(int delta) {
@@ -110,7 +117,10 @@ void BossWeakState::update(int delta) {
     }
 }
 
-void BossWeakState::onExit() {}
+void BossWeakState::onExit() {
+	// 停止播放
+	Mix_HaltChannel(bossWeakChannel);
+}
 
 BossMoveState::BossMoveState(GameObject* owner) : StateNode(owner)
 {
@@ -131,7 +141,7 @@ void BossMoveState::onEnter() {
     else
         boss->setSpeed(0, -8);  // 玩家在boss上方，向上移动
 	// 播放移动音效
-	Mix_PlayChannel(-1, sound_bossMove, -1);
+	bossMoveChannel = Mix_PlayChannel(-1, sound_bossMove, 0);
 }
 
 void BossMoveState::update(int delta) {

@@ -23,10 +23,14 @@ extern Atlas* atlasBlock_SavePoint;
 extern Atlas* atlasBlock_Teleport;
 extern Atlas* atlasBlock_Mist01;
 extern Atlas* atlasBlock_Mist02;
+extern Atlas* atlasBlock_Air;
+extern Atlas* atlasBlock_Board;
 extern Atlas* atlasEnemyDog;
 extern Atlas* atlasEnemyEagle;
 extern Atlas* atlasEnemyTigerIdleLeft;
 extern Atlas* atlasEnemyBossIdle;
+extern Atlas* atlasBell;
+extern Atlas* atlasDrum;
 
 GameObjFactory* GameObjFactory::gameObjFactory = nullptr;
 
@@ -124,6 +128,14 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
         temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, 200, 100));
 		return temp;
 		break;
+    case Tag::Block_Air:
+		temp = new Block(tag, new Animation(atlasBlock_Air, 1000), new Box(x, y, 200, 100));
+		return temp;
+		break;
+    case Tag::Block_Board:
+        temp = new Block(tag, new Animation(atlasBlock_Board, 1000), new Box(x, y, 200, 100));
+        return temp;
+		break;
     default:
         throw std::runtime_error("´´½¨´íÎó");
         break;
@@ -202,5 +214,16 @@ GameObject* GameObjFactory::createPosterBG(Tag tag, int width, int height)
     };
 }
 
+Bell* GameObjFactory::createBell(Tag tag, int x, int y)
+{
+    Bell* temp;
+    temp = new Bell(tag, new Animation(atlasBell, 500), new Box(x, y, 100, 100));
+    return temp;
+}
 
-
+Drum* GameObjFactory::createDrum(Tag tag, int x, int y)
+{
+    Drum* temp;
+    temp = new Drum(tag, new Animation(atlasDrum, 500), new Box(x, y, 100, 100));
+    return temp;
+}

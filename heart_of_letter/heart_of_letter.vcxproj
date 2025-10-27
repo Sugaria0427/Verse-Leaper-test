@@ -143,6 +143,7 @@
   <ItemGroup>
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="Atlas.cpp" />
+    <ClCompile Include="Bell.cpp" />
     <ClCompile Include="Block.cpp" />
     <ClCompile Include="BossStates.cpp" />
     <ClCompile Include="Box.cpp" />
@@ -153,6 +154,7 @@
     <ClCompile Include="DialogueBox.cpp" />
     <ClCompile Include="Drawable.cpp" />
     <ClCompile Include="DropItem.cpp" />
+    <ClCompile Include="Drum.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyDogStates.cpp" />
     <ClCompile Include="EnemyEagleStates.cpp" />
@@ -188,6 +190,7 @@
   <ItemGroup>
     <ClInclude Include="Animation.h" />
     <ClInclude Include="Atlas.h" />
+    <ClInclude Include="Bell.h" />
     <ClInclude Include="Block.h" />
     <ClInclude Include="BossStates.h" />
     <ClInclude Include="Box.h" />
@@ -198,6 +201,7 @@
     <ClInclude Include="DialogueBox.h" />
     <ClInclude Include="Drawable.h" />
     <ClInclude Include="DropItem.h" />
+    <ClInclude Include="Drum.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyDogStates.h" />
     <ClInclude Include="EnemyEagleStates.h" />

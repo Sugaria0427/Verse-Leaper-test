@@ -119,6 +119,10 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
         temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, 200, 100));
 		return temp;
 		break;
+    case Tag::Block_Empty:
+		temp = new Block(tag, , 1000), new Box(x, y, 200, 100));
+		return temp;
+		break;
     default:
         throw std::runtime_error("´´½¨´íÎó");
         break;

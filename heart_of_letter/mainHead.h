@@ -53,6 +53,7 @@ Atlas* atlasBlock_SavePoint;
 Atlas* atlasBlock_Teleport;
 Atlas* atlasBlock_Mist01;
 Atlas* atlasBlock_Mist02;
+Atlas* atlasBlock_Empty;
 Atlas* atlasHitBoxRight;
 Atlas* atlasHitBoxLeft;
 Atlas* atlasArrowRight;

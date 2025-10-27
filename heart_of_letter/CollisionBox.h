@@ -22,6 +22,7 @@ public:
 		Block,
 		HurtBox,
 		HitBox,
+		Bell,
 		Null
 	};
 	Layer layerSrc = Layer::Null;	// ±¾ÉíËùÊô²ã

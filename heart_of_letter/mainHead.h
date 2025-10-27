@@ -53,11 +53,13 @@ Atlas* atlasBlock_SavePoint;
 Atlas* atlasBlock_Teleport;
 Atlas* atlasBlock_Mist01;
 Atlas* atlasBlock_Mist02;
-Atlas* atlasBlock_Empty;
+Atlas* atlasBlock_Air;
+Atlas* atlasBlock_Board;
 Atlas* atlasHitBoxRight;
 Atlas* atlasHitBoxLeft;
 Atlas* atlasArrowRight;
 Atlas* atlasArrowLeft;
+Atlas* atlasBell;
 
 Atlas* atlasEnemyDog;
 Atlas* atlasEnemyDogRunRight;

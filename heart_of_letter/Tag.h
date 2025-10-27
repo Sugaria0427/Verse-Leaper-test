@@ -19,7 +19,8 @@ enum class Tag
     Block_TeleportInit,
     Block_Mist01,
     Block_Mist02,
-    Block_Empty,
+    Block_Air,
+    Block_Board,
 
     DropItem_Alcohol,
     DropItem_Arrow,
@@ -33,6 +34,8 @@ enum class Tag
 
     Npc01,
     Npc02,
+
+	Bell,
 
     Null
 };

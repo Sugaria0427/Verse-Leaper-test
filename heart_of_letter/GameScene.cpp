@@ -49,6 +49,13 @@ void GameScene::handleEvent(SDL_Event& event) {
                     dialogueBox->start(DialogueBox::Dialogue::npc02);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
+                else if(obj->getTag() == Tag::Bell
+                    && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
+                    // 点击了Bell
+					Bell* bell = dynamic_cast<Bell*>(obj);
+					bell->setGravity(0, 5);
+
+				}
             }
             if (!(dialogueBox->isExist())                                   // 按下左键且未弹出对话框
                 && GameObjManager::instance()->getPlayer()->hasSword()      // 且获得了剑技能

@@ -148,6 +148,7 @@ GameObject* EnemyTiger::clone() {
 
 void EnemyTiger::update(int delta) {
     if (isExist()) {
+        this->biteBoxAnimation.updateIdxFrame(delta);
         Enemy::update(delta);
         // ¸üÐÂ¹¥»÷·¶Î§ºÍÌøÔ¾·¶Î§
         this->attackRange.setBoxPosition(

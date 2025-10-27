@@ -28,5 +28,6 @@ public:
     void initCollisionBox();
 private:
     CollisionBox* collisionBox = nullptr;
+	CollisionBox* boardBox = nullptr;
 };
 

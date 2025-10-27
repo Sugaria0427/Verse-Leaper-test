@@ -108,6 +108,8 @@ static bool init() {
 		sound_tigerAttack = Mix_LoadWAV("music\\tiger\\sound_tigerAttack.wav");
 		sound_tigerRun = Mix_LoadWAV("music\\tiger\\sound_tigerRun.wav");
 		sound_tigerJump = Mix_LoadWAV("music\\tiger\\sound_tigerJump.wav");
+		sound_bossLasser = Mix_LoadWAV("music\\boss\\sound_bossLasser.wav");
+		sound_bossMove = Mix_LoadWAV("music\\boss\\sound_bossMove.wav");
 
         dialogueVec01 = {
             Mix_LoadWAV("dialogue\\npc01_dialogue_0.wav"),

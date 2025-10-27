@@ -125,6 +125,8 @@ Mix_Chunk* sound_eagleHawk = nullptr;
 Mix_Chunk* sound_tigerRun = nullptr;
 Mix_Chunk* sound_tigerAttack = nullptr;
 Mix_Chunk* sound_tigerJump = nullptr;
+Mix_Chunk* sound_bossLasser = nullptr;
+Mix_Chunk* sound_bossMove = nullptr;
 
 std::vector<Mix_Chunk*> dialogueVec01;
 std::vector<Mix_Chunk*> dialogueVec02;

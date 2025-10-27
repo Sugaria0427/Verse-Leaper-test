@@ -54,6 +54,11 @@ void GameScene::handleEvent(SDL_Event& event) {
                     // µã»÷ÁËBell
 					Bell* bell = dynamic_cast<Bell*>(obj);
 					bell->setGravity(0, 5);
+                    for (GameObject* obje : GameObjManager::instance()->getVec()) {
+                        if (obje->getTag() == Tag::Block_Board && obje->isExist()) {
+							obje->setExist(false);
+                        }
+                    }
 
 				}
             }

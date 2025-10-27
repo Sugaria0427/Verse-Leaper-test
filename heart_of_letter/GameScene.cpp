@@ -17,7 +17,6 @@ extern Atlas* atlasNpc02;
 extern Atlas* atlasEnemyDog;
 extern Atlas* atlasEnemyEagle;
 
-extern Mix_Music* music_gameBgm;
 extern Mix_Chunk* sound_jump;
 extern Mix_Chunk* sound_run;
 extern Mix_Chunk* sound_hit;
@@ -237,9 +236,6 @@ void GameScene::onEnter(){
     MapManager::instance()->addMap("BossMap", new BossMap(10000, 5000));
     // ≥ı ºµÿÕº«–ªª
     MapManager::instance()->setInitialMap("InitialMap");
-    // “Ù¿÷≤•∑≈
-    Mix_ResumeMusic();
-    Mix_PlayMusic(music_gameBgm, -1);
 }
 
 void GameScene::onExit() {
@@ -248,8 +244,6 @@ void GameScene::onExit() {
     // ”Œœ∑∂‘œÛœ˙ªŸ
     GameObjManager::instance()->clearVec();
     CollisionManager::instance()->clearCollisionBoxVec();
-    // “Ù¿÷‘›Õ£
-    Mix_HaltMusic();
 }
 
 void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)

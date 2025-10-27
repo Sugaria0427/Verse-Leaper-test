@@ -85,8 +85,11 @@ static bool init() {
     {
         // “Ù∆µº”‘ÿ
         Mix_VolumeMusic(128);
-        music_gameBgm = Mix_LoadMUS("music\\music_gameBgm.mp3");
-        music_menuBgm = Mix_LoadMUS("music\\music_menuBgm.mp3");
+        music_menuBgm = Mix_LoadMUS("music\\BGM\\music_menuBgm.mp3");
+        music_initialBgm = Mix_LoadMUS("music\\BGM\\music_initialBgm.mp3");
+		music_tigerBgm = Mix_LoadMUS("music\\BGM\\music_tigerBgm.mp3");
+		music_bossBgm = Mix_LoadMUS("music\\BGM\\music_bossBgm.mp3");
+
         sound_jump_normal = Mix_LoadWAV("music\\sound_jump.wav");
         sound_jumpPad = Mix_LoadWAV("music\\sound_jumpPad.wav");
         sound_run_grass= Mix_LoadWAV("music\\sound_run_grass.wav");
@@ -173,8 +176,8 @@ static bool init() {
             atlasEnemyTigerRetreatLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\run\\Tiger_retreat_%d.bmp", 6);
             atlasEnemyTigerAttackRight = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Attack_%d.bmp", 1, SDL_FLIP_HORIZONTAL);
             atlasEnemyTigerAttackLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Attack_%d.bmp", 1);
-            atlasEnemyTigerBiteBoxRight = new Atlas(SDL_renderer, "atlas\\Tiger\\bit_%d.bmp", 3);
-            atlasEnemyTigerBiteBoxLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\bit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerBiteBoxRight = new Atlas(SDL_renderer, "atlas\\Tiger\\bite_%d.bmp", 5);
+            atlasEnemyTigerBiteBoxLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\bite_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
             atlasEnemyTigerJumpRight = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Jump_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
             atlasEnemyTigerJumpLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Jump_%d.bmp", 4);
             atlasEnemyTigerDead = new Atlas(SDL_renderer, "atlas\\Tiger\\tigerDead_%d.bmp", 5, SDL_FLIP_HORIZONTAL);

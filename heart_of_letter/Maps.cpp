@@ -1,5 +1,10 @@
 #include "Maps.h"
+#include "SDL_mixer.h"
 #include"GameObjFactory.h"
+
+extern Mix_Music* music_initialBgm;
+extern Mix_Music* music_tigerBgm;
+extern Mix_Music* music_bossBgm;
 
 InitialMap::InitialMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
@@ -41,6 +46,9 @@ void InitialMap::onEnter() {
         break;
     }
     MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Null);
+	// BGM播放
+    Mix_ResumeMusic();
+    Mix_PlayMusic(music_initialBgm, -1);
 }
 void InitialMap::onUpdate(int delta) {
     switch (MapManager::instance()->getTeleportFlag()) {
@@ -54,6 +62,7 @@ void InitialMap::onUpdate(int delta) {
 }
 void InitialMap::onExit() {
     Mix_HaltChannel(-1); // 停止所有音效播放
+	Mix_HaltMusic(); // 停止BGM播放
 }
 
 IceMap::IceMap(int width, int height) : Map(width, height) {
@@ -150,6 +159,9 @@ void TigerMap::onEnter() {
         break;
     }
     MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Null);
+    // BGM播放
+    Mix_ResumeMusic();
+    Mix_PlayMusic(music_tigerBgm, -1);
 }
 void TigerMap::onUpdate(int delta) {
     switch (MapManager::instance()->getTeleportFlag()) {
@@ -160,6 +172,7 @@ void TigerMap::onUpdate(int delta) {
 }
 void TigerMap::onExit() {
     Mix_HaltChannel(-1); // 停止所有音效播放
+	Mix_HaltMusic(); // 停止BGM播放
 }
 
 BossMap::BossMap(int width, int height) : Map(width, height)
@@ -193,6 +206,9 @@ void BossMap::onEnter() {
         break;
     }
     MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Null);
+	// BGM播放
+    Mix_ResumeMusic();
+	Mix_PlayMusic(music_bossBgm, -1);
 }
 void BossMap::onUpdate(int delta) {
     switch (MapManager::instance()->getTeleportFlag()) {
@@ -203,4 +219,5 @@ void BossMap::onUpdate(int delta) {
 }
 void BossMap::onExit() {
     Mix_HaltChannel(-1); // 停止所有音效播放
+	Mix_HaltMusic(); // 停止BGM播放
 }

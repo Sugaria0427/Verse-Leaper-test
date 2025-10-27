@@ -157,6 +157,8 @@ void EnemyTigerMoveState::onEnter() {
             tiger->setSpeedX(-1);
         }
     }
+	// 播放奔跑音效
+	tigerRunChannel = Mix_PlayChannel(-1, sound_tigerRun, -1);
 }
 
 void EnemyTigerMoveState::update(int delta) {
@@ -167,7 +169,9 @@ void EnemyTigerMoveState::update(int delta) {
     }
 }
 
-void EnemyTigerMoveState::onExit() {}
+void EnemyTigerMoveState::onExit() {
+	Mix_HaltChannel(tigerRunChannel);
+}
 
 EnemyTigerJumpState::EnemyTigerJumpState(GameObject* owner) : StateNode(owner) {
 }
@@ -185,6 +189,8 @@ void EnemyTigerJumpState::onEnter() {
         tiger->setSpeedX(2);
     }
     tiger->setSpeedY(-30); // 设置初始跳跃速度
+	// 播放跳跃音效
+	tigerJumpChannel = Mix_PlayChannel(-1, sound_tigerJump, 0);
 }
 
 void EnemyTigerJumpState::update(int delta) {
@@ -193,7 +199,9 @@ void EnemyTigerJumpState::update(int delta) {
         tiger->setState("Attack");  // 落地后切换到Attack状态
 }
 
-void EnemyTigerJumpState::onExit() {}
+void EnemyTigerJumpState::onExit() {
+	Mix_HaltChannel(tigerJumpChannel);
+}
 
 EnemyTigerDeadState::EnemyTigerDeadState(GameObject* owner) : StateNode(owner) {}
 

@@ -96,8 +96,11 @@ Atlas* atlasDropItem_DoubleJump;
 Atlas* atlasDialogue01;
 Atlas* atlasDialogue02;
 
-Mix_Music* music_gameBgm = nullptr; 
 Mix_Music* music_menuBgm = nullptr;
+Mix_Music* music_initialBgm = nullptr;
+Mix_Music* music_tigerBgm = nullptr;
+Mix_Music* music_bossBgm = nullptr;
+
 Mix_Chunk* sound_jump = nullptr;
 Mix_Chunk* sound_jump_normal = nullptr;
 Mix_Chunk* sound_jumpPad = nullptr;

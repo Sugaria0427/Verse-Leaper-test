@@ -43,6 +43,7 @@ public:
     void onExit() override;
 private:
     Timer moveTimer_;
+	int tigerRunChannel = -1;
 };
 
 class EnemyTigerJumpState :

@@ -192,16 +192,16 @@ DropItem* GameObjFactory::createDropItem(Tag tag, int x, int y)
 GameObject* GameObjFactory::createPosterBG(Tag tag, int width, int height)
 {
     switch (tag) {
-    case Tag::Poster_BG_01:
+    case Tag::Poster_BG_Initial:
         return new Poster(tag, new Animation(atlasBG01, 1000), new Box(0, 0, width, height));
         break;
-    case Tag::Poster_BG_02:
+    case Tag::Poster_BG_Tower:
         return new Poster(tag, new Animation(atlasBG02, 1000), new Box(0, 0, width, height));
         break;
-    case Tag::Poster_BG_03:
+    case Tag::Poster_BG_Tiger:
         return new Poster(tag, new Animation(atlasBG03, 1000), new Box(0, 0, width, height));
         break;
-    case Tag::Poster_BG_04:
+    case Tag::Poster_BG_Boss:
         return new Poster(tag, new Animation(atlasBG04, 1000), new Box(0, 0, width, height));
         break;
     default:

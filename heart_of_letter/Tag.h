@@ -1,14 +1,19 @@
 #pragma once
 enum class Tag
 {
-    Poster_BG_01,
-    Poster_BG_02,
-    Poster_BG_03,
-    Poster_BG_04,
+    Poster_BG_Initial,
+    Poster_BG_Tower,
+    Poster_BG_Transition,
+    Poster_BG_Tiger,
+    Poster_BG_Cloud,
+    Poster_BG_Boss,
 
     Player,
 
     Block_Grass,
+    Block_GrassUnder,
+    Block_IceGrass,
+    Block_IceGrassUnder,
     Block_Ice,
     Block_Cloud,
     Block_JumpPad,

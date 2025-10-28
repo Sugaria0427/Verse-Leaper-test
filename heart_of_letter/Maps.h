@@ -11,11 +11,31 @@ public:
     void onExit() override;
 };
 
-class IceMap : public Map 
+class TowerMap : public Map
 {
 public:
-    IceMap(int width, int height);
-    ~IceMap() {}
+    TowerMap(int width, int height);
+    ~TowerMap() {}
+    void onEnter() override;
+    void onUpdate(int delta) override;
+    void onExit() override;
+};
+
+class TransitionMap : public Map 
+{
+public:
+    TransitionMap(int width, int height);
+    ~TransitionMap() {}
+    void onEnter() override;
+    void onUpdate(int delta) override;
+    void onExit() override;
+};
+
+class CloudMap : public Map
+{
+public:
+    CloudMap(int width, int height);
+    ~CloudMap() {}
     void onEnter() override;
     void onUpdate(int delta) override;
     void onExit() override;

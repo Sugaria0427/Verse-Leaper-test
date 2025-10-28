@@ -246,9 +246,11 @@ void GameScene::onEnter(){
     // 对话框创建
     dialogueBox = new DialogueBox(30, 420, 1200, 300);
     // 不同地图创建
-    MapManager::instance()->addMap("InitialMap", new InitialMap(40 * 150, 12 * 150));
-    MapManager::instance()->addMap("IceMap", new IceMap(32 * 150, 30 * 150));
-    MapManager::instance()->addMap("TigerMap", new TigerMap(10000, 5000));
+    MapManager::instance()->addMap("InitialMap", new InitialMap(42 * 150, 13 * 150));
+    MapManager::instance()->addMap("TowerMap", new TowerMap(22 * 150, 11 * 150));
+    MapManager::instance()->addMap("TransitionMap", new TransitionMap(46 * 150, 20 * 150));
+    MapManager::instance()->addMap("TigerMap", new TigerMap(21 * 150, 7 * 150));
+    MapManager::instance()->addMap("CloudMap", new CloudMap(46 * 150, 30 * 150));
     MapManager::instance()->addMap("BossMap", new BossMap(10000, 5000));
     // 初始地图切换
     MapManager::instance()->setInitialMap("InitialMap");

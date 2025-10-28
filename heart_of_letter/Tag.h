@@ -21,7 +21,7 @@ enum class Tag
     Block_Mist02,
     Block_Air,
     Block_Board,
-    Block_Trap,
+    Block_Dead,
 
     DropItem_Alcohol,
     DropItem_Arrow,

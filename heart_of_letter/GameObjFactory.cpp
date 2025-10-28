@@ -30,7 +30,7 @@ extern Atlas* atlasBlock_Mist01;
 extern Atlas* atlasBlock_Mist02;
 extern Atlas* atlasBlock_Air;
 extern Atlas* atlasBlock_Board;
-extern Atlas* atlasBlock_Trap;
+extern Atlas* atlasBlock_Dead;
 
 extern Atlas* atlasEnemyDog;
 extern Atlas* atlasEnemyEagle;
@@ -135,6 +135,10 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
     case Tag::Block_TeleportPrior:
         temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, 200, 100));
 		return temp;
+        break;
+	case Tag::Block_TeleportExtra:
+		temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, 200, 100));
+		return temp;
 		break;
     case Tag::Block_Air:
 		temp = new Block(tag, new Animation(atlasBlock_Air, 1000), new Box(x, y, 200, 100));
@@ -144,8 +148,8 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
         temp = new Block(tag, new Animation(atlasBlock_Board, 1000), new Box(x, y, 200, 100));
         return temp;
 		break;
-    case Tag::Block_Trap:
-        temp = new Block(tag, new Animation(atlasBlock_Trap, 1000), new Box(x, y, 200, 100));
+    case Tag::Block_Dead:
+        temp = new Block(tag, new Animation(atlasBlock_Dead, 1000), new Box(x, y, 200, 100));
         return temp;
 		break;
     default:

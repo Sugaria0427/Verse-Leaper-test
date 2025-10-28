@@ -123,19 +123,19 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
 		return temp;
 		break;
     case Tag::Block_TeleportNext:
-        temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, 200, 100));
+        temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, width, height * 3));
         return temp;
 		break;
     case Tag::Block_TeleportPrior:
-        temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, 200, 100));
+        temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, width, height * 3));
 		return temp;
 		break;
     case Tag::Block_Air:
-		temp = new Block(tag, new Animation(atlasBlock_Air, 1000), new Box(x, y, 200, 100));
+		temp = new Block(tag, new Animation(atlasBlock_Air, 1000), new Box(x, y, width, height));
 		return temp;
 		break;
     case Tag::Block_Board:
-        temp = new Block(tag, new Animation(atlasBlock_Board, 1000), new Box(x, y, 200, 100));
+        temp = new Block(tag, new Animation(atlasBlock_Board, 1000), new Box(x, y, width, height));
         return temp;
 		break;
     default:

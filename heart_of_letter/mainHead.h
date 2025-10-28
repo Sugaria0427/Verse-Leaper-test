@@ -55,6 +55,8 @@ Atlas* atlasBlock_Mist01;
 Atlas* atlasBlock_Mist02;
 Atlas* atlasBlock_Air;
 Atlas* atlasBlock_Board;
+Atlas* atlasBlock_Trap;
+
 Atlas* atlasHitBoxRight;
 Atlas* atlasHitBoxLeft;
 Atlas* atlasArrowRight;

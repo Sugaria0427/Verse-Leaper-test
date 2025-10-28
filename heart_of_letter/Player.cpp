@@ -443,13 +443,13 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
         delete rect;
     }
     // 绘制技能
-    if (hasAlcohol_) drawSkill(1230, 670, 50, 50, SDL_renderer, alcoholImage, "image\\Alcohol.bmp");
-    if (hasArrow_) drawSkill(1180, 670, 50, 50, SDL_renderer, bowImage, "image\\bow.bmp");
-	if (hasPotion) drawPotionSkill(1130, 670, 50, 50, SDL_renderer, potionImage);
+    if (hasAlcohol_) drawSkill(1180, 670, 50, 50, SDL_renderer, alcoholImage, "image\\Alcohol.bmp");
+    if (hasArrow_) drawSkill(1130, 670, 50, 50, SDL_renderer, bowImage, "image\\bow.bmp");
+	if (hasPotion) drawPotionSkill(1230, 670, 50, 50, SDL_renderer, potionImage);
     // 技能冷却
-    if (isInAlcoholCD) drawSkillcd(1230, 670, 50, 50, alcoholCD, SDL_renderer);
-    if (isInArrowCD_) drawSkillcd(1180, 670, 50, 50, arrowCD, SDL_renderer);
-	if (isInPotionCD_) drawSkillcd(1130, 670, 50, 50, potionCD, SDL_renderer);
+    if (isInAlcoholCD) drawSkillcd(1180, 670, 50, 50, alcoholCD, SDL_renderer);
+    if (isInArrowCD_) drawSkillcd(1130, 670, 50, 50, arrowCD, SDL_renderer);
+	if (isInPotionCD_) drawSkillcd(1230, 670, 50, 50, potionCD, SDL_renderer);
 }
 
 CollisionBox* Player::getCollisionBox() {

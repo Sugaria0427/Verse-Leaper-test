@@ -162,6 +162,7 @@ static bool init() {
             atlasBlock_Mist02 = new Atlas(SDL_renderer, "atlas\\Block_Mist02_%d.bmp", 1);
 			atlasBlock_Air = new Atlas(SDL_renderer, "atlas\\block_Air_%d.bmp", 1);
 			atlasBlock_Board = new Atlas(SDL_renderer, "atlas\\block_Board_%d.bmp", 1);
+			atlasBlock_Trap = new Atlas(SDL_renderer, "atlas\\block_Trap_%d.bmp", 1);
 
             atlasHitBoxRight = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3);
             atlasHitBoxLeft = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);

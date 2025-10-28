@@ -105,7 +105,7 @@ void GameScene::handleEvent(SDL_Event& event) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
                 player->useAlcohol();
             }
-            if(event.key.keysym.scancode == SDL_SCANCODE_L 
+            if(event.key.keysym.scancode == SDL_SCANCODE_X 
                 && event.key.repeat == 0 
                 && GameObjManager::instance()->getPlayer()->getPotion()) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());

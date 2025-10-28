@@ -115,6 +115,8 @@ void Block::initCollisionBox()
 				break;
             case Tag::Block_Board:
 				break;
+            case Tag::Block_Trap:
+				player->decreaseHP(1);
 			default:
 				break;
             };

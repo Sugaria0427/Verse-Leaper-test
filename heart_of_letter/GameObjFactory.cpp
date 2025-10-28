@@ -10,12 +10,16 @@ extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasHitBoxRight;
 extern Atlas* atlasHitBoxLeft;
 extern Atlas* atlasArrowRight;
+
 extern Atlas* atlasDialogue01;
 extern Atlas* atlasDialogue02;
+
 extern Atlas* atlasDropItem_Alcohol;
 extern Atlas* atlasDropItem_Potion;
+
 extern Atlas* atlasNpc01;
 extern Atlas* atlasNpc02;
+
 extern Atlas* atlasBlock_Grass;
 extern Atlas* atlasBlock_Ice;
 extern Atlas* atlasBlock_Cloud;
@@ -26,10 +30,13 @@ extern Atlas* atlasBlock_Mist01;
 extern Atlas* atlasBlock_Mist02;
 extern Atlas* atlasBlock_Air;
 extern Atlas* atlasBlock_Board;
+extern Atlas* atlasBlock_Trap;
+
 extern Atlas* atlasEnemyDog;
 extern Atlas* atlasEnemyEagle;
 extern Atlas* atlasEnemyTigerIdleLeft;
 extern Atlas* atlasEnemyBossIdle;
+
 extern Atlas* atlasBell;
 extern Atlas* atlasDrum;
 
@@ -135,6 +142,10 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
 		break;
     case Tag::Block_Board:
         temp = new Block(tag, new Animation(atlasBlock_Board, 1000), new Box(x, y, 200, 100));
+        return temp;
+		break;
+    case Tag::Block_Trap:
+        temp = new Block(tag, new Animation(atlasBlock_Trap, 1000), new Box(x, y, 200, 100));
         return temp;
 		break;
     default:

@@ -136,6 +136,7 @@ Mix_Chunk* sound_bossLasser = nullptr;
 Mix_Chunk* sound_bossMove = nullptr;
 Mix_Chunk* sound_bossFire = nullptr;
 Mix_Chunk* sound_bossWeak = nullptr;
+Mix_Chunk* sound_bossBarrage = nullptr;
 
 std::vector<Mix_Chunk*> dialogueVec01;
 std::vector<Mix_Chunk*> dialogueVec02;

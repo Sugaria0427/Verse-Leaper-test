@@ -114,6 +114,7 @@ static bool init() {
 		sound_bossMove = Mix_LoadWAV("music\\boss\\sound_bossMove.wav");
 		sound_bossFire = Mix_LoadWAV("music\\boss\\sound_bossFire.wav");
 		sound_bossWeak = Mix_LoadWAV("music\\boss\\sound_bossWeak.wav");
+		sound_bossBarrage = Mix_LoadWAV("music\\boss\\sound_bossBarrage.wav");
 
         dialogueVec01 = {
             Mix_LoadWAV("dialogue\\npc01_dialogue_0.wav"),

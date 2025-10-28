@@ -29,6 +29,7 @@ private:
     Timer laserTimer_;
 	int bossLasserChannel = -1;
 	int bossFireChannel = -1;
+	bool willFireLaser = true;
 };
 
 class BossBarrageState :
@@ -43,6 +44,8 @@ public:
 private:
     Timer barrageStartupTimer_;
     Timer barrageTimer_;
+	int bossBarrageChannel = -1;
+    bool willFireBarrage = true;
 };
 
 class BossWeakState :

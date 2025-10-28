@@ -30,6 +30,8 @@ extern Atlas* atlasNpcOldman;
 
 extern Atlas* atlasBlock_Grass;
 extern Atlas* atlasBlock_GrassUnder;
+extern Atlas* atlasBlock_IceGrass;
+extern Atlas* atlasBlock_IceGrassUnder;
 extern Atlas* atlasBlock_Ice;
 extern Atlas* atlasBlock_Cloud;
 extern Atlas* atlasBlock_JumpPad;
@@ -128,6 +130,14 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
         temp = new Block(tag, new Animation(atlasBlock_GrassUnder, 1000), new Box(x, y, width, height));
         return temp;
 		break;
+    case Tag::Block_IceGrass:
+        temp =  new Block(tag, new Animation(atlasBlock_IceGrass, 1000), new Box(x, y, width, height));
+        return temp;
+        break;
+	case Tag::Block_IceGrassUnder:
+        temp = new Block(tag, new Animation(atlasBlock_IceGrassUnder, 1000), new Box(x, y, width, height));
+        return temp;
+		break;
     case Tag::Block_Ice:
         temp = new Block(tag, new Animation(atlasBlock_Ice, 1000), new Box(x, y, width, height));
         return temp;
@@ -137,7 +147,7 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
         temp->setExist(false);
         return temp;
         break;
-    case Tag::Block_Mist01:
+    case Tag::Block_Mist_SuShi_Arrow:
         temp = new Block(tag, new Animation(atlasBlock_Mist01, 1000), new Box(x, y, width, height));
         return temp;
         break;
@@ -177,8 +187,8 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
         temp = new Block(tag, new Animation(atlasBlock_Dead, 1000), new Box(x, y, 200, 100));
         return temp;
 		break;
-    case Tag::Block_InitialMist:
-		temp = new Block(tag, new Animation(atlasBlock_InitialMist, 1000), new Box(x, y, 500, 500));
+    case Tag::Block_TowerMist:
+		temp = new Block(tag, new Animation(atlasBlock_InitialMist, 1000), new Box(x, y, width, height));
 		return temp;
 		break;
     default:
@@ -278,13 +288,13 @@ GameObject* GameObjFactory::createPoster(Tag tag, int x, int y, int width, int h
 Bell* GameObjFactory::createBell(Tag tag, int x, int y)
 {
     Bell* temp;
-    temp = new Bell(tag, new Animation(atlasBell, 500), new Box(x, y, 100, 100));
+    temp = new Bell(tag, new Animation(atlasBell, 500), new Box(x, y, 150, 150));
     return temp;
 }
 
 Drum* GameObjFactory::createDrum(Tag tag, int x, int y)
 {
     Drum* temp;
-    temp = new Drum(tag, new Animation(atlasDrum, 500), new Box(x, y, 100, 100));
+    temp = new Drum(tag, new Animation(atlasDrum, 500), new Box(x, y, 150, 150));
     return temp;
 }

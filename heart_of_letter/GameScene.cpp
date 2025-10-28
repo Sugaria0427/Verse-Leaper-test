@@ -60,7 +60,7 @@ void GameScene::handleEvent(SDL_Event& event) {
 							Mix_PlayChannel(-1, sound_board, 0);
 							obje->setExist(false);
                         }
-                        if(obje->getTag() == Tag::Block_InitialMist && obje->isExist()){
+                        if(obje->getTag() == Tag::Block_TowerMist && obje->isExist()){
                             obje->setExist(false);
 						}
                     }
@@ -193,7 +193,7 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
     drawButtonVec(SDL_renderer);            // 绘制按钮
     drawGameObj(SDL_renderer);              // 绘制游戏对象
     this->dialogueBox->draw(SDL_renderer);  // 绘制对话框
-    //CollisionManager::instance()->onDebugDraw(SDL_renderer);    // debug模式绘制碰撞箱
+    CollisionManager::instance()->onDebugDraw(SDL_renderer);    // debug模式绘制碰撞箱
 }
 
 void GameScene::update(int delta) {

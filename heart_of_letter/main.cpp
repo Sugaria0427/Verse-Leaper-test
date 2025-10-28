@@ -160,6 +160,8 @@ static bool init() {
 
             atlasBlock_Grass = new Atlas(SDL_renderer, "atlas\\block_Grass_%d.bmp", 1);
 			atlasBlock_GrassUnder = new Atlas(SDL_renderer, "atlas\\block_GrassUnder_%d.bmp", 1);
+            atlasBlock_IceGrass = new Atlas(SDL_renderer, "atlas\\block_Ice_%d.bmp", 1);
+			atlasBlock_IceGrassUnder = new Atlas(SDL_renderer, "atlas\\Block_IceUnder_%d.bmp", 1);
             atlasBlock_Ice = new Atlas(SDL_renderer, "atlas\\block_Ice_%d.bmp", 1);
 			atlasBlock_Cloud = new Atlas(SDL_renderer, "atlas\\block_Cloud_%d.bmp", 1);
 			atlasBlock_JumpPad = new Atlas(SDL_renderer, "atlas\\block_JumpPad_%d.bmp", 1);

@@ -15,7 +15,7 @@ DialogueBox::DialogueBox(int x, int y, int width, int height) : Box(x, y, width,
 
 DialogueBox::~DialogueBox()
 {
-    delete dialogueAnimation;
+    delete dialogueAnimation;   
 }
 
 void DialogueBox::draw(SDL_Renderer* SDL_renderer) {
@@ -44,7 +44,7 @@ void DialogueBox::next() {
             for (GameObject* obj : GameObjManager::instance()->getVec()) {
                 switch (dialogue) {
                 case Dialogue::Npc_SuShi_Old_giveArrow:
-                    if (obj->getTag() == Tag::Block_Mist01) obj->setExist(false);
+                    if (obj->getTag() == Tag::Block_Mist_SuShi_Arrow) obj->setExist(false);
                     if (!GameObjManager::instance()->getPlayer()->hasArrow() && obj->getTag() == Tag::Npc_SuShi_Old_giveArrow) {
                         DropItem* dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Arrow, obj->getBoxX(), obj->getBoxY());
                         dropItem->drop(obj->getBoxX(), obj->getBoxY());

@@ -52,6 +52,8 @@ Atlas* atlasNpcSuShi_young;
 Atlas* atlasNpcOldman;
 Atlas* atlasBlock_Grass;
 Atlas* atlasBlock_GrassUnder;
+Atlas* atlasBlock_IceGrass;
+Atlas* atlasBlock_IceGrassUnder;
 Atlas* atlasBlock_Ice;
 Atlas* atlasBlock_Cloud;
 Atlas* atlasBlock_JumpPad;

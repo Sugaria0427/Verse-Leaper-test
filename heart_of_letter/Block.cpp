@@ -15,7 +15,7 @@ Block::Block(const Block& block)
 Block::~Block()
 {
     switch (this->getTag()) {
-    case Tag::Block_Mist01:
+    case Tag::Block_Mist_SuShi_Arrow:
         this->initCollisionBox();
         break;
     case Tag::Block_Mist02:
@@ -29,7 +29,7 @@ Block::~Block()
 GameObject* Block::clone() {
     Block* block = nullptr;
     switch (this->getTag()) {
-    case Tag::Block_Mist01:
+    case Tag::Block_Mist_SuShi_Arrow:
         this->initCollisionBox();
         return this;
         break;
@@ -50,7 +50,7 @@ GameObject* Block::clone() {
 
 void Block::beDeleted() {
     switch (this->getTag()) {
-    case Tag::Block_Mist01:
+    case Tag::Block_Mist_SuShi_Arrow:
         return;
         break;
     case Tag::Block_Mist02:
@@ -123,7 +123,7 @@ void Block::initCollisionBox()
 				break;
             case Tag::Block_Dead:
 				player->decreaseHP(100);
-            case Tag::Block_InitialMist:
+            case Tag::Block_TowerMist:
                 break;
 			default:
 				break;

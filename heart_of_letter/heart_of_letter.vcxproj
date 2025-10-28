@@ -71,12 +71,12 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>W:\AAuniversity\大二上\计算机\c++编程设计\SDL2-2.32.10\include;$(IncludePath)</IncludePath>
-    <LibraryPath>W:\AAuniversity\大二上\计算机\c++编程设计\SDL2-2.32.10\lib\x64;$(LibraryPath)</LibraryPath>
+    <IncludePath>C:\Users\10340\OneDrive\桌面\诗境迁越\SDL2_mixer-2.8.1\include;C:\Users\10340\OneDrive\桌面\诗境迁越\SDL2-2.32.10\include;$(IncludePath)</IncludePath>
+    <LibraryPath>C:\Users\10340\OneDrive\桌面\诗境迁越\SDL2-2.32.10\lib\x64;C:\Users\10340\OneDrive\桌面\诗境迁越\SDL2_mixer-2.8.1\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>W:\AAuniversity\大二上\计算机\c++编程设计\SDL2-2.32.10\include;$(IncludePath)</IncludePath>
-    <LibraryPath>W:\AAuniversity\大二上\计算机\c++编程设计\SDL2-2.32.10\lib\x64;$(LibraryPath)</LibraryPath>
+    <IncludePath>C:\Users\10340\OneDrive\桌面\诗境迁越\SDL2_mixer-2.8.1\include;C:\Users\10340\OneDrive\桌面\诗境迁越\SDL2-2.32.10\include;$(IncludePath)</IncludePath>
+    <LibraryPath>C:\Users\10340\OneDrive\桌面\诗境迁越\SDL2-2.32.10\lib\x64;C:\Users\10340\OneDrive\桌面\诗境迁越\SDL2_mixer-2.8.1\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -111,13 +111,13 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
-      <AdditionalIncludeDirectories>W:\AAuniversity\大二上\计算机\c++编程设计\SDL2_mixer-2.8.1\include;C:\Users\34964\Downloads\SDL2-2.32.10\include;C:\Users\34964\Downloads\SDL2_mixer-2.8.1\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\34964\Downloads\SDL2-2.32.10\include;C:\Users\34964\Downloads\SDL2_mixer-2.8.1\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>SDL2.lib;SDL2_mixer.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>W:\AAuniversity\大二上\计算机\c++编程设计\SDL2_mixer-2.8.1\lib\x64;C:\Users\34964\Downloads\SDL2-2.32.10\lib\x64;C:\Users\34964\Downloads\SDL2_mixer-2.8.1\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>C:\Users\34964\Downloads\SDL2-2.32.10\lib\x64;C:\Users\34964\Downloads\SDL2_mixer-2.8.1\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
     </Link>
   </ItemDefinitionGroup>
@@ -130,13 +130,13 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
-      <AdditionalIncludeDirectories>W:\AAuniversity\大二上\计算机\c++编程设计\SDL2_mixer-2.8.1\include;C:\Users\34964\Downloads\SDL2-2.32.10\include;C:\Users\34964\Downloads\SDL2_mixer-2.8.1\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\34964\Downloads\SDL2-2.32.10\include;C:\Users\34964\Downloads\SDL2_mixer-2.8.1\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>SDL2.lib;SDL2_mixer.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>W:\AAuniversity\大二上\计算机\c++编程设计\SDL2_mixer-2.8.1\lib\x64;C:\Users\34964\Downloads\SDL2-2.32.10\lib\x64;C:\Users\34964\Downloads\SDL2_mixer-2.8.1\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>C:\Users\34964\Downloads\SDL2-2.32.10\lib\x64;C:\Users\34964\Downloads\SDL2_mixer-2.8.1\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
     </Link>
   </ItemDefinitionGroup>

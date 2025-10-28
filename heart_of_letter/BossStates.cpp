@@ -7,7 +7,18 @@
 class Atlas;
 extern Atlas* atlasEnemyBossIdle;
 extern Atlas* atlasEnemyBossLaser;
+extern Atlas* atlasEnemyBossBarrage;
 extern Atlas* atlasEnemyBossWeak;
+
+int random_int(int min, int max) {
+    return rand() % (max - min + 1) + min;
+}
+
+extern Mix_Chunk* sound_bossLasser;
+extern Mix_Chunk* sound_bossMove;
+extern Mix_Chunk* sound_bossFire;
+extern Mix_Chunk* sound_bossWeak;
+extern Mix_Chunk* sound_die;
 
 BossIdleState::BossIdleState(GameObject* owner) : StateNode(owner)
 {
@@ -34,8 +45,17 @@ void BossIdleState::update(int delta) {
             boss->setState("Laser");
         }
         else {
-            // 闲置时间到且玩家不在激光范围内，切换到移动状态
-            boss->setState("Move");
+            int randomNum = random_int(1, 2);
+            switch(randomNum) {
+                case 1:
+                    // 闲置时间到且玩家不在激光范围内，切换到弹幕攻击状态
+                    boss->setState("Barrage");
+                    break;
+                case 2:
+                    // 闲置时间到且玩家不在激光范围内，切换到移动状态
+                    boss->setState("Move");
+                    break;
+            }
         }
     }
 }
@@ -45,13 +65,16 @@ void BossIdleState::onExit() {}
 BossLaserState::BossLaserState(GameObject* owner) : StateNode(owner)
 {
     this->laserTimer_ = Timer();
-    this->laserTimer_.setWaitTime(2000);
+    this->laserTimer_.setWaitTime(2800);
+    this->laserStartupTimer_ = Timer();
+    this->laserStartupTimer_.setWaitTime(1000);
 }
 
 void BossLaserState::onEnter() {
     EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
     // 重置计时器
     this->laserTimer_.restart();
+    this->laserStartupTimer_.restart();
     // 设置图集
     boss->setAtlas(atlasEnemyBossLaser);
     // 设置速度为0
@@ -59,11 +82,19 @@ void BossLaserState::onEnter() {
     // 发射激光
     boss->getLaserBox()->speed = Vector2(-2, 0);    // 激光向左移动
     boss->getLaserBox()->setBoxPosition(boss->getBoxX(), boss->getBoxY());
-    boss->getLaserBox()->setCollidable(true);   
+    boss->getLaserBox()->setCollidable(false);  // 激光等前摇结束后发射
+    // 播放激光音效
+	bossLasserChannel = Mix_PlayChannel(-1, sound_bossLasser, 0);
+	bossFireChannel = Mix_PlayChannel(-1, sound_bossFire, 0);
+	
 }
 
 void BossLaserState::update(int delta) {
+    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
     this->laserTimer_.update(delta);
+    this->laserStartupTimer_.update(delta);
+    if (laserStartupTimer_.isShotted()) 
+        boss->getLaserBox()->setCollidable(true);   // 前摇结束，激光发射
     if (this->laserTimer_.isShotted()) {
         // 激光攻击时间到，切换到虚弱状态
         EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
@@ -75,6 +106,9 @@ void BossLaserState::onExit() {
     // 关闭激光
     EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
     boss->getLaserBox()->setCollidable(false);
+	// 停止激光音效
+	Mix_HaltChannel(bossLasserChannel);
+	Mix_HaltChannel(bossFireChannel);
 }
 
 BossWeakState::BossWeakState(GameObject* owner) : StateNode(owner)
@@ -91,6 +125,8 @@ void BossWeakState::onEnter() {
     boss->setAtlas(atlasEnemyBossWeak);
     // 设置速度为0
     boss->setSpeed(0, 0);
+	// 播放虚弱音效
+	bossWeakChannel = Mix_PlayChannel(-1, sound_bossWeak, 0);
 }
 
 void BossWeakState::update(int delta) {
@@ -102,7 +138,10 @@ void BossWeakState::update(int delta) {
     }
 }
 
-void BossWeakState::onExit() {}
+void BossWeakState::onExit() {
+	// 停止播放
+	Mix_HaltChannel(bossWeakChannel);
+}
 
 BossMoveState::BossMoveState(GameObject* owner) : StateNode(owner)
 {
@@ -118,10 +157,12 @@ void BossMoveState::onEnter() {
     // 设置图集
     boss->setAtlas(atlasEnemyBossIdle);
     // 设置速度
-    if(player->getBoxCenterY() > boss->getBoxCenterY())
+    if(player->getBoxCenterY() > boss->getBoxCenterY() - boss->getBoxHeight() / 4)
         boss->setSpeed(0, 8);   // 玩家在boss下方，向下移动
     else
         boss->setSpeed(0, -8);  // 玩家在boss上方，向上移动
+	// 播放移动音效
+	bossMoveChannel = Mix_PlayChannel(-1, sound_bossMove, 0);
 }
 
 void BossMoveState::update(int delta) {
@@ -137,4 +178,54 @@ void BossMoveState::update(int delta) {
     }
 }
 
-void BossMoveState::onExit() {}
+void BossMoveState::onExit() {
+    Mix_HaltChannel(bossMoveChannel); 
+}
+
+BossBarrageState::BossBarrageState(GameObject* owner) : StateNode(owner)
+{
+    this->barrageTimer_ = Timer();
+    this->barrageTimer_.setWaitTime(2800);
+    this->barrageStartupTimer_ = Timer();
+    this->barrageStartupTimer_.setWaitTime(1000);
+}
+
+void BossBarrageState::onEnter() {
+    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    // 重置计时器
+    this->barrageTimer_.restart();
+    this->barrageStartupTimer_.restart();
+    // 设置图集
+    boss->setAtlas(atlasEnemyBossBarrage);
+    // 设置速度为0
+    boss->setSpeed(0, 0);
+    // 发射弹幕攻击
+    for (CollisionBox* box : boss->getBarrageBoxes()) {
+        box->speed = Vector2(-2, 0);    // 激光向左移动
+        box->setBoxPosition(boss->getBoxX(), random_int(5, 20) * 150);   // 随机高度发射弹幕
+        box->setCollidable(false);  // 激光等前摇结束后发射
+    }
+}
+
+void BossBarrageState::update(int delta) {
+    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    this->barrageTimer_.update(delta);
+    this->barrageStartupTimer_.update(delta);
+    if (barrageStartupTimer_.isShotted()) {
+        for (CollisionBox*& box : boss->getBarrageBoxes()) {
+            box->setCollidable(true);   // 前摇结束，弹幕发射
+        }
+    }
+    if (this->barrageTimer_.isShotted()) {
+        // 激光攻击时间到，切换到虚弱状态
+        EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+        boss->setState("Weak");
+    }
+}
+
+void BossBarrageState::onExit() {
+    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    for (CollisionBox* box : boss->getBarrageBoxes()) {
+        box->setCollidable(false);   // 关闭弹幕
+    }
+}

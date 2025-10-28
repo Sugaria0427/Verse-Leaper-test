@@ -1,4 +1,5 @@
 #include "Drum.h"
+#include "GameObjFactory.h"
 #include <iostream>
 
 Drum::Drum(Tag _tag, Animation* _animation, Box* _box) :
@@ -17,6 +18,12 @@ void Drum::update(int delta) {
 			drumBox->setBox(this->getBoxX(), this->getBoxY(), this->getBoxWidth(), this->getBoxHeight());
 		}
 	}
+	if(this->willDrop()) {
+		DropItem* dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Alcohol, this->getBoxX(), this->getBoxY());
+		dropItem->drop(this->getBoxX(), this->getBoxY());
+		GameObjManager::instance()->addGameObj(dropItem);
+		this->setWillDrop(false);
+	}
 }
 
 GameObject* Drum::clone() { return new Drum(*this); }
@@ -29,6 +36,12 @@ void Drum::initDrum()
 	drumBox->setOnCollide(
 		[this](CollisionBox* boxDst) {
 			std::cout << "Drum collided with Bell" << std::endl;
+			this->setWillDrop(true);
+			for (GameObject* obje : GameObjManager::instance()->getVec()) {
+				if (obje->getTag() == Tag::Enemy_Dog && obje->isExist()) {
+					obje->setExist(false);
+				}
+			}
 			this->setExist(false);
 		}
 	);

@@ -9,6 +9,10 @@ public:
 	// ctor&dtor
 	Drum(Tag _tag, Animation* _animation, Box* _box);
 	Drum(const Drum& obj);
+
+	void setWillDrop(bool willDrop) { this->willDrop_ = willDrop; }
+	bool willDrop() const { return this->willDrop_; }
+
 	// ½Ó¿Ú
 	void update(int delta) override;
 	GameObject* clone() override;
@@ -19,6 +23,7 @@ public:
 	}
 	void initDrum();
 private:
+	bool willDrop_ = false;
 	CollisionBox* drumBox = nullptr;	
 };
 

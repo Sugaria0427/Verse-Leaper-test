@@ -47,9 +47,11 @@ Atlas* atlasPlayerRunLeft;
 Atlas* atlasPlayerUseArrowRight;
 Atlas* atlasPlayerUseArrowLeft;
 
-Atlas* atlasNpc01;
-Atlas* atlasNpc02;
+Atlas* atlasNpcSuShi_old;
+Atlas* atlasNpcSuShi_young;
+Atlas* atlasNpcOldman;
 Atlas* atlasBlock_Grass;
+Atlas* atlasBlock_GrassUnder;
 Atlas* atlasBlock_Ice;
 Atlas* atlasBlock_Cloud;
 Atlas* atlasBlock_JumpPad;
@@ -107,10 +109,10 @@ Atlas* atlasDropItem_Sword;
 Atlas* atlasDropItem_DoubleJump;
 Atlas* atlasDropItem_Potion;
 
-Atlas* atlasDialogue01;
-Atlas* atlasDialogue02;
-Atlas* atlasDialogue03;
-Atlas* atlasDialogue04;
+Atlas* atlasDialogue_giveArrow;
+Atlas* atlasDialogue_alcohol;
+Atlas* atlasDialogue_OldMan;
+Atlas* atlasDialogue_Young;
 
 Mix_Music* music_menuBgm = nullptr;
 Mix_Music* music_initialBgm = nullptr;
@@ -145,7 +147,7 @@ Mix_Chunk* sound_bossFire = nullptr;
 Mix_Chunk* sound_bossWeak = nullptr;
 Mix_Chunk* sound_bossBarrage = nullptr;
 
-std::vector<Mix_Chunk*> dialogueVec01;
-std::vector<Mix_Chunk*> dialogueVec02;
+std::vector<Mix_Chunk*> dialogueVec_giveArrow;
+std::vector<Mix_Chunk*> dialogueVec_alcohol;
 
 static bool init();

@@ -1,14 +1,15 @@
 #include "DialogueBox.h"
+#include "GameObjFactory.h"
 
-extern Atlas* atlasDialogue01;
-extern Atlas* atlasDialogue02;
+extern Atlas* atlasDialogue_giveArrow;
+extern Atlas* atlasDialogue_alcohol;
 
-extern std::vector<Mix_Chunk*> dialogueVec01;
-extern std::vector<Mix_Chunk*> dialogueVec02;
+extern std::vector<Mix_Chunk*> dialogueVec_giveArrow;
+extern std::vector<Mix_Chunk*> dialogueVec_alcohol;
 
 DialogueBox::DialogueBox(int x, int y, int width, int height) : Box(x, y, width, height)
 {
-    dialogueAnimation = new Animation(atlasDialogue01);
+    dialogueAnimation = new Animation(atlasDialogue_giveArrow);
     dialogueAnimation->stop();   // 不自动播放，不设置callback函数
 }
 
@@ -36,15 +37,21 @@ void DialogueBox::next() {
             // 动画结束后关闭对话框
             this->setExist(false);
             this->dialogueAnimation->reset();
-			// 停止当前音频
-			Mix_HaltChannel(-1);
+            // 停止当前音频
+            Mix_HaltChannel(-1);
+            // 掉落弓箭
             // 控制雾气消失
             for (GameObject* obj : GameObjManager::instance()->getVec()) {
                 switch (dialogue) {
-                case Dialogue::npc01:
+                case Dialogue::Npc_SuShi_Old_giveArrow:
                     if (obj->getTag() == Tag::Block_Mist01) obj->setExist(false);
+                    if (!GameObjManager::instance()->getPlayer()->hasArrow() && obj->getTag() == Tag::Npc_SuShi_Old_giveArrow) {
+                        DropItem* dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Arrow, obj->getBoxX(), obj->getBoxY());
+                        dropItem->drop(obj->getBoxX(), obj->getBoxY());
+                        GameObjManager::instance()->addGameObj(dropItem);
+                    }
                     break;
-                case Dialogue::npc02:
+                case Dialogue::Npc_SuShi_Old_alcohol:
                     if (obj->getTag() == Tag::Block_Mist02) obj->setExist(false);
                     break;
                 }
@@ -73,17 +80,17 @@ void DialogueBox::start(Dialogue dialogue)
     this->setExist(true);
     Mix_HaltChannel(-1);
     switch (dialogue) {
-    case Dialogue::npc01:
-        this->dialogue = Dialogue::npc01;
+    case Dialogue::Npc_SuShi_Old_giveArrow:
+        this->dialogue = Dialogue::Npc_SuShi_Old_giveArrow;
         // 播放音效
-        this->setDialogueVec(dialogueVec01);
+        this->setDialogueVec(dialogueVec_giveArrow);
         // 展示对话
-        this->setAtlas(atlasDialogue01);
+        this->setAtlas(atlasDialogue_giveArrow);
         break;
-    case Dialogue::npc02:
-        this->dialogue = Dialogue::npc02;
-        this->setDialogueVec(dialogueVec02);
-        this->setAtlas(atlasDialogue02);
+    case Dialogue::Npc_SuShi_Old_alcohol:
+        this->dialogue = Dialogue::Npc_SuShi_Old_alcohol;
+        this->setDialogueVec(dialogueVec_alcohol);
+        this->setAtlas(atlasDialogue_alcohol);
         break;
     }
     this->playDialogue(0);

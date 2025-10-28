@@ -116,12 +116,12 @@ static bool init() {
 		sound_bossWeak = Mix_LoadWAV("music\\boss\\sound_bossWeak.wav");
 		sound_bossBarrage = Mix_LoadWAV("music\\boss\\sound_bossBarrage.wav");
 
-        dialogueVec01 = {
+        dialogueVec_giveArrow = {
             Mix_LoadWAV("dialogue\\npc01_dialogue_0.wav"),
             Mix_LoadWAV("dialogue\\npc01_dialogue_1.wav"),
             Mix_LoadWAV("dialogue\\npc01_dialogue_2.wav")
         };
-        dialogueVec02 = {
+        dialogueVec_alcohol = {
             Mix_LoadWAV("dialogue\\npc02_dialogue_0.wav"),
             Mix_LoadWAV("dialogue\\npc02_dialogue_1.wav"),
             Mix_LoadWAV("dialogue\\npc02_dialogue_2.wav")
@@ -153,10 +153,13 @@ static bool init() {
             atlasPlayerUseArrowRight = new Atlas(SDL_renderer, "atlas\\Player\\useArrow_%d.bmp", 3);
             atlasPlayerUseArrowLeft = new Atlas(SDL_renderer, "atlas\\Player\\useArrow_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
 
-            atlasNpc01 = new Atlas(SDL_renderer, "atlas\\SuShi01_%d.bmp", 2);
-			atlasNpc02 = new Atlas(SDL_renderer, "atlas\\SuShi02_%d.bmp", 2);
+            atlasNpcSuShi_old = new Atlas(SDL_renderer, "atlas\\SuShi01_%d.bmp", 2);
+			atlasNpcSuShi_young = new Atlas(SDL_renderer, "atlas\\SuShi02_%d.bmp", 1);
+			atlasNpcOldman = new Atlas(SDL_renderer, "atlas\\Oldman_%d.bmp", 2);
+
 
             atlasBlock_Grass = new Atlas(SDL_renderer, "atlas\\block_Grass_%d.bmp", 1);
+			atlasBlock_GrassUnder = new Atlas(SDL_renderer, "atlas\\block_GrassUnder_%d.bmp", 1);
             atlasBlock_Ice = new Atlas(SDL_renderer, "atlas\\block_Ice_%d.bmp", 1);
 			atlasBlock_Cloud = new Atlas(SDL_renderer, "atlas\\block_Cloud_%d.bmp", 1);
 			atlasBlock_JumpPad = new Atlas(SDL_renderer, "atlas\\block_JumpPad_%d.bmp", 1);
@@ -214,10 +217,10 @@ static bool init() {
             atlasDropItem_DoubleJump = new Atlas(SDL_renderer, "atlas\\dropItem_DoubleJump_%d.bmp", 1);
 			atlasDropItem_Potion = new Atlas(SDL_renderer, "atlas\\dropItem_Potion_%d.bmp", 1);
 
-            atlasDialogue01 = new Atlas(SDL_renderer, "atlas\\dialogue\\dialogue01_%d.bmp", 6);
-            atlasDialogue02 = new Atlas(SDL_renderer, "atlas\\dialogue\\dialogue02_%d.bmp", 5);
-            atlasDialogue03 = new Atlas(SDL_renderer, "atlas\\dialogue\\dialogue03_%d.bmp", 5);
-            atlasDialogue04 = new Atlas(SDL_renderer, "atlas\\dialogue\\dialogue04_%d.bmp", 7);
+            atlasDialogue_giveArrow = new Atlas(SDL_renderer, "atlas\\dialogue\\SuShi_Arrow\\Dialogue02_%d.bmp", 5);
+            atlasDialogue_alcohol = new Atlas(SDL_renderer, "atlas\\dialogue\\SuShi_Alcohol\\Dialogue03_%d.bmp", 5);
+            atlasDialogue_OldMan = new Atlas(SDL_renderer, "atlas\\dialogue\\OldMan\\Dialogue01_%d.bmp", 6);
+            atlasDialogue_Young = new Atlas(SDL_renderer, "atlas\\dialogue\\SuShi_Young\\Dialogue04_%d.bmp", 7);
         }
         {
             // °´Å¥

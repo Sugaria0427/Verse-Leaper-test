@@ -11,8 +11,10 @@ class DialogueBox :
 public:
     enum class Dialogue
     {
-        npc01,
-        npc02,
+        Npc_SuShi_Old_giveArrow,
+        Npc_SuShi_Old_alcohol,
+        Npc_OldMan,
+        Npc_SuShi_Young,
         null
     };
     DialogueBox(int x, int y, int width, int height);

@@ -45,8 +45,10 @@ enum class Tag
     Enemy_Tiger,
     Enemy_Boss,
 
-    Npc01,
-    Npc02,
+    Npc_SuShi_Old_giveArrow,
+    Npc_SuShi_Old_alcohol,
+    Npc_OldMan,
+    Npc_SuShi_Young,
 
 	Bell,
 	Drum,

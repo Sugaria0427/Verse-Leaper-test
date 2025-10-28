@@ -89,6 +89,9 @@ void Block::initCollisionBox()
             case Tag::Block_Grass:
                 sound_run = sound_run_grass;
                 break;
+            case Tag::Block_GrassUnder:
+                sound_run = sound_run_grass;
+				break;
             case Tag::Block_Ice:
                 sound_run = sound_run_ice;
                 break;

@@ -15,16 +15,21 @@ extern Atlas* atlasHitBoxRight;
 extern Atlas* atlasHitBoxLeft;
 extern Atlas* atlasArrowRight;
 
-extern Atlas* atlasDialogue01;
-extern Atlas* atlasDialogue02;
+extern Atlas* atlasDialogue_giveArrow;
+extern Atlas* atlasDialogue_alcohol;
 
 extern Atlas* atlasDropItem_Alcohol;
 extern Atlas* atlasDropItem_Potion;
+extern Atlas* atlasDropItem_Arrow;
+extern Atlas* atlasDropItem_Sword;
+extern Atlas* atlasDropItem_DoubleJump;
 
-extern Atlas* atlasNpc01;
-extern Atlas* atlasNpc02;
+extern Atlas* atlasNpcSuShi_old;
+extern Atlas* atlasNpcSuShi_young;
+extern Atlas* atlasNpcOldman;
 
 extern Atlas* atlasBlock_Grass;
+extern Atlas* atlasBlock_GrassUnder;
 extern Atlas* atlasBlock_Ice;
 extern Atlas* atlasBlock_Cloud;
 extern Atlas* atlasBlock_JumpPad;
@@ -58,12 +63,21 @@ Npc* GameObjFactory::createNpc(Tag tag, int x, int y)
 {
     Npc* temp;
     switch(tag) {
-    case Tag::Npc01:
-		temp = new Npc(tag, new Animation(atlasNpc01, 300), new Box(x, y, 230, 230));
+    case Tag::Npc_SuShi_Old_giveArrow:
+		temp = new Npc(tag, new Animation(atlasNpcSuShi_old, 300), new Box(x, y, 230, 230));
         return temp;
 		break;
-	case Tag::Npc02:
-        temp = new Npc(tag, new Animation(atlasNpc02, 300), new Box(x, y, 230, 230));
+	case Tag::Npc_SuShi_Old_alcohol:
+        temp = new Npc(tag, new Animation(atlasNpcSuShi_old, 300), new Box(x, y, 230, 230));
+		temp->setExist(false);
+        return temp;
+        break;
+	case Tag::Npc_OldMan:
+        temp = new Npc(tag, new Animation(atlasNpcOldman, 300), new Box(x, y, 230, 230));
+        return temp;
+        break;
+	case Tag::Npc_SuShi_Young:
+        temp = new Npc(tag, new Animation(atlasNpcSuShi_young, 300), new Box(x, y, 230, 230));
         return temp;
         break;
     default:
@@ -110,6 +124,10 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
         temp =  new Block(tag, new Animation(atlasBlock_Grass, 1000), new Box(x, y, width, height));
         return temp;
         break;
+	case Tag::Block_GrassUnder:
+        temp = new Block(tag, new Animation(atlasBlock_GrassUnder, 1000), new Box(x, y, width, height));
+        return temp;
+		break;
     case Tag::Block_Ice:
         temp = new Block(tag, new Animation(atlasBlock_Ice, 1000), new Box(x, y, width, height));
         return temp;
@@ -193,15 +211,15 @@ DropItem* GameObjFactory::createDropItem(Tag tag, int x, int y)
         return temp;
         break;
 	case Tag::DropItem_Arrow:
-		temp =  new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
+		temp =  new DropItem(tag, new Animation(atlasDropItem_Arrow, 500), new Box(x, y, 100, 100));
         return temp;
         break;
     case Tag::DropItem_Sword:
-        temp =  new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
+        temp =  new DropItem(tag, new Animation(atlasDropItem_Sword, 500), new Box(x, y, 100, 100));
         return temp;
         break;
 	case Tag::DropItem_DoubleJump:
-        temp = new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
+        temp = new DropItem(tag, new Animation(atlasDropItem_DoubleJump, 500), new Box(x, y, 100, 100));
         return temp;
 		break;
     case Tag::DropItem_Potion:

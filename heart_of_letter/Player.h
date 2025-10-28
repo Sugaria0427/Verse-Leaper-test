@@ -47,6 +47,8 @@ public:
     void setUsingSword(bool isUsingSword) { this->isUsingSword_ = isUsingSword; }
 	void setCanDoubleJump(bool canDoubleJump) { this->canDoubleJump_ = canDoubleJump; }
 	bool canDoubleJump() const { return canDoubleJump_; }
+	bool isUsedAlcohol() const { return isUsedAlcohol_; }
+	void setIsUsedAlcohol(bool isUsedAlcohol) { this->isUsedAlcohol_ = isUsedAlcohol; }
 
     bool isInArrowCD() const { return isInArrowCD_; }
 
@@ -93,6 +95,7 @@ private:
 	bool isUsingAlcohol_ = false;
 	bool isUsingArrow_ = false;
     bool isUsingSword_ = false;
+	bool isUsedAlcohol_ = false;
     bool isInAlcoholCD = false;
     bool isInArrowCD_ = false;
 	bool isInPotionCD_ = false;

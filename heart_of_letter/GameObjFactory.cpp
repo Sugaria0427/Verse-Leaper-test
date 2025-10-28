@@ -1,10 +1,12 @@
 #include "GameObjFactory.h"
 #include "Enemy_sub.h"
 
-extern Atlas* atlasBG01;
-extern Atlas* atlasBG02;
-extern Atlas* atlasBG03;
-extern Atlas* atlasBG04;
+extern Atlas* atlasInitialBG;
+extern Atlas* atlasTowerBG;
+extern Atlas* atlasTransitionBG;
+extern Atlas* atlasTigerBG;
+extern Atlas* atlasCloudBG;
+extern Atlas* atlasBossBG;
 extern Atlas* atlasMainTower;
 extern Atlas* atlasSmallTower;
 extern Atlas* atlasTree;
@@ -247,17 +249,23 @@ GameObject* GameObjFactory::createPosterBG(Tag tag, int width, int height)
 {
     switch (tag) {
     case Tag::Poster_BG_Initial:
-        return new Poster(tag, new Animation(atlasBG01, 1000), new Box(0, 0, width, height));
+        return new Poster(tag, new Animation(atlasInitialBG, 1000), new Box(0, 0, width, height));
         break;
     case Tag::Poster_BG_Tower:
-        return new Poster(tag, new Animation(atlasBG02, 1000), new Box(0, 0, width, height));
+        return new Poster(tag, new Animation(atlasTowerBG, 1000), new Box(0, 0, width, height));
         break;
     case Tag::Poster_BG_Tiger:
-        return new Poster(tag, new Animation(atlasBG03, 1000), new Box(0, 0, width, height));
+        return new Poster(tag, new Animation(atlasTigerBG, 1000), new Box(0, 0, width, height));
         break;
     case Tag::Poster_BG_Boss:
-        return new Poster(tag, new Animation(atlasBG04, 1000), new Box(0, 0, width, height));
+        return new Poster(tag, new Animation(atlasBossBG, 1000), new Box(0, 0, width, height));
         break;
+	case Tag::Poster_BG_Transition:
+		return new Poster(tag, new Animation(atlasTransitionBG, 1000), new Box(0, 0, width, height));
+		break;
+	case Tag::Poster_BG_Cloud:
+		return new Poster(tag, new Animation(atlasCloudBG, 1000), new Box(0, 0, width, height));
+		break;
     default:
         throw std::runtime_error("´´½¨´íÎó");
         break;

@@ -10,7 +10,7 @@ extern Mix_Music* music_bossBgm;
 InitialMap::InitialMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
         // ±³¾°
-        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Initial, 40 * 150, 12 * 150),
+        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Initial, width, height),
         //Ìø°å
         GameObjFactory::instance()->createBlock(Tag::Block_JumpPad, 3 * 150, 11 * 150),         
         GameObjFactory::instance()->createBlock(Tag::Block_JumpPad, 10 * 150, 11 * 150),
@@ -79,7 +79,7 @@ void InitialMap::onExit() {
 /// TowerMap
 TowerMap::TowerMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
-       GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Tower, 10000, 5000),
+       GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Tower, width, height),
        GameObjFactory::instance()->createPoster(Tag::Poster_smallTower, -1 * 150, -5 * 150, 7 * 150, 12 * 150),
        GameObjFactory::instance()->createPoster(Tag::Poster_mainTower, 7 * 150, -3 * 150 + 40, 11 * 150, 12 * 150 - 40),
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, -1 * 150, 5 * 150),    // Prior´«ËÍ¿é
@@ -152,7 +152,7 @@ void TowerMap::onExit() {
 /// TransitionMap
 TransitionMap::TransitionMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
-       GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Tower, 46 * 150, 19 * 150),
+       GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Transition, width, height),
        GameObjFactory::instance()->createPoster(Tag::Poster_tree, 0 * 150, 12 * 150, 8 * 150, 6 * 150),
        GameObjFactory::instance()->createPoster(Tag::Poster_tree, 8 * 150, 11 * 150, 8 * 150, 6 * 150),
        GameObjFactory::instance()->createPoster(Tag::Poster_wall, 21 * 150, 13 * 150, 8 * 150, 3 * 150),
@@ -224,6 +224,9 @@ void TransitionMap::onEnter() {
         break;
     }
     MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Null);
+    // BGM²¥·Å
+    Mix_ResumeMusic();
+    Mix_PlayMusic(music_initialBgm, -1);
 }
 
 void TransitionMap::onUpdate(int delta) {
@@ -242,13 +245,14 @@ void TransitionMap::onUpdate(int delta) {
 
 void TransitionMap::onExit() {
     Mix_HaltChannel(-1); // Í£Ö¹ËùÓÐÒôÐ§²¥·Å
+    Mix_HaltMusic(); // Í£Ö¹BGM²¥·Å
 }
 
 
 /// TigerMap
 TigerMap::TigerMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
-        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Tiger, 28 * 150, 10 * 150),
+        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Tiger, width, height),
         GameObjFactory::instance()->createEnemy(Tag::Enemy_Tiger, 14 * 150, 2 * 150),
         GameObjFactory::instance()->createBlock(Tag::Block_TeleportExtra, -1 * 150, 5 * 150),
     };
@@ -298,7 +302,7 @@ void TigerMap::onExit() {
 /// CloudMap
 CloudMap::CloudMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
-       GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Tower, 37 * 150, 23 * 150),
+       GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Cloud, width, height),
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportNext, 37 * 150, 1 * 150),      // Next´«ËÍ¿é
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, 37 * 150, 19 * 150),    // Prior´«ËÍ¿é
     };
@@ -384,7 +388,7 @@ void CloudMap::onExit() {
 BossMap::BossMap(int width, int height) : Map(width, height)
 {
     this->gameObjVec_ = {
-        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Boss, 10000, 5000),
+        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Boss, width, height),
         GameObjFactory::instance()->createEnemy(Tag::Enemy_Boss, 28 * 150, 12 * 150),
         GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, -1 * 150, 16 * 150),
     };

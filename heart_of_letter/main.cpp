@@ -94,6 +94,7 @@ static bool init() {
         sound_jumpPad = Mix_LoadWAV("music\\sound_jumpPad.wav");
         sound_run_grass= Mix_LoadWAV("music\\sound_run_grass.wav");
 		sound_run_ice = Mix_LoadWAV("music\\sound_run_ice.wav");
+		sound_run_cloud = Mix_LoadWAV("music\\sound_run_cloud.wav");
         sound_hit= Mix_LoadWAV("music\\sound_hit.wav");
 		sound_button = Mix_LoadWAV("music\\sound_button.wav");
 		sound_grunt = Mix_LoadWAV("music\\sound_grunt.wav");
@@ -137,10 +138,13 @@ static bool init() {
         // 游戏场景
         {
             // 赋值图集对象
-            atlasBG01 = new Atlas(SDL_renderer, "atlas\\BG01_%d.bmp", 1);
-            atlasBG02 = new Atlas(SDL_renderer, "atlas\\BG02_%d.bmp", 1);
-            atlasBG03 = new Atlas(SDL_renderer, "atlas\\BG03_%d.bmp", 1);
-            atlasBG04 = new Atlas(SDL_renderer, "atlas\\BG04_%d.bmp", 1);
+            atlasInitialBG = new Atlas(SDL_renderer, "atlas\\BG\\initialBG_%d.bmp", 1);
+            atlasTowerBG = new Atlas(SDL_renderer, "atlas\\BG\\towerBG_%d.bmp", 1);
+            atlasTransitionBG = new Atlas(SDL_renderer, "atlas\\BG\\transitionBG_%d.bmp", 1);
+            atlasTigerBG = new Atlas(SDL_renderer, "atlas\\BG\\tigerBG_%d.bmp", 1);
+			atlasCloudBG = new Atlas(SDL_renderer, "atlas\\BG\\cloudBG_%d.bmp", 1);
+			atlasBossBG = new Atlas(SDL_renderer, "atlas\\BG\\bossBG_%d.bmp", 1);
+
 			atlasMainTower = new Atlas(SDL_renderer, "atlas\\MainTower_%d.bmp", 1);
 			atlasSmallTower = new Atlas(SDL_renderer, "atlas\\SmallTower_%d.bmp", 1);
 			atlasTree = new Atlas(SDL_renderer, "atlas\\Tree_%d.bmp", 1);

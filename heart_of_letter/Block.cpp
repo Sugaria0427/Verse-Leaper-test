@@ -96,7 +96,7 @@ void Block::initCollisionBox()
                 sound_run = sound_run_ice;
                 break;
             case Tag::Block_Cloud:
-                sound_run = sound_run_ice;
+                sound_run = sound_run_cloud;
                 break;
             case Tag::Block_JumpPad:
 				sound_jump = sound_jumpPad;

@@ -5,7 +5,10 @@ enum class Tag
     Poster_BG_02,
     Poster_BG_03,
     Poster_BG_04,
-
+	Poster_mainTower,
+	Poster_smallTower,
+    Poster_tree,
+	Poster_wall,
     Player,
 
     Block_Grass,

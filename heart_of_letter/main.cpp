@@ -141,6 +141,10 @@ static bool init() {
             atlasBG02 = new Atlas(SDL_renderer, "atlas\\BG02_%d.bmp", 1);
             atlasBG03 = new Atlas(SDL_renderer, "atlas\\BG03_%d.bmp", 1);
             atlasBG04 = new Atlas(SDL_renderer, "atlas\\BG04_%d.bmp", 1);
+			atlasMainTower = new Atlas(SDL_renderer, "atlas\\MainTower_%d.bmp", 1);
+			atlasSmallTower = new Atlas(SDL_renderer, "atlas\\SmallTower_%d.bmp", 1);
+			atlasTree = new Atlas(SDL_renderer, "atlas\\Tree_%d.bmp", 1);
+			atlasWall = new Atlas(SDL_renderer, "atlas\\Wall_%d.bmp", 1);
 
             atlasPlayerIdleRight = new Atlas(SDL_renderer, "atlas\\Player\\player_idle_%d.bmp", 4);
             atlasPlayerIdleLeft= new Atlas(SDL_renderer, "atlas\\Player\\player_idle_%d.bmp", 4, SDL_FLIP_HORIZONTAL);

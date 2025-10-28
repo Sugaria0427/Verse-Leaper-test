@@ -35,6 +35,10 @@ Atlas* atlasBG01;
 Atlas* atlasBG02;
 Atlas* atlasBG03;
 Atlas* atlasBG04;
+Atlas* atlasMainTower;
+Atlas* atlasSmallTower;
+Atlas* atlasTree;
+Atlas* atlasWall;
 
 Atlas* atlasPlayerIdleRight;
 Atlas* atlasPlayerIdleLeft;

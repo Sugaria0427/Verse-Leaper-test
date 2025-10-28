@@ -5,6 +5,10 @@ extern Atlas* atlasBG01;
 extern Atlas* atlasBG02;
 extern Atlas* atlasBG03;
 extern Atlas* atlasBG04;
+extern Atlas* atlasMainTower;
+extern Atlas* atlasSmallTower;
+extern Atlas* atlasTree;
+extern Atlas* atlasWall;
 
 extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasHitBoxRight;
@@ -233,6 +237,27 @@ GameObject* GameObjFactory::createPosterBG(Tag tag, int width, int height)
         throw std::runtime_error("创建错误");
         break;
     };
+}
+
+GameObject* GameObjFactory::createPoster(Tag tag, int x, int y, int width, int height)
+{
+    switch (tag){
+    case Tag::Poster_mainTower:
+        return new Poster(tag, new Animation(atlasMainTower, 1000), new Box(x, y, width, height));
+		break;
+    case Tag::Poster_smallTower:
+		return new Poster(tag, new Animation(atlasSmallTower, 1000), new Box(x, y, width, height));
+		break;
+	case Tag::Poster_tree:
+		return new Poster(tag, new Animation(atlasTree, 1000), new Box(x, y, width, height));
+		break;
+	case Tag::Poster_wall:
+		return new Poster(tag, new Animation(atlasWall, 1000), new Box(x, y, width, height));
+		break;
+    default:
+        throw std::runtime_error("创建错误");
+		break;
+    }
 }
 
 Bell* GameObjFactory::createBell(Tag tag, int x, int y)

@@ -9,6 +9,7 @@ extern Mix_Music* music_bossBgm;
 InitialMap::InitialMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
         GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_01, 10000, 5000),
+		GameObjFactory::instance()->createPoster(Tag::Poster_mainTower, 5000, 500, 2000, 3000),
         GameObjFactory::instance()->createNpc(Tag::Npc01, 3000, 1500),
         GameObjFactory::instance()->createNpc(Tag::Npc02, 2000, 1500),
         GameObjFactory::instance()->createBlock(Tag::Block_Ice, 1000, 100),

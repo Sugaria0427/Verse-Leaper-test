@@ -153,10 +153,13 @@ static bool init() {
             atlasPlayerUseArrowRight = new Atlas(SDL_renderer, "atlas\\Player\\useArrow_%d.bmp", 3);
             atlasPlayerUseArrowLeft = new Atlas(SDL_renderer, "atlas\\Player\\useArrow_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
 
-            atlasNpc01 = new Atlas(SDL_renderer, "atlas\\SuShi01_%d.bmp", 2);
-			atlasNpc02 = new Atlas(SDL_renderer, "atlas\\SuShi02_%d.bmp", 2);
+            atlasNpcSuShi_old = new Atlas(SDL_renderer, "atlas\\SuShi01_%d.bmp", 2);
+			atlasNpcSuShi_young = new Atlas(SDL_renderer, "atlas\\SuShi02_%d.bmp", 1);
+			atlasNpcOldman = new Atlas(SDL_renderer, "atlas\\Oldman_%d.bmp", 2);
+
 
             atlasBlock_Grass = new Atlas(SDL_renderer, "atlas\\block_Grass_%d.bmp", 1);
+			atlasBlock_GrassUnder = new Atlas(SDL_renderer, "atlas\\block_GrassUnder_%d.bmp", 1);
             atlasBlock_Ice = new Atlas(SDL_renderer, "atlas\\block_Ice_%d.bmp", 1);
 			atlasBlock_Cloud = new Atlas(SDL_renderer, "atlas\\block_Cloud_%d.bmp", 1);
 			atlasBlock_JumpPad = new Atlas(SDL_renderer, "atlas\\block_JumpPad_%d.bmp", 1);

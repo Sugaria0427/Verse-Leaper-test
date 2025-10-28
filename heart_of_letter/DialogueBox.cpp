@@ -1,4 +1,5 @@
 #include "DialogueBox.h"
+#include "GameObjFactory.h"
 
 extern Atlas* atlasDialogue01;
 extern Atlas* atlasDialogue02;
@@ -36,13 +37,19 @@ void DialogueBox::next() {
             // 动画结束后关闭对话框
             this->setExist(false);
             this->dialogueAnimation->reset();
-			// 停止当前音频
-			Mix_HaltChannel(-1);
+            // 停止当前音频
+            Mix_HaltChannel(-1);
+            // 掉落弓箭
             // 控制雾气消失
             for (GameObject* obj : GameObjManager::instance()->getVec()) {
                 switch (dialogue) {
                 case Dialogue::npc01:
                     if (obj->getTag() == Tag::Block_Mist01) obj->setExist(false);
+                    if (!GameObjManager::instance()->getPlayer()->hasArrow() && obj->getTag() == Tag::Npc_SuShi_Old_giveArrow) {
+                        DropItem* dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Arrow, obj->getBoxX(), obj->getBoxY());
+                        dropItem->drop(obj->getBoxX(), obj->getBoxY());
+                        GameObjManager::instance()->addGameObj(dropItem);
+                    }
                     break;
                 case Dialogue::npc02:
                     if (obj->getTag() == Tag::Block_Mist02) obj->setExist(false);

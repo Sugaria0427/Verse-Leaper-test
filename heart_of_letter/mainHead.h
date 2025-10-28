@@ -47,9 +47,11 @@ Atlas* atlasPlayerRunLeft;
 Atlas* atlasPlayerUseArrowRight;
 Atlas* atlasPlayerUseArrowLeft;
 
-Atlas* atlasNpc01;
-Atlas* atlasNpc02;
+Atlas* atlasNpcSuShi_old;
+Atlas* atlasNpcSuShi_young;
+Atlas* atlasNpcOldman;
 Atlas* atlasBlock_Grass;
+Atlas* atlasBlock_GrassUnder;
 Atlas* atlasBlock_Ice;
 Atlas* atlasBlock_Cloud;
 Atlas* atlasBlock_JumpPad;

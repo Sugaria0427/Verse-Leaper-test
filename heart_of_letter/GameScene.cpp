@@ -12,8 +12,8 @@ extern Atlas* atlasHitBoxLeft;
 extern Atlas* atlasArrowRight;
 extern Atlas* atlasDialogue01;
 extern Atlas* atlasDialogue02;
-extern Atlas* atlasNpc01;
-extern Atlas* atlasNpc02;
+extern Atlas* atlasNpcSuShi_old;
+extern Atlas* atlasNpcSuShi_young;
 extern Atlas* atlasEnemyDog;
 extern Atlas* atlasEnemyEagle;
 
@@ -39,13 +39,13 @@ void GameScene::handleEvent(SDL_Event& event) {
         else if (event.button.button == SDL_BUTTON_LEFT && !(dialogueBox->isExist())) {
             // 鼠标左键抬起且未弹出对话框，检查是否处于NPC框中（即是否点击npc）
             for (GameObject* obj : GameObjManager::instance()->getVec()) {
-                if (obj->getTag() == Tag::Npc01 
+                if (obj->getTag() == Tag::Npc_SuShi_Old_giveArrow 
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     // 点击npc01，触发对话框
                     dialogueBox->start(DialogueBox::Dialogue::npc01);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
-                else if (obj->getTag() == Tag::Npc02
+                else if (obj->getTag() == Tag::Npc_SuShi_Old_alcohol
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     // 点击了Npc02
                     dialogueBox->start(DialogueBox::Dialogue::npc02);
@@ -195,14 +195,13 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
     drawButtonVec(SDL_renderer);            // 绘制按钮
     drawGameObj(SDL_renderer);              // 绘制游戏对象
     this->dialogueBox->draw(SDL_renderer);  // 绘制对话框
-    CollisionManager::instance()->onDebugDraw(SDL_renderer);    // debug模式绘制碰撞箱
+    //CollisionManager::instance()->onDebugDraw(SDL_renderer);    // debug模式绘制碰撞箱
 }
 
 void GameScene::update(int delta) {
-    // 
     MapManager::instance()->update(delta);
     // 更新游戏对象
-    for (GameObject* &obj : GameObjManager::instance()->getVec()) {
+    for (GameObject*& obj : GameObjManager::instance()->getVec()) {
         // 更新位置坐标与动画
         obj->update(delta);
     }
@@ -213,7 +212,7 @@ void GameScene::update(int delta) {
     int y = 0;
     int width = MapManager::instance()->getMapSize().getX();
     int height = MapManager::instance()->getMapSize().getY();
-    if(isCameraFollowing_){
+    if (isCameraFollowing_) {
         if ((GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom())) < x)
             camera->setX(x);
         else if ((GameObjManager::instance()->getPlayer()->getBoxCenterX() + ((camera->getWidth() / 2) / camera->getZoom())) > width)
@@ -249,6 +248,23 @@ void GameScene::update(int delta) {
         player->setBoxY(player->getLastSavePointPosition().getY());
         player->setIsDead(false);
     }
+    // 过渡NPC不存在
+    if (player->hasAlcohol()) {
+        for (GameObject* obj : GameObjManager::instance()->getVec()) {
+            if (obj->getTag() == Tag::Npc_SuShi_Old_giveArrow) {
+                obj->setExist(false);
+            }
+        }
+    }
+    //使用酒之后让npc出现
+    if(player->isUsedAlcohol()){
+        for (GameObject* obj : GameObjManager::instance()->getVec()) {
+            if (obj->getTag() == Tag::Npc_SuShi_Old_alcohol) {
+                obj->setExist(true);
+            }
+        }
+        player->setIsUsedAlcohol(false);
+	}
 }
 
 void GameScene::onEnter(){

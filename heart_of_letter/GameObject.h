@@ -96,7 +96,7 @@ protected:
     Tag tag;
     bool isExist_ = true;
 	bool isDead_ = false;
-	bool hasArrow_ = true;
+	bool hasArrow_ = false;
 	bool hasSword_ = true;
 	bool hasAlcohol_ = false;
 	bool hasDoubleJumpSkill_ = false;

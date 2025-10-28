@@ -84,16 +84,19 @@ void EnemyTigerAttackState::onEnter() {
     double playerX = GameObjManager::instance()->getPlayer()->getBoxCenterX();
     if (tiger->getBoxCenterX() >= playerX) {
         // 设置图集
-        tiger->setAtlas(atlasEnemyTigerIdleLeft);
+        tiger->setAtlas(atlasEnemyTigerAttackLeft);
         // 设置咬击碰撞箱位置
         tiger->getBiteBox()->setBoxPosition(
-            tiger->getBoxX() - tiger->getBiteBox()->getWidth(), 
-            tiger->getBoxY() + 20
+            tiger->getBoxX() - tiger->getBiteBox()->getWidth() * 0.7, 
+            tiger->getBoxY() + tiger->getBiteBox()->getHeight() * 0.5
         );
     }
     else {
-        tiger->setAtlas(atlasEnemyTigerIdleRight);
-        tiger->getBiteBox()->setBoxPosition(tiger->getBoxX() + tiger->getBoxWidth(), tiger->getBoxY());
+        tiger->setAtlas(atlasEnemyTigerAttackRight);
+        tiger->getBiteBox()->setBoxPosition(
+            tiger->getBoxX() + tiger->getBoxWidth() * 0.9,
+            tiger->getBoxY() + tiger->getBoxHeight() * 0.5
+        );
     }
     // 设置速度为0
     tiger->setSpeed(0, 0);
@@ -182,11 +185,11 @@ void EnemyTigerJumpState::onEnter() {
     // 设置跳跃朝向主角
     if (tiger->getBoxCenterX() >= player->getBoxCenterX()) {
         tiger->setAtlas(atlasEnemyTigerJumpLeft);
-        tiger->setSpeedX(-2);
+        tiger->setSpeedX(-2.5);
     }
     else {
         tiger->setAtlas(atlasEnemyTigerJumpRight);
-        tiger->setSpeedX(2);
+        tiger->setSpeedX(2.5);
     }
     tiger->setSpeedY(-30); // 设置初始跳跃速度
 	// 播放跳跃音效

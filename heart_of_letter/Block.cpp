@@ -119,7 +119,7 @@ void Block::initCollisionBox()
             case Tag::Block_Board:
 				break;
             case Tag::Block_Dead:
-				player->decreaseHP(1);
+				player->decreaseHP(100);
             case Tag::Block_InitialMist:
                 break;
 			default:

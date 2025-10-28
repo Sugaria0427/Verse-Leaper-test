@@ -78,19 +78,19 @@ Enemy* GameObjFactory::createEnemy(Tag tag, int x, int y)
 	Enemy* temp;
     switch(tag) {
     case Tag::Enemy_Dog:
-        temp = new EnemyDog(tag, new Animation(atlasEnemyDog, 300), new Box(x, y, 200, 200));
+        temp = new EnemyDog(tag, new Animation(atlasEnemyDog, 300), new Box(x, y, 250, 200));
         return temp;
         break;
     case Tag::Enemy_Eagle:
-        temp = new EnemyEagle(tag, new Animation(atlasEnemyEagle, 300), new Box(x, y, 200, 200));
+        temp = new EnemyEagle(tag, new Animation(atlasEnemyEagle, 300), new Box(x, y, 250, 200));
         return temp;
         break;
     case Tag::Enemy_Tiger:
-        temp = new EnemyTiger(tag, new Animation(atlasEnemyTigerIdleLeft, 300), new Box(x, y, 400, 400));
+        temp = new EnemyTiger(tag, new Animation(atlasEnemyTigerIdleLeft, 300), new Box(x, y, 500, 400));
         return temp;
         break;
     case Tag::Enemy_Boss:
-        temp = new EnemyBoss(tag, new Animation(atlasEnemyBossIdle, 500), new Box(x, y, 1000, 1000));
+        temp = new EnemyBoss(tag, new Animation(atlasEnemyBossIdle, 500), new Box(x, y, 1200, 1000));
         return temp;
         break;
     default:

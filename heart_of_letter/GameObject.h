@@ -98,7 +98,7 @@ protected:
 	bool isDead_ = false;
 	bool hasArrow_ = true;
 	bool hasSword_ = true;
-	bool hasAlcohol_ = false;
+	bool hasAlcohol_ = true;
 	bool hasDoubleJumpSkill_ = false;
 	bool hasPotion = true;
     Animation* animation;

@@ -243,6 +243,7 @@
     <ResourceCompile Include="heart_of_letter.rc" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="atlas\block_Grass_0.bmp" />
     <Image Include="atlas\character_0.bmp" />
     <Image Include="atlas\character_1.bmp" />
     <Image Include="image\GameBackground.bmp" />

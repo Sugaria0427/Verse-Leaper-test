@@ -258,7 +258,7 @@ void GameScene::onEnter(){
     MapManager::instance()->addMap("InitialMap", new InitialMap(42 * 150, 13 * 150));
     MapManager::instance()->addMap("TowerMap", new TowerMap(22 * 150, 11 * 150));
     MapManager::instance()->addMap("TransitionMap", new TransitionMap(46 * 150, 20 * 150));
-    MapManager::instance()->addMap("TigerMap", new TigerMap(21 * 150, 7 * 150));
+    MapManager::instance()->addMap("TigerMap", new TigerMap(28 * 150, 10 * 150));
     MapManager::instance()->addMap("CloudMap", new CloudMap(37 * 150, 23 * 150));
     MapManager::instance()->addMap("BossMap", new BossMap(36 * 150, 21 * 150));
     // ³õÊ¼µØÍ¼ÇĞ»»

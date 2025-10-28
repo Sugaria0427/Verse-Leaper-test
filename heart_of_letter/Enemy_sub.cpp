@@ -106,7 +106,7 @@ void EnemyTiger::initTiger()
     // ³õÊ¼»¯¹¥»÷¶¯»­
     this->biteBoxAnimation = Animation(atlasEnemyTigerBiteBoxRight, 300);
     // ÉèÖÃ¹¥»÷Åö×²Ïä
-    this->biteBox = CollisionManager::instance()->creatCollisionBox(this, 0, 0, 200, 200);
+    this->biteBox = CollisionManager::instance()->creatCollisionBox(this, 0, 0, 250, 250);
     this->biteBox->setLayerSrc(CollisionBox::Layer::Null);
     this->biteBox->setLayerDst(CollisionBox::Layer::Player);
     this->biteBox->setOnCollide(
@@ -125,7 +125,7 @@ void EnemyTiger::initTiger()
         );
         this->jumpRange = Box(this->getBoxCenterX() - jumpRange.getWidth() / 2,
             this->getBoxCenterY() - jumpRange.getHeight() / 2,
-            2000, 1000
+            2700, 1000
         );
     }
     /// ÓÐÏÞ×´Ì¬»ú

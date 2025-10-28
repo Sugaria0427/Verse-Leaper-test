@@ -100,7 +100,7 @@ protected:
 	bool hasSword_ = true;
 	bool hasAlcohol_ = false;
 	bool hasDoubleJumpSkill_ = false;
-	bool hasPotion = false;
+	bool hasPotion = true;
     Animation* animation;
     Box* box;
     Vector2 speed = Vector2(0, 0);

@@ -392,7 +392,7 @@ void Player::drawPotionSkill(int x, int y, int width, int height, SDL_Renderer* 
     else if (this->getPotionCount() == 2) {
         image = new Image(renderer, "image\\potion_2.bmp");
     }
-    else {
+	else if (this->getPotionCount() == 3) {
         image = new Image(renderer, "image\\potion_3.bmp");
     }
     SDL_Rect rect = { x, y, width, height };

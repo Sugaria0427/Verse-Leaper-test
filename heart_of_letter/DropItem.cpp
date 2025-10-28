@@ -69,7 +69,6 @@ void DropItem::initDropItem()
 				    if (boxDst->getOwner()->getPotionCount() < 3) {
 					    boxDst->getOwner()->setPotionCount(boxDst->getOwner()->getPotionCount() + 1);
                     }
-				    boxDst->getOwner()->setPotion(true);
 					this->willPickUp = false;
                 }
 				break;

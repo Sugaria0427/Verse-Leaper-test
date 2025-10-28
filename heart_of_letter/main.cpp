@@ -203,6 +203,7 @@ static bool init() {
 			atlasDropItem_Arrow = new Atlas(SDL_renderer, "atlas\\dropItem_Arrow_%d.bmp", 1);
             atlasDropItem_Sword = new Atlas(SDL_renderer, "atlas\\dropItem_Sword_%d.bmp", 1);
             atlasDropItem_DoubleJump = new Atlas(SDL_renderer, "atlas\\dropItem_DoubleJump_%d.bmp", 1);
+			atlasDropItem_Potion = new Atlas(SDL_renderer, "atlas\\dropItem_Potion_%d.bmp", 1);
 
             atlasDialogue01 = new Atlas(SDL_renderer, "atlas\\dialogue01_%d.bmp", 3);
             atlasDialogue02 = new Atlas(SDL_renderer, "atlas\\dialogue02_%d.bmp", 3);

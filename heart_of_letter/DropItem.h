@@ -21,5 +21,6 @@ public:
     void initDropItem();
 protected:
     CollisionBox* interactBox;
+	bool willPickUp = true;
 };
 

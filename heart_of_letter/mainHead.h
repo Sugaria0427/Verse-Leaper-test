@@ -98,6 +98,8 @@ Atlas* atlasDropItem_Alcohol;
 Atlas* atlasDropItem_Arrow;
 Atlas* atlasDropItem_Sword;
 Atlas* atlasDropItem_DoubleJump;
+Atlas* atlasDropItem_Potion;
+
 Atlas* atlasDialogue01;
 Atlas* atlasDialogue02;
 

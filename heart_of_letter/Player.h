@@ -71,14 +71,18 @@ public:
 
     Timer* getAlcoholCD() { return alcoholDur; }
     Timer* getAttackCD() { return swordCD; }
+	Timer* getPotionCD() { return potionCD; }
 
     void decreaseHP(int _damage);
     void useSword();
     void useAlcohol();
     void useArrow();
+	void usePotion();
     void drawSkill(int x, int y, int width, int height, SDL_Renderer* renderer, Image* image, const char* path);
     void drawSkillcd(int x, int y, int width, int height, Timer* timer, SDL_Renderer* renderer);
-	void drawHP(int x, int y, int width, int height, SDL_Renderer* SDL_renderer, Image* image1, Image* image2, const char* path1, const char* path2);
+	void drawPotionSkill(int x, int y, int width, int height, SDL_Renderer* renderer, Image* image);
+	void drawHP(int x, int y, int width, int height, SDL_Renderer* SDL_renderer, Image* image1, 
+        Image* image2, const char* path1, const char* path2);
 
 private:
     bool willJump_ = false;
@@ -91,6 +95,7 @@ private:
     bool isUsingSword_ = false;
     bool isInAlcoholCD = false;
     bool isInArrowCD_ = false;
+	bool isInPotionCD_ = false;
 	bool canDoubleJump_ = false;
     Vector2 lastSavePointPosition_ = Vector2(0, 0);
     Map* lastSavePointMap_ = nullptr;
@@ -100,6 +105,7 @@ private:
 	Image* bowImage = nullptr;
 	Image* BloodImage1 = nullptr;
 	Image* BloodImage2 = nullptr;
+	Image* potionImage = nullptr;
     CollisionBox* collisionBox = nullptr;
     CollisionBox* swordBox = nullptr;
     CollisionBox* arrowBox_enemy = nullptr;
@@ -111,5 +117,6 @@ private:
 	Timer* alcoholCD;
 	Timer* arrowCD;
     Timer* swordCD;
+    Timer* potionCD;
     Timer* invincibleDur;
 };

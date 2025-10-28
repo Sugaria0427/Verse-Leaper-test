@@ -171,7 +171,16 @@ void Player::initPlayerCtor()
                 this->arrowCD->pause();
             }
         );
-    }
+		// 药瓶冷却
+		potionCD = new Timer();
+		this->potionCD->setWaitTime(5000);
+		this->potionCD->setCallback(
+			[this]() {
+				isInPotionCD_ = false;
+                this->potionCD->pause();
+			}
+		);
+	}
 
     // 设置动画callback
     swordAnimation_->setCallback(
@@ -226,6 +235,7 @@ void Player::update(int delta) {
         this->arrowCD->update(delta);
         this->swordCD->update(delta);
         this->alcoholCD->update(delta);
+        this->potionCD->update(delta);
     }
 }
 
@@ -347,6 +357,20 @@ void Player::useArrow() {
     }
 }
 
+void Player::usePotion()
+{
+    if(this->getPotionCount() > 0 && this->getHP() < this->getMaxHP() && !isInPotionCD_) {
+        potionCD->restart();
+        potionCD->resume();
+        this->setHP(this->getHP() + 1);
+        if(this->getHP() > this->getMaxHP()){
+            this->setHP(this->getMaxHP());
+        }
+        this->setPotionCount(this->getPotionCount() - 1);
+		isInPotionCD_ = true;
+	}
+}
+
 void Player::drawSkillcd(int x, int y, int width, int height, Timer* timer, SDL_Renderer* renderer)
 {
     SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
@@ -355,6 +379,25 @@ void Player::drawSkillcd(int x, int y, int width, int height, Timer* timer, SDL_
     SDL_Rect cdRect = { x, y, cdWidth, height };
     SDL_SetRenderDrawColor(renderer, 128, 128, 128, 128);
     SDL_RenderFillRect(renderer, &cdRect);
+}
+
+void Player::drawPotionSkill(int x, int y, int width, int height, SDL_Renderer* renderer, Image* image)
+{
+    if (this->getPotionCount() == 0) {
+        image = new Image(renderer, "image\\potion_0.bmp");
+    }
+    else if (this->getPotionCount() == 1) {
+        image = new Image(renderer, "image\\potion_1.bmp");
+    }
+    else if (this->getPotionCount() == 2) {
+        image = new Image(renderer, "image\\potion_2.bmp");
+    }
+    else {
+        image = new Image(renderer, "image\\potion_3.bmp");
+    }
+    SDL_Rect rect = { x, y, width, height };
+    SDL_RenderCopy(renderer, image->getImgTexture(), nullptr, &rect);
+	delete image;
 }
 
 void Player::drawSkill(int x, int y, int width, int height, SDL_Renderer* renderer, Image* image, const char* path)
@@ -384,21 +427,6 @@ void Player::drawHP(int x, int y, int width, int height, SDL_Renderer* SDL_rende
 void Player::draw(SDL_Renderer* SDL_renderer) {
     GameObject::draw(SDL_renderer);
     /// 主角血条绘制
-    {
-        //// 绘制血条背景
-        //SDL_Rect bgRect = { 0, 0, 100, 10 };
-        //if (!(isUsingArrow_ || isUsingAlcohol_)) {
-        //    SDL_SetRenderDrawColor(SDL_renderer, 255, 0, 0, 255);   // 红色背景
-        //}
-        //else {
-        //    SDL_SetRenderDrawColor(SDL_renderer, 255, 255, 0, 255); // 黄色背景
-        //}
-        //SDL_RenderFillRect(SDL_renderer, &bgRect);
-        //// 绘制血条
-        //SDL_Rect hpRect = { bgRect.x, bgRect.y, (int)(bgRect.w * ((float)HP / 10)), bgRect.h };
-        //SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255); // 绿色血条
-        //SDL_RenderFillRect(SDL_renderer, &hpRect);
-    }
 	this->drawHP(0, 0, 20, 20, SDL_renderer, BloodImage1, BloodImage2, "image\\blood_0.bmp", "image\\blood_1.bmp");
     // 剑气绘制
     SDL_Texture* swordTex = swordAnimation_->getFrameTexture();
@@ -417,54 +445,56 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
     // 绘制技能
     if (hasAlcohol_) drawSkill(1230, 670, 50, 50, SDL_renderer, alcoholImage, "image\\Alcohol.bmp");
     if (hasArrow_) drawSkill(1180, 670, 50, 50, SDL_renderer, bowImage, "image\\bow.bmp");
+	if (hasPotion) drawPotionSkill(1130, 670, 50, 50, SDL_renderer, potionImage);
     // 技能冷却
     if (isInAlcoholCD) drawSkillcd(1230, 670, 50, 50, alcoholCD, SDL_renderer);
     if (isInArrowCD_) drawSkillcd(1180, 670, 50, 50, arrowCD, SDL_renderer);
+	if (isInPotionCD_) drawSkillcd(1130, 670, 50, 50, potionCD, SDL_renderer);
 }
 
-inline CollisionBox* Player::getCollisionBox() {
+CollisionBox* Player::getCollisionBox() {
     if (collisionBox) {
         return collisionBox;
     }
     return nullptr;
 }
 
-inline CollisionBox* Player::getSwordBox() {
+CollisionBox* Player::getSwordBox() {
     if (swordBox) {
         return swordBox;
     }
     return nullptr;
 }
 
-inline CollisionBox* Player::getArrowBox_block() {
+CollisionBox* Player::getArrowBox_block() {
     if (arrowBox_block) {
         return arrowBox_block;
     }
     return nullptr;
 }
 
-inline CollisionBox* Player::getArrowBox_enemy() {
+CollisionBox* Player::getArrowBox_enemy() {
     if (arrowBox_enemy) {
         return arrowBox_enemy;
     }
     return nullptr;
 }
 
-inline void Player::setArrowBoxExist(bool isExist) {
+void Player::setArrowBoxExist(bool isExist) {
     this->arrowBox_enemy->setCollidable(isExist);
     this->arrowBox_block->setCollidable(isExist);
 }
 
-inline void Player::setSwordBoxExist(bool isExist) {
+void Player::setSwordBoxExist(bool isExist) {
     this->swordBox->setCollidable(isExist);
 }
 
-inline void Player::setArrowSpeed(Vector2 speed_) {
+void Player::setArrowSpeed(Vector2 speed_) {
     this->arrowBox_enemy->speed = speed_;
     this->arrowBox_block->speed = speed_;
 }
 
-inline CollisionBox* Player::getHurtBox() {
+CollisionBox* Player::getHurtBox() {
     if (hurtBox) {
         return hurtBox;
     }

@@ -105,6 +105,12 @@ void GameScene::handleEvent(SDL_Event& event) {
                 Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
                 player->useAlcohol();
             }
+            if(event.key.keysym.scancode == SDL_SCANCODE_L 
+                && event.key.repeat == 0 
+                && GameObjManager::instance()->getPlayer()->getPotion()) {
+                Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+                player->usePotion();
+			}
             if (event.key.keysym.scancode == SDL_SCANCODE_C                 // 按下c键脱离/跟随玩家
                 && event.key.repeat == 0                                    // 且不是重复按键
                 ) {

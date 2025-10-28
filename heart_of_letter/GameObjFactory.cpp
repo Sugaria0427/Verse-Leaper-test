@@ -13,6 +13,7 @@ extern Atlas* atlasArrowRight;
 extern Atlas* atlasDialogue01;
 extern Atlas* atlasDialogue02;
 extern Atlas* atlasDropItem_Alcohol;
+extern Atlas* atlasDropItem_Potion;
 extern Atlas* atlasNpc01;
 extern Atlas* atlasNpc02;
 extern Atlas* atlasBlock_Grass;
@@ -186,6 +187,11 @@ DropItem* GameObjFactory::createDropItem(Tag tag, int x, int y)
     case Tag::DropItem_Tiger:
         temp = new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
 		return temp;
+		break;
+    case Tag::DropItem_Potion:
+		temp = new DropItem(tag, new Animation(atlasDropItem_Potion, 500), new Box(x, y, 100, 100));
+		return temp;
+		break;
     default:
         throw std::runtime_error("´´½¨´íÎó");
 		break;

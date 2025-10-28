@@ -18,6 +18,7 @@ extern Mix_Chunk* sound_bossLasser;
 extern Mix_Chunk* sound_bossMove;
 extern Mix_Chunk* sound_bossFire;
 extern Mix_Chunk* sound_bossWeak;
+extern Mix_Chunk* sound_bossBarrage;
 extern Mix_Chunk* sound_die;
 
 BossIdleState::BossIdleState(GameObject* owner) : StateNode(owner)
@@ -83,18 +84,21 @@ void BossLaserState::onEnter() {
     boss->getLaserBox()->speed = Vector2(-2, 0);    // 激光向左移动
     boss->getLaserBox()->setBoxPosition(boss->getBoxX(), boss->getBoxY());
     boss->getLaserBox()->setCollidable(false);  // 激光等前摇结束后发射
-    // 播放激光音效
-	bossLasserChannel = Mix_PlayChannel(-1, sound_bossLasser, 0);
-	bossFireChannel = Mix_PlayChannel(-1, sound_bossFire, 0);
-	
 }
 
 void BossLaserState::update(int delta) {
     EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
     this->laserTimer_.update(delta);
     this->laserStartupTimer_.update(delta);
-    if (laserStartupTimer_.isShotted()) 
+    if (laserStartupTimer_.isShotted()) {
         boss->getLaserBox()->setCollidable(true);   // 前摇结束，激光发射
+        if(willFireLaser) {
+            // 播放激光发射音效
+            bossLasserChannel = Mix_PlayChannel(-1, sound_bossLasser, 0);
+            bossFireChannel = Mix_PlayChannel(-1, sound_bossFire, 0);
+            willFireLaser = false;
+		}
+    }
     if (this->laserTimer_.isShotted()) {
         // 激光攻击时间到，切换到虚弱状态
         EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
@@ -106,6 +110,7 @@ void BossLaserState::onExit() {
     // 关闭激光
     EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
     boss->getLaserBox()->setCollidable(false);
+	willFireLaser = true;
 	// 停止激光音效
 	Mix_HaltChannel(bossLasserChannel);
 	Mix_HaltChannel(bossFireChannel);
@@ -215,7 +220,12 @@ void BossBarrageState::update(int delta) {
         for (CollisionBox*& box : boss->getBarrageBoxes()) {
             box->setCollidable(true);   // 前摇结束，弹幕发射
         }
-    }
+		// 播放弹幕音效
+        if(willFireBarrage) {
+            bossBarrageChannel = Mix_PlayChannel(-1, sound_bossBarrage, 0);
+		    willFireBarrage = false;
+        }
+	}
     if (this->barrageTimer_.isShotted()) {
         // 激光攻击时间到，切换到虚弱状态
         EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
@@ -228,4 +238,6 @@ void BossBarrageState::onExit() {
     for (CollisionBox* box : boss->getBarrageBoxes()) {
         box->setCollidable(false);   // 关闭弹幕
     }
+	willFireBarrage = true;
+	Mix_HaltChannel(bossBarrageChannel);
 }

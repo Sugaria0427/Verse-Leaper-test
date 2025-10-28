@@ -199,6 +199,8 @@
     <ClCompile Include="BossStates.cpp">
       <Filter>StateNode\Enemy\Boss</Filter>
     </ClCompile>
+    <ClCompile Include="Bell.cpp" />
+    <ClCompile Include="Drum.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h">
@@ -233,9 +235,6 @@
     </ClInclude>
     <ClInclude Include="Box.h">
       <Filter>box</Filter>
-    </ClInclude>
-    <ClInclude Include="mainHead.h">
-      <Filter>main</Filter>
     </ClInclude>
     <ClInclude Include="CollisionBox.h">
       <Filter>box\collide</Filter>
@@ -344,6 +343,11 @@
     </ClInclude>
     <ClInclude Include="BossStates.h">
       <Filter>StateNode\Enemy\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="Bell.h" />
+    <ClInclude Include="Drum.h" />
+    <ClInclude Include="mainHead.h">
+      <Filter>main</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

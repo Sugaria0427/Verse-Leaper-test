@@ -47,6 +47,8 @@ public:
 	bool hasAlcohol() const { return hasAlcohol_; }
 	void setDoubleJumpSkill(bool hasDoubleJumpSkill) { hasDoubleJumpSkill_ = hasDoubleJumpSkill; }
 	bool hasDoubleJumpSkill() const { return hasDoubleJumpSkill_; }
+	void setPotion(bool hasPotion) { this->hasPotion = hasPotion; }
+	bool getPotion() const { return hasPotion; }
 
     Animation* getAnimation() const { return animation; }
 
@@ -77,7 +79,8 @@ public:
 
     void setAtlas(Atlas* atlas) { this->animation->setAtlas(atlas); }
 
-
+	int getPotionCount() const { return PotionCount; }
+    void setPotionCount(int potionCount) { PotionCount = potionCount; }
 	int getMaxHP() const { return MaxHP; }
 	void setMaxHP(int _MaxHP) { MaxHP = _MaxHP; }
     int getHP() const { return HP; }
@@ -97,10 +100,12 @@ protected:
 	bool hasSword_ = true;
 	bool hasAlcohol_ = false;
 	bool hasDoubleJumpSkill_ = false;
+	bool hasPotion = true;
     Animation* animation;
     Box* box;
     Vector2 speed = Vector2(0, 0);
     Vector2 gravity = Vector2(0, 1);
+	int PotionCount = 0;
 	int JumpSpeed = -25;
     int MaxHP;
     int HP;

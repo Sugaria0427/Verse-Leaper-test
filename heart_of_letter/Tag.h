@@ -8,6 +8,11 @@ enum class Tag
     Poster_BG_Cloud,
     Poster_BG_Boss,
 
+    Poster_mainTower,
+    Poster_smallTower,
+    Poster_tree,
+    Poster_wall,
+
     Player,
 
     Block_Grass,
@@ -24,14 +29,17 @@ enum class Tag
     Block_TeleportInit,
     Block_Mist01,
     Block_Mist02,
+    Block_InitialMist,
     Block_Air,
     Block_Board,
+    Block_Dead,
 
     DropItem_Alcohol,
     DropItem_Arrow,
     DropItem_Sword,
     DropItem_DoubleJump,
     DropItem_Tiger,
+    DropItem_Potion,
 
     Enemy_Dog,
     Enemy_Eagle,

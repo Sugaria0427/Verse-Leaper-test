@@ -63,6 +63,15 @@ void DropItem::initDropItem()
                 std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
                 boxDst->getOwner()->setDoubleJumpSkill(true);
                 break;
+            case Tag::DropItem_Potion:
+                if (willPickUp) {
+                    std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
+				    if (boxDst->getOwner()->getPotionCount() < 3) {
+					    boxDst->getOwner()->setPotionCount(boxDst->getOwner()->getPotionCount() + 1);
+                    }
+					this->willPickUp = false;
+                }
+				break;
             }
             this->setExist(false);
         }

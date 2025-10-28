@@ -19,6 +19,7 @@ public:
 	Bell* createBell(Tag tag, int x, int y);
 	Drum* createDrum(Tag tag, int x, int y);
     GameObject* createPosterBG(Tag tag, int width, int height);
+	GameObject* createPoster(Tag tag, int x, int y, int width, int height);
 	void createBlockRowInMap(Tag tag, int x, int y, int column, std::vector<GameObject*>& dstVec);
 	void createBlockAreaInMap(Tag tag, int x, int y, int row, int column, std::vector<GameObject*>& dstVec);
 private:

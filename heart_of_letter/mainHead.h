@@ -35,6 +35,10 @@ Atlas* atlasBG01;
 Atlas* atlasBG02;
 Atlas* atlasBG03;
 Atlas* atlasBG04;
+Atlas* atlasMainTower;
+Atlas* atlasSmallTower;
+Atlas* atlasTree;
+Atlas* atlasWall;
 
 Atlas* atlasPlayerIdleRight;
 Atlas* atlasPlayerIdleLeft;
@@ -55,6 +59,9 @@ Atlas* atlasBlock_Mist01;
 Atlas* atlasBlock_Mist02;
 Atlas* atlasBlock_Air;
 Atlas* atlasBlock_Board;
+Atlas* atlasBlock_Dead;
+Atlas* atlasBlock_InitialMist;
+
 Atlas* atlasHitBoxRight;
 Atlas* atlasHitBoxLeft;
 Atlas* atlasArrowRight;
@@ -98,8 +105,12 @@ Atlas* atlasDropItem_Alcohol;
 Atlas* atlasDropItem_Arrow;
 Atlas* atlasDropItem_Sword;
 Atlas* atlasDropItem_DoubleJump;
+Atlas* atlasDropItem_Potion;
+
 Atlas* atlasDialogue01;
 Atlas* atlasDialogue02;
+Atlas* atlasDialogue03;
+Atlas* atlasDialogue04;
 
 Mix_Music* music_menuBgm = nullptr;
 Mix_Music* music_initialBgm = nullptr;
@@ -132,6 +143,7 @@ Mix_Chunk* sound_bossLasser = nullptr;
 Mix_Chunk* sound_bossMove = nullptr;
 Mix_Chunk* sound_bossFire = nullptr;
 Mix_Chunk* sound_bossWeak = nullptr;
+Mix_Chunk* sound_bossBarrage = nullptr;
 
 std::vector<Mix_Chunk*> dialogueVec01;
 std::vector<Mix_Chunk*> dialogueVec02;

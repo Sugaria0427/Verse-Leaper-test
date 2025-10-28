@@ -5,16 +5,25 @@ extern Atlas* atlasBG01;
 extern Atlas* atlasBG02;
 extern Atlas* atlasBG03;
 extern Atlas* atlasBG04;
+extern Atlas* atlasMainTower;
+extern Atlas* atlasSmallTower;
+extern Atlas* atlasTree;
+extern Atlas* atlasWall;
 
 extern Atlas* atlasPlayerIdleRight;
 extern Atlas* atlasHitBoxRight;
 extern Atlas* atlasHitBoxLeft;
 extern Atlas* atlasArrowRight;
+
 extern Atlas* atlasDialogue01;
 extern Atlas* atlasDialogue02;
+
 extern Atlas* atlasDropItem_Alcohol;
+extern Atlas* atlasDropItem_Potion;
+
 extern Atlas* atlasNpc01;
 extern Atlas* atlasNpc02;
+
 extern Atlas* atlasBlock_Grass;
 extern Atlas* atlasBlock_Ice;
 extern Atlas* atlasBlock_Cloud;
@@ -25,10 +34,14 @@ extern Atlas* atlasBlock_Mist01;
 extern Atlas* atlasBlock_Mist02;
 extern Atlas* atlasBlock_Air;
 extern Atlas* atlasBlock_Board;
+extern Atlas* atlasBlock_Dead;
+extern Atlas* atlasBlock_InitialMist;
+
 extern Atlas* atlasEnemyDog;
 extern Atlas* atlasEnemyEagle;
 extern Atlas* atlasEnemyTigerIdleLeft;
 extern Atlas* atlasEnemyBossIdle;
+
 extern Atlas* atlasBell;
 extern Atlas* atlasDrum;
 
@@ -129,6 +142,10 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
     case Tag::Block_TeleportPrior:
         temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, width, height * 3));
 		return temp;
+        break;
+	case Tag::Block_TeleportExtra:
+		temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, 200, 100));
+		return temp;
 		break;
     case Tag::Block_Air:
 		temp = new Block(tag, new Animation(atlasBlock_Air, 1000), new Box(x, y, width, height));
@@ -137,6 +154,14 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
     case Tag::Block_Board:
         temp = new Block(tag, new Animation(atlasBlock_Board, 1000), new Box(x, y, width, height));
         return temp;
+		break;
+    case Tag::Block_Dead:
+        temp = new Block(tag, new Animation(atlasBlock_Dead, 1000), new Box(x, y, 200, 100));
+        return temp;
+		break;
+    case Tag::Block_InitialMist:
+		temp = new Block(tag, new Animation(atlasBlock_InitialMist, 1000), new Box(x, y, 500, 500));
+		return temp;
 		break;
     default:
         throw std::runtime_error("创建错误");
@@ -182,6 +207,11 @@ DropItem* GameObjFactory::createDropItem(Tag tag, int x, int y)
     case Tag::DropItem_Tiger:
         temp = new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
 		return temp;
+		break;
+    case Tag::DropItem_Potion:
+		temp = new DropItem(tag, new Animation(atlasDropItem_Potion, 500), new Box(x, y, 100, 100));
+		return temp;
+		break;
     default:
         throw std::runtime_error("创建错误");
 		break;
@@ -208,6 +238,27 @@ GameObject* GameObjFactory::createPosterBG(Tag tag, int width, int height)
         throw std::runtime_error("创建错误");
         break;
     };
+}
+
+GameObject* GameObjFactory::createPoster(Tag tag, int x, int y, int width, int height)
+{
+    switch (tag){
+    case Tag::Poster_mainTower:
+        return new Poster(tag, new Animation(atlasMainTower, 1000), new Box(x, y, width, height));
+		break;
+    case Tag::Poster_smallTower:
+		return new Poster(tag, new Animation(atlasSmallTower, 1000), new Box(x, y, width, height));
+		break;
+	case Tag::Poster_tree:
+		return new Poster(tag, new Animation(atlasTree, 1000), new Box(x, y, width, height));
+		break;
+	case Tag::Poster_wall:
+		return new Poster(tag, new Animation(atlasWall, 1000), new Box(x, y, width, height));
+		break;
+    default:
+        throw std::runtime_error("创建错误");
+		break;
+    }
 }
 
 Bell* GameObjFactory::createBell(Tag tag, int x, int y)

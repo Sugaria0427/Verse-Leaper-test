@@ -22,6 +22,7 @@ enum class Tag
     Block_TeleportInit,
     Block_Mist01,
     Block_Mist02,
+    Block_InitialMist,
     Block_Air,
     Block_Board,
     Block_Dead,

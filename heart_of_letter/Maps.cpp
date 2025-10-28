@@ -15,6 +15,7 @@ InitialMap::InitialMap(int width, int height) : Map(width, height) {
         GameObjFactory::instance()->createBlock(Tag::Block_Ice, 1000, 100),
         GameObjFactory::instance()->createBlock(Tag::Block_Mist01, 3000, 1000),
         GameObjFactory::instance()->createBlock(Tag::Block_Mist02, 2000, 1000),
+		GameObjFactory::instance()->createBlock(Tag::Block_InitialMist, 1000, 1000),
         GameObjFactory::instance()->createEnemy(Tag::Enemy_Dog, 3400, 1500),
         GameObjFactory::instance()->createBlock(Tag::Block_Cloud, 3000, 1200),
         GameObjFactory::instance()->createBlock(Tag::Block_JumpPad, 3900, 1800),

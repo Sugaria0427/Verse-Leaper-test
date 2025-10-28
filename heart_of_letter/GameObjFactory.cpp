@@ -35,6 +35,7 @@ extern Atlas* atlasBlock_Mist02;
 extern Atlas* atlasBlock_Air;
 extern Atlas* atlasBlock_Board;
 extern Atlas* atlasBlock_Dead;
+extern Atlas* atlasBlock_InitialMist;
 
 extern Atlas* atlasEnemyDog;
 extern Atlas* atlasEnemyEagle;
@@ -155,6 +156,10 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
     case Tag::Block_Dead:
         temp = new Block(tag, new Animation(atlasBlock_Dead, 1000), new Box(x, y, 200, 100));
         return temp;
+		break;
+    case Tag::Block_InitialMist:
+		temp = new Block(tag, new Animation(atlasBlock_InitialMist, 1000), new Box(x, y, 500, 500));
+		return temp;
 		break;
     default:
         throw std::runtime_error("´´½¨´íÎó");

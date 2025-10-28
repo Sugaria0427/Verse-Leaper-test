@@ -62,6 +62,9 @@ void GameScene::handleEvent(SDL_Event& event) {
 							Mix_PlayChannel(-1, sound_board, 0);
 							obje->setExist(false);
                         }
+                        if(obje->getTag() == Tag::Block_InitialMist && obje->isExist()){
+                            obje->setExist(false);
+						}
                     }
 
 				}

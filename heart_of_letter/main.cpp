@@ -164,6 +164,7 @@ static bool init() {
 			atlasBlock_Teleport = new Atlas(SDL_renderer, "atlas\\block_Teleport_%d.bmp", 1);
             atlasBlock_Mist01 = new Atlas(SDL_renderer, "atlas\\Block_Mist01_%d.bmp", 1);
             atlasBlock_Mist02 = new Atlas(SDL_renderer, "atlas\\Block_Mist02_%d.bmp", 1);
+			atlasBlock_InitialMist = new Atlas(SDL_renderer, "atlas\\Block_Mist01_%d.bmp", 1);
 			atlasBlock_Air = new Atlas(SDL_renderer, "atlas\\block_Air_%d.bmp", 1);
 			atlasBlock_Board = new Atlas(SDL_renderer, "atlas\\block_Board_%d.bmp", 1);
 			atlasBlock_Dead = new Atlas(SDL_renderer, "atlas\\block_Dead_%d.bmp", 1);

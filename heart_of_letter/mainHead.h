@@ -102,6 +102,8 @@ Atlas* atlasDropItem_Potion;
 
 Atlas* atlasDialogue01;
 Atlas* atlasDialogue02;
+Atlas* atlasDialogue03;
+Atlas* atlasDialogue04;
 
 Mix_Music* music_menuBgm = nullptr;
 Mix_Music* music_initialBgm = nullptr;

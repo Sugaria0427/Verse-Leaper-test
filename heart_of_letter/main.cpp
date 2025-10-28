@@ -150,6 +150,7 @@ static bool init() {
 
             atlasNpc01 = new Atlas(SDL_renderer, "atlas\\SuShi01_%d.bmp", 2);
 			atlasNpc02 = new Atlas(SDL_renderer, "atlas\\SuShi02_%d.bmp", 2);
+
             atlasBlock_Grass = new Atlas(SDL_renderer, "atlas\\block_Grass_%d.bmp", 1);
             atlasBlock_Ice = new Atlas(SDL_renderer, "atlas\\block_Ice_%d.bmp", 1);
 			atlasBlock_Cloud = new Atlas(SDL_renderer, "atlas\\block_Cloud_%d.bmp", 1);
@@ -160,6 +161,7 @@ static bool init() {
             atlasBlock_Mist02 = new Atlas(SDL_renderer, "atlas\\Block_Mist02_%d.bmp", 1);
 			atlasBlock_Air = new Atlas(SDL_renderer, "atlas\\block_Air_%d.bmp", 1);
 			atlasBlock_Board = new Atlas(SDL_renderer, "atlas\\block_Board_%d.bmp", 1);
+
             atlasHitBoxRight = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3);
             atlasHitBoxLeft = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
             atlasArrowRight = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2);
@@ -205,8 +207,10 @@ static bool init() {
             atlasDropItem_DoubleJump = new Atlas(SDL_renderer, "atlas\\dropItem_DoubleJump_%d.bmp", 1);
 			atlasDropItem_Potion = new Atlas(SDL_renderer, "atlas\\dropItem_Potion_%d.bmp", 1);
 
-            atlasDialogue01 = new Atlas(SDL_renderer, "atlas\\dialogue01_%d.bmp", 3);
-            atlasDialogue02 = new Atlas(SDL_renderer, "atlas\\dialogue02_%d.bmp", 3);
+            atlasDialogue01 = new Atlas(SDL_renderer, "atlas\\dialogue\\dialogue01_%d.bmp", 6);
+            atlasDialogue02 = new Atlas(SDL_renderer, "atlas\\dialogue\\dialogue02_%d.bmp", 5);
+            atlasDialogue03 = new Atlas(SDL_renderer, "atlas\\dialogue\\dialogue03_%d.bmp", 5);
+            atlasDialogue04 = new Atlas(SDL_renderer, "atlas\\dialogue\\dialogue04_%d.bmp", 7);
         }
         {
             // °´Å¥

@@ -14,6 +14,12 @@ int random_int(int min, int max) {
     return rand() % (max - min + 1) + min;
 }
 
+extern Mix_Chunk* sound_bossLasser;
+extern Mix_Chunk* sound_bossMove;
+extern Mix_Chunk* sound_bossFire;
+extern Mix_Chunk* sound_bossWeak;
+extern Mix_Chunk* sound_die;
+
 BossIdleState::BossIdleState(GameObject* owner) : StateNode(owner)
 {
     this->idleTimer_ = Timer();
@@ -77,6 +83,10 @@ void BossLaserState::onEnter() {
     boss->getLaserBox()->speed = Vector2(-2, 0);    // 激光向左移动
     boss->getLaserBox()->setBoxPosition(boss->getBoxX(), boss->getBoxY());
     boss->getLaserBox()->setCollidable(false);  // 激光等前摇结束后发射
+    // 播放激光音效
+	bossLasserChannel = Mix_PlayChannel(-1, sound_bossLasser, 0);
+	bossFireChannel = Mix_PlayChannel(-1, sound_bossFire, 0);
+	
 }
 
 void BossLaserState::update(int delta) {
@@ -96,6 +106,9 @@ void BossLaserState::onExit() {
     // 关闭激光
     EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
     boss->getLaserBox()->setCollidable(false);
+	// 停止激光音效
+	Mix_HaltChannel(bossLasserChannel);
+	Mix_HaltChannel(bossFireChannel);
 }
 
 BossWeakState::BossWeakState(GameObject* owner) : StateNode(owner)
@@ -112,6 +125,8 @@ void BossWeakState::onEnter() {
     boss->setAtlas(atlasEnemyBossWeak);
     // 设置速度为0
     boss->setSpeed(0, 0);
+	// 播放虚弱音效
+	bossWeakChannel = Mix_PlayChannel(-1, sound_bossWeak, 0);
 }
 
 void BossWeakState::update(int delta) {
@@ -123,7 +138,10 @@ void BossWeakState::update(int delta) {
     }
 }
 
-void BossWeakState::onExit() {}
+void BossWeakState::onExit() {
+	// 停止播放
+	Mix_HaltChannel(bossWeakChannel);
+}
 
 BossMoveState::BossMoveState(GameObject* owner) : StateNode(owner)
 {
@@ -143,6 +161,8 @@ void BossMoveState::onEnter() {
         boss->setSpeed(0, 8);   // 玩家在boss下方，向下移动
     else
         boss->setSpeed(0, -8);  // 玩家在boss上方，向上移动
+	// 播放移动音效
+	bossMoveChannel = Mix_PlayChannel(-1, sound_bossMove, 0);
 }
 
 void BossMoveState::update(int delta) {
@@ -158,7 +178,9 @@ void BossMoveState::update(int delta) {
     }
 }
 
-void BossMoveState::onExit() {}
+void BossMoveState::onExit() {
+    Mix_HaltChannel(bossMoveChannel); 
+}
 
 BossBarrageState::BossBarrageState(GameObject* owner) : StateNode(owner)
 {

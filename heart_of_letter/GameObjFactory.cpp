@@ -144,7 +144,7 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
 		return temp;
         break;
 	case Tag::Block_TeleportExtra:
-		temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, 200, 100));
+		temp = new Block(tag, new Animation(atlasBlock_Teleport, 1000), new Box(x, y, width, height * 3));
 		return temp;
 		break;
     case Tag::Block_Air:
@@ -203,10 +203,6 @@ DropItem* GameObjFactory::createDropItem(Tag tag, int x, int y)
 	case Tag::DropItem_DoubleJump:
         temp = new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
         return temp;
-		break;
-    case Tag::DropItem_Tiger:
-        temp = new DropItem(tag, new Animation(atlasDropItem_Alcohol, 500), new Box(x, y, 100, 100));
-		return temp;
 		break;
     case Tag::DropItem_Potion:
 		temp = new DropItem(tag, new Animation(atlasDropItem_Potion, 500), new Box(x, y, 100, 100));

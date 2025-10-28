@@ -216,7 +216,7 @@ void EnemyTigerDeadState::update(int delta) {
     DropItem* dropItem = nullptr;
     if (enemy->willDrop()) {
         // ²úÉúµôÂäÎï
-        dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Tiger, enemy->getBoxX(), enemy->getBoxY());
+        dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Alcohol, enemy->getBoxX(), enemy->getBoxY());
         dropItem->drop(enemy->getBoxX(), enemy->getBoxY());
         GameObjManager::instance()->addGameObj(dropItem);
         enemy->setWillDrop(false);

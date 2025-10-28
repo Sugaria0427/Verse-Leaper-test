@@ -87,7 +87,7 @@ TowerMap::TowerMap(int width, int height) : Map(width, height) {
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0 * 150, 6 * 150, 1, 5, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 7 * 150, 9 * 150, 1, 15, this->gameObjVec_);
     // 土壤
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0 * 150, 7 * 150, 5, 4, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0 * 150, 7 * 150, 4, 5, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 7 * 150, 9 * 150, 1, 15, this->gameObjVec_);
     // 跳板
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_JumpPad, 5 * 150, 9 * 150, 1, 2, this->gameObjVec_);
@@ -143,74 +143,17 @@ void TowerMap::onExit() {
 
 /// TransitionMap
 TransitionMap::TransitionMap(int width, int height) : Map(width, height) {
-    /*
-    this->gameObjVec_ = {
-        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Tower, 10000, 5000),
-        //GameObjFactory::instance()->createNpc(Tag::Npc01, 0, 7 * 150),
-        GameObjFactory::instance()->createNpc(Tag::Npc01, 22 * 150, 4 * 150),
-        GameObjFactory::instance()->createEnemy(Tag::Enemy_Eagle, 4000, 1500),
-        GameObjFactory::instance()->createDropItem(Tag::DropItem_DoubleJump, 3600, 1500),
-        GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, 4200, 1900),
-        GameObjFactory::instance()->createBlock(Tag::Block_JumpPad, 5 * 150, 8 * 150),
-        GameObjFactory::instance()->createBlock(Tag::Block_JumpPad, 6 * 150, 8 * 150),
-    };
-
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0, 5 * 150, 1, 5, this->gameObjVec_);//草皮
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0, 6 * 150, 4, 5, this->gameObjVec_);//土
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 7 * 150, 8 * 150, 1, 18, this->gameObjVec_);//草皮
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 5 * 150, 9 * 150, 1, 20, this->gameObjVec_);//土
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 7 * 150, 5 * 150, 1, 2, this->gameObjVec_);//空气墙
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 9 * 150, 4 * 150, 1, 1, this->gameObjVec_);//空气墙
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 10 * 150, 4 * 150, 1, 3, this->gameObjVec_);//空气墙（需要消失）
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 13 * 150, 4 * 150, 1, 1, this->gameObjVec_);//空气墙
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 14 * 150, 4 * 150, 1, 2, this->gameObjVec_);//空气墙
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 15 * 150, 1 * 150, 3, 1, this->gameObjVec_);//空气墙
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 11 * 150, 0 * 150, 1, 5, this->gameObjVec_);//顶部平台
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 15 * 150, 5 * 150, 3, 1, this->gameObjVec_);//空气墙
-    CollisionManager::instance()->clearCollisionBoxVec();
-}
-    */
-    //这是云梯的设计
-    /*
-    this->gameObjVec_ = {
-       GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Tower, 10000, 5000),
-       GameObjFactory::instance()->createNpc(Tag::Npc01, 4 * 150, 9  * 150),
-       GameObjFactory::instance()->createNpc(Tag::Npc01, 26 * 150, 20 * 150),
-       GameObjFactory::instance()->createEnemy(Tag::Enemy_Eagle, 4000, 1500),
-       GameObjFactory::instance()->createDropItem(Tag::DropItem_DoubleJump, 3600, 1500),
-       GameObjFactory::instance()->createBlock(Tag::Block_JumpPad, 6 * 150, 12 * 150),
-    };
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Air, 0, 12 * 150, 1, 3, this->gameObjVec_);//月亮下的平台
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 3 * 150, 12 * 150, 1, 3, this->gameObjVec_);//屋顶空气墙
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 9 * 150, 9 * 150, 1, 3, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 11 * 150, 10 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 14 * 150, 9 * 150, 1, 3, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 15 * 150, 8 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 18 * 150, 7 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 19 * 150, 6 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 23 * 150, 5 * 150, 2, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 27 * 150, 5 * 150, 2, 4, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 8 * 150, 13 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 9 * 150, 14 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 12 * 150, 16 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 12 * 150, 17 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 15 * 150, 19 * 150, 1, 3, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 16 * 150, 18 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 20 * 150, 21 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 21 * 150, 22 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 25 * 150, 23 * 150, 2, 3, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 30 * 150, 22 * 150, 2, 3, this->gameObjVec_);
-    CollisionManager::instance()->clearCollisionBoxVec();
-*/
     this->gameObjVec_ = {
        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Tower, 46 * 150, 19 * 150),
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportExtra, 46 * 150, 12 * 150),
+       GameObjFactory::instance()->createBlock(Tag::Block_TeleportNext, -1 * 150, 3 * 150),
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, -1 * 150, 17 * 150),
     };
     // 草皮
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0 * 150, 18 * 150, 1, 6, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 8 * 150, 17 * 150, 1, 12, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 21 * 150, 16 * 150, 1, 11, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 21 * 150, 16 * 150, 1, 5, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 27 * 150, 16 * 150, 1, 5, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 33 * 150, 16 * 150, 1, 1, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 36 * 150, 15 * 150, 1, 4, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 43 * 150, 13 * 150, 1, 3, this->gameObjVec_);
@@ -218,7 +161,7 @@ TransitionMap::TransitionMap(int width, int height) : Map(width, height) {
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0 * 150, 19 * 150, 1, 6, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 8 * 150, 18 * 150, 2, 12, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 21 * 150, 17 * 150, 3, 11, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 36 * 150, 15 * 150, 4, 5, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 36 * 150, 16 * 150, 4, 5, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 43 * 150, 14 * 150, 6, 3, this->gameObjVec_);
     // 云
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 21 * 150, 12 * 150, 1, 3, this->gameObjVec_);
@@ -226,6 +169,10 @@ TransitionMap::TransitionMap(int width, int height) : Map(width, height) {
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 14 * 150, 11 * 150, 1, 5, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 10 * 150, 7 * 150, 1, 2, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 0 * 150, 6 * 150, 1, 8, this->gameObjVec_);
+    // 跳跃板
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_JumpPad, 26 * 150, 16 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_JumpPad, 13 * 150, 11 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_JumpPad, 40 * 150, 15 * 150, 1, 1, this->gameObjVec_);
 }
 
 void TransitionMap::onEnter() {

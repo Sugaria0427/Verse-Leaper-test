@@ -108,6 +108,7 @@ void Player::initPlayerCtor()
         // 酒持续时间计时器
         alcoholDur = new Timer();
         this->alcoholDur->setWaitTime(5000);
+        this->alcoholDur->setOneShot(false);
         this->alcoholDur->setCallback(
             [this]() {
                 this->setUsingAlcohol(false);
@@ -115,7 +116,6 @@ void Player::initPlayerCtor()
                 for (GameObject* obj : GameObjManager::instance()->getVec()) {
                     if (obj->getTag() == Tag::Block_Cloud && obj->isExist()) {
                         obj->setExist(false);
-                        break;
                     }
                 }
             }
@@ -294,7 +294,6 @@ void Player::useAlcohol() {
        for(GameObject* obj : GameObjManager::instance()->getVec()){
             if(obj->getTag() == Tag::Block_Cloud && !obj->isExist()){
                 obj->setExist(true);
-                break;
             }
         }
         this->setUsingAlcohol(true);

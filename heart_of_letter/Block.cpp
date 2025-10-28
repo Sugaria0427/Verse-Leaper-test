@@ -110,6 +110,9 @@ void Block::initCollisionBox()
 			case Tag::Block_TeleportPrior:
                 MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Prior);
 				break;
+			case Tag::Block_TeleportExtra:
+                MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Extra);
+				break;
             case Tag::Block_Air:
                 sound_run = sound_run_ice;
 				break;

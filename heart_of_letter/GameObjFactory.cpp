@@ -81,6 +81,7 @@ Npc* GameObjFactory::createNpc(Tag tag, int x, int y)
         break;
 	case Tag::Npc_SuShi_Young:
         temp = new Npc(tag, new Animation(atlasNpcSuShi_young, 300), new Box(x, y, 230, 230));
+		temp->setExist(false);
         return temp;
         break;
     default:

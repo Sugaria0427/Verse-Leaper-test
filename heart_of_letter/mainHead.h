@@ -62,11 +62,9 @@ Atlas* atlasBlock_JumpPad;
 Atlas* atlasBlock_SavePoint;
 Atlas* atlasBlock_Teleport;
 Atlas* atlasBlock_Mist01;
-Atlas* atlasBlock_Mist02;
 Atlas* atlasBlock_Air;
 Atlas* atlasBlock_Board;
 Atlas* atlasBlock_Dead;
-Atlas* atlasBlock_InitialMist;
 
 Atlas* atlasHitBoxRight;
 Atlas* atlasHitBoxLeft;
@@ -154,5 +152,7 @@ Mix_Chunk* sound_bossBarrage = nullptr;
 
 std::vector<Mix_Chunk*> dialogueVec_giveArrow;
 std::vector<Mix_Chunk*> dialogueVec_alcohol;
+std::vector<Mix_Chunk*> dialogueVec_OldMan;
+std::vector<Mix_Chunk*> dialogueVec_Young;
 
 static bool init();

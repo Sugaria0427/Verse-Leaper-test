@@ -118,14 +118,34 @@ static bool init() {
 		sound_bossBarrage = Mix_LoadWAV("music\\boss\\sound_bossBarrage.wav");
 
         dialogueVec_giveArrow = {
-            Mix_LoadWAV("dialogue\\npc01_dialogue_0.wav"),
-            Mix_LoadWAV("dialogue\\npc01_dialogue_1.wav"),
-            Mix_LoadWAV("dialogue\\npc01_dialogue_2.wav")
+            Mix_LoadWAV("dialogue\\giveArrow\\FirstSuShi01.wav"),
+            Mix_LoadWAV("empty"),
+            Mix_LoadWAV("dialogue\\giveArrow\\FirstSuShi02.wav"),
+            Mix_LoadWAV("empty"),
+            Mix_LoadWAV("dialogue\\giveArrow\\FirstSuShi03.wav")
         };
         dialogueVec_alcohol = {
-            Mix_LoadWAV("dialogue\\npc02_dialogue_0.wav"),
-            Mix_LoadWAV("dialogue\\npc02_dialogue_1.wav"),
-            Mix_LoadWAV("dialogue\\npc02_dialogue_2.wav")
+            Mix_LoadWAV("empty"),
+            Mix_LoadWAV("dialogue\\alcohol\\SecondSuShi01.wav"),
+            Mix_LoadWAV("empty"),
+            Mix_LoadWAV("dialogue\\alcohol\\SecondSuShi02.wav"),
+            Mix_LoadWAV("empty")
+        };
+        dialogueVec_OldMan = {
+            Mix_LoadWAV("dialogue\\oldMan\\Oldman01.wav"),
+            Mix_LoadWAV("empty"),
+            Mix_LoadWAV("dialogue\\oldMan\\Oldman02.wav"),
+			Mix_LoadWAV("empty"),
+            Mix_LoadWAV("dialogue\\oldMan\\Oldman03.wav")
+		};
+        dialogueVec_Young = {
+            Mix_LoadWAV("dialogue\\young\\Taishou01.wav"),
+            Mix_LoadWAV("empty"),
+            Mix_LoadWAV("dialogue\\young\\Taishou02.wav"),
+            Mix_LoadWAV("empty"),
+            Mix_LoadWAV("dialogue\\young\\Taishou03.wav"),
+            Mix_LoadWAV("empty"),
+            Mix_LoadWAV("dialogue\\young\\Taishou04.wav"),
         };
         // ²Ëµ¥³¡¾°
         std::vector<Button*> menuButtonVec = {
@@ -172,8 +192,6 @@ static bool init() {
 			atlasBlock_SavePoint = new Atlas(SDL_renderer, "atlas\\block_SavePoint_%d.bmp", 1);
 			atlasBlock_Teleport = new Atlas(SDL_renderer, "atlas\\block_Teleport_%d.bmp", 1);
             atlasBlock_Mist01 = new Atlas(SDL_renderer, "atlas\\Block_Mist01_%d.bmp", 1);
-            atlasBlock_Mist02 = new Atlas(SDL_renderer, "atlas\\Block_Mist02_%d.bmp", 1);
-			atlasBlock_InitialMist = new Atlas(SDL_renderer, "atlas\\Block_Mist01_%d.bmp", 1);
 			atlasBlock_Air = new Atlas(SDL_renderer, "atlas\\block_Air_%d.bmp", 1);
 			atlasBlock_Board = new Atlas(SDL_renderer, "atlas\\block_Board_%d.bmp", 1);
 			atlasBlock_Dead = new Atlas(SDL_renderer, "atlas\\block_Dead_%d.bmp", 1);

@@ -49,6 +49,16 @@ void GameScene::handleEvent(SDL_Event& event) {
                     dialogueBox->start(DialogueBox::Dialogue::Npc_SuShi_Old_alcohol);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
+                else if (obj->getTag() == Tag::Npc_SuShi_Young
+                    && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
+                    dialogueBox->start(DialogueBox::Dialogue::Npc_SuShi_Young);
+                    GameObjManager::instance()->getPlayer()->setSpeedX(0);
+                }
+                else if (obj->getTag() == Tag::Npc_OldMan
+                    && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
+                    dialogueBox->start(DialogueBox::Dialogue::Npc_OldMan);
+                    GameObjManager::instance()->getPlayer()->setSpeedX(0);
+				}
                 else if(obj->getTag() == Tag::Bell
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     // µã»÷ÁËBell

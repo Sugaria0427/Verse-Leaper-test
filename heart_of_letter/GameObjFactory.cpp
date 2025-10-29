@@ -40,7 +40,6 @@ extern Atlas* atlasBlock_JumpPad;
 extern Atlas* atlasBlock_SavePoint;
 extern Atlas* atlasBlock_Teleport;
 extern Atlas* atlasBlock_Mist01;
-extern Atlas* atlasBlock_Mist02;
 extern Atlas* atlasBlock_Air;
 extern Atlas* atlasBlock_Board;
 extern Atlas* atlasBlock_Dead;
@@ -154,7 +153,7 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
         return temp;
         break;
     case Tag::Block_Mist02:
-        temp = new Block(tag, new Animation(atlasBlock_Mist02, 1000), new Box(x, y, width, height));
+        temp = new Block(tag, new Animation(atlasBlock_Mist01, 1000), new Box(x, y, width, height));
         return temp;
         break;
     case Tag::Block_JumpPad:
@@ -190,7 +189,7 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
         return temp;
 		break;
     case Tag::Block_TowerMist:
-		temp = new Block(tag, new Animation(atlasBlock_InitialMist, 1000), new Box(x, y, width, height));
+		temp = new Block(tag, new Animation(atlasBlock_Mist01, 1000), new Box(x, y, width, height));
 		return temp;
 		break;
     default:

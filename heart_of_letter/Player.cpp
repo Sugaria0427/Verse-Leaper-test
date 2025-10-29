@@ -107,7 +107,7 @@ void Player::initPlayerCtor()
     {
         // 酒持续时间计时器
         alcoholDur = new Timer();
-        this->alcoholDur->setWaitTime(10000);
+        this->alcoholDur->setWaitTime(15000);
         this->alcoholDur->setOneShot(false);
         this->alcoholDur->setCallback(
             [this]() {
@@ -155,7 +155,7 @@ void Player::initPlayerCtor()
         );
         // 酒冷却
         alcoholCD = new Timer();
-        this->alcoholCD->setWaitTime(10000);
+        this->alcoholCD->setWaitTime(20000);
         this->alcoholCD->setCallback(
             [this]() {
                 isInAlcoholCD = false;

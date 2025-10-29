@@ -169,10 +169,7 @@ TransitionMap::TransitionMap(int width, int height) : Map(width, height) {
        // ´æµµµã
        GameObjFactory::instance()->createBlock(Tag::Block_SavePoint, 28 * 150, 15 * 150),
        // ¹ÖÎï
-       GameObjFactory::instance()->createEnemy(Tag::Enemy_Dog, 13 * 150, 15 * 150),
-       GameObjFactory::instance()->createEnemy(Tag::Enemy_Dog, 11 * 150, 15 * 150),
-       GameObjFactory::instance()->createEnemy(Tag::Enemy_Dog, 24 * 150, 14 * 150),
-       GameObjFactory::instance()->createEnemy(Tag::Enemy_Dog, 17 * 150, 9 * 150),
+       GameObjFactory::instance()->createEnemy(Tag::Enemy_Eagle, 11 * 150, 12 * 150),
        GameObjFactory::instance()->createEnemy(Tag::Enemy_Eagle, 12 * 150, 9 * 150),
        GameObjFactory::instance()->createEnemy(Tag::Enemy_Eagle, 39 * 150, 12 * 150),
     };
@@ -318,8 +315,10 @@ CloudMap::CloudMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Cloud, width, height),
        GameObjFactory::instance()->createPoster(Tag::Poster_mainTower, 1 * 150, 7 * 150, 12 * 150, 17 * 150),
-       GameObjFactory::instance()->createBlock(Tag::Block_TeleportNext, 37 * 150, 1 * 150),      // Next´«ËÍ¿é
-       GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, 37 * 150, 19 * 150),    // Prior´«ËÍ¿é
+       GameObjFactory::instance()->createBlock(Tag::Block_TeleportNext, 37 * 150, 1 * 150),     // Next´«ËÍ¿é
+       GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, 37 * 150, 19 * 150),   // Prior´«ËÍ¿é
+       GameObjFactory::instance()->createBlock(Tag::Block_SavePoint, 35 * 150, 20 * 150),       // ´æµµµã
+       GameObjFactory::instance()->createBlock(Tag::Block_SavePoint, 35 * 150, 3 * 150),       // ´æµµµã
     };
     // ¿ÕÆøÇ½
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Air, 4 * 150, 9 * 150, 1, 4, this->gameObjVec_);

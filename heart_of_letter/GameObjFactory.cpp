@@ -161,7 +161,7 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
         return temp;
 		break;
 	case Tag::Block_SavePoint:
-        temp = new Block(tag, new Animation(atlasBlock_SavePoint, 1000), new Box(x, y, 200, 100));
+        temp = new Block(tag, new Animation(atlasBlock_SavePoint, 1000), new Box(x, y, width, height));
 		return temp;
 		break;
     case Tag::Block_TeleportNext:
@@ -185,7 +185,7 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
         return temp;
 		break;
     case Tag::Block_Dead:
-        temp = new Block(tag, new Animation(atlasBlock_Dead, 1000), new Box(x, y, 200, 100));
+        temp = new Block(tag, new Animation(atlasBlock_Dead, 1000), new Box(x, y, width, height));
         return temp;
 		break;
     case Tag::Block_TowerMist:

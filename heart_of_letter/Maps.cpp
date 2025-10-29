@@ -86,6 +86,8 @@ TowerMap::TowerMap(int width, int height) : Map(width, height) {
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportNext, 22 * 150, 8 * 150),     // Next´«ËÍ¿é
        GameObjFactory::instance()->createBell(Tag::Bell, 12 * 150, 3 * 150),    // ÖÓ
        GameObjFactory::instance()->createDrum(Tag::Drum, 12 * 150, 8 * 150),    // ¹Ä
+        // ¹ÖÎï
+        GameObjFactory::instance()->createEnemy(Tag::Enemy_Dog, 13 * 150, 7 * 150),
     };
     // ËþÎí
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_TowerMist, 16 * 150, 1 * 150, 8, 1, this->gameObjVec_);
@@ -152,15 +154,27 @@ void TowerMap::onExit() {
 /// TransitionMap
 TransitionMap::TransitionMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
+       // ÌùÍ¼
        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Transition, width, height),
        GameObjFactory::instance()->createPoster(Tag::Poster_tree, 0 * 150, 12 * 150, 8 * 150, 6 * 150),
        GameObjFactory::instance()->createPoster(Tag::Poster_tree, 8 * 150, 11 * 150, 8 * 150, 6 * 150),
        GameObjFactory::instance()->createPoster(Tag::Poster_wall, 21 * 150, 13 * 150, 8 * 150, 3 * 150),
-       GameObjFactory::instance()->createBlock(Tag::Block_TeleportExtra, 46 * 150, 12 * 150),
+       // NPC
        GameObjFactory::instance()->createNpc(Tag::Npc_SuShi_Old_giveArrow, 26 * 150, 14 * 150),
        GameObjFactory::instance()->createNpc(Tag::Npc_SuShi_Old_alcohol, 28 * 150, 14 * 150),
+       // ´«ËÍ¿é
+       GameObjFactory::instance()->createBlock(Tag::Block_TeleportExtra, 46 * 150, 12 * 150),
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportNext, -1 * 150, 3 * 150),
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, -1 * 150, 17 * 150),
+       // ´æµµµã
+       GameObjFactory::instance()->createBlock(Tag::Block_SavePoint, 28 * 150, 15 * 150),
+       // ¹ÖÎï
+       GameObjFactory::instance()->createEnemy(Tag::Enemy_Dog, 13 * 150, 15 * 150),
+       GameObjFactory::instance()->createEnemy(Tag::Enemy_Dog, 11 * 150, 15 * 150),
+       GameObjFactory::instance()->createEnemy(Tag::Enemy_Dog, 24 * 150, 14 * 150),
+       GameObjFactory::instance()->createEnemy(Tag::Enemy_Dog, 17 * 150, 9 * 150),
+       GameObjFactory::instance()->createEnemy(Tag::Enemy_Eagle, 12 * 150, 9 * 150),
+       GameObjFactory::instance()->createEnemy(Tag::Enemy_Eagle, 39 * 150, 12 * 150),
     };
     // Îí
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Mist_SuShi_Arrow, 28 * 150, 10 * 150, 6, 1, this->gameObjVec_);
@@ -303,6 +317,7 @@ void TigerMap::onExit() {
 CloudMap::CloudMap(int width, int height) : Map(width, height) {
     this->gameObjVec_ = {
        GameObjFactory::instance()->createPosterBG(Tag::Poster_BG_Cloud, width, height),
+       GameObjFactory::instance()->createPoster(Tag::Poster_mainTower, 1 * 150, 7 * 150, 12 * 150, 17 * 150),
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportNext, 37 * 150, 1 * 150),      // Next´«ËÍ¿é
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportPrior, 37 * 150, 19 * 150),    // Prior´«ËÍ¿é
     };

@@ -117,7 +117,7 @@ void EnemyTiger::initTiger()
     this->biteBox->setCollidable(false);
     /// »ù´¡ÊôÐÔ
     {
-        this->setHP(2);
+        this->setHP(10);
         this->setAD(1);
         this->attackRange = Box(this->getBoxCenterX() - attackRange.getWidth() / 2,
             this->getBoxCenterY() - attackRange.getHeight() / 2,
@@ -165,24 +165,24 @@ void EnemyTiger::update(int delta) {
 
 void EnemyTiger::draw(SDL_Renderer* SDL_renderer) {
     Enemy::draw(SDL_renderer);
-    // »æÖÆÌøÔ¾·¶Î§£¨ÂÌÉ«£©
-    SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
-    SDL_Rect rect = SDL_Rect{
-            (int)((attackRange.getX() - camera->getX()) * camera->getZoom()),
-            (int)((attackRange.getY() - camera->getY()) * camera->getZoom()),
-            (int)(attackRange.getWidth() * camera->getZoom()),
-            (int)(attackRange.getHeight() * camera->getZoom())
-    };
-    SDL_RenderDrawRect(SDL_renderer, &rect);
-    // »æÖÆÌøÔ¾·¶Î§£¨À¶É«£©
-    SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
-    rect = SDL_Rect{
-            (int)((jumpRange.getX() - camera->getX()) * camera->getZoom()),
-            (int)((jumpRange.getY() - camera->getY()) * camera->getZoom()),
-            (int)(jumpRange.getWidth() * camera->getZoom()),
-            (int)(jumpRange.getHeight() * camera->getZoom())
-    };
-    SDL_RenderDrawRect(SDL_renderer, &rect);
+    //// »æÖÆÌøÔ¾·¶Î§£¨ÂÌÉ«£©
+    //SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
+    //SDL_Rect rect = SDL_Rect{
+    //        (int)((attackRange.getX() - camera->getX()) * camera->getZoom()),
+    //        (int)((attackRange.getY() - camera->getY()) * camera->getZoom()),
+    //        (int)(attackRange.getWidth() * camera->getZoom()),
+    //        (int)(attackRange.getHeight() * camera->getZoom())
+    //};
+    //SDL_RenderDrawRect(SDL_renderer, &rect);
+    //// »æÖÆÌøÔ¾·¶Î§£¨À¶É«£©
+    //SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
+    //rect = SDL_Rect{
+    //        (int)((jumpRange.getX() - camera->getX()) * camera->getZoom()),
+    //        (int)((jumpRange.getY() - camera->getY()) * camera->getZoom()),
+    //        (int)(jumpRange.getWidth() * camera->getZoom()),
+    //        (int)(jumpRange.getHeight() * camera->getZoom())
+    //};
+    //SDL_RenderDrawRect(SDL_renderer, &rect);
     // »æÖÆ¹¥»÷
     SDL_Texture* swordTex = biteBoxAnimation.getFrameTexture();
     if (biteBox->canCollide()) {
@@ -232,7 +232,7 @@ void EnemyBoss::initBoss()
         barrage->setCollidable(false);
     }
     /// »ù´¡ÊôÐÔ
-    this->setHP(10);
+    this->setHP(20);
     this->setAD(1);
     this->laserRange = Box(this->getBoxCenterX() - laserRange.getWidth() / 2,
         this->getBoxCenterY() - this->getBoxHeight(),
@@ -293,15 +293,15 @@ void EnemyBoss::update(int delta) {
 
 void EnemyBoss::draw(SDL_Renderer* SDL_renderer) {
     Enemy::draw(SDL_renderer);
-    // »æÖÆ¼¤¹â·¶Î§£¨ÂÌÉ«£©
-    SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
-    SDL_Rect rect = SDL_Rect{
-        (int)((laserRange.getX() - camera->getX()) * camera->getZoom()),
-        (int)((laserRange.getY() - camera->getY()) * camera->getZoom()),
-        (int)(laserRange.getWidth() * camera->getZoom()),
-        (int)(laserRange.getHeight() * camera->getZoom())
-    };
-    SDL_RenderDrawRect(SDL_renderer, &rect);
+    //// »æÖÆ¼¤¹â·¶Î§£¨ÂÌÉ«£©
+    //SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
+    //SDL_Rect rect = SDL_Rect{
+    //    (int)((laserRange.getX() - camera->getX()) * camera->getZoom()),
+    //    (int)((laserRange.getY() - camera->getY()) * camera->getZoom()),
+    //    (int)(laserRange.getWidth() * camera->getZoom()),
+    //    (int)(laserRange.getHeight() * camera->getZoom())
+    //};
+    //SDL_RenderDrawRect(SDL_renderer, &rect);
     // »æÖÆ¼¤¹â
     SDL_Texture* laserTex = laserBoxAnimation.getFrameTexture();
     if (laserBox->canCollide()) {

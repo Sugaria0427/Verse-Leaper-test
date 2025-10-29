@@ -1,6 +1,7 @@
 #include "EnemyDogStates.h"
 #include "GameObjFactory.h"
 #include "Enemy_sub.h"
+#include "Box.h"
 
 class Atlas;
 extern Atlas* atlasEnemyDogRunRight;
@@ -29,8 +30,6 @@ EnemyDogPatrolState::EnemyDogPatrolState(GameObject* owner) : StateNode(owner)
 }
 void EnemyDogPatrolState::onEnter() {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
-    if (enemy->getInitPosition().getX() != enemy->getBoxX())
-        enemy->setState("Goback");  // 如果不在初始位置，切换到回归状态
     this->patrolTimer_.restart();
     this->isMoveRight_ = false;
     this->getOwner()->setSpeedX(-0.5);
@@ -38,6 +37,8 @@ void EnemyDogPatrolState::onEnter() {
         this->getOwner()->setAtlas(atlasEnemyDogRunRight);
     else
         this->getOwner()->setAtlas(atlasEnemyDogRunLeft);
+    if (enemy->getInitPosition().getX() != enemy->getBoxX())
+        enemy->setState("Goback");  // 如果不在初始位置，切换到回归状态
 }
 void EnemyDogPatrolState::update(int delta) {
     EnemyDog* dog = dynamic_cast<EnemyDog*>(this->getOwner());
@@ -120,18 +121,32 @@ void EnemyDogGobakState::onEnter() {
 void EnemyDogGobakState::update(int delta) {
     Enemy* enemy = dynamic_cast<Enemy*>(this->getOwner());
     if (enemy->getInvincible()) {
-        enemy->setState("Hurt");    // 切换到受伤状态
+        enemy->setState("Hurt");
         return;
     }
-    if (enemy->getInitPosition().getX() < enemy->getBoxX())
+
+    // 获取初始位置和当前位置
+    float initX = enemy->getInitPosition().getX();
+    float currentX = enemy->getBoxX();
+    // 误差阈值（根据游戏单位调整，例如1.0f）
+    const float threshold = 10.0f;
+
+    if (currentX > initX + threshold) {
+        // 当前位置在初始位置右侧，且超出阈值，向左移动
         enemy->setSpeedX(-1);
-    else if (enemy->getInitPosition().getX() > enemy->getBoxX())
+    }
+    else if (currentX < initX - threshold) {
+        // 当前位置在初始位置左侧，且超出阈值，向右移动
         enemy->setSpeedX(1);
+    }
     else {
+        // 在阈值范围内，认为已到达，停止移动并切换到巡逻状态
+        enemy->setSpeedX(0);  // 确保停止移动
         enemy->setState("Patrol");
         return;
     }
-    // 切换动画图集
+
+    // 切换动画图集（保持不变）
     if (this->getOwner()->getSpeed().getX() >= 0)
         this->getOwner()->setAtlas(atlasEnemyDogRunRight);
     else

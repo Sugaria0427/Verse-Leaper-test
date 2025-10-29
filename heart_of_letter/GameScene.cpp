@@ -193,7 +193,7 @@ void GameScene::draw(SDL_Renderer* SDL_renderer) {
     drawButtonVec(SDL_renderer);            // 绘制按钮
     drawGameObj(SDL_renderer);              // 绘制游戏对象
     this->dialogueBox->draw(SDL_renderer);  // 绘制对话框
-    CollisionManager::instance()->onDebugDraw(SDL_renderer);    // debug模式绘制碰撞箱
+    //CollisionManager::instance()->onDebugDraw(SDL_renderer);    // debug模式绘制碰撞箱
 }
 
 void GameScene::update(int delta) {

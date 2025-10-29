@@ -210,10 +210,10 @@ static bool init() {
             atlasEnemyTigerJumpLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Jump_%d.bmp", 4);
             atlasEnemyTigerDead = new Atlas(SDL_renderer, "atlas\\Tiger\\tigerDead_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
 
-            atlasEnemyBossIdle = new Atlas(SDL_renderer, "atlas\\Boss\\boss_idle_%d.bmp", 1);
+            atlasEnemyBossIdle = new Atlas(SDL_renderer, "atlas\\Boss\\boss_idle_%d.bmp", 3);
             atlasEnemyBossLaser = new Atlas(SDL_renderer, "atlas\\Boss\\boss_laser_%d.bmp", 4);
             atlasEnemyBossBarrage = new Atlas(SDL_renderer, "atlas\\Boss\\boss_laser_%d.bmp", 4);
-            atlasEnemyBossWeak = new Atlas(SDL_renderer, "atlas\\Boss\\boss_weak_%d.bmp", 1);
+            atlasEnemyBossWeak = new Atlas(SDL_renderer, "atlas\\Boss\\boss_weak_%d.bmp", 3);
             atlasLaser = new Atlas(SDL_renderer, "atlas\\Boss\\laser_%d.bmp", 1);
             atlasBarrage = new Atlas(SDL_renderer, "atlas\\Boss\\barrage_%d.bmp", 1);
 

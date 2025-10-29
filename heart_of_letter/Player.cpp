@@ -107,7 +107,7 @@ void Player::initPlayerCtor()
     {
         // 酒持续时间计时器
         alcoholDur = new Timer();
-        this->alcoholDur->setWaitTime(5000);
+        this->alcoholDur->setWaitTime(10000);
         this->alcoholDur->setOneShot(false);
         this->alcoholDur->setCallback(
             [this]() {
@@ -443,12 +443,12 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
         delete rect;
     }
     // 绘制技能
-    if (hasAlcohol_) drawSkill(1130, 645, 75, 75, SDL_renderer, alcoholImage, "image\\Alcohol.bmp");
-    if (hasArrow_) drawSkill(1055, 645, 75, 75, SDL_renderer, bowImage, "image\\bow.bmp");
+    if (hasAlcohol_) drawSkill(1055, 645, 75, 75, SDL_renderer, alcoholImage, "image\\Alcohol.bmp");
+    if (hasArrow_) drawSkill(1130, 645, 75, 75, SDL_renderer, bowImage, "image\\bow.bmp");
 	if (hasPotion) drawPotionSkill(1205, 645, 75, 75, SDL_renderer, potionImage);
     // 技能冷却
-    if (isInAlcoholCD) drawSkillcd(1130, 645, 75, 75, alcoholCD, SDL_renderer);
-    if (isInArrowCD_) drawSkillcd(1055, 645, 75, 75, arrowCD, SDL_renderer);
+    if (isInAlcoholCD) drawSkillcd(1055, 645, 75, 75, alcoholCD, SDL_renderer);
+    if (isInArrowCD_) drawSkillcd(1130, 645, 75, 75, arrowCD, SDL_renderer);
 	if (isInPotionCD_) drawSkillcd(1205, 645, 75, 75, potionCD, SDL_renderer);
 }
 

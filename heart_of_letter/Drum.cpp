@@ -19,7 +19,7 @@ void Drum::update(int delta) {
 		}
 	}
 	if(this->willDrop()) {
-		DropItem* dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Alcohol, this->getBoxX(), this->getBoxY());
+		DropItem* dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Sword, this->getBoxX(), this->getBoxY());
 		dropItem->drop(this->getBoxX(), this->getBoxY());
 		GameObjManager::instance()->addGameObj(dropItem);
 		this->setWillDrop(false);

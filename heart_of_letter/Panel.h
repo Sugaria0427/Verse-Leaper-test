@@ -28,8 +28,10 @@ public:
     SDL_Renderer* getSDLRenderer() const { return SDL_renderer; }
     SDL_Window* getSDLWindow() const { return win; }
     Camera* getCamera() const { return camera; }
+    SDL_Event& getEvent() { return event; }
 private:
     SDL_Window* win = nullptr;
     SDL_Renderer* SDL_renderer = nullptr;
     Camera* camera = nullptr;
+    SDL_Event event;
 };

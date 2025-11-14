@@ -10,11 +10,21 @@ public:
         Game,
         Option
     };
-    // ctor & dtor
-    SceneManager(Scene* _currentScene) :currentScene(_currentScene) {}
+private:
+    SceneManager() {}
     ~SceneManager() {
         currentScene = nullptr;
     }
+public:
+    static SceneManager* Instance() {
+        static SceneManager* instance = new SceneManager();
+        return instance;
+    }
+    void initCurrentScene(Scene* scene) { 
+        currentScene = scene; 
+        currentScene->onEnter();
+    }
+public:
     // getters & setters
     Scene* getCurrentScene() { return currentScene; }
     void setCurrentScene(Scene* scene);
@@ -24,6 +34,7 @@ public:
     void handleState(MouseInput &msInput);
     void update(int delta);
 private:
+    static SceneManager* instance;
     Scene* currentScene;
 };
 

@@ -6,6 +6,7 @@
 #include"Button.h"
 #include"Updatable.h"
 #include"Camera.h"
+#include"ResourceManager.h"
 
 class Scene : public Drawable, public Updatable
 {

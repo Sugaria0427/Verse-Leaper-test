@@ -1,10 +1,6 @@
 #include "DialogueBox.h"
 #include "GameObjFactory.h"
-
-extern Atlas* atlasDialogue_giveArrow;
-extern Atlas* atlasDialogue_alcohol;
-extern Atlas* atlasDialogue_OldMan;
-extern Atlas* atlasDialogue_Young;
+#include "ResourceManager.h"
 
 extern std::vector<Mix_Chunk*> dialogueVec_giveArrow;
 extern std::vector<Mix_Chunk*> dialogueVec_alcohol;
@@ -13,7 +9,7 @@ extern std::vector<Mix_Chunk*> dialogueVec_Young;
 
 DialogueBox::DialogueBox(int x, int y, int width, int height) : Box(x, y, width, height)
 {
-    dialogueAnimation = new Animation(atlasDialogue_giveArrow);
+    dialogueAnimation = new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasDialogue_giveArrow));
     dialogueAnimation->stop();   // 不自动播放，不设置callback函数
 }
 
@@ -89,22 +85,22 @@ void DialogueBox::start(Dialogue dialogue)
         // 播放音效
         this->setDialogueVec(dialogueVec_giveArrow);
         // 展示对话
-        this->setAtlas(atlasDialogue_giveArrow);
+        this->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasDialogue_giveArrow));
         break;
     case Dialogue::Npc_SuShi_Old_alcohol:
         this->dialogue = Dialogue::Npc_SuShi_Old_alcohol;
         this->setDialogueVec(dialogueVec_alcohol);
-        this->setAtlas(atlasDialogue_alcohol);
+        this->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasDialogue_alcohol));
         break;
     case Dialogue::Npc_OldMan:
         this->dialogue = Dialogue::Npc_OldMan;
         this->setDialogueVec(dialogueVec_OldMan);
-        this->setAtlas(atlasDialogue_OldMan);
+        this->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasDialogue_OldMan));
         break;
     case Dialogue::Npc_SuShi_Young:
         this->dialogue = Dialogue::Npc_SuShi_Old_alcohol;
         this->setDialogueVec(dialogueVec_Young);
-        this->setAtlas(atlasDialogue_Young);
+        this->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasDialogue_Young));
         break;
     }
     this->playDialogue(0);

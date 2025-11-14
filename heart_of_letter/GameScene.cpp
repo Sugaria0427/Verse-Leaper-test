@@ -1,27 +1,7 @@
 #include "GameScene.h"
 #include "Maps.h"
 #include "Panel.h"
-
-extern SceneManager* sceneManager;
-
-class Atlas;
-extern Atlas* atlasPlayerIdleRight;
-extern Atlas* atlasHitBoxRight;
-extern Atlas* atlasHitBoxLeft;
-extern Atlas* atlasArrowRight;
-extern Atlas* atlasDialogue_giveArrow;
-extern Atlas* atlasDialogue_alcohol;
-extern Atlas* atlasNpcSuShi_old;
-extern Atlas* atlasNpcSuShi_young;
-extern Atlas* atlasEnemyDog;
-extern Atlas* atlasEnemyEagle;
-
-extern Mix_Chunk* sound_jump;
-extern Mix_Chunk* sound_run;
-extern Mix_Chunk* sound_hit;
-extern Mix_Chunk* sound_bell;
-extern Mix_Chunk* sound_board;
-
+#include "ResourceManager.h"
 
 void GameScene::handleEvent(SDL_Event& event) {
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
@@ -65,12 +45,12 @@ void GameScene::handleEvent(SDL_Event& event) {
                 else if(obj->getTag() == Tag::Bell
                     && obj->getBox()->isPointOn(event.motion.x / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getX(), event.motion.y / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getY())) {
                     // 点击了Bell
-					Mix_PlayChannel(-1, sound_bell, 0);
+					Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::bell), 0);
 					Bell* bell = dynamic_cast<Bell*>(obj);
 					bell->setGravity(0, 5);
                     for (GameObject* obje : GameObjManager::instance()->getVec()) {
                         if (obje->getTag() == Tag::Block_Board && obje->isExist()) {
-							Mix_PlayChannel(-1, sound_board, 0);
+							Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::board), 0);
 							obje->setExist(false);
                         }
                         if(obje->getTag() == Tag::Block_TowerMist && obje->isExist()){
@@ -148,7 +128,7 @@ void GameScene::handleEvent(SDL_Event& event) {
             if (event.key.keysym.scancode == SDL_SCANCODE_ESCAPE            // 按下esc键退出到主菜单
                 && event.key.repeat == 0                                    // 且不是重复按键
                 ) {
-                sceneManager->switchTo(SceneManager::SceneType::Menu);
+                SceneManager::Instance()->switchTo(SceneManager::SceneType::Menu);
             }
         }
     }

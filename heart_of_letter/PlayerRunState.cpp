@@ -1,18 +1,16 @@
 #include "PlayerRunState.h"
 #include "Player.h"
+#include"ResourceManager.h"
 
-extern Atlas* atlasPlayerRunRight;
-extern Atlas* atlasPlayerRunLeft;
-extern Mix_Chunk* sound_run;
 
 void PlayerRunState::onEnter() {
     Player* player = dynamic_cast<Player*>(this->getOwner());
     if (player->getSpeed().getX() >= 0)
-        player->setAtlas(atlasPlayerRunRight);
+        player->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasPlayerRunRight));
     else
-        player->setAtlas(atlasPlayerRunLeft);
+        player->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasPlayerRunLeft));
     // 播放走路音效
-    runSoundChannel = Mix_PlayChannel(-1, sound_run, -1);
+    runSoundChannel = Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::run), -1);
 }
 
 void PlayerRunState::update(int delta) {

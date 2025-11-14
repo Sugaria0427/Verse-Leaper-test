@@ -199,9 +199,16 @@
     <ClCompile Include="BossStates.cpp">
       <Filter>StateNode\Enemy\Boss</Filter>
     </ClCompile>
-    <ClCompile Include="Bell.cpp" />
-    <ClCompile Include="Drum.cpp" />
-    <ClCompile Include="Panel.cpp" />
+    <ClCompile Include="Panel.cpp">
+      <Filter>main</Filter>
+    </ClCompile>
+    <ClCompile Include="Drum.cpp">
+      <Filter>gameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Bell.cpp">
+      <Filter>gameObject\Entity</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h">
@@ -345,13 +352,20 @@
     <ClInclude Include="BossStates.h">
       <Filter>StateNode\Enemy\Boss</Filter>
     </ClInclude>
-    <ClInclude Include="Bell.h" />
-    <ClInclude Include="Drum.h" />
     <ClInclude Include="mainHead.h">
       <Filter>main</Filter>
     </ClInclude>
-    <ClInclude Include="Panel.h" />
     <ClInclude Include="SDLInitException.h" />
+    <ClInclude Include="Panel.h">
+      <Filter>main</Filter>
+    </ClInclude>
+    <ClInclude Include="Drum.h">
+      <Filter>gameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Bell.h">
+      <Filter>gameObject\Entity</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceManager.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">

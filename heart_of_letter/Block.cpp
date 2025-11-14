@@ -1,6 +1,7 @@
 #include "Block.h"
 #include "Player.h"
 #include "MapManager.h"
+#include "ResourceManager.h"
 
 Block::Block(Tag _tag, Animation* _animation, Box* _Box)
     : GameObject(_tag, _animation, _Box) {
@@ -81,31 +82,31 @@ void Block::initCollisionBox()
     this->collisionBox->setLayerDst(CollisionBox::Layer::Player);
     collisionBox->setOnCollide(
         [this](CollisionBox* boxDst) {
-            sound_jump = sound_jump_normal;
+            ResourceManager::Instance().getSound(SoundType::jump) = ResourceManager::Instance().getSound(SoundType::jump_normal);
 			Player* player = dynamic_cast<Player*>(boxDst->getOwner());
 			Vector2 position = Vector2(0, 0);
             boxDst->getOwner()->setJumpSpeed(-25);
             switch (this->getTag()) {
             case Tag::Block_Grass:
-                sound_run = sound_run_grass;
+                ResourceManager::Instance().getSound(SoundType::run) = ResourceManager::Instance().getSound(SoundType::run_grass);
                 break;
             case Tag::Block_GrassUnder:
-                sound_run = sound_run_grass;
+                ResourceManager::Instance().getSound(SoundType::run) = ResourceManager::Instance().getSound(SoundType::run_grass);
 				break;
             case Tag::Block_IceGrass:
-                sound_run = sound_run_ice;
+                ResourceManager::Instance().getSound(SoundType::run) = ResourceManager::Instance().getSound(SoundType::run_ice);
 				break;
             case Tag::Block_IceGrassUnder:
-				sound_run = sound_run_ice;
+                ResourceManager::Instance().getSound(SoundType::run) = ResourceManager::Instance().getSound(SoundType::run_ice);
 				break;
             case Tag::Block_Ice:
-                sound_run = sound_run_ice;
+                ResourceManager::Instance().getSound(SoundType::run) = ResourceManager::Instance().getSound(SoundType::run_ice);
                 break;
             case Tag::Block_Cloud:
-                sound_run = sound_run_cloud;
+                ResourceManager::Instance().getSound(SoundType::run) = ResourceManager::Instance().getSound(SoundType::run_cloud);
                 break;
             case Tag::Block_JumpPad:
-				sound_jump = sound_jumpPad;
+                ResourceManager::Instance().getSound(SoundType::jump) = ResourceManager::Instance().getSound(SoundType::jumpPad);
                 player->setJumpSpeed(-40);
 				break;
             case Tag::Block_SavePoint:
@@ -123,7 +124,7 @@ void Block::initCollisionBox()
                 MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Extra);
 				break;
             case Tag::Block_Air:
-                sound_run = sound_run_ice;
+                ResourceManager::Instance().getSound(SoundType::run) = ResourceManager::Instance().getSound(SoundType::run_ice);
 				break;
             case Tag::Block_Board:
 				break;

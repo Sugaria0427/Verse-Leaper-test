@@ -1,15 +1,13 @@
 #include "PlayerIdleState.h"
 #include "Player.h"
-
-extern Atlas* atlasPlayerIdleRight;
-extern Atlas* atlasPlayerIdleLeft;
+#include "ResourceManager.h"
 
 void PlayerIdleState::onEnter() {
     Player* player = dynamic_cast<Player*>(this->getOwner());
     if(player->getIsFacingRight()) 
-        player->setAtlas(atlasPlayerIdleRight);
+        player->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasPlayerIdleRight));
     else
-        player->setAtlas(atlasPlayerIdleLeft);
+        player->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasPlayerIdleLeft));
 }
 
 void PlayerIdleState::update(int delta) {

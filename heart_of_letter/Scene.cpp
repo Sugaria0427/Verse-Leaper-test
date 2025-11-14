@@ -1,7 +1,5 @@
 #include "Scene.h"
 
-extern Camera* camera;
-
 void Scene::draw(SDL_Renderer* SDL_renderer) {
     drawBackground(SDL_renderer);
     drawButtonVec(SDL_renderer);

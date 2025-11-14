@@ -1,7 +1,6 @@
 #include "GameObject.h"
 #include "Panel.h"
-
-extern Mix_Chunk* sound_jump;
+#include "ResourceManager.h"
 
 GameObject::GameObject(Tag tag_, Animation* _animation, Box* _box, int _HP, int _AD, int _MaxHP)
     : tag(tag_), animation(_animation), box(_box), HP(_HP), AD(_AD), MaxHP(_MaxHP) {}
@@ -47,7 +46,7 @@ void GameObject::setSpeedUnit()
 void GameObject::jump() {
     speed.setY(JumpSpeed);
     // ≤•∑≈Ã¯‘æ“Ù–ß
-    Mix_PlayChannel(-1, sound_jump, 0);
+    Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::jump), 0);
 }
 
 void GameObject::updatePosition()

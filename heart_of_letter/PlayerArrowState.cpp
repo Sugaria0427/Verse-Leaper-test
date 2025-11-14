@@ -1,8 +1,6 @@
 #include "PlayerArrowState.h"
 #include "Player.h"
-
-extern Atlas* atlasPlayerUseArrowRight;
-extern Atlas* atlasPlayerUseArrowLeft;
+#include"ResourceManager.h"
 
 PlayerArrowState::PlayerArrowState(GameObject* owner) : StateNode(owner) {
     usingArrowTimer_ = Timer();
@@ -15,9 +13,9 @@ void PlayerArrowState::onEnter() {
     // ÇÐ»»Éä¼ýÍ¼¼¯
     Player* player = dynamic_cast<Player*>(this->getOwner());
     if (player->getIsFacingRight())
-        player->setAtlas(atlasPlayerUseArrowRight);
+        player->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasPlayerUseArrowRight));
     else
-        player->setAtlas(atlasPlayerUseArrowLeft);
+        player->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasPlayerUseArrowLeft));
     // Ö´ÐÐÉä¼ý¶¯×÷
     player->useArrow();
     player->getBox()->setBox(player->getBoxX(), player->getBoxY(), player->getBoxWidth() + 50, player->getBoxHeight());

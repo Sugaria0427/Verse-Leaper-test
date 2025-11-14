@@ -1,13 +1,7 @@
 #include "EnemyEagleStates.h"
 #include "GameObjFactory.h"
 #include "Enemy_sub.h"
-
-extern Atlas* atlasEnemyEagleFlyRight;
-extern Atlas* atlasEnemyEagleFlyLeft;
-extern Atlas* atlasEnemyEagleDead;
-extern Mix_Chunk* sound_die;
-extern Mix_Chunk* sound_eagleFly;
-extern Mix_Chunk* sound_eagleHawk;
+#include "ResourceManager.h"
 
 EnemyEaglePatrolState::EnemyEaglePatrolState(GameObject* owner) : StateNode(owner)
 {
@@ -34,15 +28,15 @@ void EnemyEaglePatrolState::onEnter() {
     this->isMoveRight_ = false;
     this->getOwner()->setSpeedX(-0.5);
     if (this->getOwner()->getSpeed().getX() >= 0)
-        this->getOwner()->setAtlas(atlasEnemyEagleFlyRight);
+        this->getOwner()->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyEagleFlyRight));
     else
-        this->getOwner()->setAtlas(atlasEnemyEagleFlyLeft);
+        this->getOwner()->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyEagleFlyLeft));
 }
 void EnemyEaglePatrolState::update(int delta) {
     EnemyEagle* eagle = dynamic_cast<EnemyEagle*>(this->getOwner());
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     if (player && eagle->getPatrolRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY()) && !isPlayedFly) {
-        eagleFlyChannel = Mix_PlayChannel(-1, sound_eagleFly, -1);
+        eagleFlyChannel = Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::eagleFly), -1);
         isPlayedFly=true;
     }
     else if(player && !eagle->getPatrolRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
@@ -56,9 +50,9 @@ void EnemyEaglePatrolState::update(int delta) {
     }
     this->patrolTimer_.update(delta);
     if (this->getOwner()->getSpeed().getX() >= 0)
-        this->getOwner()->setAtlas(atlasEnemyEagleFlyRight);
+        this->getOwner()->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyEagleFlyRight));
     else
-        this->getOwner()->setAtlas(atlasEnemyEagleFlyLeft);
+        this->getOwner()->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyEagleFlyLeft));
 }
 void EnemyEaglePatrolState::onExit() {
 	Mix_HaltChannel(eagleFlyChannel);
@@ -77,7 +71,7 @@ void EnemyEagleHurtState::onEnter() {
     else {
         this->getOwner()->setSpeedX(-1);
     }
-	eagleHawkChannel = Mix_PlayChannel(-1, sound_eagleHawk, 0);
+	eagleHawkChannel = Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::eagleHawk), 0);
 }
 void EnemyEagleHurtState::update(int delta) {
     this->hurtTimer->update(delta);
@@ -98,9 +92,9 @@ void EnemyEagleHurtState::onExit() {
 EnemyEagleDeadState::EnemyEagleDeadState(GameObject* owner) : StateNode(owner) {}
 void EnemyEagleDeadState::onEnter() {
     EnemyEagle* eagle = dynamic_cast<EnemyEagle*>(this->getOwner());
-    dieChannel = Mix_PlayChannel(-1, sound_die, 0);
+    dieChannel = Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::die), 0);
     eagle->setSpeed(0, 0);
-    eagle->setAtlas(atlasEnemyEagleDead);
+    eagle->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyEagleDead));
 }
 void EnemyEagleDeadState::update(int delta) {
     EnemyEagle* enemy = dynamic_cast<EnemyEagle*>(this->getOwner());

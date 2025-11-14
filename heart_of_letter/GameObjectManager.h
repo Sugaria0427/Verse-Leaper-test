@@ -3,11 +3,6 @@
 #include "GameObject.h"
 #include "MapManager.h"
 
-extern Atlas;
-extern Atlas* atlasPlayerIdleRight;
-extern Atlas* atlasHitBoxRight;
-extern Atlas* atlasArrowRight;
-
 class GameObjManager
 {
 public:

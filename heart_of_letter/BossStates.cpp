@@ -1,25 +1,13 @@
 #include "BossStates.h"
 #include "GameObject.h"
 #include "GameObjectManager.h"
+#include "ResourceManager.h"
 #include "Enemy_sub.h"
 #include "Player.h"
-
-class Atlas;
-extern Atlas* atlasEnemyBossIdle;
-extern Atlas* atlasEnemyBossLaser;
-extern Atlas* atlasEnemyBossBarrage;
-extern Atlas* atlasEnemyBossWeak;
 
 int random_int(int min, int max) {
     return rand() % (max - min + 1) + min;
 }
-
-extern Mix_Chunk* sound_bossLasser;
-extern Mix_Chunk* sound_bossMove;
-extern Mix_Chunk* sound_bossFire;
-extern Mix_Chunk* sound_bossWeak;
-extern Mix_Chunk* sound_bossBarrage;
-extern Mix_Chunk* sound_die;
 
 BossIdleState::BossIdleState(GameObject* owner) : StateNode(owner)
 {
@@ -31,7 +19,7 @@ void BossIdleState::onEnter() {
     // 重置idle计时器
     this->idleTimer_.restart();
     // 设置图集
-    this->getOwner()->setAtlas(atlasEnemyBossIdle);
+    this->getOwner()->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyBossIdle));
     // 设置速度为0
     this->getOwner()->setSpeed(0, 0);
 }
@@ -77,7 +65,7 @@ void BossLaserState::onEnter() {
     this->laserTimer_.restart();
     this->laserStartupTimer_.restart();
     // 设置图集
-    boss->setAtlas(atlasEnemyBossLaser);
+    boss->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyBossLaser));
     // 设置速度为0
     boss->setSpeed(0, 0);
     // 发射激光
@@ -94,8 +82,8 @@ void BossLaserState::update(int delta) {
         boss->getLaserBox()->setCollidable(true);   // 前摇结束，激光发射
         if(willFireLaser) {
             // 播放激光发射音效
-            bossLasserChannel = Mix_PlayChannel(-1, sound_bossLasser, 0);
-            bossFireChannel = Mix_PlayChannel(-1, sound_bossFire, 0);
+            bossLasserChannel = Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::bossLasser), 0);
+            bossFireChannel = Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::bossFire), 0);
             willFireLaser = false;
 		}
     }
@@ -127,11 +115,11 @@ void BossWeakState::onEnter() {
     // 重置计时器
     this->weakTimer_.restart();
     // 设置图集
-    boss->setAtlas(atlasEnemyBossWeak);
+    boss->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyBossWeak));
     // 设置速度为0
     boss->setSpeed(0, 0);
 	// 播放虚弱音效
-	bossWeakChannel = Mix_PlayChannel(-1, sound_bossWeak, 0);
+	bossWeakChannel = Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::bossWeak), 0);
 }
 
 void BossWeakState::update(int delta) {
@@ -160,14 +148,14 @@ void BossMoveState::onEnter() {
     // 重置计时器
     this->moveTimer_.restart();
     // 设置图集
-    boss->setAtlas(atlasEnemyBossIdle);
+    boss->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyBossIdle));
     // 设置速度
     if(player->getBoxCenterY() > boss->getBoxCenterY() - boss->getBoxHeight() / 4)
         boss->setSpeed(0, 8);   // 玩家在boss下方，向下移动
     else
         boss->setSpeed(0, -8);  // 玩家在boss上方，向上移动
 	// 播放移动音效
-	bossMoveChannel = Mix_PlayChannel(-1, sound_bossMove, 0);
+	bossMoveChannel = Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::bossMove), 0);
 }
 
 void BossMoveState::update(int delta) {
@@ -201,7 +189,7 @@ void BossBarrageState::onEnter() {
     this->barrageTimer_.restart();
     this->barrageStartupTimer_.restart();
     // 设置图集
-    boss->setAtlas(atlasEnemyBossBarrage);
+    boss->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyBossBarrage));
     // 设置速度为0
     boss->setSpeed(0, 0);
     // 发射弹幕攻击
@@ -222,7 +210,7 @@ void BossBarrageState::update(int delta) {
         }
 		// 播放弹幕音效
         if(willFireBarrage) {
-            bossBarrageChannel = Mix_PlayChannel(-1, sound_bossBarrage, 0);
+            bossBarrageChannel = Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::bossBarrage), 0);
 		    willFireBarrage = false;
         }
 	}

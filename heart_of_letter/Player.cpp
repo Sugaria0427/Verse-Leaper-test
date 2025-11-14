@@ -4,20 +4,7 @@
 #include "PlayerJumpState.h"
 #include "PlayerArrowState.h"
 #include "Panel.h"
-
-class Atlas;
-extern Atlas* atlasPlayerIdleRight;
-extern Atlas* atlasPlayerIdleLeft;
-extern Atlas* atlasPlayerRunRight;
-extern Atlas* atlasPlayerRunLeft;
-extern Atlas* atlasHitBoxRight;
-extern Atlas* atlasHitBoxLeft;
-extern Atlas* atlasArrowRight;
-extern Atlas* atlasArrowLeft;
-
-extern Mix_Chunk* sound_hit;
-extern Mix_Chunk* sound_grunt;
-extern Mix_Chunk* sound_arrow;
+#include "ResourceManager.h"
 
 Player::Player(Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation* arrowAnimation_, Box* _playerBox, int initHP, int initAD, int MaxHP)
     : Entity(_tag, _animation, _playerBox, initHP, initAD, MaxHP), swordAnimation_(swordAnimation_), arrowAnimation_(arrowAnimation_) {
@@ -241,7 +228,7 @@ void Player::update(int delta) {
 void Player::decreaseHP(int _damage){
     if (!isInvincible) {
         HP -= _damage;
-		Mix_PlayChannel(-1, sound_grunt, 0);
+		Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::grunt), 0);
         if (HP <= 0 && !isDead_) {
             this->setIsDead(true);
         }
@@ -259,10 +246,10 @@ void Player::useSword()
         this->getAttackCD()->resume();
         // 根据Player面朝方向选择图集
         if (this->getIsFacingRight()) {
-            this->getSwordAnimation()->setAtlas(atlasHitBoxRight);
+            this->getSwordAnimation()->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasHitBoxRight));
         }
         else {
-            this->getSwordAnimation()->setAtlas(atlasHitBoxLeft);
+            this->getSwordAnimation()->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasHitBoxLeft));
         }
         this->getSwordAnimation()->reset();
         // 使hitbox存在
@@ -284,7 +271,7 @@ void Player::useSword()
             );
         }
         // 播放攻击音效
-        Mix_PlayChannel(-1, sound_hit, 0);
+        Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::hit), 0);
     }
 }
 
@@ -312,11 +299,11 @@ void Player::useArrow() {
 
         // 根据Player面朝方向选择图集
         if (this->getIsFacingRight()) {
-            this->getArrowAnimation()->setAtlas(atlasArrowRight);
+            this->getArrowAnimation()->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasArrowRight));
             this->setArrowSpeed(Vector2(1, 0));
         }
         else {
-            this->getArrowAnimation()->setAtlas(atlasArrowLeft);
+            this->getArrowAnimation()->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasArrowLeft));
             this->setArrowSpeed(Vector2(-1, 0));
         }
         this->getArrowAnimation()->reset();
@@ -352,7 +339,7 @@ void Player::useArrow() {
             );
         }
         // 播放攻击音效
-        Mix_PlayChannel(-1, sound_arrow, 0);
+        Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::arrow), 0);
     }
 }
 

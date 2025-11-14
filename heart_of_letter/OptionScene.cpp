@@ -1,7 +1,5 @@
 #include "OptionScene.h"
 
-extern SceneManager* sceneManager;
-
 void OptionScene::handleEvent(SDL_Event& event)
 {
     switch (event.type) {
@@ -9,7 +7,7 @@ void OptionScene::handleEvent(SDL_Event& event)
     case SDL_MOUSEBUTTONDOWN:
         break;
     case SDL_MOUSEBUTTONUP:
-        sceneManager->switchTo(SceneManager::SceneType::Menu);
+        SceneManager::Instance()->switchTo(SceneManager::SceneType::Menu);
         break;
     }
 }

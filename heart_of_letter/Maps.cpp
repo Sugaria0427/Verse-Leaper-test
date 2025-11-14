@@ -1,10 +1,7 @@
 #include "Maps.h"
 #include "SDL_mixer.h"
-#include"GameObjFactory.h"
-
-extern Mix_Music* music_initialBgm;
-extern Mix_Music* music_tigerBgm;
-extern Mix_Music* music_bossBgm;
+#include "GameObjFactory.h"
+#include "ResourceManager.h"
 
 /// InitialMap
 InitialMap::InitialMap(int width, int height) : Map(width, height) {
@@ -56,7 +53,7 @@ void InitialMap::onEnter() {
     MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Null);
 	// BGM播放
     Mix_ResumeMusic();
-    Mix_PlayMusic(music_initialBgm, -1);
+    Mix_PlayMusic(ResourceManager::Instance().getMusic(MusicType::initialBgm), -1);
 }
 
 void InitialMap::onUpdate(int delta) {
@@ -133,7 +130,7 @@ void TowerMap::onEnter() {
     MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Null);
     // BGM播放
     Mix_ResumeMusic();
-    Mix_PlayMusic(music_initialBgm, -1);
+    Mix_PlayMusic(ResourceManager::Instance().getMusic(MusicType::initialBgm), -1);
 }
 
 void TowerMap::onUpdate(int delta) {
@@ -238,7 +235,7 @@ void TransitionMap::onEnter() {
     MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Null);
     // BGM播放
     Mix_ResumeMusic();
-    Mix_PlayMusic(music_initialBgm, -1);
+    Mix_PlayMusic(ResourceManager::Instance().getMusic(MusicType::initialBgm), -1);
 }
 
 void TransitionMap::onUpdate(int delta) {
@@ -295,7 +292,7 @@ void TigerMap::onEnter() {
     MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Null);
     // BGM播放
     Mix_ResumeMusic();
-    Mix_PlayMusic(music_tigerBgm, -1);
+    Mix_PlayMusic(ResourceManager::Instance().getMusic(MusicType::tigerBgm), -1);
 }
 
 void TigerMap::onUpdate(int delta) {
@@ -380,7 +377,7 @@ void CloudMap::onEnter() {
     MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Null);
     // BGM播放
     Mix_ResumeMusic();
-    Mix_PlayMusic(music_initialBgm, -1);
+    Mix_PlayMusic(ResourceManager::Instance().getMusic(MusicType::initialBgm), -1);
 }
 
 void CloudMap::onUpdate(int delta) {
@@ -455,7 +452,7 @@ void BossMap::onEnter() {
     MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Null);
 	// BGM播放
     Mix_ResumeMusic();
-	Mix_PlayMusic(music_bossBgm, -1);
+	Mix_PlayMusic(ResourceManager::Instance().getMusic(MusicType::bossBgm), -1);
 }
 
 void BossMap::onUpdate(int delta) {

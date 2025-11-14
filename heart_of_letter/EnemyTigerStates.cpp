@@ -1,28 +1,12 @@
 #include "EnemyTigerStates.h"
 #include "GameObjectManager.h"
+#include "ResourceManager.h"
 #include "GameObjFactory.h"
 #include "GameObject.h"
 #include "Enemy_sub.h"
 #include "Player.h"
 #include "utils.h"
-
-class Atlas;
-extern Atlas* atlasEnemyTigerIdleRight;
-extern Atlas* atlasEnemyTigerIdleLeft;
-extern Atlas* atlasEnemyTigerMoveRight;
-extern Atlas* atlasEnemyTigerMoveLeft;
-extern Atlas* atlasEnemyTigerRetreatRight;
-extern Atlas* atlasEnemyTigerRetreatLeft;
-extern Atlas* atlasEnemyTigerAttackRight;
-extern Atlas* atlasEnemyTigerAttackLeft;
-extern Atlas* atlasEnemyTigerJumpRight;
-extern Atlas* atlasEnemyTigerJumpLeft;
-extern Atlas* atlasEnemyTigerDead;
-
-extern Mix_Chunk* sound_die;
-extern Mix_Chunk* sound_tigerAttack;
-extern Mix_Chunk* sound_tigerJump;
-extern Mix_Chunk* sound_tigerRun;
+#include "ResourceManager.h"
 
 
 EnemyTigerIdleState::EnemyTigerIdleState(GameObject* owner) : StateNode(owner) {
@@ -37,13 +21,13 @@ void EnemyTigerIdleState::onEnter() {
     if (GameObjManager::instance()->getPlayer()) {
         double playerX = GameObjManager::instance()->getPlayer()->getBoxCenterX();
         if (this->getOwner()->getBoxCenterX() >= playerX) {
-            this->getOwner()->setAtlas(atlasEnemyTigerIdleLeft);
+            this->getOwner()->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerIdleLeft));
         }
         else {
-            this->getOwner()->setAtlas(atlasEnemyTigerIdleRight);
+            this->getOwner()->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerIdleRight));
         }
     }
-    else this->getOwner()->setAtlas(atlasEnemyTigerIdleLeft);
+    else this->getOwner()->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerIdleLeft));
     // 设置速度为0
     this->getOwner()->setSpeed(0, 0);
 }
@@ -84,7 +68,7 @@ void EnemyTigerAttackState::onEnter() {
     double playerX = GameObjManager::instance()->getPlayer()->getBoxCenterX();
     if (tiger->getBoxCenterX() >= playerX) {
         // 设置图集
-        tiger->setAtlas(atlasEnemyTigerAttackLeft);
+        tiger->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerAttackLeft));
         // 设置咬击碰撞箱位置
         tiger->getBiteBox()->setBoxPosition(
             tiger->getBoxX() - tiger->getBiteBox()->getWidth() * 0.7, 
@@ -92,7 +76,7 @@ void EnemyTigerAttackState::onEnter() {
         );
     }
     else {
-        tiger->setAtlas(atlasEnemyTigerAttackRight);
+        tiger->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerAttackRight));
         tiger->getBiteBox()->setBoxPosition(
             tiger->getBoxX() + tiger->getBoxWidth() * 0.9,
             tiger->getBoxY() + tiger->getBoxHeight() * 0.5
@@ -112,7 +96,7 @@ void EnemyTigerAttackState::update(int delta) {
         tiger->getBiteBox()->setCollidable(true);   // 攻击前摇结束后开启咬击碰撞箱
         // 播放攻击音效
         if (!isPlayedAttack) {
-            tigerAttackChannel = Mix_PlayChannel(-1, sound_tigerAttack, 0);
+            tigerAttackChannel = Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::tigerAttack), 0);
             isPlayedAttack = true;
         }
     }
@@ -142,26 +126,26 @@ void EnemyTigerMoveState::onEnter() {
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     if (!tiger->getAttackRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
         if (tiger->getBoxCenterX() >= player->getBoxCenterX()) {
-            tiger->setAtlas(atlasEnemyTigerMoveLeft);
+            tiger->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerMoveLeft));
             tiger->setSpeedX(-1);
         }
         else {
-            tiger->setAtlas(atlasEnemyTigerMoveRight);
+            tiger->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerMoveRight));
             tiger->setSpeedX(1);
         }
     }
     else {
         if (tiger->getBoxCenterX() >= player->getBoxCenterX()) {
-            tiger->setAtlas(atlasEnemyTigerRetreatLeft);
+            tiger->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerRetreatLeft));
             tiger->setSpeedX(1);
         }
         else {
-            tiger->setAtlas(atlasEnemyTigerRetreatRight);
+            tiger->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerRetreatRight));
             tiger->setSpeedX(-1);
         }
     }
 	// 播放奔跑音效
-	tigerRunChannel = Mix_PlayChannel(-1, sound_tigerRun, -1);
+	tigerRunChannel = Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::tigerRun), -1);
 }
 
 void EnemyTigerMoveState::update(int delta) {
@@ -184,16 +168,16 @@ void EnemyTigerJumpState::onEnter() {
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     // 设置跳跃朝向主角
     if (tiger->getBoxCenterX() >= player->getBoxCenterX()) {
-        tiger->setAtlas(atlasEnemyTigerJumpLeft);
+        tiger->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerJumpLeft));
         tiger->setSpeedX(-2.5);
     }
     else {
-        tiger->setAtlas(atlasEnemyTigerJumpRight);
+        tiger->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerJumpRight));
         tiger->setSpeedX(2.5);
     }
     tiger->setSpeedY(-30); // 设置初始跳跃速度
 	// 播放跳跃音效
-	tigerJumpChannel = Mix_PlayChannel(-1, sound_tigerJump, 0);
+	tigerJumpChannel = Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::tigerJump), 0);
 }
 
 void EnemyTigerJumpState::update(int delta) {
@@ -210,9 +194,9 @@ EnemyTigerDeadState::EnemyTigerDeadState(GameObject* owner) : StateNode(owner) {
 
 void EnemyTigerDeadState::onEnter() {
     EnemyTiger* tiger = dynamic_cast<EnemyTiger*>(this->getOwner());
-    Mix_PlayChannel(-1, sound_die, 0);
+    Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::die), 0);
     tiger->setSpeed(0, 0);
-    tiger->setAtlas(atlasEnemyTigerDead);
+    tiger->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerDead));
 }
 void EnemyTigerDeadState::update(int delta) {
     EnemyTiger* enemy = dynamic_cast<EnemyTiger*>(this->getOwner());

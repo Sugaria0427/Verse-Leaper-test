@@ -1,10 +1,6 @@
 #include "PlayerJumpState.h"
 #include "Player.h"
-
-extern Atlas* atlasPlayerIdleRight;
-extern Atlas* atlasPlayerIdleLeft;
-extern Atlas* atlasPlayerRunRight;
-extern Atlas* atlasPlayerRunLeft;
+#include "ResourceManager.h"
 
 void PlayerJumpState::onEnter() {
     Player* player = dynamic_cast<Player*>(this->getOwner());
@@ -29,9 +25,9 @@ void PlayerJumpState::update(int delta) {
             player->setState("Run");
         else {
             if (player->getIsFacingRight())
-                player->setAtlas(atlasPlayerRunRight);
+                player->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasPlayerRunRight));
             else
-                player->setAtlas(atlasPlayerRunLeft);
+                player->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasPlayerRunLeft));
         }
     }
     else if(!player->isRunning()) {
@@ -39,9 +35,9 @@ void PlayerJumpState::update(int delta) {
             player->setState("Idle");
         else {
             if (player->getIsFacingRight())
-                player->setAtlas(atlasPlayerIdleRight);
+                player->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasPlayerIdleRight));
             else
-                player->setAtlas(atlasPlayerIdleLeft);
+                player->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasPlayerIdleLeft));
         }
     }
 }

@@ -5,13 +5,8 @@
 #include "EnemyTigerStates.h"
 #include "BossStates.h"
 #include "GameObjectManager.h"
+#include "ResourceManager.h"
 
-class Atlas;
-extern Atlas* atlasEnemyTigerBiteBoxRight;
-extern Atlas* atlasEnemyTigerBiteBoxLeft;
-extern Atlas* atlasEnemyBossLaser;
-extern Atlas* atlasLaser;
-extern Atlas* atlasBarrage;
 
 EnemyDog::EnemyDog(Tag _tag, Animation* _animation, Box* _EnemyBox) : Enemy(_tag, _animation, _EnemyBox) {
     initDog();
@@ -103,7 +98,7 @@ EnemyTiger::EnemyTiger(const EnemyTiger& tiger)
 void EnemyTiger::initTiger()
 {
     // ³õÊ¼»¯¹¥»÷¶¯»­
-    this->biteBoxAnimation = Animation(atlasEnemyTigerBiteBoxRight, 300);
+    this->biteBoxAnimation = Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerBiteBoxRight), 300);
     // ÉèÖÃ¹¥»÷Åö×²Ïä
     this->biteBox = CollisionManager::instance()->creatCollisionBox(this, 0, 0, 250, 250);
     this->biteBox->setLayerSrc(CollisionBox::Layer::Null);
@@ -205,8 +200,8 @@ void EnemyBoss::initBoss()
 {
     this->setGravity(0, 0); // Boss²»ÊÜÖØÁ¦Ó°Ïì
     // ³õÊ¼»¯¹¥»÷¶¯»­
-    this->laserBoxAnimation = Animation(atlasLaser, 500);
-    this->barrageBoxAnimation = Animation(atlasBarrage, 500);
+    this->laserBoxAnimation = Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasLaser), 500);
+    this->barrageBoxAnimation = Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasBarrage), 500);
     // ÉèÖÃ¹¥»÷Åö×²Ïä
     this->laserBox = CollisionManager::instance()->creatCollisionBox(this, 0, 0, 500, 500);
     this->laserBox->setLayerSrc(CollisionBox::Layer::Null);

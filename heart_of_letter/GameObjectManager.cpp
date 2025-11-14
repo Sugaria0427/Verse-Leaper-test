@@ -1,5 +1,6 @@
 #include "GameObjectManager.h"
 #include "Player.h"
+#include "ResourceManager.h"
 
 GameObjManager* GameObjManager::gameObjManager = nullptr;
 
@@ -38,9 +39,9 @@ void GameObjManager::switchObjVec() {
     this->clearVecWithoutPlayer();
     if (this->getPlayer() == nullptr) {
         Player* palyer = new Player(Tag::Player,
-            new Animation(atlasPlayerIdleRight, 100),
-            new Animation(atlasHitBoxRight, 100),
-            new Animation(atlasArrowRight, 100),
+            new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasPlayerIdleRight), 100),
+            new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasHitBoxRight), 100),
+            new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasArrowRight), 100),
             new Box(0, 0, 110, 230),
             10,
             1,

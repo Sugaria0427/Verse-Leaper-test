@@ -67,7 +67,7 @@ void DropItem::initDropItem()
                 if (willPickUp) {
                     std::cout << "DropItemÅö×²ÁËPlayer" << std::endl;
 				    if (boxDst->getOwner()->getPotionCount() < 3) {
-					    boxDst->getOwner()->setPotionCount(boxDst->getOwner()->getPotionCount() + 1);
+ 					    boxDst->getOwner()->setPotionCount(boxDst->getOwner()->getPotionCount() + 1);
                     }
 					this->willPickUp = false;
                 }

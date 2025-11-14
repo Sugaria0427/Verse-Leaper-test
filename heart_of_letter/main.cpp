@@ -134,6 +134,7 @@ static bool init() {
         dialogueVec_OldMan = {
             Mix_LoadWAV("dialogue\\oldMan\\Oldman01.wav"),
             Mix_LoadWAV("empty"),
+            Mix_LoadWAV("empty"),
             Mix_LoadWAV("dialogue\\oldMan\\Oldman02.wav"),
 			Mix_LoadWAV("empty"),
             Mix_LoadWAV("dialogue\\oldMan\\Oldman03.wav")
@@ -166,7 +167,7 @@ static bool init() {
 			atlasBossBG = new Atlas(SDL_renderer, "atlas\\BG\\bossBG_%d.bmp", 1);
 
 			atlasMainTower = new Atlas(SDL_renderer, "atlas\\MainTower_%d.bmp", 1);
-			atlasSmallTower = new Atlas(SDL_renderer, "atlas\\SmallTower_%d.bmp", 1);
+			atlasSmallTower = new Atlas(SDL_renderer, "atlas\\SmallTower_%d.bmp", 1, SDL_FLIP_HORIZONTAL);
 			atlasTree = new Atlas(SDL_renderer, "atlas\\Tree_%d.bmp", 1);
 			atlasWall = new Atlas(SDL_renderer, "atlas\\Wall_%d.bmp", 1);
 

@@ -40,21 +40,25 @@ void GameScene::handleEvent(SDL_Event& event) {
             // 鼠标左键抬起且未弹出对话框，检查是否处于NPC框中（即是否点击npc）
             for (GameObject* obj : GameObjManager::instance()->getVec()) {
                 if (obj->getTag() == Tag::Npc_SuShi_Old_giveArrow 
+                    && obj->isExist()
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     dialogueBox->start(DialogueBox::Dialogue::Npc_SuShi_Old_giveArrow);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
                 else if (obj->getTag() == Tag::Npc_SuShi_Old_alcohol
+                    && obj->isExist()
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     dialogueBox->start(DialogueBox::Dialogue::Npc_SuShi_Old_alcohol);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
                 else if (obj->getTag() == Tag::Npc_SuShi_Young
+                    && obj->isExist()
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     dialogueBox->start(DialogueBox::Dialogue::Npc_SuShi_Young);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
                 else if (obj->getTag() == Tag::Npc_OldMan
+                    && obj->isExist()
                     && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
                     dialogueBox->start(DialogueBox::Dialogue::Npc_OldMan);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
@@ -273,6 +277,7 @@ void GameScene::update(int delta) {
         }
         player->setIsUsedAlcohol(false);
 	}
+    
 }
 
 void GameScene::onEnter(){

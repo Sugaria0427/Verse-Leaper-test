@@ -86,6 +86,7 @@ TowerMap::TowerMap(int width, int height) : Map(width, height) {
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportNext, 22 * 150, 8 * 150),     // Next´«ËÍ¿é
        GameObjFactory::instance()->createBell(Tag::Bell, 12 * 150, 3 * 150),    // ÖÓ
        GameObjFactory::instance()->createDrum(Tag::Drum, 12 * 150, 8 * 150),    // ¹Ä
+       GameObjFactory::instance()->createNpc(Tag::Npc_OldMan, 1 * 150, 4 * 150),    // ¹Ä
         // ¹ÖÎï
         GameObjFactory::instance()->createEnemy(Tag::Enemy_Dog, 13 * 150, 7 * 150),
     };
@@ -98,7 +99,7 @@ TowerMap::TowerMap(int width, int height) : Map(width, height) {
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 7 * 150, 9 * 150, 1, 15, this->gameObjVec_);
     // ÍÁÈÀ
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_GrassUnder, 0 * 150, 7 * 150, 4, 5, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_GrassUnder, 7 * 150, 9 * 150, 1, 15, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_GrassUnder, 5 * 150, 10 * 150, 1, 17, this->gameObjVec_);
     // Ìø°å
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_JumpPad, 5 * 150, 9 * 150, 1, 2, this->gameObjVec_);
     // ¿ÕÆøÇ½
@@ -161,7 +162,7 @@ TransitionMap::TransitionMap(int width, int height) : Map(width, height) {
        GameObjFactory::instance()->createPoster(Tag::Poster_wall, 21 * 150, 13 * 150, 8 * 150, 3 * 150),
        // NPC
        GameObjFactory::instance()->createNpc(Tag::Npc_SuShi_Old_giveArrow, 26 * 150, 14 * 150),
-       GameObjFactory::instance()->createNpc(Tag::Npc_SuShi_Old_alcohol, 28 * 150, 14 * 150),
+       GameObjFactory::instance()->createNpc(Tag::Npc_SuShi_Old_alcohol, 26 * 150, 14 * 150),
        // ´«ËÍ¿é
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportExtra, 46 * 150, 12 * 150),
        GameObjFactory::instance()->createBlock(Tag::Block_TeleportNext, -1 * 150, 3 * 150),

@@ -97,7 +97,7 @@ protected:
     bool isExist_ = true;
 	bool isDead_ = false;
 	bool hasArrow_ = false;
-	bool hasSword_ = true;
+	bool hasSword_ = false;
 	bool hasAlcohol_ = false;
 	bool hasDoubleJumpSkill_ = false;
 	bool hasPotion = true;

@@ -117,7 +117,7 @@ void EnemyTiger::initTiger()
     this->biteBox->setCollidable(false);
     /// 基础属性
     {
-        this->setHP(10);
+        this->setHP(6);
         this->setAD(1);
         this->attackRange = Box(this->getBoxCenterX() - attackRange.getWidth() / 2,
             this->getBoxCenterY() - attackRange.getHeight() / 2,
@@ -232,7 +232,7 @@ void EnemyBoss::initBoss()
         barrage->setCollidable(false);
     }
     /// 基础属性
-    this->setHP(20);
+    this->setHP(10);
     this->setAD(1);
     this->laserRange = Box(this->getBoxCenterX() - laserRange.getWidth() / 2,
         this->getBoxCenterY() - this->getBoxHeight(),

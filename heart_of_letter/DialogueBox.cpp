@@ -3,9 +3,13 @@
 
 extern Atlas* atlasDialogue_giveArrow;
 extern Atlas* atlasDialogue_alcohol;
+extern Atlas* atlasDialogue_OldMan;
+extern Atlas* atlasDialogue_Young;
 
 extern std::vector<Mix_Chunk*> dialogueVec_giveArrow;
 extern std::vector<Mix_Chunk*> dialogueVec_alcohol;
+extern std::vector<Mix_Chunk*> dialogueVec_OldMan;
+extern std::vector<Mix_Chunk*> dialogueVec_Young;
 
 DialogueBox::DialogueBox(int x, int y, int width, int height) : Box(x, y, width, height)
 {
@@ -91,6 +95,16 @@ void DialogueBox::start(Dialogue dialogue)
         this->dialogue = Dialogue::Npc_SuShi_Old_alcohol;
         this->setDialogueVec(dialogueVec_alcohol);
         this->setAtlas(atlasDialogue_alcohol);
+        break;
+    case Dialogue::Npc_OldMan:
+        this->dialogue = Dialogue::Npc_OldMan;
+        this->setDialogueVec(dialogueVec_OldMan);
+        this->setAtlas(atlasDialogue_OldMan);
+        break;
+    case Dialogue::Npc_SuShi_Young:
+        this->dialogue = Dialogue::Npc_SuShi_Old_alcohol;
+        this->setDialogueVec(dialogueVec_Young);
+        this->setAtlas(atlasDialogue_Young);
         break;
     }
     this->playDialogue(0);

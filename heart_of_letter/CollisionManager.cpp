@@ -1,7 +1,7 @@
 #include "CollisionManager.h"
+#include "Panel.h"
 
 CollisionManager* CollisionManager::collisionManager = nullptr;
-extern Camera* camera;
 
 CollisionManager* CollisionManager::instance()
 {
@@ -65,7 +65,7 @@ void CollisionManager::onDebugDraw(SDL_Renderer* SDL_renderer)
     for (CollisionBox* box : collisionBoxVec) {
         if (box->isCollisionExsist) {
             // »æÖÆ¾ØÐÎ±ß¿ò
-            SDL_Rect* rect = box->getWindowRect(camera);
+            SDL_Rect* rect = box->getWindowRect(Panel::Instance().getCamera());
             SDL_RenderDrawRect(SDL_renderer, rect);
 			delete rect;
         }

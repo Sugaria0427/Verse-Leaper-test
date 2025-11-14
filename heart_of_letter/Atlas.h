@@ -6,7 +6,7 @@
 class Atlas {
 public:
     // ctor & dtor
-    Atlas(SDL_Renderer * SDL_renderer, const char* path, int size, SDL_RendererFlip initFlip = SDL_FLIP_NONE);
+    Atlas(const char* path, int size, SDL_RendererFlip initFlip = SDL_FLIP_NONE);
     ~Atlas();
     // getters & setters
     int getSize() const { return size; }

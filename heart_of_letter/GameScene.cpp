@@ -1,9 +1,8 @@
 #include "GameScene.h"
 #include "Maps.h"
+#include "Panel.h"
 
 extern SceneManager* sceneManager;
-extern SDL_Renderer* SDL_renderer;
-extern Camera* camera;
 
 class Atlas;
 extern Atlas* atlasPlayerIdleRight;
@@ -41,30 +40,30 @@ void GameScene::handleEvent(SDL_Event& event) {
             for (GameObject* obj : GameObjManager::instance()->getVec()) {
                 if (obj->getTag() == Tag::Npc_SuShi_Old_giveArrow 
                     && obj->isExist()
-                    && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
+                    && obj->getBox()->isPointOn(event.motion.x / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getX(), event.motion.y / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getY())) {
                     dialogueBox->start(DialogueBox::Dialogue::Npc_SuShi_Old_giveArrow);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
                 else if (obj->getTag() == Tag::Npc_SuShi_Old_alcohol
                     && obj->isExist()
-                    && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
+                    && obj->getBox()->isPointOn(event.motion.x / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getX(), event.motion.y / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getY())) {
                     dialogueBox->start(DialogueBox::Dialogue::Npc_SuShi_Old_alcohol);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
                 else if (obj->getTag() == Tag::Npc_SuShi_Young
                     && obj->isExist()
-                    && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
+                    && obj->getBox()->isPointOn(event.motion.x / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getX(), event.motion.y / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getY())) {
                     dialogueBox->start(DialogueBox::Dialogue::Npc_SuShi_Young);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
                 }
                 else if (obj->getTag() == Tag::Npc_OldMan
                     && obj->isExist()
-                    && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
+                    && obj->getBox()->isPointOn(event.motion.x / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getX(), event.motion.y / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getY())) {
                     dialogueBox->start(DialogueBox::Dialogue::Npc_OldMan);
                     GameObjManager::instance()->getPlayer()->setSpeedX(0);
 				}
                 else if(obj->getTag() == Tag::Bell
-                    && obj->getBox()->isPointOn(event.motion.x / camera->getZoom() + camera->getX(), event.motion.y / camera->getZoom() + camera->getY())) {
+                    && obj->getBox()->isPointOn(event.motion.x / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getX(), event.motion.y / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getY())) {
                     // 点击了Bell
 					Mix_PlayChannel(-1, sound_bell, 0);
 					Bell* bell = dynamic_cast<Bell*>(obj);
@@ -96,10 +95,10 @@ void GameScene::handleEvent(SDL_Event& event) {
         break;
     case SDL_MOUSEWHEEL:
         if (event.wheel.y > 0) {
-            camera->setZoom(camera->getZoom() + 0.1);
+            Panel::Instance().getCamera()->setZoom(Panel::Instance().getCamera()->getZoom() + 0.1);
         }
         else if (event.wheel.y < 0) {
-            camera->setZoom(camera->getZoom() - 0.1);
+            Panel::Instance().getCamera()->setZoom(Panel::Instance().getCamera()->getZoom() - 0.1);
         }
         break;
     // 键盘
@@ -184,20 +183,20 @@ void GameScene::handleState(MouseInput& msInput)
         }
         // 摄像机移动
         if(!isCameraFollowing_){
-            camera->setSpeed(Vector2(0, 0));
+            Panel::Instance().getCamera()->setSpeed(Vector2(0, 0));
             if (kbState[SDL_SCANCODE_RIGHT]) {
-                camera->addSpeed(Vector2(1, 0));
+                Panel::Instance().getCamera()->addSpeed(Vector2(1, 0));
             }
             if (kbState[SDL_SCANCODE_LEFT]) {
-                camera->addSpeed(Vector2(-1, 0));
+                Panel::Instance().getCamera()->addSpeed(Vector2(-1, 0));
             }
             if (kbState[SDL_SCANCODE_UP]) {
-                camera->addSpeed(Vector2(0, -1));
+                Panel::Instance().getCamera()->addSpeed(Vector2(0, -1));
             }
             if (kbState[SDL_SCANCODE_DOWN]) {
-                camera->addSpeed(Vector2(0, 1));
+                Panel::Instance().getCamera()->addSpeed(Vector2(0, 1));
             }
-            camera->setSpeed(camera->getSpeed().getUnit());
+            Panel::Instance().getCamera()->setSpeed(Panel::Instance().getCamera()->getSpeed().getUnit());
         }
     }
 }
@@ -225,32 +224,32 @@ void GameScene::update(int delta) {
     int width = MapManager::instance()->getMapSize().getX();
     int height = MapManager::instance()->getMapSize().getY();
     if (isCameraFollowing_) {
-        if ((GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom())) < x)
-            camera->setX(x);
-        else if ((GameObjManager::instance()->getPlayer()->getBoxCenterX() + ((camera->getWidth() / 2) / camera->getZoom())) > width)
-            camera->setX(width - camera->getWidth() / camera->getZoom());
+        if ((GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((Panel::Instance().getCamera()->getWidth() / 2) / Panel::Instance().getCamera()->getZoom())) < x)
+            Panel::Instance().getCamera()->setX(x);
+        else if ((GameObjManager::instance()->getPlayer()->getBoxCenterX() + ((Panel::Instance().getCamera()->getWidth() / 2) / Panel::Instance().getCamera()->getZoom())) > width)
+            Panel::Instance().getCamera()->setX(width - Panel::Instance().getCamera()->getWidth() / Panel::Instance().getCamera()->getZoom());
         else
-            camera->setX(GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((camera->getWidth() / 2) / camera->getZoom()));
-        if ((GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom())) < y)
-            camera->setY(y);
-        else if ((GameObjManager::instance()->getPlayer()->getBoxCenterY() + ((camera->getHeight() / 2) / camera->getZoom())) > height)
-            camera->setY(height - camera->getHeight() / camera->getZoom());
+            Panel::Instance().getCamera()->setX(GameObjManager::instance()->getPlayer()->getBoxCenterX() - ((Panel::Instance().getCamera()->getWidth() / 2) / Panel::Instance().getCamera()->getZoom()));
+        if ((GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((Panel::Instance().getCamera()->getHeight() / 2) / Panel::Instance().getCamera()->getZoom())) < y)
+            Panel::Instance().getCamera()->setY(y);
+        else if ((GameObjManager::instance()->getPlayer()->getBoxCenterY() + ((Panel::Instance().getCamera()->getHeight() / 2) / Panel::Instance().getCamera()->getZoom())) > height)
+            Panel::Instance().getCamera()->setY(height - Panel::Instance().getCamera()->getHeight() / Panel::Instance().getCamera()->getZoom());
         else
-            camera->setY(GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((camera->getHeight() / 2) / camera->getZoom()));
+            Panel::Instance().getCamera()->setY(GameObjManager::instance()->getPlayer()->getBoxCenterY() - ((Panel::Instance().getCamera()->getHeight() / 2) / Panel::Instance().getCamera()->getZoom()));
     }
     else {
-        if ((camera->getX() / camera->getZoom() < x))
-            camera->setX(x);
-        else if (camera->getX() + camera->getWidth() / camera->getZoom() > width)
-            camera->setX(width - camera->getWidth() / camera->getZoom());
+        if ((Panel::Instance().getCamera()->getX() / Panel::Instance().getCamera()->getZoom() < x))
+            Panel::Instance().getCamera()->setX(x);
+        else if (Panel::Instance().getCamera()->getX() + Panel::Instance().getCamera()->getWidth() / Panel::Instance().getCamera()->getZoom() > width)
+            Panel::Instance().getCamera()->setX(width - Panel::Instance().getCamera()->getWidth() / Panel::Instance().getCamera()->getZoom());
         else
-            camera->setX(camera->getX() + camera->getSpeed().getX() * 10);
-        if (camera->getY() / camera->getZoom() < y)
-            camera->setY(y);
-        else if (camera->getY() + camera->getHeight() / camera->getZoom() > height)
-            camera->setY(height - camera->getHeight() / camera->getZoom());
+            Panel::Instance().getCamera()->setX(Panel::Instance().getCamera()->getX() + Panel::Instance().getCamera()->getSpeed().getX() * 10);
+        if (Panel::Instance().getCamera()->getY() / Panel::Instance().getCamera()->getZoom() < y)
+            Panel::Instance().getCamera()->setY(y);
+        else if (Panel::Instance().getCamera()->getY() + Panel::Instance().getCamera()->getHeight() / Panel::Instance().getCamera()->getZoom() > height)
+            Panel::Instance().getCamera()->setY(height - Panel::Instance().getCamera()->getHeight() / Panel::Instance().getCamera()->getZoom());
         else
-            camera->setY(camera->getY() + camera->getSpeed().getY() * 10);
+            Panel::Instance().getCamera()->setY(Panel::Instance().getCamera()->getY() + Panel::Instance().getCamera()->getSpeed().getY() * 10);
     }
     // 检测玩家是否死亡，若死亡则切换至最后存档点地图
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
@@ -313,7 +312,7 @@ void GameScene::drawGameObj(SDL_Renderer* SDL_renderer)
 }
 
 void GameScene::drawBackground(SDL_Renderer* SDL_renderer) {
-    SDL_Rect* winWect = camera->getWindowRect();
+    SDL_Rect* winWect = Panel::Instance().getCamera()->getWindowRect();
     SDL_RenderCopy(SDL_renderer, this->backgroundImage->getImgTexture(), winWect, NULL);
     delete winWect;
 }

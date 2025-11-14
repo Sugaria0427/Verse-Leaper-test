@@ -173,6 +173,7 @@
     <ClCompile Include="MenuScene.cpp" />
     <ClCompile Include="Npc.cpp" />
     <ClCompile Include="OptionScene.cpp" />
+    <ClCompile Include="Panel.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerArrowState.cpp" />
     <ClCompile Include="PlayerIdleState.cpp" />
@@ -221,6 +222,7 @@
     <ClInclude Include="MouseInput.h" />
     <ClInclude Include="Npc.h" />
     <ClInclude Include="OptionScene.h" />
+    <ClInclude Include="Panel.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerArrowState.h" />
     <ClInclude Include="PlayerIdleState.h" />
@@ -231,6 +233,7 @@
     <ClInclude Include="resource.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneManager.h" />
+    <ClInclude Include="SDLInitException.h" />
     <ClInclude Include="StateMacine.h" />
     <ClInclude Include="StateNode.h" />
     <ClInclude Include="Tag.h" />

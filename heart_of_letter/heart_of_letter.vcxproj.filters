@@ -201,6 +201,7 @@
     </ClCompile>
     <ClCompile Include="Bell.cpp" />
     <ClCompile Include="Drum.cpp" />
+    <ClCompile Include="Panel.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h">
@@ -349,6 +350,8 @@
     <ClInclude Include="mainHead.h">
       <Filter>main</Filter>
     </ClInclude>
+    <ClInclude Include="Panel.h" />
+    <ClInclude Include="SDLInitException.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc">
@@ -381,6 +384,9 @@
       <Filter>资源文件</Filter>
     </Image>
     <Image Include="image\MenuBackground.bmp">
+      <Filter>资源文件</Filter>
+    </Image>
+    <Image Include="atlas\block_Grass_0.bmp">
       <Filter>资源文件</Filter>
     </Image>
   </ItemGroup>

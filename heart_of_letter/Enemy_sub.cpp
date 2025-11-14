@@ -1,3 +1,4 @@
+#include "Panel.h"
 #include "Enemy_sub.h"
 #include "EnemyDogStates.h"
 #include "EnemyEagleStates.h"
@@ -11,8 +12,6 @@ extern Atlas* atlasEnemyTigerBiteBoxLeft;
 extern Atlas* atlasEnemyBossLaser;
 extern Atlas* atlasLaser;
 extern Atlas* atlasBarrage;
-class Camera;
-extern Camera* camera;
 
 EnemyDog::EnemyDog(Tag _tag, Animation* _animation, Box* _EnemyBox) : Enemy(_tag, _animation, _EnemyBox) {
     initDog();
@@ -168,25 +167,25 @@ void EnemyTiger::draw(SDL_Renderer* SDL_renderer) {
     //// »æÖÆÌøÔ¾·¶Î§£¨ÂÌÉ«£©
     //SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
     //SDL_Rect rect = SDL_Rect{
-    //        (int)((attackRange.getX() - camera->getX()) * camera->getZoom()),
-    //        (int)((attackRange.getY() - camera->getY()) * camera->getZoom()),
-    //        (int)(attackRange.getWidth() * camera->getZoom()),
-    //        (int)(attackRange.getHeight() * camera->getZoom())
+    //        (int)((attackRange.getX() - Panel::Instance().getCamera()->getX()) * Panel::Instance().getCamera()->getZoom()),
+    //        (int)((attackRange.getY() - Panel::Instance().getCamera()->getY()) * Panel::Instance().getCamera()->getZoom()),
+    //        (int)(attackRange.getWidth() * Panel::Instance().getCamera()->getZoom()),
+    //        (int)(attackRange.getHeight() * Panel::Instance().getCamera()->getZoom())
     //};
     //SDL_RenderDrawRect(SDL_renderer, &rect);
     //// »æÖÆÌøÔ¾·¶Î§£¨À¶É«£©
     //SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
     //rect = SDL_Rect{
-    //        (int)((jumpRange.getX() - camera->getX()) * camera->getZoom()),
-    //        (int)((jumpRange.getY() - camera->getY()) * camera->getZoom()),
-    //        (int)(jumpRange.getWidth() * camera->getZoom()),
-    //        (int)(jumpRange.getHeight() * camera->getZoom())
+    //        (int)((jumpRange.getX() - Panel::Instance().getCamera()->getX()) * Panel::Instance().getCamera()->getZoom()),
+    //        (int)((jumpRange.getY() - Panel::Instance().getCamera()->getY()) * Panel::Instance().getCamera()->getZoom()),
+    //        (int)(jumpRange.getWidth() * Panel::Instance().getCamera()->getZoom()),
+    //        (int)(jumpRange.getHeight() * Panel::Instance().getCamera()->getZoom())
     //};
     //SDL_RenderDrawRect(SDL_renderer, &rect);
     // »æÖÆ¹¥»÷
     SDL_Texture* swordTex = biteBoxAnimation.getFrameTexture();
     if (biteBox->canCollide()) {
-        SDL_Rect* rect = biteBox->getWindowRect(camera);
+        SDL_Rect* rect = biteBox->getWindowRect(Panel::Instance().getCamera());
         SDL_RenderCopyEx(SDL_renderer, swordTex, nullptr, rect, 0, nullptr, biteBoxAnimation.getAtlas()->getFlip());
         delete rect;
     }
@@ -296,16 +295,16 @@ void EnemyBoss::draw(SDL_Renderer* SDL_renderer) {
     //// »æÖÆ¼¤¹â·¶Î§£¨ÂÌÉ«£©
     //SDL_SetRenderDrawColor(SDL_renderer, 0, 255, 0, 255);
     //SDL_Rect rect = SDL_Rect{
-    //    (int)((laserRange.getX() - camera->getX()) * camera->getZoom()),
-    //    (int)((laserRange.getY() - camera->getY()) * camera->getZoom()),
-    //    (int)(laserRange.getWidth() * camera->getZoom()),
-    //    (int)(laserRange.getHeight() * camera->getZoom())
+    //    (int)((laserRange.getX() - Panel::Instance().getCamera()->getX()) * Panel::Instance().getCamera()->getZoom()),
+    //    (int)((laserRange.getY() - Panel::Instance().getCamera()->getY()) * Panel::Instance().getCamera()->getZoom()),
+    //    (int)(laserRange.getWidth() * Panel::Instance().getCamera()->getZoom()),
+    //    (int)(laserRange.getHeight() * Panel::Instance().getCamera()->getZoom())
     //};
     //SDL_RenderDrawRect(SDL_renderer, &rect);
     // »æÖÆ¼¤¹â
     SDL_Texture* laserTex = laserBoxAnimation.getFrameTexture();
     if (laserBox->canCollide()) {
-        SDL_Rect* rect = laserBox->getWindowRect(camera);
+        SDL_Rect* rect = laserBox->getWindowRect(Panel::Instance().getCamera());
         SDL_RenderCopyEx(SDL_renderer, laserTex, nullptr, rect, 0, nullptr, laserBoxAnimation.getAtlas()->getFlip());
         delete rect;
     }
@@ -314,7 +313,7 @@ void EnemyBoss::draw(SDL_Renderer* SDL_renderer) {
     for (CollisionBox*& barrage : barrageBoxes) {
         SDL_Texture* rect = barrageBoxAnimation.getFrameTexture();
         if (barrage->canCollide()) {
-            SDL_Rect* rect = barrage->getWindowRect(camera);
+            SDL_Rect* rect = barrage->getWindowRect(Panel::Instance().getCamera());
             SDL_RenderCopyEx(SDL_renderer, barrageTex, nullptr, rect, 0, nullptr, barrageBoxAnimation.getAtlas()->getFlip());
             delete rect;
         }

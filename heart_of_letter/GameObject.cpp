@@ -1,6 +1,6 @@
 #include "GameObject.h"
+#include "Panel.h"
 
-extern Camera* camera;
 extern Mix_Chunk* sound_jump;
 
 GameObject::GameObject(Tag tag_, Animation* _animation, Box* _box, int _HP, int _AD, int _MaxHP)
@@ -31,7 +31,7 @@ GameObject::~GameObject() {
 void GameObject::draw(SDL_Renderer* SDL_renderer) {
     if (this->isExist_) {
         SDL_Texture* texture = animation->getFrameTexture();
-        SDL_Rect* winRect = box->getWindowRect(camera);
+        SDL_Rect* winRect = box->getWindowRect(Panel::Instance().getCamera());
         SDL_RendererFlip flip = animation->getAtlas()->getFlip();
         SDL_RenderCopyEx(SDL_renderer, texture, NULL, winRect, 0, NULL, flip);
 		delete winRect;

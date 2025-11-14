@@ -21,15 +21,12 @@
 #define FR 50
 #define FT 1000 / FR
 
-SDL_Window* win;
-SDL_Renderer* SDL_renderer;
 Renderer* renderer;
 SceneManager* sceneManager;
 Scene* menuScene;
 Scene* gameScene;
 Scene* optionScene;
 bool running = true;
-Camera* camera;
 
 Atlas* atlasInitialBG;
 Atlas* atlasTowerBG;

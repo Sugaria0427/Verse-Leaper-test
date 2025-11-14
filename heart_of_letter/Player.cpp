@@ -3,8 +3,7 @@
 #include "PlayerRunState.h"
 #include "PlayerJumpState.h"
 #include "PlayerArrowState.h"
-
-extern Camera* camera;
+#include "Panel.h"
 
 class Atlas;
 extern Atlas* atlasPlayerIdleRight;
@@ -384,16 +383,16 @@ void Player::drawSkillcd(int x, int y, int width, int height, Timer* timer, SDL_
 void Player::drawPotionSkill(int x, int y, int width, int height, SDL_Renderer* renderer, Image* image)
 {
     if (this->getPotionCount() == 0) {
-        image = new Image(renderer, "image\\potion_0.bmp");
+        image = new Image("image\\potion_0.bmp");
     }
     else if (this->getPotionCount() == 1) {
-        image = new Image(renderer, "image\\potion_1.bmp");
+        image = new Image("image\\potion_1.bmp");
     }
     else if (this->getPotionCount() == 2) {
-        image = new Image(renderer, "image\\potion_2.bmp");
+        image = new Image("image\\potion_2.bmp");
     }
 	else if (this->getPotionCount() == 3) {
-        image = new Image(renderer, "image\\potion_3.bmp");
+        image = new Image("image\\potion_3.bmp");
     }
     SDL_Rect rect = { x, y, width, height };
     SDL_RenderCopy(renderer, image->getImgTexture(), nullptr, &rect);
@@ -402,7 +401,7 @@ void Player::drawPotionSkill(int x, int y, int width, int height, SDL_Renderer* 
 
 void Player::drawSkill(int x, int y, int width, int height, SDL_Renderer* renderer, Image* image, const char* path)
 {
-    image = new Image(renderer, path);
+    image = new Image(path);
     SDL_Rect rect = { x, y, width, height };
     SDL_RenderCopy(renderer, image->getImgTexture(), nullptr, &rect);
 	delete image;
@@ -410,8 +409,8 @@ void Player::drawSkill(int x, int y, int width, int height, SDL_Renderer* render
 
 void Player::drawHP(int x, int y, int width, int height, SDL_Renderer* SDL_renderer, Image* image1, Image* image2, const char* path1, const char* path2)
 {
-	image1 = new Image(SDL_renderer, path1);
-    image2 = new Image(SDL_renderer, path2);
+	image1 = new Image(path1);
+    image2 = new Image(path2);
     for(int i = 0; i < getMaxHP(); i++) {
         SDL_Rect rect = { x + i * (width + 5), y, width, height };
         SDL_RenderCopy(SDL_renderer, image1->getImgTexture(), nullptr, &rect);
@@ -431,14 +430,14 @@ void Player::draw(SDL_Renderer* SDL_renderer) {
     // ½£Æø»æÖÆ
     SDL_Texture* swordTex = swordAnimation_->getFrameTexture();
     if(swordBox->canCollide()){
-        SDL_Rect* rect = swordBox->getWindowRect(camera);
+        SDL_Rect* rect = swordBox->getWindowRect(Panel::Instance().getCamera());
         SDL_RenderCopyEx(SDL_renderer, swordTex, nullptr, rect, 0, nullptr, swordAnimation_->getAtlas()->getFlip());
         delete rect;
     }
     // ¹­¼ý»æÖÆ
     SDL_Texture* arrowTex = arrowAnimation_->getFrameTexture();
     if(arrowBox_enemy->canCollide()){
-        SDL_Rect* rect = arrowBox_enemy->getWindowRect(camera);
+        SDL_Rect* rect = arrowBox_enemy->getWindowRect(Panel::Instance().getCamera());
         SDL_RenderCopyEx(SDL_renderer, arrowTex, nullptr, rect, 0, nullptr, arrowAnimation_->getAtlas()->getFlip());
         delete rect;
     }

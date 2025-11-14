@@ -1,10 +1,19 @@
 #include"mainHead.h"
 
+#include"Panel.h"
+
 int main() {
+    try {
+        Panel::Instance().initSDL();
+    }
+    catch (const SDLInitException& e) {
+        std::cout << e.what() << std::endl;
+    }
+
+    renderer = new Renderer();
+
     MouseInput msInput = { NULL, NULL };    // 初始化鼠标坐标
     
-    camera = new Camera();  // 初始化摄像机
-    // 初始化
     if (!init()) {
         return -1;
     }
@@ -30,8 +39,8 @@ int main() {
         sceneManager->update(delta);
 
         // 渲染
-        renderer->draw(SDL_renderer, sceneManager->getCurrentScene());  // 渲染场景
-        SDL_RenderPresent(SDL_renderer);    // 更新窗口显示
+        renderer->draw(Panel::Instance().getSDLRenderer(), sceneManager->getCurrentScene());  // 渲染场景
+        SDL_RenderPresent(Panel::Instance().getSDLRenderer());    // 更新窗口显示
         
         // 帧率控制
         end = SDL_GetTicks64();
@@ -43,8 +52,6 @@ int main() {
     }
 
     // 销毁
-    SDL_DestroyWindow(win);
-    SDL_DestroyRenderer(SDL_renderer);
     delete renderer;
     delete sceneManager;
     delete menuScene;
@@ -57,29 +64,7 @@ int main() {
 
 
 static bool init() {
-    //SDL音频库初始化
-    SDL_Init(SDL_INIT_EVERYTHING);
-    Mix_Init(MIX_INIT_MP3);
-    Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048);
-    Mix_AllocateChannels(32);
-
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0) {
-        SDL_Log("Init failed: %s", SDL_GetError());
-        return false;
-    }
-    // 创建窗口
-    win = SDL_CreateWindow("heart of letter", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, camera->getWidth(), camera->getHeight(), 0);
-    if (NULL == win) {
-        SDL_Log("CreateWindow failed: %s", SDL_GetError());
-        return false;
-    }
-    // 创建渲染器
-    SDL_renderer = SDL_CreateRenderer(win, -1, 0);
-    if (NULL == SDL_renderer) {
-        SDL_Log("SDL_CreateRenderer failed: %s", SDL_GetError());
-        return false;
-    }
-    renderer = new Renderer();  // 创建renderer
+    
 
     /// 创建场景
     {
@@ -150,113 +135,113 @@ static bool init() {
         };
         // 菜单场景
         std::vector<Button*> menuButtonVec = {
-            new Button(567, 357, 159, 53, Button::Name::menu_Continue, new Image(SDL_renderer, "image\\menu_continue.bmp")),
-            new Button(567, 415, 158, 55, Button::Name::menu_Start, new Image(SDL_renderer, "image\\menu_start.bmp")),
-            new Button(567, 474, 158, 53, Button::Name::menu_Option, new Image(SDL_renderer, "image\\menu_option.bmp")),
-            new Button(567, 532, 158, 53, Button::Name::menu_Quit, new Image(SDL_renderer, "image\\menu_quit.bmp"))
+            new Button(567, 357, 159, 53, Button::Name::menu_Continue, new Image("image\\menu_continue.bmp")),
+            new Button(567, 415, 158, 55, Button::Name::menu_Start, new Image("image\\menu_start.bmp")),
+            new Button(567, 474, 158, 53, Button::Name::menu_Option, new Image("image\\menu_option.bmp")),
+            new Button(567, 532, 158, 53, Button::Name::menu_Quit, new Image("image\\menu_quit.bmp"))
         };
-        menuScene = new MenuScene(new Image(SDL_renderer, "image\\MenuBackground.bmp"), menuButtonVec);
+        menuScene = new MenuScene(new Image("image\\MenuBackground.bmp"), menuButtonVec);
         // 游戏场景
         {
             // 赋值图集对象
-            atlasInitialBG = new Atlas(SDL_renderer, "atlas\\BG\\initialBG_%d.bmp", 1);
-            atlasTowerBG = new Atlas(SDL_renderer, "atlas\\BG\\towerBG_%d.bmp", 1);
-            atlasTransitionBG = new Atlas(SDL_renderer, "atlas\\BG\\transitionBG_%d.bmp", 1);
-            atlasTigerBG = new Atlas(SDL_renderer, "atlas\\BG\\tigerBG_%d.bmp", 1);
-			atlasCloudBG = new Atlas(SDL_renderer, "atlas\\BG\\cloudBG_%d.bmp", 1);
-			atlasBossBG = new Atlas(SDL_renderer, "atlas\\BG\\bossBG_%d.bmp", 1);
+            atlasInitialBG = new Atlas("atlas\\BG\\initialBG_%d.bmp", 1);
+            atlasTowerBG = new Atlas("atlas\\BG\\towerBG_%d.bmp", 1);
+            atlasTransitionBG = new Atlas("atlas\\BG\\transitionBG_%d.bmp", 1);
+            atlasTigerBG = new Atlas("atlas\\BG\\tigerBG_%d.bmp", 1);
+			atlasCloudBG = new Atlas("atlas\\BG\\cloudBG_%d.bmp", 1);
+			atlasBossBG = new Atlas("atlas\\BG\\bossBG_%d.bmp", 1);
 
-			atlasMainTower = new Atlas(SDL_renderer, "atlas\\MainTower_%d.bmp", 1);
-			atlasSmallTower = new Atlas(SDL_renderer, "atlas\\SmallTower_%d.bmp", 1, SDL_FLIP_HORIZONTAL);
-			atlasTree = new Atlas(SDL_renderer, "atlas\\Tree_%d.bmp", 1);
-			atlasWall = new Atlas(SDL_renderer, "atlas\\Wall_%d.bmp", 1);
+			atlasMainTower = new Atlas("atlas\\MainTower_%d.bmp", 1);
+			atlasSmallTower = new Atlas("atlas\\SmallTower_%d.bmp", 1, SDL_FLIP_HORIZONTAL);
+			atlasTree = new Atlas("atlas\\Tree_%d.bmp", 1);
+			atlasWall = new Atlas("atlas\\Wall_%d.bmp", 1);
 
-            atlasPlayerIdleRight = new Atlas(SDL_renderer, "atlas\\Player\\player_idle_%d.bmp", 4);
-            atlasPlayerIdleLeft= new Atlas(SDL_renderer, "atlas\\Player\\player_idle_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
-            atlasPlayerRunRight = new Atlas(SDL_renderer, "atlas\\Player\\run_%d.bmp", 6);
-            atlasPlayerRunLeft = new Atlas(SDL_renderer, "atlas\\Player\\run_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
-            atlasPlayerUseArrowRight = new Atlas(SDL_renderer, "atlas\\Player\\useArrow_%d.bmp", 3);
-            atlasPlayerUseArrowLeft = new Atlas(SDL_renderer, "atlas\\Player\\useArrow_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
+            atlasPlayerIdleRight = new Atlas("atlas\\Player\\player_idle_%d.bmp", 4);
+            atlasPlayerIdleLeft= new Atlas("atlas\\Player\\player_idle_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
+            atlasPlayerRunRight = new Atlas("atlas\\Player\\run_%d.bmp", 6);
+            atlasPlayerRunLeft = new Atlas("atlas\\Player\\run_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
+            atlasPlayerUseArrowRight = new Atlas("atlas\\Player\\useArrow_%d.bmp", 3);
+            atlasPlayerUseArrowLeft = new Atlas("atlas\\Player\\useArrow_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
 
-            atlasNpcSuShi_old = new Atlas(SDL_renderer, "atlas\\SuShi01_%d.bmp", 2);
-			atlasNpcSuShi_young = new Atlas(SDL_renderer, "atlas\\SuShi02_%d.bmp", 1);
-			atlasNpcOldman = new Atlas(SDL_renderer, "atlas\\Oldman_%d.bmp", 2);
+            atlasNpcSuShi_old = new Atlas("atlas\\SuShi01_%d.bmp", 2);
+			atlasNpcSuShi_young = new Atlas("atlas\\SuShi02_%d.bmp", 1);
+			atlasNpcOldman = new Atlas("atlas\\Oldman_%d.bmp", 2);
 
 
-            atlasBlock_Grass = new Atlas(SDL_renderer, "atlas\\block_Grass_%d.bmp", 1);
-			atlasBlock_GrassUnder = new Atlas(SDL_renderer, "atlas\\block_GrassUnder_%d.bmp", 1);
-            atlasBlock_IceGrass = new Atlas(SDL_renderer, "atlas\\block_Ice_%d.bmp", 1);
-			atlasBlock_IceGrassUnder = new Atlas(SDL_renderer, "atlas\\Block_IceUnder_%d.bmp", 1);
-            atlasBlock_Ice = new Atlas(SDL_renderer, "atlas\\block_Ice_%d.bmp", 1);
-			atlasBlock_Cloud = new Atlas(SDL_renderer, "atlas\\block_Cloud_%d.bmp", 1);
-			atlasBlock_JumpPad = new Atlas(SDL_renderer, "atlas\\block_JumpPad_%d.bmp", 1);
-			atlasBlock_SavePoint = new Atlas(SDL_renderer, "atlas\\block_SavePoint_%d.bmp", 1);
-			atlasBlock_Teleport = new Atlas(SDL_renderer, "atlas\\block_Teleport_%d.bmp", 1);
-            atlasBlock_Mist01 = new Atlas(SDL_renderer, "atlas\\Block_Mist01_%d.bmp", 1);
-			atlasBlock_Air = new Atlas(SDL_renderer, "atlas\\block_Air_%d.bmp", 1);
-			atlasBlock_Board = new Atlas(SDL_renderer, "atlas\\block_Board_%d.bmp", 1);
-			atlasBlock_Dead = new Atlas(SDL_renderer, "atlas\\block_Dead_%d.bmp", 1);
+            atlasBlock_Grass = new Atlas("atlas\\block_Grass_%d.bmp", 1);
+			atlasBlock_GrassUnder = new Atlas("atlas\\block_GrassUnder_%d.bmp", 1);
+            atlasBlock_IceGrass = new Atlas("atlas\\block_Ice_%d.bmp", 1);
+			atlasBlock_IceGrassUnder = new Atlas("atlas\\Block_IceUnder_%d.bmp", 1);
+            atlasBlock_Ice = new Atlas("atlas\\block_Ice_%d.bmp", 1);
+			atlasBlock_Cloud = new Atlas("atlas\\block_Cloud_%d.bmp", 1);
+			atlasBlock_JumpPad = new Atlas("atlas\\block_JumpPad_%d.bmp", 1);
+			atlasBlock_SavePoint = new Atlas("atlas\\block_SavePoint_%d.bmp", 1);
+			atlasBlock_Teleport = new Atlas("atlas\\block_Teleport_%d.bmp", 1);
+            atlasBlock_Mist01 = new Atlas("atlas\\Block_Mist01_%d.bmp", 1);
+			atlasBlock_Air = new Atlas("atlas\\block_Air_%d.bmp", 1);
+			atlasBlock_Board = new Atlas("atlas\\block_Board_%d.bmp", 1);
+			atlasBlock_Dead = new Atlas("atlas\\block_Dead_%d.bmp", 1);
 
-            atlasHitBoxRight = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3);
-            atlasHitBoxLeft = new Atlas(SDL_renderer, "atlas\\hit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
-            atlasArrowRight = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2);
-            atlasArrowLeft = new Atlas(SDL_renderer, "atlas\\arrow_%d.bmp", 2, SDL_FLIP_HORIZONTAL);
-            atlasBell = new Atlas(SDL_renderer, "atlas\\bell_%d.bmp", 1);   
-			atlasDrum = new Atlas(SDL_renderer, "atlas\\drum_%d.bmp", 1);
+            atlasHitBoxRight = new Atlas("atlas\\hit_%d.bmp", 3);
+            atlasHitBoxLeft = new Atlas("atlas\\hit_%d.bmp", 3, SDL_FLIP_HORIZONTAL);
+            atlasArrowRight = new Atlas("atlas\\arrow_%d.bmp", 2);
+            atlasArrowLeft = new Atlas("atlas\\arrow_%d.bmp", 2, SDL_FLIP_HORIZONTAL);
+            atlasBell = new Atlas("atlas\\bell_%d.bmp", 1);   
+			atlasDrum = new Atlas("atlas\\drum_%d.bmp", 1);
 
-            atlasEnemyDog = new Atlas(SDL_renderer, "atlas\\enemy01_%d.bmp", 3);
-            atlasEnemyDogRunRight = new Atlas(SDL_renderer, "atlas\\dog\\dogPatrol_%d.bmp", 7, SDL_FLIP_HORIZONTAL);
-            atlasEnemyDogRunLeft = new Atlas(SDL_renderer, "atlas\\dog\\dogPatrol_%d.bmp", 7);
-			atlasEnemyDogDead = new Atlas(SDL_renderer, "atlas\\dog\\dogDead_%d.bmp", 5);
+            atlasEnemyDog = new Atlas("atlas\\enemy01_%d.bmp", 3);
+            atlasEnemyDogRunRight = new Atlas("atlas\\dog\\dogPatrol_%d.bmp", 7, SDL_FLIP_HORIZONTAL);
+            atlasEnemyDogRunLeft = new Atlas("atlas\\dog\\dogPatrol_%d.bmp", 7);
+			atlasEnemyDogDead = new Atlas("atlas\\dog\\dogDead_%d.bmp", 5);
 
-            atlasEnemyEagle = new Atlas(SDL_renderer, "atlas\\enemy02_%d.bmp", 3);
-			atlasEnemyEagleFlyRight = new Atlas(SDL_renderer, "atlas\\eagle\\eaglePatrol_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
-			atlasEnemyEagleFlyLeft = new Atlas(SDL_renderer, "atlas\\eagle\\eaglePatrol_%d.bmp", 6);
-			atlasEnemyEagleDead = new Atlas(SDL_renderer, "atlas\\eagle\\eagleDead_%d.bmp", 5);
-            atlasEnemyDead = new Atlas(SDL_renderer, "atlas\\enemyDead_%d.bmp", 3);
+            atlasEnemyEagle = new Atlas("atlas\\enemy02_%d.bmp", 3);
+			atlasEnemyEagleFlyRight = new Atlas("atlas\\eagle\\eaglePatrol_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
+			atlasEnemyEagleFlyLeft = new Atlas("atlas\\eagle\\eaglePatrol_%d.bmp", 6);
+			atlasEnemyEagleDead = new Atlas("atlas\\eagle\\eagleDead_%d.bmp", 5);
+            atlasEnemyDead = new Atlas("atlas\\enemyDead_%d.bmp", 3);
 
-            atlasEnemyTigerIdleRight = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Idle_%d.bmp", 1, SDL_FLIP_HORIZONTAL);
-            atlasEnemyTigerIdleLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Idle_%d.bmp", 1);
-            atlasEnemyTigerMoveRight = new Atlas(SDL_renderer, "atlas\\Tiger\\run\\Tiger_run_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
-            atlasEnemyTigerMoveLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\run\\Tiger_run_%d.bmp", 6);
-            atlasEnemyTigerRetreatRight = new Atlas(SDL_renderer, "atlas\\Tiger\\run\\Tiger_retreat_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
-            atlasEnemyTigerRetreatLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\run\\Tiger_retreat_%d.bmp", 6);
-            atlasEnemyTigerAttackRight = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Attack_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
-            atlasEnemyTigerAttackLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Attack_%d.bmp", 6);
-            atlasEnemyTigerBiteBoxRight = new Atlas(SDL_renderer, "atlas\\Tiger\\bite_%d.bmp", 5);
-            atlasEnemyTigerBiteBoxLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\bite_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
-            atlasEnemyTigerJumpRight = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Jump_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
-            atlasEnemyTigerJumpLeft = new Atlas(SDL_renderer, "atlas\\Tiger\\tiger_Jump_%d.bmp", 4);
-            atlasEnemyTigerDead = new Atlas(SDL_renderer, "atlas\\Tiger\\tigerDead_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerIdleRight = new Atlas("atlas\\Tiger\\tiger_Idle_%d.bmp", 1, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerIdleLeft = new Atlas("atlas\\Tiger\\tiger_Idle_%d.bmp", 1);
+            atlasEnemyTigerMoveRight = new Atlas("atlas\\Tiger\\run\\Tiger_run_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerMoveLeft = new Atlas("atlas\\Tiger\\run\\Tiger_run_%d.bmp", 6);
+            atlasEnemyTigerRetreatRight = new Atlas("atlas\\Tiger\\run\\Tiger_retreat_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerRetreatLeft = new Atlas("atlas\\Tiger\\run\\Tiger_retreat_%d.bmp", 6);
+            atlasEnemyTigerAttackRight = new Atlas("atlas\\Tiger\\tiger_Attack_%d.bmp", 6, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerAttackLeft = new Atlas("atlas\\Tiger\\tiger_Attack_%d.bmp", 6);
+            atlasEnemyTigerBiteBoxRight = new Atlas("atlas\\Tiger\\bite_%d.bmp", 5);
+            atlasEnemyTigerBiteBoxLeft = new Atlas("atlas\\Tiger\\bite_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerJumpRight = new Atlas("atlas\\Tiger\\tiger_Jump_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
+            atlasEnemyTigerJumpLeft = new Atlas("atlas\\Tiger\\tiger_Jump_%d.bmp", 4);
+            atlasEnemyTigerDead = new Atlas("atlas\\Tiger\\tigerDead_%d.bmp", 5, SDL_FLIP_HORIZONTAL);
 
-            atlasEnemyBossIdle = new Atlas(SDL_renderer, "atlas\\Boss\\boss_idle_%d.bmp", 3);
-            atlasEnemyBossLaser = new Atlas(SDL_renderer, "atlas\\Boss\\boss_laser_%d.bmp", 4);
-            atlasEnemyBossBarrage = new Atlas(SDL_renderer, "atlas\\Boss\\boss_laser_%d.bmp", 4);
-            atlasEnemyBossWeak = new Atlas(SDL_renderer, "atlas\\Boss\\boss_weak_%d.bmp", 3);
-            atlasLaser = new Atlas(SDL_renderer, "atlas\\Boss\\laser_%d.bmp", 1);
-            atlasBarrage = new Atlas(SDL_renderer, "atlas\\Boss\\barrage_%d.bmp", 1);
+            atlasEnemyBossIdle = new Atlas("atlas\\Boss\\boss_idle_%d.bmp", 3);
+            atlasEnemyBossLaser = new Atlas("atlas\\Boss\\boss_laser_%d.bmp", 4);
+            atlasEnemyBossBarrage = new Atlas("atlas\\Boss\\boss_laser_%d.bmp", 4);
+            atlasEnemyBossWeak = new Atlas("atlas\\Boss\\boss_weak_%d.bmp", 3);
+            atlasLaser = new Atlas("atlas\\Boss\\laser_%d.bmp", 1);
+            atlasBarrage = new Atlas("atlas\\Boss\\barrage_%d.bmp", 1);
 
-            atlasDropItem_Alcohol = new Atlas(SDL_renderer, "atlas\\dropItem_Alcohol_%d.bmp", 1);
-			atlasDropItem_Arrow = new Atlas(SDL_renderer, "atlas\\dropItem_Arrow_%d.bmp", 1);
-            atlasDropItem_Sword = new Atlas(SDL_renderer, "atlas\\dropItem_Sword_%d.bmp", 1);
-            atlasDropItem_DoubleJump = new Atlas(SDL_renderer, "atlas\\dropItem_DoubleJump_%d.bmp", 1);
-			atlasDropItem_Potion = new Atlas(SDL_renderer, "atlas\\dropItem_Potion_%d.bmp", 1);
+            atlasDropItem_Alcohol = new Atlas("atlas\\dropItem_Alcohol_%d.bmp", 1);
+			atlasDropItem_Arrow = new Atlas("atlas\\dropItem_Arrow_%d.bmp", 1);
+            atlasDropItem_Sword = new Atlas("atlas\\dropItem_Sword_%d.bmp", 1);
+            atlasDropItem_DoubleJump = new Atlas("atlas\\dropItem_DoubleJump_%d.bmp", 1);
+			atlasDropItem_Potion = new Atlas("atlas\\dropItem_Potion_%d.bmp", 1);
 
-            atlasDialogue_giveArrow = new Atlas(SDL_renderer, "atlas\\dialogue\\SuShi_Arrow\\Dialogue02_%d.bmp", 5);
-            atlasDialogue_alcohol = new Atlas(SDL_renderer, "atlas\\dialogue\\SuShi_Alcohol\\Dialogue03_%d.bmp", 5);
-            atlasDialogue_OldMan = new Atlas(SDL_renderer, "atlas\\dialogue\\OldMan\\Dialogue01_%d.bmp", 6);
-            atlasDialogue_Young = new Atlas(SDL_renderer, "atlas\\dialogue\\SuShi_Young\\Dialogue04_%d.bmp", 7);
+            atlasDialogue_giveArrow = new Atlas("atlas\\dialogue\\SuShi_Arrow\\Dialogue02_%d.bmp", 5);
+            atlasDialogue_alcohol = new Atlas("atlas\\dialogue\\SuShi_Alcohol\\Dialogue03_%d.bmp", 5);
+            atlasDialogue_OldMan = new Atlas("atlas\\dialogue\\OldMan\\Dialogue01_%d.bmp", 6);
+            atlasDialogue_Young = new Atlas("atlas\\dialogue\\SuShi_Young\\Dialogue04_%d.bmp", 7);
         }
         {
             // 按钮
             std::vector<Button*> gameButtonVec = {
-                new Button(1180, 0, 100, 100, Button::Name::menu_Continue, new Image(SDL_renderer, "image\\menu_continue.bmp"))
+                new Button(1180, 0, 100, 100, Button::Name::menu_Continue, new Image("image\\menu_continue.bmp"))
             };
-            gameScene = new GameScene(new Image(SDL_renderer, "image\\GameBackground.bmp"), gameButtonVec);
+            gameScene = new GameScene(new Image("image\\GameBackground.bmp"), gameButtonVec);
         }
         // 选项场景
         std::vector<Button*> optionButtonVec = {};
-        optionScene = new OptionScene(new Image(SDL_renderer, "image\\OptionBackground.bmp"), optionButtonVec);
+        optionScene = new OptionScene(new Image("image\\OptionBackground.bmp"), optionButtonVec);
 
         sceneManager = new SceneManager(menuScene); // 创建sceneManager
         sceneManager->getCurrentScene()->onEnter();

@@ -111,13 +111,13 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\SDL2-2.32.4\include;$(ProjectDir)thirdparty\SDL2_mixer-2.8.1\include;W:\AAuniversity\大二上\计算机\c++编程设计\SDL2_mixer-2.8.1\include;W:\AAuniversity\大二上\计算机\c++编程设计\SDL2-2.32.10\include;C:\Users\34964\Downloads\SDL2-2.32.10\include;C:\Users\34964\Downloads\SDL2_mixer-2.8.1\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\SDL2-2.32.4\include;$(ProjectDir)thirdparty\SDL2_mixer-2.8.1\include;C:\Users\34964\Downloads\SDL2-2.32.10\include;C:\Users\34964\Downloads\SDL2_mixer-2.8.1\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>SDL2.lib;SDL2_mixer.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(ProjectDir)thirdparty\SDL2_mixer-2.8.1\lib\x64;$(ProjectDir)thirdparty\SDL2-2.32.4\lib\x64;W:\AAuniversity\大二上\计算机\c++编程设计\SDL2_mixer-2.8.1\lib\x64;W:\AAuniversity\大二上\计算机\c++编程设计\SDL2-2.32.10\lib\x64;C:\Users\34964\Downloads\SDL2-2.32.10\lib\x64;C:\Users\34964\Downloads\SDL2_mixer-2.8.1\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)thirdparty\SDL2_mixer-2.8.1\lib\x64;$(ProjectDir)thirdparty\SDL2-2.32.4\lib\x64;C:\Users\34964\Downloads\SDL2-2.32.10\lib\x64;C:\Users\34964\Downloads\SDL2_mixer-2.8.1\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
     </Link>
   </ItemDefinitionGroup>

@@ -188,7 +188,7 @@ TransitionMap::TransitionMap(int width, int height) : Map(width, height) {
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_GrassUnder, 36 * 150, 16 * 150, 4, 5, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_GrassUnder, 43 * 150, 14 * 150, 6, 3, this->gameObjVec_);
     // ÔÆ
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 21 * 150, 12 * 150, 1, 3, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud2, 21 * 150, 12 * 150, 1, 3, this->gameObjVec_);
     // Ìì¿ÕÉÏµÄ£º²ÝÆ¤
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 14 * 150, 11 * 150, 1, 5, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 10 * 150, 7 * 150, 1, 2, this->gameObjVec_);
@@ -324,29 +324,29 @@ CloudMap::CloudMap(int width, int height) : Map(width, height) {
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 34 * 150, 21 * 150, 2, 3, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Grass, 34 * 150, 4 * 150, 2, 3, this->gameObjVec_);
     // ÔÆ£ºµÚÒ»²ã
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 29 * 150, 20 * 150, 1, 3, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 29 * 150, 19 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 24 * 150, 17 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 25 * 150, 18 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 19 * 150, 16 * 150, 1, 3, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 20 * 150, 15 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 16 * 150, 14 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 16 * 150, 13 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 12 * 150, 12 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 11 * 150, 11 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 9 * 150, 10 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 29 * 150, 20 * 150, 1, 3, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 29 * 150, 19 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 24 * 150, 17 * 150, 1, 2, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 25 * 150, 18 * 150, 1, 2, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 19 * 150, 16 * 150, 1, 3, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 20 * 150, 15 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 16 * 150, 14 * 150, 1, 2, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 16 * 150, 13 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 12 * 150, 12 * 150, 1, 2, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 11 * 150, 11 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 9 * 150, 10 * 150, 1, 1, this->gameObjVec_);
     // ÔÆ£ºµÚ¶þ²ã
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 11 * 150, 5 * 150, 1, 3, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 13 * 150, 6 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 17 * 150, 6 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 16 * 150, 7 * 150, 1, 3, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 20 * 150, 5 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 21 * 150, 4 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 25 * 150, 5 * 150, 1, 3, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 27 * 150, 4 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 30 * 150, 5 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 30 * 150, 6 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 30 * 150, 7 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 11 * 150, 5 * 150, 1, 3, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 13 * 150, 6 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 17 * 150, 6 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 16 * 150, 7 * 150, 1, 3, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 20 * 150, 5 * 150, 1, 2, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 21 * 150, 4 * 150, 1, 2, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 25 * 150, 5 * 150, 1, 3, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 27 * 150, 4 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 30 * 150, 5 * 150, 1, 2, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 30 * 150, 6 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 30 * 150, 7 * 150, 1, 1, this->gameObjVec_);
     // ÌøÔ¾°å
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_JumpPad, 8 * 150, 9 * 150, 1, 1, this->gameObjVec_);
     // ËÀÍöÇø
@@ -414,16 +414,16 @@ BossMap::BossMap(int width, int height) : Map(width, height)
     // ÍÁÈÀ
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_GrassUnder, 0 * 150, 20 * 150, 1, 28, this->gameObjVec_);
     // ÔÆ
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 12 * 150, 15 * 150, 1, 5, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 15 * 150, 11 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 17 * 150, 12 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 19 * 150, 13 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 15 * 150, 5 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 19 * 150, 5 * 150, 1, 3, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 21 * 150, 6 * 150, 1, 1, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 24 * 150, 5 * 150, 1, 4, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 26 * 150, 6 * 150, 1, 2, this->gameObjVec_);
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud, 27 * 150, 7 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 12 * 150, 15 * 150, 1, 5, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 15 * 150, 11 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 17 * 150, 12 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 19 * 150, 13 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 15 * 150, 5 * 150, 1, 2, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 19 * 150, 5 * 150, 1, 3, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 21 * 150, 6 * 150, 1, 1, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 24 * 150, 5 * 150, 1, 4, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 26 * 150, 6 * 150, 1, 2, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Cloud1, 27 * 150, 7 * 150, 1, 1, this->gameObjVec_);
     // ÌøÔ¾°å
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_JumpPad, 8 * 150, 19 * 150, 1, 2, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_JumpPad, 18 * 150, 19 * 150, 1, 2, this->gameObjVec_);

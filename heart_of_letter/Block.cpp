@@ -38,7 +38,12 @@ GameObject* Block::clone() {
         this->initCollisionBox();
         return this;
         break;
-    case Tag::Block_Cloud:
+    case Tag::Block_Cloud1:
+        block = new Block(*this);
+        block->setExist(false);
+        return block;
+        break;
+    case Tag::Block_Cloud2:
         block = new Block(*this);
         block->setExist(false);
         return block;
@@ -102,7 +107,10 @@ void Block::initCollisionBox()
             case Tag::Block_Ice:
                 ResourceManager::Instance().getSound(SoundType::run) = ResourceManager::Instance().getSound(SoundType::run_ice);
                 break;
-            case Tag::Block_Cloud:
+            case Tag::Block_Cloud1:
+                ResourceManager::Instance().getSound(SoundType::run) = ResourceManager::Instance().getSound(SoundType::run_cloud);
+                break;
+            case Tag::Block_Cloud2:
                 ResourceManager::Instance().getSound(SoundType::run) = ResourceManager::Instance().getSound(SoundType::run_cloud);
                 break;
             case Tag::Block_JumpPad:

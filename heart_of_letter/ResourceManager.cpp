@@ -92,9 +92,9 @@ void ResourceManager::initAtlas()
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBossBG,       "atlas\\BG\\bossBG_%d.bmp", 1);
 
     ResourceManager::Instance().loadAtlas(AtlasType::atlasMainTower,    "atlas\\MainTower_%d.bmp", 1);
-    ResourceManager::Instance().loadAtlas(AtlasType::atlasSmallTower,   "atlas\\SmallTower_ % d.bmp", 1, SDL_FLIP_HORIZONTAL);
+    ResourceManager::Instance().loadAtlas(AtlasType::atlasSmallTower,   "atlas\\SmallTower_%d.bmp", 1, SDL_FLIP_HORIZONTAL);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasTree,         "atlas\\Tree_%d.bmp", 1);
-    ResourceManager::Instance().loadAtlas(AtlasType::atlasWall,         "atlas\\Wall_ % d.bmp", 1);
+    ResourceManager::Instance().loadAtlas(AtlasType::atlasWall,         "atlas\\Wall_%d.bmp", 1);
 
     ResourceManager::Instance().loadAtlas(AtlasType::atlasPlayerIdleRight,"atlas\\Player\\player_idle_%d.bmp", 4);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasPlayerIdleLeft, "atlas\\Player\\player_idle_%d.bmp", 4, SDL_FLIP_HORIZONTAL);
@@ -112,7 +112,8 @@ void ResourceManager::initAtlas()
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_IceGrass, "atlas\\block_Ice_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_IceGrassUnder, "atlas\\Block_IceUnder_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Ice, "atlas\\block_Ice_%d.bmp", 1);
-    ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Cloud, "atlas\\block_Cloud_%d.bmp", 1);
+    ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Cloud1, "atlas\\block_Cloud1_%d.bmp", 1);
+    ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Cloud2, "atlas\\block_Cloud2_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_JumpPad, "atlas\\block_JumpPad_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_SavePoint, "atlas\\block_SavePoint_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Teleport, "atlas\\block_Teleport_%d.bmp", 1);

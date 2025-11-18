@@ -225,6 +225,8 @@ void Boss::initBoss()
         barrage->setCollidable(false);
     }
     /// 基础属性
+    // Boss血量 为了测试降低为2
+    // this->setHP(2);
     this->setHP(10);
     this->setAD(1);
     this->laserRange = Box(this->getBoxCenterX() - laserRange.getWidth() / 2,
@@ -239,6 +241,7 @@ void Boss::initBoss()
         stateMacine.addStateNode("Weak", new BossWeakState(this));
         stateMacine.addStateNode("Move", new BossMoveState(this));
         stateMacine.addStateNode("Barrage", new BossBarrageState(this));
+        stateMacine.addStateNode("Dead", new BossDeadState(this));
         stateMacine.setInitState("Idle");
     }
 }

@@ -158,6 +158,7 @@ void ResourceManager::initAtlas()
     ResourceManager::Instance().loadAtlas(AtlasType::atlasEnemyBossLaser, "atlas\\Boss\\boss_laser_%d.bmp", 4);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasEnemyBossBarrage, "atlas\\Boss\\boss_laser_%d.bmp", 4);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasEnemyBossWeak, "atlas\\Boss\\boss_weak_%d.bmp", 3);
+    ResourceManager::Instance().loadAtlas(AtlasType::atlasEnemyBossDead, "atlas\\Boss\\boss_dead_%d.bmp", 4);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasLaser, "atlas\\Boss\\laser_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBarrage, "atlas\\Boss\\barrage_%d.bmp", 1);
 

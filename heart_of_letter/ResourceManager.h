@@ -110,6 +110,7 @@ enum class AtlasType
     atlasEnemyBossLaser,
     atlasEnemyBossBarrage,
     atlasEnemyBossWeak,
+    atlasEnemyBossDead,
     atlasLaser,
     atlasBarrage,
     atlasDropItem_Alcohol,

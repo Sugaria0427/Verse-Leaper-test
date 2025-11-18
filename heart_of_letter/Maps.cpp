@@ -1,9 +1,19 @@
 #include "Maps.h"
+#include "Npc.h"
+#include "Enemy_sub.h"
 #include "SDL_mixer.h"
 #include "GameObjFactory.h"
 #include "ResourceManager.h"
 #include "MapManager.h"
 #include "GameObjectManager.h"
+
+
+
+// BossMap静态变量
+bool BossMap::bossDefeated = false;
+bool BossMap::npcSpawned = false;
+Timer BossMap::spawnDelayTimer;
+
 
 /// InitialMap
 InitialMap::InitialMap(int width, int height) : Map(width, height) {
@@ -434,9 +444,27 @@ BossMap::BossMap(int width, int height) : Map(width, height)
     // 死亡区
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Dead, 0 * 150, 25 * 150, 2, 36, this->gameObjVec_);
     CollisionManager::instance()->clearCollisionBoxVec();
+
+    // 静态成员已经在文件顶部定义
+    BossMap::bossDefeated = false;
+    BossMap::npcSpawned = false;
+
+    // 配置Timer
+    BossMap::spawnDelayTimer.setWaitTime(2000);    // 2秒延迟
+    BossMap::spawnDelayTimer.setOneShot(true);     // 单次触发
+
+    // 设置回调函数：时间到了自动生成NPC
+    BossMap::spawnDelayTimer.setCallback([this]() {
+        this->spawnFinalNpc();
+        });
+
 }
 
 void BossMap::onEnter() {
+    // 重置状态
+    BossMap::bossDefeated = false;
+    BossMap::npcSpawned = false;
+    BossMap::spawnDelayTimer.restart();
     // 切换游戏对象管理器中的对象列表为当前地图的对象列表
     MapManager::instance()->setCurrentMap("BossMap");
     GameObjManager::instance()->switchObjVec();
@@ -463,11 +491,52 @@ void BossMap::onUpdate(int delta) {
         MapManager::instance()->switchMap("CloudMap");
         break;
     }
+    // Boss被击败后，更新计时器
+    if (BossMap::bossDefeated && !BossMap::npcSpawned) {
+        
+        BossMap::spawnDelayTimer.update(delta);
+    }
 }
 
 void BossMap::onExit() {
+    // 清理时重置状态
+    BossMap::bossDefeated = false;
+    BossMap::npcSpawned = false;
+    BossMap::spawnDelayTimer.restart();
+
     Mix_HaltChannel(-1); // 停止所有音效播放
 	Mix_HaltMusic(); // 停止BGM播放
 }
 
+// 生成NPC
+void BossMap::spawnFinalNpc() {
+    if (BossMap::npcSpawned) return;  // 防止重复生成
+    int npcX = 25 * 150;
+    int npcY = 18 * 150;
+
+    Npc* finalNpc = GameObjFactory::instance()->createNpc(
+        Tag::Npc_SuShi_Young, npcX, npcY);
+
+    if (finalNpc) {
+        GameObjManager::instance()->addGameObj(finalNpc);
+        finalNpc->setExist(true);
+        BossMap::npcSpawned = true;
+        std::cout << "Young SuShi has appeared" << std::endl;
+    }
+    else {
+        std::cerr << "ERROR: Failed to create final NPC!" << std::endl;
+    }
+}
+
+// 供 BossDeadState 调用的接口
+void BossMap::notifyBossDefeat() {
+    // 仅在Boss首次被击败时执行
+    if (!BossMap::bossDefeated) {
+        BossMap::bossDefeated = true;
+
+        BossMap::spawnDelayTimer.setWaitTime(1000);
+        BossMap::spawnDelayTimer.restart();
+
+    }
+}
 

@@ -4,6 +4,9 @@
 #include "ResourceManager.h"
 #include "Enemy_sub.h"
 #include "Player.h"
+#include "GameObjFactory.h"
+#include "MapManager.h" 
+#include "Maps.h"  
 
 int random_int(int min, int max) {
     return rand() % (max - min + 1) + min;
@@ -28,6 +31,11 @@ void BossIdleState::update(int delta) {
     this->idleTimer_.update(delta);
     Boss* boss = dynamic_cast<Boss*>(this->getOwner());
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+    // 死亡检测
+    if (boss->IsDead()) {
+        boss->setState("Dead");
+        return;
+    }
     if (this->idleTimer_.isShotted()) {
         if (boss->getLaserRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
             // 闲置时间到且玩家在激光范围内，切换到激光攻击状态
@@ -76,6 +84,11 @@ void BossLaserState::onEnter() {
 
 void BossLaserState::update(int delta) {
     Boss* boss = dynamic_cast<Boss*>(this->getOwner());
+    // 死亡检测
+    if (boss->IsDead()) {
+        boss->setState("Dead");
+        return;
+    }
     this->laserTimer_.update(delta);
     this->laserStartupTimer_.update(delta);
     if (laserStartupTimer_.isShotted()) {
@@ -123,6 +136,12 @@ void BossWeakState::onEnter() {
 }
 
 void BossWeakState::update(int delta) {
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
+    // 死亡检测
+    if (boss->IsDead()) {
+        boss->setState("Dead");
+        return;
+    }
     weakTimer_.update(delta);
     if(weakTimer_.isShotted()) {
         // 虚弱状态时间到，切换到移动状态
@@ -132,12 +151,12 @@ void BossWeakState::update(int delta) {
 }
 
 void BossWeakState::onExit() {
-	// 停止播放
+    // 停止播放
 	Mix_HaltChannel(bossWeakChannel);
 }
 
 BossMoveState::BossMoveState(GameObject* owner) : StateNode(owner)
-{
+{   
     this->moveTimer_ = Timer();
     this->moveTimer_.setWaitTime(2000);
 }
@@ -164,6 +183,11 @@ void BossMoveState::update(int delta) {
     // 检查是否到达目标位置或时间到
     Boss* boss = dynamic_cast<Boss*>(this->getOwner());
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
+    // 死亡检测
+    if (boss->IsDead()) {
+        boss->setState("Dead");
+        return;
+    }
     if (this->moveTimer_.isShotted() || boss->getLaserRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
         // 移动状态时间到，切换回闲置状态
         Boss* boss = dynamic_cast<Boss*>(this->getOwner());
@@ -202,6 +226,11 @@ void BossBarrageState::onEnter() {
 
 void BossBarrageState::update(int delta) {
     Boss* boss = dynamic_cast<Boss*>(this->getOwner());
+    // 死亡检测
+    if (boss->IsDead()) {
+        boss->setState("Dead");
+        return;
+    }
     this->barrageTimer_.update(delta);
     this->barrageStartupTimer_.update(delta);
     if (barrageStartupTimer_.isShotted()) {
@@ -228,4 +257,63 @@ void BossBarrageState::onExit() {
     }
 	willFireBarrage = true;
 	Mix_HaltChannel(bossBarrageChannel);
+}
+
+BossDeadState::BossDeadState(GameObject* owner) : StateNode(owner) {}
+
+void BossDeadState::onEnter() {
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
+
+    if (!boss) return; // [新增检查] 确保 boss 对象有效
+
+    // 1. 播放死亡音效
+    Mix_PlayChannel(-1, ResourceManager::Instance().getSound(SoundType::die), 0);
+
+    // 2. 停止移动和设置动画
+    boss->setSpeed(0, 0);
+    boss->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyBossDead));
+
+    // 3. 确保 Boss 死亡时关闭所有攻击判定框
+    if (boss->getLaserBox()) {
+        boss->getLaserBox()->setCollidable(false);
+    }
+    // 遍历弹幕碰撞箱，确保每个box都有效再调用 setCollidable
+    for (CollisionBox* box : boss->getBarrageBoxes()) {
+        if (box) box->setCollidable(false);
+    }
+}
+
+void BossDeadState::update(int delta) {
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
+
+    if (!boss) { // [新增检查] 确保 boss 对象有效
+        this->getOwner()->setExist(false); // 立即移除无效对象
+        return;
+    }
+
+    // 使用 willDrop() 标记来确保死亡后的逻辑只执行一次
+    if (boss->willDrop()) {
+
+        // 1. 获取当前地图并尝试转换为 BossMap
+        Map* currentMap = MapManager::instance()->getCurrentMap();
+        BossMap* bossMap = dynamic_cast<BossMap*>(currentMap);
+
+        if (bossMap) {
+            // 2. 调用 BossMap 上的方法，通知 Boss 被击败，开始 NPC 召唤流程
+            // 检查 MapManager 和 BossMap 是否存在是防止崩溃的关键
+            bossMap->notifyBossDefeat();
+            std::cout << "Boss Defeat" << std::endl;
+        }
+        else {
+            // 打印警告，但继续移除 Boss
+            std::cout << "Warning: Boss died, but BossMap conversion failed." << std::endl;
+        }
+
+        // 3. 标记 Boss 已处理死亡事件，并移除对象
+        boss->setWillDrop(false); // 确保逻辑只执行一次
+        boss->setExist(false);    // 彻底移除 Boss 对象
+    }
+}
+
+void BossDeadState::onExit() {
 }

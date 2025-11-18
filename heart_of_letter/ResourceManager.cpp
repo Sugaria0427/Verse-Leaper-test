@@ -1,5 +1,5 @@
-#include "ResourceManager.h"
 #include <stdexcept>
+#include "ResourceManager.h"
 
 Mix_Music* ResourceManager::getMusic(MusicType type) {
     if (musicPool.find(type) != musicPool.end()) {

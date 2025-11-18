@@ -21,6 +21,8 @@ void Entity::update(int delta) {
     }
 }
 
+void Entity::setState(std::string state) { stateMacine.switchTo(state); }
+
 void Entity::initEntityBox()
 {
     initPosition = {(double)this->getBoxX(), (double)this->getBoxY()};

@@ -1,6 +1,6 @@
 #include "GameObjFactory.h"
-#include "Enemy_sub.h"
 #include "ResourceManager.h"
+#include "Enemy_sub.h"
 
 GameObjFactory* GameObjFactory::gameObjFactory = nullptr;
 
@@ -46,19 +46,19 @@ Enemy* GameObjFactory::createEnemy(Tag tag, int x, int y)
 	Enemy* temp;
     switch(tag) {
     case Tag::Enemy_Dog:
-        temp = new EnemyDog(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyDog), 300), new Box(x, y, 250, 200));
+        temp = new Dog(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyDog), 300), new Box(x, y, 250, 200));
         return temp;
         break;
     case Tag::Enemy_Eagle:
-        temp = new EnemyEagle(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyEagle), 300), new Box(x, y, 250, 200));
+        temp = new Eagle(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyEagle), 300), new Box(x, y, 250, 200));
         return temp;
         break;
     case Tag::Enemy_Tiger:
-        temp = new EnemyTiger(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerIdleLeft), 300), new Box(x, y, 500, 400));
+        temp = new Tiger(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyTigerIdleLeft), 300), new Box(x, y, 500, 400));
         return temp;
         break;
     case Tag::Enemy_Boss:
-        temp = new EnemyBoss(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyBossIdle), 500), new Box(x, y, 1200, 1000));
+        temp = new Boss(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyBossIdle), 500), new Box(x, y, 1200, 1000));
         return temp;
         break;
     default:

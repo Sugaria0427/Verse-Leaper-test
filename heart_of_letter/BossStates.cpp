@@ -26,7 +26,7 @@ void BossIdleState::onEnter() {
 
 void BossIdleState::update(int delta) {
     this->idleTimer_.update(delta);
-    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     if (this->idleTimer_.isShotted()) {
         if (boss->getLaserRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
@@ -60,7 +60,7 @@ BossLaserState::BossLaserState(GameObject* owner) : StateNode(owner)
 }
 
 void BossLaserState::onEnter() {
-    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
     // 重置计时器
     this->laserTimer_.restart();
     this->laserStartupTimer_.restart();
@@ -75,7 +75,7 @@ void BossLaserState::onEnter() {
 }
 
 void BossLaserState::update(int delta) {
-    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
     this->laserTimer_.update(delta);
     this->laserStartupTimer_.update(delta);
     if (laserStartupTimer_.isShotted()) {
@@ -89,14 +89,14 @@ void BossLaserState::update(int delta) {
     }
     if (this->laserTimer_.isShotted()) {
         // 激光攻击时间到，切换到虚弱状态
-        EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+        Boss* boss = dynamic_cast<Boss*>(this->getOwner());
         boss->setState("Weak");
     }
 }
 
 void BossLaserState::onExit() {
     // 关闭激光
-    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
     boss->getLaserBox()->setCollidable(false);
 	willFireLaser = true;
 	// 停止激光音效
@@ -111,7 +111,7 @@ BossWeakState::BossWeakState(GameObject* owner) : StateNode(owner)
 }
 
 void BossWeakState::onEnter() {
-    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
     // 重置计时器
     this->weakTimer_.restart();
     // 设置图集
@@ -126,7 +126,7 @@ void BossWeakState::update(int delta) {
     weakTimer_.update(delta);
     if(weakTimer_.isShotted()) {
         // 虚弱状态时间到，切换到移动状态
-        EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+        Boss* boss = dynamic_cast<Boss*>(this->getOwner());
         boss->setState("Move");
     }
 }
@@ -143,7 +143,7 @@ BossMoveState::BossMoveState(GameObject* owner) : StateNode(owner)
 }
 
 void BossMoveState::onEnter() {
-    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     // 重置计时器
     this->moveTimer_.restart();
@@ -162,11 +162,11 @@ void BossMoveState::update(int delta) {
     // 更新计时器
     this->moveTimer_.update(delta);
     // 检查是否到达目标位置或时间到
-    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
     Player* player = dynamic_cast<Player*>(GameObjManager::instance()->getPlayer());
     if (this->moveTimer_.isShotted() || boss->getLaserRange().isPointOn(player->getBoxCenterX(), player->getBoxCenterY())) {
         // 移动状态时间到，切换回闲置状态
-        EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+        Boss* boss = dynamic_cast<Boss*>(this->getOwner());
         boss->setState("Idle");
     }
 }
@@ -184,7 +184,7 @@ BossBarrageState::BossBarrageState(GameObject* owner) : StateNode(owner)
 }
 
 void BossBarrageState::onEnter() {
-    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
     // 重置计时器
     this->barrageTimer_.restart();
     this->barrageStartupTimer_.restart();
@@ -201,7 +201,7 @@ void BossBarrageState::onEnter() {
 }
 
 void BossBarrageState::update(int delta) {
-    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
     this->barrageTimer_.update(delta);
     this->barrageStartupTimer_.update(delta);
     if (barrageStartupTimer_.isShotted()) {
@@ -216,13 +216,13 @@ void BossBarrageState::update(int delta) {
 	}
     if (this->barrageTimer_.isShotted()) {
         // 激光攻击时间到，切换到虚弱状态
-        EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+        Boss* boss = dynamic_cast<Boss*>(this->getOwner());
         boss->setState("Weak");
     }
 }
 
 void BossBarrageState::onExit() {
-    EnemyBoss* boss = dynamic_cast<EnemyBoss*>(this->getOwner());
+    Boss* boss = dynamic_cast<Boss*>(this->getOwner());
     for (CollisionBox* box : boss->getBarrageBoxes()) {
         box->setCollidable(false);   // 关闭弹幕
     }

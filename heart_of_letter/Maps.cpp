@@ -2,6 +2,8 @@
 #include "SDL_mixer.h"
 #include "GameObjFactory.h"
 #include "ResourceManager.h"
+#include "MapManager.h"
+#include "GameObjectManager.h"
 
 /// InitialMap
 InitialMap::InitialMap(int width, int height) : Map(width, height) {

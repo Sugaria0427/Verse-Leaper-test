@@ -1,7 +1,5 @@
 #include "Button.h"
 
-extern Camera* camera;
-
 void Button::draw(SDL_Renderer* SDL_renderer) {
     if (isHover) {  //»æÖÆhover×´Ì¬ÏÂ°´Å¥
         SDL_Texture* buttonTexture = buttonImage->getImgTexture();

@@ -15,7 +15,7 @@ DialogueBox::DialogueBox(int x, int y, int width, int height) : Box(x, y, width,
 
 DialogueBox::~DialogueBox()
 {
-    delete dialogueAnimation;   
+    delete dialogueAnimation;
 }
 
 void DialogueBox::draw(SDL_Renderer* SDL_renderer) {
@@ -32,39 +32,37 @@ void DialogueBox::draw(SDL_Renderer* SDL_renderer) {
 }
 
 void DialogueBox::next() {
-    if (this->isExist()) {
-        if (dialogueAnimation->isLastFrame()) {
-            // 动画结束后关闭对话框
-            this->setExist(false);
-            this->dialogueAnimation->reset();
-            // 停止当前音频
-            Mix_HaltChannel(-1);
-            // 掉落弓箭
-            // 控制雾气消失
-            for (GameObject* obj : GameObjManager::instance()->getVec()) {
-                switch (dialogue) {
-                case Dialogue::Npc_SuShi_Old_giveArrow:
-                    if (obj->getTag() == Tag::Block_Mist_SuShi_Arrow) obj->setExist(false);
-                    if (!GameObjManager::instance()->getPlayer()->hasArrow() && obj->getTag() == Tag::Npc_SuShi_Old_giveArrow) {
-                        DropItem* dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Arrow, obj->getBoxX(), obj->getBoxY());
-                        dropItem->drop(obj->getBoxX(), obj->getBoxY());
-                        GameObjManager::instance()->addGameObj(dropItem);
-                    }
-                    break;
-                case Dialogue::Npc_SuShi_Old_alcohol:
-                    if (obj->getTag() == Tag::Block_Mist02) obj->setExist(false);
-                    break;
+    if (!this->isExist()) return;   // 对话框不存在时不处理
+    
+    if (dialogueAnimation->isLastFrame()) {
+        // 动画结束后关闭对话框
+        this->setExist(false);
+        this->dialogueAnimation->reset();
+        // 停止当前音频
+        Mix_HaltChannel(-1);
+        // 控制雾气消失
+        for (GameObject* obj : GameObjManager::instance()->getVec()) {
+            switch (dialogue) {
+            case Dialogue::Npc_SuShi_Old_giveArrow:
+                if (obj->getTag() == Tag::Block_Mist_SuShi_Arrow) obj->setExist(false);
+                if (!GameObjManager::instance()->getPlayer()->hasArrow() && obj->getTag() == Tag::Npc_SuShi_Old_giveArrow) {
+                    DropItem* dropItem = GameObjFactory::instance()->createDropItem(Tag::DropItem_Arrow, obj->getBoxX(), obj->getBoxY());
+                    dropItem->drop(obj->getBoxX(), obj->getBoxY());
+                    GameObjManager::instance()->addGameObj(dropItem);
                 }
+                break;
+            case Dialogue::Npc_SuShi_Old_alcohol:
+                if (obj->getTag() == Tag::Block_Mist02) obj->setExist(false);
+                break;
             }
         }
-        else {
-			// 暂停当前音频
-			Mix_HaltChannel(-1);
-			// 播放当前帧对应音频            
-            this->dialogueAnimation->nextIdxFrame();
-            this->playDialogue(this->dialogueAnimation->getIndexFrame());
-
-        }
+    }
+    else {
+		// 暂停当前音频
+		Mix_HaltChannel(-1);
+		// 播放当前帧对应音频            
+        this->dialogueAnimation->nextIdxFrame();
+        this->playDialogue(this->dialogueAnimation->getIndexFrame());
     }
 }
 

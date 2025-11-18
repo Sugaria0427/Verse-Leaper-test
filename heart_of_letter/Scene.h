@@ -5,24 +5,14 @@
 #include"Image.h"
 #include"Button.h"
 #include"Updatable.h"
-#include"Camera.h"
 #include"ResourceManager.h"
 
 class Scene : public Drawable, public Updatable
 {
 public:
     // ctor & dtor
-    Scene(Image* backgroundImage, std::vector<Button*> &btnVec) 
-        : backgroundImage(backgroundImage), buttonVec(btnVec){}
-    ~Scene() {
-        delete backgroundImage;
-        backgroundImage = nullptr;
-        for (Button* btn : buttonVec) {
-            delete btn;
-            btn = nullptr;
-        }
-        buttonVec.clear();
-    }
+    Scene(Image* backgroundImage, std::vector<Button*> &btnVec);
+    ~Scene();
     // setters & getters
     Image* getBackgroundImage() { return backgroundImage; }
 

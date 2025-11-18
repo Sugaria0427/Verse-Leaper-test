@@ -1,5 +1,6 @@
 #include "MenuScene.h"
 #include "ResourceManager.h"
+#include "SceneManager.h"
 
 extern bool running;
 

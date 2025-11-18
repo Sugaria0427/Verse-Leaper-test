@@ -1,7 +1,7 @@
 #pragma once
-#include<SDL.h>
+#include <SDL.h>
 #include <vector>
-#include"Drawable.h"
+#include "Drawable.h"
 
 class Renderer
 {

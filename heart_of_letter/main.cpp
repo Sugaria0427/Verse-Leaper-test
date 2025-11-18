@@ -19,9 +19,8 @@ int main() {
         start = SDL_GetTicks64();
         // 获取并处理事件
         while (SDL_PollEvent(&Panel::Instance().getEvent())) {
-            if (SDL_QUIT == Panel::Instance().getEvent().type) {
+            if (SDL_QUIT == Panel::Instance().getEvent().type)
                 running = false;
-            }
             SceneManager::Instance()->handleEvent(Panel::Instance().getEvent());
         }
         // 获取并处理状态

@@ -112,8 +112,8 @@ void ResourceManager::initAtlas()
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_IceGrass, "atlas\\block_Ice_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_IceGrassUnder, "atlas\\Block_IceUnder_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Ice, "atlas\\block_Ice_%d.bmp", 1);
-    ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Cloud1, "atlas\\block_Cloud1_%d.bmp", 1);
-    ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Cloud2, "atlas\\block_Cloud2_%d.bmp", 1);
+    ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Cloud_Red, "atlas\\block_Cloud_Red_%d.bmp", 1);
+    ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Cloud_Blue, "atlas\\block_Cloud_Blue_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_JumpPad, "atlas\\block_JumpPad_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_SavePoint, "atlas\\block_SavePoint_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Teleport, "atlas\\block_Teleport_%d.bmp", 1);

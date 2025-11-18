@@ -94,13 +94,13 @@ Block* GameObjFactory::createBlock(Tag tag, int x, int y)
         temp = new Block(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasBlock_Ice), 1000), new Box(x, y, width, height));
         return temp;
         break;
-    case Tag::Block_Cloud1:
-        temp = new Block(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasBlock_Cloud1), 1000), new Box(x, y, width, height));
+    case Tag::Block_Cloud_Red:
+        temp = new Block(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasBlock_Cloud_Red), 1000), new Box(x, y, width, height));
         temp->setExist(false);
         return temp;
         break;
-    case Tag::Block_Cloud2:
-        temp = new Block(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasBlock_Cloud2), 1000), new Box(x, y, width, height));
+    case Tag::Block_Cloud_Blue:
+        temp = new Block(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasBlock_Cloud_Blue), 1000), new Box(x, y, width, height));
         temp->setExist(false);
         return temp;
         break;

@@ -35,6 +35,6 @@ public:
     void update(int delta);
 private:
     static SceneManager* instance;
-    Scene* currentScene;
+    Scene* currentScene = nullptr;
 };
 

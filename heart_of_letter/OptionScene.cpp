@@ -1,4 +1,5 @@
 #include "OptionScene.h"
+#include "SceneManager.h"
 
 void OptionScene::handleEvent(SDL_Event& event)
 {

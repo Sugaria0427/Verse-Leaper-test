@@ -1,6 +1,8 @@
 #pragma once
+#include <iostream>
 #include "GameObject.h"
 #include "StateMacine.h"
+
 class Entity :
     public GameObject
 {
@@ -20,7 +22,7 @@ public:
         entityBox->setCollidable(isExist_);
     }
     StateMacine& getStateMacine() { return stateMacine; }
-    void setState(std::string state) { stateMacine.switchTo(state); }
+    void setState(std::string state);
 	void setOnFloor(bool onFloor) { isOnFloor_ = onFloor; }
 	bool isOnFloor() const { return isOnFloor_; }
     // »ñÈ¡Åö×²Ïä

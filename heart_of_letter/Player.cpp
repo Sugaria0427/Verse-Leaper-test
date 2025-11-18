@@ -1,10 +1,14 @@
 #include "Player.h"
+
 #include "PlayerIdleState.h"
 #include "PlayerRunState.h"
 #include "PlayerJumpState.h"
 #include "PlayerArrowState.h"
+
 #include "Panel.h"
 #include "ResourceManager.h"
+#include "GameObjectManager.h"
+#include "MapManager.h"
 
 Player::Player(Tag _tag, Animation* _animation, Animation* swordAnimation_, Animation* arrowAnimation_, Box* _playerBox, int initHP, int initAD, int MaxHP)
     : Entity(_tag, _animation, _playerBox, initHP, initAD, MaxHP), swordAnimation_(swordAnimation_), arrowAnimation_(arrowAnimation_) {

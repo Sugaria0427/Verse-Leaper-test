@@ -46,11 +46,11 @@ Enemy* GameObjFactory::createEnemy(Tag tag, int x, int y)
 	Enemy* temp;
     switch(tag) {
     case Tag::Enemy_Dog:
-        temp = new Dog(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyDog), 300), new Box(x, y, 250, 200));
+        temp = new Dog(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyDogRunRight), 300), new Box(x, y, 250, 200));
         return temp;
         break;
     case Tag::Enemy_Eagle:
-        temp = new Eagle(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyEagle), 300), new Box(x, y, 250, 200));
+        temp = new Eagle(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasEnemyEagleFlyRight), 300), new Box(x, y, 250, 200));
         return temp;
         break;
     case Tag::Enemy_Tiger:

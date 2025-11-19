@@ -1,11 +1,7 @@
 #include "DialogueBox.h"
 #include "GameObjFactory.h"
 #include "ResourceManager.h"
-
-extern std::vector<Mix_Chunk*> dialogueVec_giveArrow;
-extern std::vector<Mix_Chunk*> dialogueVec_alcohol;
-extern std::vector<Mix_Chunk*> dialogueVec_OldMan;
-extern std::vector<Mix_Chunk*> dialogueVec_Young;
+#include "GameObjectManager.h"
 
 DialogueBox::DialogueBox(int x, int y, int width, int height) : Box(x, y, width, height)
 {
@@ -30,6 +26,14 @@ void DialogueBox::draw(SDL_Renderer* SDL_renderer) {
         }
     }
 }
+
+bool DialogueBox::isExist() const { return isExist_; }
+
+void DialogueBox::setExist(bool isExist) { isExist_ = isExist; }
+
+void DialogueBox::setAtlas(Atlas* atlas) { dialogueAnimation->setAtlas(atlas); }
+
+void DialogueBox::setDialogueVec(const std::vector<Mix_Chunk*>& dialogueVec_) { dialogueVec = dialogueVec_; }
 
 void DialogueBox::next() {
     if (!this->isExist()) return;   // 对话框不存在时不处理
@@ -81,23 +85,23 @@ void DialogueBox::start(Dialogue dialogue)
     case Dialogue::Npc_SuShi_Old_giveArrow:
         this->dialogue = Dialogue::Npc_SuShi_Old_giveArrow;
         // 播放音效
-        this->setDialogueVec(dialogueVec_giveArrow);
+        this->setDialogueVec(ResourceManager::Instance().getDialogue(DialogueType::GiveArrow));
         // 展示对话
         this->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasDialogue_giveArrow));
         break;
     case Dialogue::Npc_SuShi_Old_alcohol:
         this->dialogue = Dialogue::Npc_SuShi_Old_alcohol;
-        this->setDialogueVec(dialogueVec_alcohol);
+        this->setDialogueVec(ResourceManager::Instance().getDialogue(DialogueType::Alcohol));
         this->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasDialogue_alcohol));
         break;
     case Dialogue::Npc_OldMan:
         this->dialogue = Dialogue::Npc_OldMan;
-        this->setDialogueVec(dialogueVec_OldMan);
+        this->setDialogueVec(ResourceManager::Instance().getDialogue(DialogueType::OldMan));
         this->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasDialogue_OldMan));
         break;
     case Dialogue::Npc_SuShi_Young:
         this->dialogue = Dialogue::Npc_SuShi_Old_alcohol;
-        this->setDialogueVec(dialogueVec_Young);
+        this->setDialogueVec(ResourceManager::Instance().getDialogue(DialogueType::Young));
         this->setAtlas(ResourceManager::Instance().getAtlas(AtlasType::atlasDialogue_Young));
         break;
     }

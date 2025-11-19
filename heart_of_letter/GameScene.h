@@ -32,6 +32,7 @@ private:
     void drawBackground(SDL_Renderer* SDL_renderer) override;
 
 private:
+    // 更新子函数
     void updateCameraPosition(int delta) const;
 
 private:

@@ -5,13 +5,13 @@
 
 class Renderer
 {
-public:
+private:
     Renderer() {}
     ~Renderer() = default;
-    void draw(SDL_Renderer* SDL_renderer, Drawable* Object);
-    void draw(SDL_Renderer* SDL_renderer, std::vector<Drawable*> ObjVec);
-    
-private:
-    void drawImage();
+public:
+    static Renderer& Instance();
+
+    void draw(Drawable* Object);
+    void draw(std::vector<Drawable*> ObjVec);
 };
 

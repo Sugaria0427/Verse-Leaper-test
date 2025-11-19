@@ -32,7 +32,7 @@ InitialMap::InitialMap(int width, int height) : Map(width, height) {
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_IceGrassUnder, 4 * 150, 7 * 150, 6, 6, this->gameObjVec_);
     GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_IceGrassUnder, 35 * 150, 6 * 150, 7, 7, this->gameObjVec_);
     // ËÀÍöÇø
-    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Dead, 0 * 150, 15 * 150, 2, 42, this->gameObjVec_);
+    GameObjFactory::instance()->createBlockAreaInMap(Tag::Block_Dead, -8 * 150, 15 * 150, 2, 50, this->gameObjVec_);
     CollisionManager::instance()->clearCollisionBoxVec();
 }
 

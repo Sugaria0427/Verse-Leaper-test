@@ -2,11 +2,11 @@
 #include <unordered_map>
 #include <string>
 #include "StateNode.h"
-class StateMacine
+class StateMachine
 {
 public:
-    StateMacine() = default;
-    ~StateMacine() = default;
+    StateMachine() = default;
+    ~StateMachine() = default;
     // ¹¦ÄÜº¯Êý
     void switchTo(std::string stateNodeName);
     void update(int delta);

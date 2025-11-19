@@ -179,11 +179,12 @@
     <ClCompile Include="PlayerIdleState.cpp" />
     <ClCompile Include="PlayerJumpState.cpp" />
     <ClCompile Include="PlayerRunState.cpp" />
+    <ClCompile Include="PoolNotFoundException.h" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="ResourceManager.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SceneManager.cpp" />
-    <ClCompile Include="StateMacine.cpp" />
+    <ClCompile Include="StateMachine.cpp" />
     <ClCompile Include="StateNode.cpp" />
     <ClCompile Include="Timer.cpp" />
     <ClCompile Include="Updatable.cpp" />
@@ -215,7 +216,6 @@
     <ClInclude Include="GameObjFactory.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="Image.h" />
-    <ClInclude Include="mainHead.h" />
     <ClInclude Include="Map.h" />
     <ClInclude Include="MapManager.h" />
     <ClInclude Include="Maps.h" />
@@ -236,21 +236,52 @@
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="SDLInitException.h" />
-    <ClInclude Include="StateMacine.h" />
+    <ClInclude Include="StateMachine.h" />
     <ClInclude Include="StateNode.h" />
     <ClInclude Include="Tag.h" />
     <ClInclude Include="Timer.h" />
     <ClInclude Include="Updatable.h" />
-    <ClInclude Include="utils.h" />
     <ClInclude Include="Vector2.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="heart_of_letter.rc" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="atlas\arrow_0.bmp" />
+    <Image Include="atlas\arrow_1.bmp" />
+    <Image Include="atlas\bell_0.bmp" />
+    <Image Include="atlas\block_Board_0.bmp" />
+    <Image Include="atlas\block_Cloud_0.bmp" />
+    <Image Include="atlas\block_Dead_0.bmp" />
+    <Image Include="atlas\block_GrassUnder_0.bmp" />
     <Image Include="atlas\block_Grass_0.bmp" />
+    <Image Include="atlas\Block_IceUnder_0.bmp" />
+    <Image Include="atlas\block_Ice_0.bmp" />
+    <Image Include="atlas\block_JumpPad_0.bmp" />
+    <Image Include="atlas\Block_Mist01_0.bmp" />
+    <Image Include="atlas\block_SavePoint_0.bmp" />
+    <Image Include="atlas\block_Teleport_0.bmp" />
     <Image Include="atlas\character_0.bmp" />
     <Image Include="atlas\character_1.bmp" />
+    <Image Include="atlas\dropItem_Alcohol_0.bmp" />
+    <Image Include="atlas\dropItem_Arrow_0.bmp" />
+    <Image Include="atlas\dropItem_DoubleJump_0.bmp" />
+    <Image Include="atlas\dropItem_Potion_0.bmp" />
+    <Image Include="atlas\dropItem_Sword_0.bmp" />
+    <Image Include="atlas\drum_0.bmp" />
+    <Image Include="atlas\hit_0.bmp" />
+    <Image Include="atlas\hit_1.bmp" />
+    <Image Include="atlas\hit_2.bmp" />
+    <Image Include="atlas\MainTower_0.bmp" />
+    <Image Include="atlas\Oldman_0.bmp" />
+    <Image Include="atlas\Oldman_1.bmp" />
+    <Image Include="atlas\SmallTower_0.bmp" />
+    <Image Include="atlas\SuShi01_0.bmp" />
+    <Image Include="atlas\SuShi01_1.bmp" />
+    <Image Include="atlas\SuShi02_0.bmp" />
+    <Image Include="atlas\Tower.png" />
+    <Image Include="atlas\Tree_0.bmp" />
+    <Image Include="atlas\Wall_0.bmp" />
     <Image Include="image\GameBackground.bmp" />
     <Image Include="image\MenuBackground.bmp" />
     <Image Include="image\menu_continue.bmp" />
@@ -258,6 +289,20 @@
     <Image Include="image\menu_quit.bmp" />
     <Image Include="image\menu_start.bmp" />
     <Image Include="image\OptionBackground.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="dialogue\alcohol\SecondSushi01.wav" />
+    <Media Include="dialogue\alcohol\SecondSushi02.wav" />
+    <Media Include="dialogue\giveArrow\FirstSushi01.wav" />
+    <Media Include="dialogue\giveArrow\FirstSushi02.wav" />
+    <Media Include="dialogue\giveArrow\FirstSushi03.wav" />
+    <Media Include="dialogue\oldMan\Oldman01.wav" />
+    <Media Include="dialogue\oldMan\Oldman02.wav" />
+    <Media Include="dialogue\oldMan\Oldman03.wav" />
+    <Media Include="dialogue\young\Taishou01.wav" />
+    <Media Include="dialogue\young\Taishou02.wav" />
+    <Media Include="dialogue\young\Taishou03.wav" />
+    <Media Include="dialogue\young\Taishou04.wav" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -85,12 +85,12 @@ void Player::initPlayerCtor()
     this->lastSavePointMap_ = MapManager::instance()->getCurrentMap();
     /// 有限状态机
     {
-        stateMacine = StateMacine();
-        stateMacine.addStateNode("Idle", new PlayerIdleState(this));
-        stateMacine.addStateNode("Run", new PlayerRunState(this));
-        stateMacine.addStateNode("Jump", new PlayerJumpState(this));
-        stateMacine.addStateNode("Arrow", new PlayerArrowState(this));
-        stateMacine.setInitState("Idle");
+        stateMachine = StateMachine();
+        stateMachine.addStateNode("Idle", new PlayerIdleState(this));
+        stateMachine.addStateNode("Run", new PlayerRunState(this));
+        stateMachine.addStateNode("Jump", new PlayerJumpState(this));
+        stateMachine.addStateNode("Arrow", new PlayerArrowState(this));
+        stateMachine.setInitState("Idle");
     }
     
     /// 持续时间计时器

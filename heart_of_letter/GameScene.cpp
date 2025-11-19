@@ -1,5 +1,6 @@
 #include "GameScene.h"
 #include "Panel.h"
+#include "Camera.h"
 #include "MapManager.h"
 #include "ResourceManager.h"
 #include "SceneManager.h"
@@ -8,6 +9,7 @@
 #include "Player.h"
 #include "Bell.h"
 #include "DialogueBox.h"
+#include "MouseInput.h"
 
 void GameScene::handleEvent(SDL_Event& event) {
     switch (event.type) {
@@ -30,7 +32,7 @@ void GameScene::handleState(MouseInput& msInput)
     // 获取状态信息
     SDL_GetMouseState(&(msInput.mouseX), &(msInput.mouseY));    // 获取鼠标位置
     const Uint8* kbState = SDL_GetKeyboardState(NULL);          // 获取键盘状态
-    Button::updateButtonHover(msInput, buttonVec);              // 更新按钮悬停状态
+    Button::updateButtonsHover(msInput, buttonVec);              // 更新按钮悬停状态
 
     // 处理状态信息
     handlePlayerMovementState(kbState);
@@ -298,7 +300,7 @@ void GameScene::handleKeyDownEvent(SDL_Event& event)
             MapManager::instance()->setTeleportFlag(MapManager::TeleportFlag::Extra);
             break;
         case SDL_SCANCODE_ESCAPE:
-            SceneManager::Instance()->switchTo(SceneManager::SceneType::Menu);
+            SceneManager::Instance()->switchTo(SceneType::Menu);
             break;
         default:
             break;

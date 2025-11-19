@@ -1,5 +1,5 @@
-#include "Panel.h"
 #include "Enemy_sub.h"
+#include "Panel.h"
 #include "EnemyDogStates.h"
 #include "EnemyEagleStates.h"
 #include "EnemyTigerStates.h"
@@ -25,13 +25,13 @@ void Dog::initDog()
     this->setAD(1);
     /// 有限状态机
     {
-        stateMacine = StateMacine();
-        stateMacine.addStateNode("Patrol", new EnemyDogPatrolState(this));
-        stateMacine.addStateNode("Chase", new EnemyDogChaseState(this));
-        stateMacine.addStateNode("Goback", new EnemyDogGobakState(this));
-        stateMacine.addStateNode("Dead", new EnemyDogDeadState(this));
-        stateMacine.addStateNode("Hurt", new EnemyDogHurtState(this));
-        stateMacine.setInitState("Patrol");
+        stateMachine = StateMachine();
+        stateMachine.addStateNode("Patrol", new EnemyDogPatrolState(this));
+        stateMachine.addStateNode("Chase", new EnemyDogChaseState(this));
+        stateMachine.addStateNode("Goback", new EnemyDogGobakState(this));
+        stateMachine.addStateNode("Dead", new EnemyDogDeadState(this));
+        stateMachine.addStateNode("Hurt", new EnemyDogHurtState(this));
+        stateMachine.setInitState("Patrol");
     }
 }
 
@@ -65,11 +65,11 @@ void Eagle::initEagle()
     this->setGravity(0, 0); // 飞行敌人不受重力影响
     /// 有限状态机
     {
-        stateMacine = StateMacine();
-        stateMacine.addStateNode("Patrol", new EnemyEaglePatrolState(this));
-        stateMacine.addStateNode("Dead", new EnemyEagleDeadState(this));
-        stateMacine.addStateNode("Hurt", new EnemyEagleHurtState(this));
-        stateMacine.setInitState("Patrol");
+        stateMachine = StateMachine();
+        stateMachine.addStateNode("Patrol", new EnemyEaglePatrolState(this));
+        stateMachine.addStateNode("Dead", new EnemyEagleDeadState(this));
+        stateMachine.addStateNode("Hurt", new EnemyEagleHurtState(this));
+        stateMachine.setInitState("Patrol");
     }
 }
 
@@ -123,13 +123,13 @@ void Tiger::initTiger()
     }
     /// 有限状态机
     {
-        stateMacine = StateMacine();
-        stateMacine.addStateNode("Idle", new EnemyTigerIdleState(this));
-        stateMacine.addStateNode("Attack", new EnemyTigerAttackState(this));
-        stateMacine.addStateNode("Move", new EnemyTigerMoveState(this));
-        stateMacine.addStateNode("Jump", new EnemyTigerJumpState(this));
-        stateMacine.addStateNode("Dead", new EnemyTigerDeadState(this));
-        stateMacine.setInitState("Idle");
+        stateMachine = StateMachine();
+        stateMachine.addStateNode("Idle", new EnemyTigerIdleState(this));
+        stateMachine.addStateNode("Attack", new EnemyTigerAttackState(this));
+        stateMachine.addStateNode("Move", new EnemyTigerMoveState(this));
+        stateMachine.addStateNode("Jump", new EnemyTigerJumpState(this));
+        stateMachine.addStateNode("Dead", new EnemyTigerDeadState(this));
+        stateMachine.setInitState("Idle");
     }
 }
 
@@ -233,13 +233,13 @@ void Boss::initBoss()
     );
     /// 有限状态机
     {
-        stateMacine = StateMacine();
-        stateMacine.addStateNode("Idle", new BossIdleState(this));
-        stateMacine.addStateNode("Laser", new BossLaserState(this));
-        stateMacine.addStateNode("Weak", new BossWeakState(this));
-        stateMacine.addStateNode("Move", new BossMoveState(this));
-        stateMacine.addStateNode("Barrage", new BossBarrageState(this));
-        stateMacine.setInitState("Idle");
+        stateMachine = StateMachine();
+        stateMachine.addStateNode("Idle", new BossIdleState(this));
+        stateMachine.addStateNode("Laser", new BossLaserState(this));
+        stateMachine.addStateNode("Weak", new BossWeakState(this));
+        stateMachine.addStateNode("Move", new BossMoveState(this));
+        stateMachine.addStateNode("Barrage", new BossBarrageState(this));
+        stateMachine.setInitState("Idle");
     }
 }
 

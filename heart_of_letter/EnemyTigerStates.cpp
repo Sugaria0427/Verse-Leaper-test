@@ -5,8 +5,6 @@
 #include "GameObject.h"
 #include "Enemy_sub.h"
 #include "Player.h"
-#include "utils.h"
-#include "ResourceManager.h"
 
 
 EnemyTigerIdleState::EnemyTigerIdleState(GameObject* owner) : StateNode(owner) {

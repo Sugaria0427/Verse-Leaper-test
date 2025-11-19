@@ -216,7 +216,7 @@ void ResourceManager::initDialogue()
         "empty",
         "dialogue\\oldMan\\Oldman03.wav" }
     );
-    ResourceManager::Instance().loadDialogue(DialogueType::GiveArrow, {
+    ResourceManager::Instance().loadDialogue(DialogueType::Young, {
         "dialogue\\young\\Taishou01.wav",
         "empty",
         "dialogue\\young\\Taishou02.wav",

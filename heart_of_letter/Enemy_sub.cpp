@@ -227,7 +227,7 @@ void Boss::initBoss()
     /// 基础属性
     // Boss血量 为了测试降低为2
     // this->setHP(2);
-    this->setHP(10);
+    this->setHP(2);
     this->setAD(1);
     this->laserRange = Box(this->getBoxCenterX() - laserRange.getWidth() / 2,
         this->getBoxCenterY() - this->getBoxHeight(),

@@ -16,7 +16,6 @@ Npc* GameObjFactory::createNpc(Tag tag, int x, int y)
     Npc* temp;
     switch(tag) {
     case Tag::Npc_SuShi_Old_giveArrow:
-        
 		temp = new Npc(tag, new Animation(ResourceManager::Instance().getAtlas(AtlasType::atlasNpcSuShi_old), 300), new Box(x, y, 230, 230));
         return temp;
 		break;

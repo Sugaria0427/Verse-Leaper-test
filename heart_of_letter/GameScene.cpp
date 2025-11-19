@@ -196,6 +196,7 @@ void GameScene::tryTriggerMouseInteractiveObjs(SDL_Event& event)
         // 获得鼠标在世界坐标系中的位置
         double mouseWorld_X = event.motion.x / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getX();
         double mouseWorld_Y = event.motion.y / Panel::Instance().getCamera()->getZoom() + Panel::Instance().getCamera()->getY();
+
         if (!obj->getBox()->isPointOn(mouseWorld_X, mouseWorld_Y)) continue; // 鼠标未点击在该对象上，跳过
 
         switch (obj->getTag()) {

@@ -1,0 +1,650 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{2ea4019e-0526-47d1-b0bb-714006d69552}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="src\collision">
+      <UniqueIdentifier>{d9b306bd-8740-4227-b125-fcd0bfa1a5ce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core">
+      <UniqueIdentifier>{47ffc0d3-96dd-45f1-9951-ba0df92afbd9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\interface">
+      <UniqueIdentifier>{df5c38f4-745c-4c28-b944-3fcdc8571017}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\timer">
+      <UniqueIdentifier>{73bfca35-cbd9-4649-8649-4e66fd7fc394}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\math">
+      <UniqueIdentifier>{742f58de-5632-4320-8f40-55f3f6b009c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\math\vector2">
+      <UniqueIdentifier>{c80096d7-e9bb-4348-8b09-c65364134fb9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\math\box">
+      <UniqueIdentifier>{0a213291-a603-4fcb-a06c-695caa3dbff3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\graphics">
+      <UniqueIdentifier>{76a0b9eb-c09b-436e-91c0-a27407a6a71b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\graphics\image">
+      <UniqueIdentifier>{badaf557-3da7-470a-9221-d0601575c62a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\graphics\atlas">
+      <UniqueIdentifier>{64b910a5-ec7d-4827-a734-c4e7e01d71e4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\graphics\animation">
+      <UniqueIdentifier>{cd419e30-459a-4f64-8b60-637e4f81d382}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\graphics\camera">
+      <UniqueIdentifier>{f0d031d6-ff2c-4d67-b303-bd218ec4f996}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\input">
+      <UniqueIdentifier>{86f5f403-8d81-4273-837e-ed1fcc5fe51d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game">
+      <UniqueIdentifier>{ff9ebc62-650c-4644-9e6c-e4f4df253c07}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\entities">
+      <UniqueIdentifier>{4cc19ed3-55ba-4624-94e1-015641216dd5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\entities\enemy">
+      <UniqueIdentifier>{8efbfcd5-a260-4881-a998-25a5240f8ece}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\entities\npc">
+      <UniqueIdentifier>{0e6a319a-2349-42a0-ae9d-a7d4188697ae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\entities\player">
+      <UniqueIdentifier>{5c316ce4-0221-4e0d-8827-8ab84dd6873a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\objects">
+      <UniqueIdentifier>{b508f0fd-1720-405f-b1b2-c7170b4e0a1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\objects\block">
+      <UniqueIdentifier>{dfc8928d-4470-4067-a854-70890fe6821d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\objects\drum">
+      <UniqueIdentifier>{38c37843-fe91-4764-afc1-1b3fbc07e436}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\ui">
+      <UniqueIdentifier>{b281ead9-c889-44ab-9fd2-c2112f39382f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\ui\button">
+      <UniqueIdentifier>{a72d6f62-0fa7-45de-a9a3-c15d79f18434}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\ui\dialogue">
+      <UniqueIdentifier>{2210ef09-35b1-49d2-b183-cd5324048af6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\managers">
+      <UniqueIdentifier>{ab4967b7-dce4-4734-9592-2f5720b1ca76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\managers\gameObjManager">
+      <UniqueIdentifier>{0f6f50ca-28ac-472a-b103-0f54718e209e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\managers\gameObjFactory">
+      <UniqueIdentifier>{8b9a0f7f-19b4-405f-967a-06321fd78a17}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\objects\poster">
+      <UniqueIdentifier>{6b2f62fe-13d5-4544-8013-c5c04036265b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\entities\items">
+      <UniqueIdentifier>{7804e01c-ea1f-4c1d-9614-5cd26b7a6957}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\entities\items\bell">
+      <UniqueIdentifier>{92b47c1e-a971-47e4-b537-b67b3b5ded5b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\entities\items\dropItem">
+      <UniqueIdentifier>{2d90ba72-c485-416c-9b99-542c1c89e823}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\scenes">
+      <UniqueIdentifier>{37d591a6-8c97-4246-ac49-8d83789a077e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\scenes\gameScene">
+      <UniqueIdentifier>{76bcb698-22e5-443a-931c-51cb96772b27}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\scenes\menuScene">
+      <UniqueIdentifier>{72d69b6c-54cf-4357-ad66-802a8f2bb568}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\scenes\optionScene">
+      <UniqueIdentifier>{04cb7095-9238-4084-8716-4f82353a48cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\scenes\manager">
+      <UniqueIdentifier>{2daa3f8f-6cf9-4178-b8ff-f5e026fd4291}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\state">
+      <UniqueIdentifier>{cc71d58b-7987-4984-9966-83dcb7976989}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\state\player">
+      <UniqueIdentifier>{a3d036a3-c9c6-4133-8580-3b383145aa8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\state\enemys">
+      <UniqueIdentifier>{715fb3ed-e1ce-4917-bd09-86425ebb6700}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\state\enemys\Dog">
+      <UniqueIdentifier>{192f4a95-6712-40c1-9fdd-25f8c4f56f2c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\state\enemys\Eagle">
+      <UniqueIdentifier>{2c560a6c-f87e-4dd5-ad54-614fb76abb5d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\state\enemys\Tiger">
+      <UniqueIdentifier>{2e3eb359-8bdc-45d2-8f22-49017661f616}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\state\enemys\Boss">
+      <UniqueIdentifier>{f22119b3-f03a-45c3-8054-caf8eeeaa80d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\state\stateMachine">
+      <UniqueIdentifier>{52c89941-37bb-4c10-92cd-7e809f19a6bd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\map">
+      <UniqueIdentifier>{978d7aed-e777-4f57-9ad2-e8e84985c79f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\render">
+      <UniqueIdentifier>{92fbc7af-d0e4-4c1e-8e08-b363a7a13f3f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\panel">
+      <UniqueIdentifier>{faaeaf21-ed3c-48e0-8f73-a5a7576610e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\utils">
+      <UniqueIdentifier>{de9adb38-918b-4f73-9d93-95f5bf1be09d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources\resourceManager">
+      <UniqueIdentifier>{a0a43bfd-0ba4-4789-9c22-28dbeebe3b53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\utils\exceptions">
+      <UniqueIdentifier>{a031c5ef-a1c0-401d-bd06-9c4f80491e83}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources\atlas">
+      <UniqueIdentifier>{cb29ddb8-4bf2-48b4-91b0-27f7a179f665}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources\atlas\background">
+      <UniqueIdentifier>{b8493523-32fd-4fe4-95a3-1ff8fd49c472}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources\atlas\button">
+      <UniqueIdentifier>{b394ebe4-6bf3-49c1-acf0-a46d3288df62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources\audio">
+      <UniqueIdentifier>{88a36710-31de-4a25-9e91-bb24fbe55428}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources\atlas\objects">
+      <UniqueIdentifier>{3cc3d858-e92f-4768-9309-79088e8a18c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources\atlas\poster">
+      <UniqueIdentifier>{1f441fb0-849c-4132-9b3f-3deab54179d1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Renderer.cpp">
+      <Filter>src\render</Filter>
+    </ClCompile>
+    <ClCompile Include="Drawable.cpp">
+      <Filter>src\core\interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Updatable.cpp">
+      <Filter>src\core\interface</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionBox.cpp">
+      <Filter>src\collision</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionManager.cpp">
+      <Filter>src\collision</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject.cpp">
+      <Filter>src\game\objects</Filter>
+    </ClCompile>
+    <ClCompile Include="StateNode.cpp">
+      <Filter>src\state</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerIdleState.cpp">
+      <Filter>src\state\player</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerRunState.cpp">
+      <Filter>src\state\player</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerJumpState.cpp">
+      <Filter>src\state\player</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyDogStates.cpp">
+      <Filter>src\state\enemys\Dog</Filter>
+    </ClCompile>
+    <ClCompile Include="Map.cpp">
+      <Filter>src\map</Filter>
+    </ClCompile>
+    <ClCompile Include="MapManager.cpp">
+      <Filter>src\map</Filter>
+    </ClCompile>
+    <ClCompile Include="Maps.cpp">
+      <Filter>src\map</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyEagleStates.cpp">
+      <Filter>src\state\enemys\Eagle</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyTigerStates.cpp">
+      <Filter>src\state\enemys\Tiger</Filter>
+    </ClCompile>
+    <ClCompile Include="Entity.cpp">
+      <Filter>src\game\entities</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>src\game\entities\enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy_sub.cpp">
+      <Filter>src\game\entities\enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerArrowState.cpp">
+      <Filter>src\state\player</Filter>
+    </ClCompile>
+    <ClCompile Include="BossStates.cpp">
+      <Filter>src\state\enemys\Boss</Filter>
+    </ClCompile>
+    <ClCompile Include="Panel.cpp">
+      <Filter>src\panel</Filter>
+    </ClCompile>
+    <ClCompile Include="PoolNotFoundException.h">
+      <Filter>src\utils\exceptions</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="ResourceManager.cpp">
+      <Filter>resources\resourceManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Bell.cpp">
+      <Filter>src\game\entities\items\bell</Filter>
+    </ClCompile>
+    <ClCompile Include="DropItem.cpp">
+      <Filter>src\game\entities\items\dropItem</Filter>
+    </ClCompile>
+    <ClCompile Include="Npc.cpp">
+      <Filter>src\game\entities\npc</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>src\game\entities\player</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>src\game\ui\button</Filter>
+    </ClCompile>
+    <ClCompile Include="DialogueBox.cpp">
+      <Filter>src\game\ui\dialogue</Filter>
+    </ClCompile>
+    <ClCompile Include="Block.cpp">
+      <Filter>src\game\objects\block</Filter>
+    </ClCompile>
+    <ClCompile Include="Drum.cpp">
+      <Filter>src\game\objects\drum</Filter>
+    </ClCompile>
+    <ClCompile Include="Box.cpp">
+      <Filter>src\core\math\box</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera.cpp">
+      <Filter>src\core\graphics\camera</Filter>
+    </ClCompile>
+    <ClCompile Include="Timer.cpp">
+      <Filter>src\core\timer</Filter>
+    </ClCompile>
+    <ClCompile Include="Vector2.cpp">
+      <Filter>src\core\math\vector2</Filter>
+    </ClCompile>
+    <ClCompile Include="Animation.cpp">
+      <Filter>src\core\graphics\animation</Filter>
+    </ClCompile>
+    <ClCompile Include="Atlas.cpp">
+      <Filter>src\core\graphics\atlas</Filter>
+    </ClCompile>
+    <ClCompile Include="Image.cpp">
+      <Filter>src\core\graphics\image</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObjectManager.cpp">
+      <Filter>src\game\managers\gameObjManager</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObjFactory.cpp">
+      <Filter>src\game\managers\gameObjFactory</Filter>
+    </ClCompile>
+    <ClCompile Include="GameScene.cpp">
+      <Filter>src\scenes\gameScene</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuScene.cpp">
+      <Filter>src\scenes\menuScene</Filter>
+    </ClCompile>
+    <ClCompile Include="OptionScene.cpp">
+      <Filter>src\scenes\optionScene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneManager.cpp">
+      <Filter>src\scenes\manager</Filter>
+    </ClCompile>
+    <ClCompile Include="StateMachine.cpp">
+      <Filter>src\state\stateMachine</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Renderer.h">
+      <Filter>src\render</Filter>
+    </ClInclude>
+    <ClInclude Include="Drawable.h">
+      <Filter>src\core\interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Updatable.h">
+      <Filter>src\core\interface</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionBox.h">
+      <Filter>src\collision</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionManager.h">
+      <Filter>src\collision</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Entity.h">
+      <Filter>src\game\entities</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject.h">
+      <Filter>src\game\objects</Filter>
+    </ClInclude>
+    <ClInclude Include="StateNode.h">
+      <Filter>src\state</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerIdleState.h">
+      <Filter>src\state\player</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerRunState.h">
+      <Filter>src\state\player</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerJumpState.h">
+      <Filter>src\state\player</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyDogStates.h">
+      <Filter>src\state\enemys\Dog</Filter>
+    </ClInclude>
+    <ClInclude Include="Map.h">
+      <Filter>src\map</Filter>
+    </ClInclude>
+    <ClInclude Include="MapManager.h">
+      <Filter>src\map</Filter>
+    </ClInclude>
+    <ClInclude Include="Maps.h">
+      <Filter>src\map</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyEagleStates.h">
+      <Filter>src\state\enemys\Eagle</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyTigerStates.h">
+      <Filter>src\state\enemys\Tiger</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>src\game\entities\enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy_sub.h">
+      <Filter>src\game\entities\enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerArrowState.h">
+      <Filter>src\state\player</Filter>
+    </ClInclude>
+    <ClInclude Include="BossStates.h">
+      <Filter>src\state\enemys\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="Panel.h">
+      <Filter>src\panel</Filter>
+    </ClInclude>
+    <ClInclude Include="SDLInitException.h">
+      <Filter>src\utils\exceptions</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceManager.h">
+      <Filter>resources\resourceManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Bell.h">
+      <Filter>src\game\entities\items\bell</Filter>
+    </ClInclude>
+    <ClInclude Include="DropItem.h">
+      <Filter>src\game\entities\items\dropItem</Filter>
+    </ClInclude>
+    <ClInclude Include="Npc.h">
+      <Filter>src\game\entities\npc</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>src\game\entities\player</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>src\game\ui\button</Filter>
+    </ClInclude>
+    <ClInclude Include="DialogueBox.h">
+      <Filter>src\game\ui\dialogue</Filter>
+    </ClInclude>
+    <ClInclude Include="Block.h">
+      <Filter>src\game\objects\block</Filter>
+    </ClInclude>
+    <ClInclude Include="Drum.h">
+      <Filter>src\game\objects\drum</Filter>
+    </ClInclude>
+    <ClInclude Include="Box.h">
+      <Filter>src\core\math\box</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera.h">
+      <Filter>src\core\graphics\camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Timer.h">
+      <Filter>src\core\timer</Filter>
+    </ClInclude>
+    <ClInclude Include="Vector2.h">
+      <Filter>src\core\math\vector2</Filter>
+    </ClInclude>
+    <ClInclude Include="Animation.h">
+      <Filter>src\core\graphics\animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Atlas.h">
+      <Filter>src\core\graphics\atlas</Filter>
+    </ClInclude>
+    <ClInclude Include="Image.h">
+      <Filter>src\core\graphics\image</Filter>
+    </ClInclude>
+    <ClInclude Include="MouseInput.h">
+      <Filter>src\core\input</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObjectManager.h">
+      <Filter>src\game\managers\gameObjManager</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObjFactory.h">
+      <Filter>src\game\managers\gameObjFactory</Filter>
+    </ClInclude>
+    <ClInclude Include="Poster.h">
+      <Filter>src\game\objects\poster</Filter>
+    </ClInclude>
+    <ClInclude Include="GameScene.h">
+      <Filter>src\scenes\gameScene</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuScene.h">
+      <Filter>src\scenes\menuScene</Filter>
+    </ClInclude>
+    <ClInclude Include="OptionScene.h">
+      <Filter>src\scenes\optionScene</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneManager.h">
+      <Filter>src\scenes\manager</Filter>
+    </ClInclude>
+    <ClInclude Include="StateMachine.h">
+      <Filter>src\state\stateMachine</Filter>
+    </ClInclude>
+    <ClInclude Include="Tag.h">
+      <Filter>src\utils</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>resources</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="image\GameBackground.bmp">
+      <Filter>resources\atlas\background</Filter>
+    </Image>
+    <Image Include="image\menu_continue.bmp">
+      <Filter>resources\atlas\button</Filter>
+    </Image>
+    <Image Include="image\menu_option.bmp">
+      <Filter>resources\atlas\button</Filter>
+    </Image>
+    <Image Include="image\menu_quit.bmp">
+      <Filter>resources\atlas\button</Filter>
+    </Image>
+    <Image Include="image\menu_start.bmp">
+      <Filter>resources\atlas\button</Filter>
+    </Image>
+    <Image Include="atlas\arrow_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\arrow_1.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\block_Board_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\block_Cloud_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\block_Dead_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\block_Grass_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\block_GrassUnder_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\block_Ice_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\Block_IceUnder_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\block_JumpPad_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\Block_Mist01_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\block_SavePoint_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\block_Teleport_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\character_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\character_1.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\dropItem_Alcohol_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\dropItem_Arrow_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\dropItem_DoubleJump_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\dropItem_Potion_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\dropItem_Sword_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\drum_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\hit_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\hit_1.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\hit_2.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\Oldman_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\Oldman_1.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="image\OptionBackground.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\SuShi01_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\SuShi01_1.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\SuShi02_0.bmp">
+      <Filter>resources\atlas\objects</Filter>
+    </Image>
+    <Image Include="atlas\MainTower_0.bmp">
+      <Filter>resources\atlas\poster</Filter>
+    </Image>
+    <Image Include="image\MenuBackground.bmp">
+      <Filter>resources\atlas\poster</Filter>
+    </Image>
+    <Image Include="atlas\SmallTower_0.bmp">
+      <Filter>resources\atlas\poster</Filter>
+    </Image>
+    <Image Include="atlas\Tower.png">
+      <Filter>resources\atlas\poster</Filter>
+    </Image>
+    <Image Include="atlas\Tree_0.bmp">
+      <Filter>resources\atlas\poster</Filter>
+    </Image>
+    <Image Include="atlas\Wall_0.bmp">
+      <Filter>resources\atlas\poster</Filter>
+    </Image>
+    <Image Include="atlas\bell_0.bmp">
+      <Filter>resources\atlas\poster</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="dialogue\young\Taishou01.wav">
+      <Filter>resources\audio</Filter>
+    </Media>
+    <Media Include="dialogue\young\Taishou02.wav">
+      <Filter>resources\audio</Filter>
+    </Media>
+    <Media Include="dialogue\young\Taishou03.wav">
+      <Filter>resources\audio</Filter>
+    </Media>
+    <Media Include="dialogue\young\Taishou04.wav">
+      <Filter>resources\audio</Filter>
+    </Media>
+    <Media Include="dialogue\alcohol\SecondSushi01.wav">
+      <Filter>resources\audio</Filter>
+    </Media>
+    <Media Include="dialogue\alcohol\SecondSushi02.wav">
+      <Filter>resources\audio</Filter>
+    </Media>
+    <Media Include="dialogue\giveArrow\FirstSushi01.wav">
+      <Filter>resources\audio</Filter>
+    </Media>
+    <Media Include="dialogue\giveArrow\FirstSushi02.wav">
+      <Filter>resources\audio</Filter>
+    </Media>
+    <Media Include="dialogue\giveArrow\FirstSushi03.wav">
+      <Filter>resources\audio</Filter>
+    </Media>
+    <Media Include="dialogue\oldMan\Oldman01.wav">
+      <Filter>resources\audio</Filter>
+    </Media>
+    <Media Include="dialogue\oldMan\Oldman02.wav">
+      <Filter>resources\audio</Filter>
+    </Media>
+    <Media Include="dialogue\oldMan\Oldman03.wav">
+      <Filter>resources\audio</Filter>
+    </Media>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="heart_of_letter.rc">
+      <Filter>resources</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>

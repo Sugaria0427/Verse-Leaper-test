@@ -75,3 +75,14 @@ private:
     Timer moveTimer_;
 	int bossMoveChannel = -1;
 };
+
+class BossDeadState :
+    public StateNode
+{
+public:
+    BossDeadState(GameObject* owner);
+    ~BossDeadState() = default;
+    void onEnter() override;
+    void update(int delta) override;
+    void onExit() override;
+};

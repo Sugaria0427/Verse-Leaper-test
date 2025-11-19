@@ -132,7 +132,8 @@ void ResourceManager::initAtlas()
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_IceGrass, "atlas\\block_Ice_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_IceGrassUnder, "atlas\\Block_IceUnder_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Ice, "atlas\\block_Ice_%d.bmp", 1);
-    ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Cloud, "atlas\\block_Cloud_%d.bmp", 1);
+    ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Cloud_Red, "atlas\\block_Cloud_Red_%d.bmp", 1);
+    ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Cloud_Blue, "atlas\\block_Cloud_Blue_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_JumpPad, "atlas\\block_JumpPad_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_SavePoint, "atlas\\block_SavePoint_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBlock_Teleport, "atlas\\block_Teleport_%d.bmp", 1);
@@ -174,6 +175,7 @@ void ResourceManager::initAtlas()
     ResourceManager::Instance().loadAtlas(AtlasType::atlasEnemyBossLaser, "atlas\\Boss\\boss_laser_%d.bmp", 4);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasEnemyBossBarrage, "atlas\\Boss\\boss_laser_%d.bmp", 4);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasEnemyBossWeak, "atlas\\Boss\\boss_weak_%d.bmp", 3);
+    ResourceManager::Instance().loadAtlas(AtlasType::atlasEnemyBossDead, "atlas\\Boss\\boss_dead_%d.bmp", 4);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasLaser, "atlas\\Boss\\laser_%d.bmp", 1);
     ResourceManager::Instance().loadAtlas(AtlasType::atlasBarrage, "atlas\\Boss\\barrage_%d.bmp", 1);
 

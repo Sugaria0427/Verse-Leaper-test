@@ -1,5 +1,6 @@
 #pragma once
 #include "Map.h"
+#include "Timer.h"
 
 class InitialMap : public Map 
 {
@@ -51,7 +52,7 @@ public:
     void onExit() override;
 };
 
-class BossMap : public Map 
+class BossMap : public Map
 {
 public:
     BossMap(int width, int height);
@@ -59,4 +60,13 @@ public:
     void onEnter() override;
     void onUpdate(int delta) override;
     void onExit() override;
+
+    static void notifyBossDefeat();
+
+private:
+    static bool bossDefeated;
+    static bool npcSpawned;
+    static Timer spawnDelayTimer;
+
+    static void spawnFinalNpc();
 };

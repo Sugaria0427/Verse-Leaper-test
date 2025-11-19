@@ -97,14 +97,17 @@ void Player::initPlayerCtor()
     {
         // 酒持续时间计时器
         alcoholDur = new Timer();
-        this->alcoholDur->setWaitTime(15000);
+        this->alcoholDur->setWaitTime(15000); // 酒持续时间为15秒
         this->alcoholDur->setOneShot(false);
         this->alcoholDur->setCallback(
             [this]() {
                 this->setUsingAlcohol(false);
                 this->setAD(1);
                 for (GameObject* obj : GameObjManager::instance()->getVec()) {
-                    if (obj->getTag() == Tag::Block_Cloud && obj->isExist()) {
+                    if (obj->getTag() == Tag::Block_Cloud_Red && obj->isExist()) {
+                        obj->setExist(false);
+                    }
+                    if (obj->getTag() == Tag::Block_Cloud_Blue && obj->isExist()) {
                         obj->setExist(false);
                     }
                 }
@@ -279,10 +282,14 @@ void Player::useSword()
     }
 }
 
+
 void Player::useAlcohol() {
     if (!isInAlcoholCD) {
        for(GameObject* obj : GameObjManager::instance()->getVec()){
-            if(obj->getTag() == Tag::Block_Cloud && !obj->isExist()){
+            if(obj->getTag() == Tag::Block_Cloud_Red && !obj->isExist()){
+                obj->setExist(true);
+            }
+            if (obj->getTag() == Tag::Block_Cloud_Blue && !obj->isExist()) {
                 obj->setExist(true);
             }
         }

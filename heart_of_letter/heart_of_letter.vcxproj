@@ -71,12 +71,12 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(IncludePath)</IncludePath>
-    <LibraryPath>$(LibraryPath)</LibraryPath>
+    <IncludePath>$(ProjectDir)thirdparty\SDL2_mixer-2.8.1\include;$(ProjectDir)thirdparty\SDL2-2.32.10\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)thirdparty\SDL2_mixer-2.8.1\lib\x64;$(ProjectDir)thirdparty\SDL2-2.32.10\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>W:\AAuniversity\大二上\计算机\c++编程设计\SDL2_mixer-2.8.1\include;C:\Users\10340\OneDrive\桌面\诗境迁越\SDL2_mixer-2.8.1\include;C:\Users\10340\OneDrive\桌面\诗境迁越\SDL2-2.32.10\include;$(IncludePath)</IncludePath>
-    <LibraryPath>W:\AAuniversity\大二上\计算机\c++编程设计\SDL2_mixer-2.8.1\lib\x64;W:\AAuniversity\大二上\计算机\c++编程设计\SDL2-2.32.10\lib\x64;C:\Users\10340\OneDrive\桌面\诗境迁越\SDL2-2.32.10\lib\x64;C:\Users\10340\OneDrive\桌面\诗境迁越\SDL2_mixer-2.8.1\lib\x64;$(LibraryPath)</LibraryPath>
+    <IncludePath>$(ProjectDir)thirdparty\SDL2_mixer-2.8.1\include;$(ProjectDir)thirdparty\SDL2-2.32.10\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)thirdparty\SDL2_mixer-2.8.1\lib\x64;$(ProjectDir)thirdparty\SDL2-2.32.10\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>

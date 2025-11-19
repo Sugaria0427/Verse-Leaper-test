@@ -241,7 +241,7 @@ void Boss::initBoss()
         stateMachine.addStateNode("Weak", new BossWeakState(this));
         stateMachine.addStateNode("Move", new BossMoveState(this));
         stateMachine.addStateNode("Barrage", new BossBarrageState(this));
-        stateMacine.addStateNode("Dead", new BossDeadState(this));
+        stateMachine.addStateNode("Dead", new BossDeadState(this));
         stateMachine.setInitState("Idle");
     }
 }
